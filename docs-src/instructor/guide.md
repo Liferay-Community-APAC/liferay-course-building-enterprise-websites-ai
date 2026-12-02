@@ -1,6 +1,6 @@
 # Instructor guide
 
-This guide is for the person running *Building Enterprise Websites with Liferay and AI*. Read it with the [schedule](schedule.html), the [instructor demo workbook](demos.html) and the day slides open.
+This guide is for the person running *Building Enterprise Websites with Liferay and AI*. Read it with the [schedule](schedule.html), the [instructor demo workbook](demos.html) and the day slides open. Teaching it for the first time? Start with [Run this course](run-this-course.html).
 
 ## What the course is, and isn't
 
