@@ -37,6 +37,8 @@ Everything the console does goes through a small JSON API on the same port, so y
 | `PUT /api/chatbots/<ERC>` | see below | Creates or replaces a chatbot |
 | `DELETE /api/agents/<ERC>`, `/api/chatbots/<ERC>` | | Deletes it |
 | `POST /api/chatbots/<ERC>/chat` | `{"message": "…", "history": []}` | Asks the chatbot, as the chat bubble does: `{answer, sources, log}`. No sign-in or header needed; any page may call it |
+| `PUT /api/configuration` | `{"liferayClientId": "…", "liferayClientSecret": "…"}` | The OAuth client HTTP Request agents sign in to Liferay with (⭐14.9). Either key alone is fine; `GET /api/state` never returns the secret, only `liferayClientSecretSet` |
+| `POST /api/test-liferay-client` | `{}` | Gets a token with that client: `200` with its scopes, or `500` with the reason |
 
 An agent (`type` is `search` for a Liferay Search agent, `answer` for an LLM agent):
 
@@ -67,6 +69,40 @@ A chatbot (`agents` lists agent ERCs):
 	"title": "Clarity Assistant"
 }
 ```
+
+## HTTP Request agents (⭐14.9)
+
+AI Hub's **HTTP Request** node makes outbound calls to REST APIs. The mock has a small version of it, so a chatbot can **add** an entry to Liferay, such as a task to a CMS Space. An agent of type `http`:
+
+```json
+{
+	"description": "Adds a task to the Clarity team's task list.",
+	"enabled": true,
+	"erc": "CLARITY_TASK_CREATOR",
+	"http": {
+		"body": {"assignee": "{{assignee}}", "details": "{{details}}", "dueDate": "{{dueDate}}", "title": "{{title}}"},
+		"method": "POST",
+		"path": "/o/c/teamtasks/scopes/space-team-tasks"
+	},
+	"prompt": "How to fill in each {{variable}} from the request, and when to create nothing.",
+	"title": "Clarity Task Creator",
+	"type": "http"
+}
+```
+
+When a chatbot with an enabled HTTP Request agent gets a message:
+
+1. Your agent's command line (still with no tools) reads the agent's *Prompt* and the message, and replies with JSON: whether to create anything, and a value for each `{{variable}}` of the body. A body value that is only `"{{x}}"` is left out when empty.
+2. The mock gets a token from `<Environment URL>/o/oauth2/token` with `client_credentials` and the **Liferay Connection** client (*Configurations*), then `POST`s the body to the agent's path. The run log shows both calls; the reply lists the entry under `actions`.
+3. The chatbot's LLM agent writes the answer, with what was created (or why nothing was) as `{{gatheredInformation}}`. Search agents, if the chatbot also has some, run as before.
+
+Limits that keep it safe:
+
+- **The model only fills in values.** The method is always `POST`, and the path must be an entry collection in a scope (`/o/c/<plural>/scopes/<space or site>`), set when you save the agent.
+- **A chatbot with an enabled HTTP Request agent only answers the console** (and a terminal), never a web page: don't put it on a site with Click to Chat.
+- **The client is an `oAuthApplicationHeadlessServer` client extension** with only the scopes it needs, such as `c_teamtask.everything` (`.claude/rules/oauth-scopes.md`). Its token acts as Liferay's service account, so entries are created by that account, not by whoever chatted. Every deploy of the client extension changes its Client ID and Secret: save them again from `bundles/routes/default/<project>/`.
+
+In the real AI Hub, an agent's workflow can chain several nodes (an LLM node to extract the values, then the HTTP Request node), and AI Hub signs in on behalf of the user. The mock folds the extraction into the HTTP Request agent and signs in as one OAuth client.
 
 ## How Liferay loads the chat
 
@@ -139,6 +175,7 @@ Each runs in a new empty temporary folder, which is deleted afterwards. Every an
 
 - The mock listens on `127.0.0.1` only: other computers can't reach it.
 - The console's API (agents, chatbots, configuration) only answers the console's own page. A Liferay page can only read a chatbot's title and intro message, and ask it a question.
+- A chatbot that adds entries to Liferay (an enabled HTTP Request agent) only answers the console. The Liferay client's secret stays in `data/ai-hub.json` on your computer; the console's API never returns it.
 - Questions are limited to 1000 characters. With Claude Code, the agent runs with every tool switched off, so a visitor's question can't make it read or change anything on your computer. Other agents run in their non-interactive modes, in an empty folder; Codex can read files there but not change them. Keep the mock on your own computer, for training.
 
 ## Knowledge check answers (Level 14)
