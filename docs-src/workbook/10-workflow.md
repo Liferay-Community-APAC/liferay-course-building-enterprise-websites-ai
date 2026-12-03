@@ -109,6 +109,7 @@ completed each with which transition and comment, and the entry's status.
 
 💬 **Prompt:**
 ```
+Use the manage-object-logic and manage-cms skills.
 Link the "Clarity Article Approval" workflow from 10.1 to the Announcement
 structure in the Marketing Space as well. Read back which workflow each of
 Article and Announcement uses there.
@@ -121,6 +122,7 @@ Article and Announcement uses there.
 
 💬 **Prompt:**
 ```
+Use the manage-cms skill.
 Authenticating as Christian Carter (training password "learn"), create an
 Announcement in the Marketing Space's "Announcements" folder: title
 "Spring Campaign", message "Spring into Style with Clarity: new frames
@@ -137,6 +139,7 @@ show me the announcement bar's text.
 
 💬 **Prompt:**
 ```
+Use the manage-object-logic and manage-cms skills.
 Authenticating as Clara Murphy (training password "learn"), approve the
 pending review task of the announcement "Spring Campaign" with the comment
 "Go live." Then fetch Home and the FAQ page as Guest and show me the

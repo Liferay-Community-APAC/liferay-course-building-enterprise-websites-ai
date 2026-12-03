@@ -96,6 +96,7 @@ registered and the CSS URL answers 200.
 
 💬 **Prompt:**
 ```
+Use the theme-and-design and manage-pages skills.
 In client-extensions/clarity-site, bind Clarity Theme CSS (the themeCSS
 client extension from client-extensions/clarity-theme) to both master pages,
 and set the Clarity Favicon and the logo

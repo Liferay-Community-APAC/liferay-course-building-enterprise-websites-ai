@@ -65,6 +65,7 @@ fragment compiled.
 
 💬 **Prompt:**
 ```
+Use the manage-pages and scaffold-fragment skills.
 In client-extensions/clarity-site, on the Home page:
 - wrap the Banner in a Clarity Audience Container (userGroup
   "Distributors", mode "others"), and add a copy of the Banner in a second

@@ -112,6 +112,7 @@ Guest and confirm they render their own fields. Give me both URLs.
 
 💬 **Prompt:**
 ```
+Use the manage-pages and scaffold-fragment skills.
 In client-extensions/clarity-site, create a dynamic collection "Helpful
 Articles" of the Article entries in the Marketing Space, newest first, at
 most 3 items. On Home, put a Collection Display of it in the "Helpful
@@ -141,6 +142,7 @@ three cards render with their links.
 
 💬 **Prompt:**
 ```
+Use the manage-pages and scaffold-fragment skills.
 In client-extensions/clarity-site, create four dynamic collections named
 "FAQ - <category>", one per FAQ category, each holding the FAQ entries of
 the Marketing Space that have that category. On the FAQ page:
@@ -179,6 +181,7 @@ Deploy and check as Guest that every question appears under its category.
 
 💬 **Prompt:**
 ```
+Use the manage-pages and theme-and-design skills.
 In client-extensions/clarity-site, create a dynamic collection
 "Announcements" of the Announcement entries in the Marketing Space. In the
 Primary Master Page's "Header Announcement Bar": a Collection Display of

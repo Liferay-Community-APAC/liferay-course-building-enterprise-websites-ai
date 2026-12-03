@@ -117,6 +117,7 @@ site type B2B. Read it back, with the linked site.
 
 💬 **Prompt:**
 ```
+Use the manage-pages skill.
 In client-extensions/clarity-site, on the Products page, add a fixed-width
 "Commerce Categories" container with the Commerce Categories Navigation
 widget configured on the Clarity Products vocabulary (no root category),
@@ -150,6 +151,7 @@ widget template. Deploy and check the page as Guest.
 
 💬 **Prompt:**
 ```
+Use the manage-pages skill.
 In client-extensions/clarity-site:
 
 1. On the Product List page: a Category Content widget under a banner,

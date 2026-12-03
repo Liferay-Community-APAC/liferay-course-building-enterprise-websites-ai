@@ -70,6 +70,7 @@ I'd find the operation in the API Explorer. Don't call any of them yet.
 
 💬 **Prompt:**
 ```
+Use the manage-cms and manage-pages skills.
 Import Clarity's legacy content from context-source/legacy-import/:
 
 1. legacy-blog-post.json as an entry of the built-in CMS Blog structure
@@ -118,6 +119,7 @@ created, and fetch the Blog page and the post's display page as Guest.
 
 💬 **Prompt:**
 ```
+Use the commerce-catalogs and manage-cms skills.
 From context-source/legacy-import/:
 
 1. legacy-products.json: create the products in the Clarity Eyewear catalog
