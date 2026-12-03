@@ -604,6 +604,7 @@ show me the answer, the run log and the task as Liferay stores it.
 <li>As Clara Murphy, <em>Global Menu</em> → <em>CMS</em> → <strong>Team Tasks</strong>: the task is there, for <em>Christian Carter</em>, due this Friday.</li>
 <li>Ask <em>What's the weather like?</em>: nothing is created, and the answer explains how to ask for a task.</li>
 </ol>
+<p><img alt="The Clarity Task Creator's workflow in the mock: Start → HTTP Request → End, with the node's prompt." src="../screenshots/14-9-http-request.png"/></p>
 <p class="wb wb-ac-label">🧪 <strong>Acceptance criteria</strong> (in the level's Playwright check, skipped when the mock has no Team Assistant):</p>
 <ul class="wb-list wb-ac">
 <li><strong>AC 14.9-1</strong> · <em>API, as the admin and as Guest:</em> the structure <code>TEAM_TASK_STRUCTURE</code> (<code>/o/c/teamtasks</code>) accepts only <code>space-team-tasks</code> and has <code>title</code>, <code>assignee</code>, <code>dueDate</code> and <code>details</code>; Guest can't list <code>/o/c/teamtasks/scopes/space-team-tasks</code>.</li>

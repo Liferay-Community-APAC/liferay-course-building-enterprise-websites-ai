@@ -338,6 +338,8 @@ show me the answer, the run log and the task as Liferay stores it.
 4. As Clara Murphy, *Global Menu* → *CMS* → **Team Tasks**: the task is there, for *Christian Carter*, due this Friday.
 5. Ask *What's the weather like?*: nothing is created, and the answer explains how to ask for a task.
 
+![The Clarity Task Creator's workflow in the mock: Start → HTTP Request → End, with the node's prompt.](screenshots/14-9-http-request.png)
+
 🧪 **Acceptance criteria** (in the level's Playwright check, skipped when the mock has no Team Assistant):
 
 - **AC 14.9-1** · *API, as the admin and as Guest:* the structure `TEAM_TASK_STRUCTURE` (`/o/c/teamtasks`) accepts only `space-team-tasks` and has `title`, `assignee`, `dueDate` and `details`; Guest can't list `/o/c/teamtasks/scopes/space-team-tasks`.

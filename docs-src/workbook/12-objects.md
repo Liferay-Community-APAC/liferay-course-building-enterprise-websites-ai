@@ -59,6 +59,8 @@ Read the object back with its fields and REST path.
 2. Switch the language to Spanish: *Ventas, Soporte, Asociación, General*.
 3. *Global Menu* → *Control Panel* → *Objects* → **Contact Us**: published, scope *Site*, seven fields.
 
+![The Contact Us object's fields: the custom fields after Liferay's system fields, with Inquiry Type as a picklist.](screenshots/12-1-contact-us-object.png)
+
 🧪 **Acceptance criteria** (what the level's Playwright check tests, in ⭐ Extras):
 
 - **AC 12.1-1** · *API, as the admin:* the picklist `INQUIRY_TYPES` has the keys `sales`, `support`, `partnership` and `general`, named *Ventas*, *Soporte*, *Asociación* and *General* in Spanish.
@@ -120,6 +122,8 @@ object on the site clarity-public. Read the link back.
 1. *Global Menu* → *Applications* → *Process Builder*: **Contact Us Follow Up** is published.
 2. Open it: the *Follow Up* task is assigned to *Distributor Representative*. Close without saving.
 3. *Site Menu* → *Configuration* → *Workflow*: **Contact Us** uses it.
+
+![The Contact Us Follow Up workflow: Start, the Follow Up task for a Distributor Representative, then End through Approve.](screenshots/12-3-follow-up.png)
 
 🧪 **Acceptance criteria** (what the level's Playwright check tests, in ⭐ Extras):
 

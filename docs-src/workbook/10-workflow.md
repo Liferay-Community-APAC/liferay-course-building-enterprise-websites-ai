@@ -48,6 +48,8 @@ now linked to Article in the Marketing Space.
 1. *Global Menu* → *CMS* → **Marketing** → its settings → *Workflow*: **Article** uses the workflow the agent named.
 2. *Global Menu* → *Applications* → *Process Builder* → open that workflow: the review task is assigned to **Content Manager**. Close without saving.
 
+![Process Builder: the Clarity Article Approval workflow is published next to Liferay's Single Approver.](screenshots/10-1-workflows.png)
+
 🧪 **Acceptance criteria** (what the level's Playwright check tests, in ⭐ Extras):
 
 - **AC 10.1-1** · *API, as the admin:* in the Marketing Space, Article is linked to a workflow whose review task is assigned to the Content Manager role.
