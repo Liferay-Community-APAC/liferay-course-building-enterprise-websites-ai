@@ -311,7 +311,7 @@ em { color: inherit; }
   <nav class="sidebar" aria-label="Table of contents">
     <details class="wb-levels" open><summary><span class="wb-levels-title">Workbook</span> <span class="wb-pos">Start here</span></summary><a href="index.html" class="current">Start here</a><p class="day">Day 1</p><a href="setup.html">Setup</a><a href="level-1.html">1 · Users and permissions</a><a href="level-2.html">2 · Sites</a><a href="level-3.html">3 · Pages, master pages and navigation</a><a href="level-4.html">4 · Fragments and page compositions</a><a href="level-5.html">5 · Design</a><a href="level-6.html">6 · Content in Liferay CMS</a><p class="day">Day 2</p><a href="level-7.html">7 · Displaying content</a><a href="level-8.html">8 · Commerce</a><a href="level-9.html">9 · Headless APIs</a><a href="level-10.html">10 · Workflow and publishing</a><a href="level-11.html">11 · Search</a><a href="level-12.html">12 · Objects</a><a href="level-13.html">13 · Personalization</a><p class="day">Bonus</p><a href="level-14.html">14 · Liferay AI Hub</a></details>
     <input class="toc-filter" type="search" placeholder="Filter this guide&hellip;" aria-label="Filter table of contents">
-    <div class="toc"><ul><li class="toc-level-2"><a href="#how-the-workbook-works">How the workbook works</a></li><li class="toc-level-2"><a href="#working-rules">Working rules</a></li><li class="toc-level-2"><a href="#glossary">Glossary</a></li><li class="toc-level-2"><a href="#roadmap">Roadmap</a></li></ul></div>
+    <div class="toc"><ul><li class="toc-level-2"><a href="#how-the-workbook-works">How the workbook works</a></li><li class="toc-level-2"><a href="#working-rules">Working rules</a></li><li class="toc-level-2"><a href="#glossary">Glossary</a></li><li class="toc-level-2"><a href="#roadmap">Roadmap</a></li><li class="toc-level-2"><a href="#after-the-course-keep-your-work-optional">After the course: keep your work (optional)</a></li></ul></div>
   </nav>
   <div class="content-wrap">
     <main class="doc-content">
@@ -526,6 +526,36 @@ em { color: inherit; }
 </table></div>
 <p>Challenge 1 (touring the finished site), Challenge 13 (ChatGPT content creation), the Liferay Data Platform overview and the performance tuning module aren't exercises in this course. Your instructor covers them in the slides.</p>
 <p>The course avoids features Liferay has deprecated or moved to maintenance mode on 2026.Q3: it uses Liferay CMS instead of Web Content, Blogs, Documents and Media and Asset Libraries; workflow instead of Publications; Object fields instead of Custom Fields; and user-group targeting instead of DXP segments.</p>
+<h2 id="after-the-course-keep-your-work-optional">After the course: keep your work (optional)<a aria-hidden="true" class="heading-anchor" href="#after-the-course-keep-your-work-optional" tabindex="-1">#</a></h2>
+<p>Everything your agent built is in your copy of the course repository, on your computer only: nothing has been pushed anywhere, and you can't push to the course repository. If you want to keep your work, push it to a <strong>private repository of your own</strong> on GitHub. It takes about five minutes.</p>
+<p class="wb wb-do-label">📋 <strong>Steps:</strong></p>
+<ol class="wb-list wb-do">
+<li>
+<p><strong>Check that nothing secret goes in.</strong> Your admin credentials, your activation key and your agent's MCP configuration are git-ignored. In VS Code's terminal, at the workspace root:</p>
+<div class="copy-frame copy-frame-code"><button aria-label="Copy to clipboard" class="copy-btn" type="button"><svg class="icon-copy" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="16"><rect height="13" rx="2" width="13" x="9" y="9"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg><svg class="icon-check" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="16"><polyline points="20 6 9 17 4 12"></polyline></svg></button><pre><code>git status --short
+</code></pre></div>
+<p>The list shows what you changed and added: <code>client-extensions/</code>, <code>scripts/</code>, <code>solution-context.md</code> and the like. It must not show <code>admin.properties</code>, an <code>.xml</code> key or <code>.mcp.json</code>. If one shows, stop and ask your instructor or your agent why before you go on.</p>
+</li>
+<li>
+<p><strong>Commit your work:</strong></p>
+<div class="copy-frame copy-frame-code"><button aria-label="Copy to clipboard" class="copy-btn" type="button"><svg class="icon-copy" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="16"><rect height="13" rx="2" width="13" x="9" y="9"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg><svg class="icon-check" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="16"><polyline points="20 6 9 17 4 12"></polyline></svg></button><pre><code>git add -A
+git commit -m "My Clarity build"
+</code></pre></div>
+</li>
+<li>
+<p><strong>Create an empty private repository</strong> on GitHub: <em>New repository</em>, a name such as <code>bewl-ai-clarity</code>, <strong>Private</strong>, and <strong>no</strong> README, <code>.gitignore</code> or license, so it starts empty. Copy its URL.</p>
+</li>
+<li>
+<p><strong>Push to it.</strong> Keep the course repository as a second remote called <code>course</code>, so you can still get its updates, and make your new repository <code>origin</code>. Replace the URL with yours:</p>
+<div class="copy-frame copy-frame-code"><button aria-label="Copy to clipboard" class="copy-btn" type="button"><svg class="icon-copy" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="16"><rect height="13" rx="2" width="13" x="9" y="9"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg><svg class="icon-check" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="16"><polyline points="20 6 9 17 4 12"></polyline></svg></button><pre><code>git remote rename origin course
+git remote add origin https://github.com/&lt;your-account&gt;/bewl-ai-clarity.git
+git push -u origin main
+</code></pre></div>
+<p>GitHub asks you to sign in the first time.</p>
+</li>
+</ol>
+<p class="wb wb-verify-label">✅ <strong>Verify:</strong> your repository's page on GitHub shows your <code>client-extensions</code> folder and the <em>Private</em> label.</p>
+<p class="wb wb-note">ℹ️ <strong>Note:</strong> Git keeps your <strong>files</strong>: the site initializer, the theme, the scripts and the context files. It doesn't keep Liferay's <strong>data</strong>: the content, users and settings live in its database (Option A: Docker's volumes; Option B: your PostgreSQL). To rebuild the site on another computer, set up Liferay as in Setup, deploy the client extensions, and rerun the scripts and prompts. To get later updates of the course, run <code>git pull course main</code>.</p>
 <nav class="wb-pager" aria-label="Workbook pages"><a class="next" href="setup.html"><span>Start →</span>Setup — Your workspace, Liferay DXP and the MCP server</a></nav>
     </main>
   </div>

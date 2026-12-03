@@ -76,3 +76,31 @@ Level intros also have:
 Challenge 1 (touring the finished site), Challenge 13 (ChatGPT content creation), the Liferay Data Platform overview and the performance tuning module aren't exercises in this course. Your instructor covers them in the slides.
 
 The course avoids features Liferay has deprecated or moved to maintenance mode on 2026.Q3: it uses Liferay CMS instead of Web Content, Blogs, Documents and Media and Asset Libraries; workflow instead of Publications; Object fields instead of Custom Fields; and user-group targeting instead of DXP segments.
+
+## After the course: keep your work (optional)
+
+Everything your agent built is in your copy of the course repository, on your computer only: nothing has been pushed anywhere, and you can't push to the course repository. If you want to keep your work, push it to a **private repository of your own** on GitHub. It takes about five minutes.
+
+📋 **Steps:**
+1. **Check that nothing secret goes in.** Your admin credentials, your activation key and your agent's MCP configuration are git-ignored. In VS Code's terminal, at the workspace root:
+   ```bash
+   git status --short
+   ```
+   The list shows what you changed and added: `client-extensions/`, `scripts/`, `solution-context.md` and the like. It must not show `admin.properties`, an `.xml` key or `.mcp.json`. If one shows, stop and ask your instructor or your agent why before you go on.
+2. **Commit your work:**
+   ```bash
+   git add -A
+   git commit -m "My Clarity build"
+   ```
+3. **Create an empty private repository** on GitHub: *New repository*, a name such as `bewl-ai-clarity`, **Private**, and **no** README, `.gitignore` or license, so it starts empty. Copy its URL.
+4. **Push to it.** Keep the course repository as a second remote called `course`, so you can still get its updates, and make your new repository `origin`. Replace the URL with yours:
+   ```bash
+   git remote rename origin course
+   git remote add origin https://github.com/<your-account>/bewl-ai-clarity.git
+   git push -u origin main
+   ```
+   GitHub asks you to sign in the first time.
+
+✅ **Verify:** your repository's page on GitHub shows your `client-extensions` folder and the *Private* label.
+
+ℹ️ **Note:** Git keeps your **files**: the site initializer, the theme, the scripts and the context files. It doesn't keep Liferay's **data**: the content, users and settings live in its database (Option A: Docker's volumes; Option B: your PostgreSQL). To rebuild the site on another computer, set up Liferay as in Setup, deploy the client extensions, and rerun the scripts and prompts. To get later updates of the course, run `git pull course main`.

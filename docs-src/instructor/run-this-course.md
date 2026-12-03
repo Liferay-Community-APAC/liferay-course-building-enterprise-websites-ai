@@ -32,7 +32,7 @@
 | 1 week before | [Set up your own machine](index.html#set-up-your-own-machine) and run the whole workbook once, with the agent you'll demo with. It takes most of a day, and it's the build you present from. Remind learners about their key and the prerequisites. |
 | The day before | Check your build with [demo D1.1](demos.html#d11-tour-of-the-finished-clarity-site), and try the slides' **▶ Present** button on the projector setup. |
 | Day 1 | Share the repository URL, then follow [the first 30 minutes](index.html#the-first-30-minutes). |
-| After the course | Collect [course feedback](index.html#course-feedback), and tell learners about the certification. |
+| After the course | Collect [course feedback](index.html#course-feedback), and tell learners about the certification. Learners who want to keep their work push it to a private repository of their own: [After the course: keep your work](../workbook/#after-the-course-keep-your-work-optional). |
 
 ## Before you teach it the first time
 
