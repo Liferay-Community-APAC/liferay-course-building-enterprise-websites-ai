@@ -310,7 +310,7 @@ em { color: inherit; }
   <nav class="sidebar" aria-label="Table of contents">
     <details class="wb-levels"><summary><span class="wb-levels-title">Workbook</span> <span class="wb-pos">Bonus level</span></summary><a href="index.html">Start here</a><p class="day">Day 1</p><a href="setup.html">Setup</a><a href="level-1.html">1 · Users and permissions</a><a href="level-2.html">2 · Sites</a><a href="level-3.html">3 · Pages, master pages and navigation</a><a href="level-4.html">4 · Fragments and page compositions</a><a href="level-5.html">5 · Design</a><a href="level-6.html">6 · Content in Liferay CMS</a><p class="day">Day 2</p><a href="level-7.html">7 · Displaying content</a><a href="level-8.html">8 · Commerce</a><a href="level-9.html">9 · Headless APIs</a><a href="level-10.html">10 · Workflow and publishing</a><a href="level-11.html">11 · Search</a><a href="level-12.html">12 · Objects</a><a href="level-13.html">13 · Personalization</a><p class="day">Bonus</p><a href="level-14.html" class="current">14 · Liferay AI Hub</a></details>
     <input class="toc-filter" type="search" placeholder="Filter this guide&hellip;" aria-label="Filter table of contents">
-    <div class="toc"><ul><li class="toc-level-2"><a href="#141-start-the-ai-hub-mock">14.1 — Start the AI Hub mock</a></li><li class="toc-level-2"><a href="#142-connect-the-mock-and-let-anonymous-visitors-search">14.2 — Connect the mock, and let anonymous visitors search</a></li><li class="toc-level-2"><a href="#143-build-the-two-agents">14.3 — Build the two agents</a></li><li class="toc-level-2"><a href="#144-create-the-chatbot-and-try-it">14.4 — Create the chatbot and try it</a></li><li class="toc-level-2"><a href="#145-put-the-chatbot-on-every-page-with-click-to-chat">14.5 — Put the chatbot on every page, with Click to Chat</a></li><li class="toc-level-2"><a href="#knowledge-check">🧠 Knowledge check</a></li><li class="toc-level-2"><a href="#extras">⭐ Extras</a></li><li class="toc-level-2"><a href="#146-bonus-search-through-a-blueprint">⭐ 14.6 — Bonus: search through a blueprint</a></li><li class="toc-level-2"><a href="#147-bonus-check-level-14-with-playwright">⭐ 14.7 — Bonus: check Level 14 with Playwright</a></li><li class="toc-level-2"><a href="#148-bonus-the-embed-snippet-instead-of-click-to-chat">⭐ 14.8 — Bonus: the embed snippet instead of Click to Chat</a></li></ul></div>
+    <div class="toc"><ul><li class="toc-level-2"><a href="#141-start-the-ai-hub-mock">14.1 — Start the AI Hub mock</a></li><li class="toc-level-2"><a href="#142-connect-the-mock-and-let-anonymous-visitors-search">14.2 — Connect the mock, and let anonymous visitors search</a></li><li class="toc-level-2"><a href="#143-build-the-two-agents">14.3 — Build the two agents</a></li><li class="toc-level-2"><a href="#144-create-the-chatbot-and-try-it">14.4 — Create the chatbot and try it</a></li><li class="toc-level-2"><a href="#145-put-the-chatbot-on-every-page-with-click-to-chat">14.5 — Put the chatbot on every page, with Click to Chat</a></li><li class="toc-level-2"><a href="#knowledge-check">🧠 Knowledge check</a></li><li class="toc-level-2"><a href="#extras">⭐ Extras</a></li><li class="toc-level-2"><a href="#146-bonus-search-through-a-blueprint">⭐ 14.6 — Bonus: search through a blueprint</a></li><li class="toc-level-2"><a href="#147-bonus-check-level-14-with-playwright">⭐ 14.7 — Bonus: check Level 14 with Playwright</a></li><li class="toc-level-2"><a href="#148-bonus-the-embed-snippet-instead-of-click-to-chat">⭐ 14.8 — Bonus: the embed snippet instead of Click to Chat</a></li><li class="toc-level-2"><a href="#149-bonus-a-team-assistant-that-adds-tasks-to-liferay-cms">⭐ 14.9 — Bonus: a team assistant that adds tasks to Liferay CMS</a></li></ul></div>
   </nav>
   <div class="content-wrap">
     <main class="doc-content">
@@ -535,6 +535,71 @@ scripts/deploy_site.sh, then fetch Home as Guest and show me the
 chatbot code in the HTML.
 </code></pre></div>
 <p class="wb wb-verify-label">✅ <strong>Success looks like:</strong> turn Click to Chat off in Clarity's <em>Site Settings</em>: the bubble still shows on every page, now from the fragment. One page shows one bubble, even with both on.</p>
+<h2 id="149-bonus-a-team-assistant-that-adds-tasks-to-liferay-cms">⭐ 14.9 — Bonus: a team assistant that adds tasks to Liferay CMS<a aria-hidden="true" class="heading-anchor" href="#149-bonus-a-team-assistant-that-adds-tasks-to-liferay-cms" tabindex="-1">#</a></h2>
+<p class="wb wb-goal">🎯 <strong>Goal:</strong> a <strong>Clarity Team Assistant</strong> chatbot that turns a request such as <em>"Remind Christian to update the returns FAQ by Friday"</em> into a task in a <strong>Team Tasks</strong> Space of Liferay CMS. It does this with AI Hub's <strong>HTTP Request</strong> node, signed in to Liferay with an OAuth client of its own.</p>
+<p class="wb wb-meta">⏱ <strong>About 30 minutes.</strong> <strong>Builds on:</strong> Level 6 (Spaces, structures and Space roles) and 14.1 (the mock running). It doesn't need the search policy from 14.2: this chatbot doesn't search.</p>
+<p class="wb wb-note">ℹ️ <strong>Note:</strong> so far the chatbot only <em>read</em> Liferay, as Guest. To <em>write</em>, it needs an identity. Here it's an <code>oAuthApplicationHeadlessServer</code> client extension, allowed to touch Team Task entries and nothing else, which the mock signs in with (<code>client_credentials</code>). This chatbot is for Clarity's team, not for visitors: the mock lets it answer its own console only, so you try it in <strong>Try It</strong>, and it never goes on the public site. See <em>HTTP Request agents</em> in <code>bonus/ai-hub/README.md</code>.</p>
+<p class="wb wb-prompt-label">💬 <strong>Prompt 1, in Liferay:</strong></p>
+<div class="copy-frame copy-frame-code"><button aria-label="Copy to clipboard" class="copy-btn" type="button"><svg class="icon-copy" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="16"><rect height="13" rx="2" width="13" x="9" y="9"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg><svg class="icon-check" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="16"><polyline points="20 6 9 17 4 12"></polyline></svg></button><pre><code>Using the manage-cms, manage-roles-permissions, scaffold-client-extension
+and setup-oauth skills, set up a task list for Clarity's team in CMS:
+1. A Space "Team Tasks" (ERC space-team-tasks), connected to no site,
+   with the Marketing and IT user groups as members and Clara Murphy as
+   its administrator.
+2. A structure "Team Task" (name TeamTask, ERC TEAM_TASK_STRUCTURE),
+   accepted only in space-team-tasks, with a field ERC for every field:
+   title (the task, required), assignee (text), dueDate (date) and
+   details (long text).
+   Access expectations: Space members can add, view and update tasks;
+   only the Space administrator can delete; Guest gets nothing.
+3. A client extension project client-extensions/clarity-ai-hub-oauth
+   with only an oAuthApplicationHeadlessServer entry (ERC
+   clarity-ai-hub-oauth) whose one scope is c_teamtask.everything.
+   Deploy it after the structure exists.
+Then prove it: get a token with that client without printing its secret,
+create a task "Test the team task list" in space-team-tasks with it,
+read it back, show that Guest can't list the Space's tasks, and delete
+the test task twice, so it leaves the Recycle Bin too.
+</code></pre></div>
+<p class="wb wb-prompt-label">💬 <strong>Prompt 2, in the AI Hub mock:</strong></p>
+<div class="copy-frame copy-frame-code"><button aria-label="Copy to clipboard" class="copy-btn" type="button"><svg class="icon-copy" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="16"><rect height="13" rx="2" width="13" x="9" y="9"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg><svg class="icon-check" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="16"><polyline points="20 6 9 17 4 12"></polyline></svg></button><pre><code>Using the AI Hub mock's API (bonus/ai-hub/README.md, "HTTP Request
+agents"), build a team assistant:
+1. Save the clarity-ai-hub-oauth client's ID and secret from
+   bundles/routes as the mock's Liferay connection, without printing
+   the secret, and run its sign-in test.
+2. An enabled HTTP Request agent "Clarity Task Creator" (ERC
+   CLARITY_TASK_CREATOR, description "Adds a task to the Clarity team's
+   task list.") that POSTs title, assignee, dueDate and details to
+   /o/c/teamtasks/scopes/space-team-tasks. Its prompt: create a task only
+   when the request asks for one; title is a short task in the imperative;
+   assignee is the full name of the Clarity team member named (list the
+   people in context-source/data/personas.csv in the prompt); dueDate is
+   YYYY-MM-DD, or empty when no date is given; details holds anything else.
+3. An enabled LLM agent "Clarity Task Reporter" (ERC
+   CLARITY_TASK_REPORTER) whose prompt says: in one or two sentences,
+   confirm what was added, for whom and by when; if nothing was added,
+   say so and give an example of how to ask for a task.
+4. An enabled chatbot "Clarity Team Assistant" (ERC
+   CLARITY_TEAM_ASSISTANT) with both agents, the placeholder "Add a task
+   for the team" and the intro "Hi! Tell me a task for the Clarity team,
+   who it's for and when it's due."
+Then ask it "Remind Christian to update the returns FAQ by Friday", and
+show me the answer, the run log and the task as Liferay stores it.
+</code></pre></div>
+<p class="wb wb-verify-label">✅ <strong>Success looks like:</strong></p>
+<ol class="wb-list wb-verify">
+<li>In the mock's <strong>Agent Builder</strong>, <em>Clarity Task Creator</em> is an <strong>HTTP Request agent</strong>. Its workflow is <strong>Start → HTTP Request → End</strong>, and the node's <strong>Request</strong> shows the <code>POST</code>, the path and the body with its <code>{{variables}}</code>.</li>
+<li><strong>Configurations</strong> → <strong>Liferay Connection</strong>: the Client ID is filled in, and <strong>Test Sign-In</strong> lists the scope <code>c_teamtask.everything</code>.</li>
+<li>In <strong>Try It</strong> on the chatbot, <em>Remind Christian to update the returns FAQ by Friday</em>: the answer confirms the task, <strong>Created in Liferay</strong> lists it, and the run log shows the token (200), the body and the <code>POST</code> (200).</li>
+<li>As Clara Murphy, <em>Global Menu</em> → <em>CMS</em> → <strong>Team Tasks</strong>: the task is there, for <em>Christian Carter</em>, due this Friday.</li>
+<li>Ask <em>What's the weather like?</em>: nothing is created, and the answer explains how to ask for a task.</li>
+</ol>
+<p class="adm-block adm-warning">⚠️ <strong>If it doesn't match:</strong></p>
+<ul>
+<li><em>Liferay refused the OAuth client (401):</em> the client extension was deployed again, which changes its Client ID and Secret. Redo step 1 of the second prompt.</li>
+<li><em>Liferay refused the entry (403)</em> with nothing else: the token lacks <code>c_teamtask.everything</code>, because the client extension was deployed before the structure existed. Deploy it again, then redo step 1 of the second prompt.</li>
+<li><em>Liferay refused the entry (404):</em> the structure doesn't accept <code>space-team-tasks</code>, or the path's plural isn't <code>teamtasks</code>. Ask the agent to read the structure's REST path and accepted Space back.</li>
+</ul>
+<p class="wb wb-why">📖 <strong>Why it matters:</strong> reading and writing need different identities. Search runs as Guest, so it sees only what any visitor sees. A write needs a sign-in, and this client's one scope means it can add Team Tasks and nothing else in Liferay. The model only fills in the values: the method and the path are fixed in the agent, which is a guardrail you set, not one you hope the model keeps. The mock signs in as one service account, so every task is created by that account. The real AI Hub can act on behalf of the person chatting, so Liferay's permissions and history would show who asked.</p>
 <nav class="wb-pager" aria-label="Workbook pages"><a class="prev" href="level-13.html"><span>← Previous</span>Level 13 — Personalization: a Home page for distributors</a></nav>
     </main>
   </div>
