@@ -33,6 +33,7 @@ Level intros also have:
 ## Working rules
 
 - **Your agent builds, you verify.** ✅ **Verify** steps are read-only: open the screen, look, don't change anything. If what you see doesn't match, tell the agent what's wrong and let it fix it.
+- **Get the course updates at the start of each level** (`git pull --ff-only`, as each level's first step shows). Fixes to prompts, skills and catch-up kits can land during the course.
 - **One fresh agent session per exercise**, or per small group of related ones. A fresh session costs fewer tokens and stays focused. It picks the project up from `solution-context.md` and `solution-index.yaml` (Exercise S.1).
 - **Personas sign in with the password `learn`.** Use a private window for a persona, so you stay signed in as the admin in the other window.
 - **You start and stop Liferay yourself, never the agent.** A server started inside an agent session stops when that session ends (Exercise S.2).

@@ -4,6 +4,20 @@
 
 **What you'll build:** with **Liferay AI Hub**, a **Clarity Assistant** chatbot on every page of the public site. A visitor asks a question; the chatbot searches the site's content, and an AI writes a short answer from what it found, with its sources. You build it exactly as you would in AI Hub: a search agent, an answer agent, a chatbot that uses both, then Liferay's *Click to Chat* to put it on the site. As in the rest of the course, your agent does the setup from your prompts, and you check each step on AI Hub's screens and in Liferay.
 
+🔄 **First, get the latest course updates.** The course repository can change during the course, with fixes to prompts, skills and catch-up kits. In VS Code's terminal, at the workspace root:
+```bash
+git pull --ff-only
+```
+`Already up to date.` or a list of updated files both mean you're current. If git refuses instead (your own changes are in the way, or it can't fast-forward), ask your agent:
+```
+Get the latest course updates from origin main without losing my work. If
+my uncommitted changes are in the way, stash them, pull, and reapply them.
+If my branch has commits of its own, merge origin main. Show me which
+files changed. If there's a conflict, stop and tell me instead of
+resolving it.
+```
+Then start a new agent session, so it reads the updated skills.
+
 🚀 **Why Liferay AI Hub:** it's Liferay's cloud service for AI agents and chatbots, built to work with your Liferay.
 - **Build agents visually** in *Agent Builder*: each agent is a workflow of nodes (LLM, Liferay Search, HTTP requests, AI decisions, forks), with prompts and variables you set on screen.
 - **Start from Liferay's own agents**: ready-made agents for writing, translation, categorization, tagging, SEO titles and descriptions, and image generation. Duplicate one and adapt it.

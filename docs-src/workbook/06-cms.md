@@ -4,6 +4,20 @@
 
 **What you'll build:** Clarity's content in Liferay CMS: five Spaces connected to the public site, the structures that model each kind of content, the vocabularies that categorize it, and Clarity's real entries and files.
 
+🔄 **First, get the latest course updates.** The course repository can change during the course, with fixes to prompts, skills and catch-up kits. In VS Code's terminal, at the workspace root:
+```bash
+git pull --ff-only
+```
+`Already up to date.` or a list of updated files both mean you're current. If git refuses instead (your own changes are in the way, or it can't fast-forward), ask your agent:
+```
+Get the latest course updates from origin main without losing my work. If
+my uncommitted changes are in the way, stash them, pull, and reapply them.
+If my branch has commits of its own, merge origin main. Show me which
+files changed. If there's a conflict, stop and tell me instead of
+resolving it.
+```
+Then start a new agent session, so it reads the updated skills.
+
 **Key terms**
 - **Space:** where Liferay CMS keeps content, independent of the sites that display it. Each Space has its own members, folders, structures and categories.
 - **Connected site:** a site a Space is connected to. A Space shows its content on a site only once it's connected.
