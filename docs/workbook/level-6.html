@@ -443,13 +443,18 @@ upserted so the prompt can run again:
 Access expectations: the vocabularies and categories are shown to site
 visitors (in facets and on cards), so Guest has VIEW on them, nothing more.
 
-Read the vocabularies and category counts back.
+Read the vocabularies and category counts back, and give me the link to
+each Space's categories screen: the CMS doesn't list a Space's
+vocabularies, but its group has Liferay's categories admin, at
+/group/asset-library-&lt;the Space's id&gt;/~/control_panel/manage?p_p_id=com_liferay_asset_categories_admin_web_portlet_AssetCategoriesAdminPortlet
 </code></pre></div>
 <p class="wb wb-verify-label">✅ <strong>Verify</strong> (look, don't change anything):</p>
 <ol class="wb-list wb-verify">
-<li><em>Global Menu</em> → <em>CMS</em> → the <strong>HR</strong> Space → <em>Categories</em>: <strong>Location</strong> has 14 categories.</li>
-<li><em>Global Menu</em> → <em>CMS</em> → the <strong>Marketing</strong> Space → <em>Categories</em> → <strong>FAQ</strong>: four categories.</li>
+<li>Open the agent's link for the <strong>HR</strong> Space's categories (signed in as the admin): <strong>Location</strong> has 14 categories.</li>
+<li>Open the link for the <strong>Marketing</strong> Space and click <strong>FAQ</strong>: four categories.</li>
 </ol>
+<p class="wb wb-note">ℹ️ <strong>Note:</strong> on this release, <em>Global Menu</em> → <em>CMS</em> → <em>Categorization</em> lists only vocabularies shared by all Spaces, and a Space's own vocabularies don't appear in the CMS. Its categories screen above is where you see them; keep the links for Level 9.</p>
+<p><img alt="The Marketing Space's categories screen: its FAQ, Articles and Blog Topics vocabularies, and FAQ's four categories." src="../screenshots/6-3-faq-categories.png"/></p>
 <p class="wb wb-ac-label">🧪 <strong>Acceptance criteria</strong> (what the level's Playwright check tests, in ⭐ Extras):</p>
 <ul class="wb-list wb-ac">
 <li><strong>AC 6.3-1</strong> · <em>API, as the admin:</em> the Marketing Space has the vocabularies FAQ, with the four FAQ categories, and Articles, with Innovation, Industry and Style.</li>
@@ -664,6 +669,54 @@ by fetching one FAQ and one file with no credentials.
       window.scrollTo({ top: 0, behavior: "smooth" });
     });
   }
+})();
+
+// New-version check: the course pages change during the course. Every minute, and when the
+// tab comes back into view, ask the server for this page's version (its ETag or Last-Modified).
+// When it differs from the one the page loaded with, offer a reload that keeps the scroll position.
+(function () {
+  if (!/^https?:$/.test(location.protocol)) return;
+  var KEY = 'bewl-update-scroll:' + location.pathname;
+  try {
+    var y = sessionStorage.getItem(KEY);
+    if (y !== null) { sessionStorage.removeItem(KEY); window.addEventListener('load', function () { window.scrollTo(0, +y); }); }
+  } catch (e) {}
+  var loaded = null, shown = false;
+  function version(r) { return r.headers.get('ETag') || r.headers.get('Last-Modified'); }
+  function check() {
+    if (shown || document.hidden) return;
+    fetch(location.pathname, {method: 'HEAD', cache: 'no-store'}).then(function (r) {
+      var v = r.ok && version(r);
+      if (!v) return;
+      if (loaded === null) loaded = v;
+      else if (v !== loaded) show();
+    }).catch(function () {});
+  }
+  function show() {
+    shown = true;
+    var bar = document.createElement('div');
+    bar.setAttribute('role', 'status');
+    bar.style.cssText = 'position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:1000;display:flex;gap:12px;align-items:center;' +
+      'max-width:calc(100% - 32px);padding:10px 12px 10px 16px;border-radius:8px;background:#25488a;color:#fff;font:15px/1.4 system-ui,sans-serif;box-shadow:0 4px 16px rgba(0,0,0,.25)';
+    bar.innerHTML = '<span>A newer version of this page is available.</span>';
+    var reload = document.createElement('button');
+    reload.type = 'button';
+    reload.textContent = 'Reload';
+    reload.style.cssText = 'border:0;border-radius:6px;padding:6px 14px;background:#fff;color:#25488a;font:600 15px system-ui,sans-serif;cursor:pointer';
+    reload.onclick = function () { try { sessionStorage.setItem(KEY, String(window.scrollY)); } catch (e) {} location.reload(); };
+    var close = document.createElement('button');
+    close.type = 'button';
+    close.setAttribute('aria-label', 'Dismiss');
+    close.textContent = '×';
+    close.style.cssText = 'border:0;background:none;color:#fff;font-size:20px;cursor:pointer;padding:0 4px';
+    close.onclick = function () { bar.remove(); };
+    bar.appendChild(reload);
+    bar.appendChild(close);
+    document.body.appendChild(bar);
+  }
+  check();
+  setInterval(check, 60000);
+  document.addEventListener('visibilitychange', check);
 })();
 
 </script>

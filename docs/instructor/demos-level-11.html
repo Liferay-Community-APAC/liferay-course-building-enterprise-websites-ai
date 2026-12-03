@@ -473,6 +473,54 @@ em { color: inherit; }
   }
 })();
 
+// New-version check: the course pages change during the course. Every minute, and when the
+// tab comes back into view, ask the server for this page's version (its ETag or Last-Modified).
+// When it differs from the one the page loaded with, offer a reload that keeps the scroll position.
+(function () {
+  if (!/^https?:$/.test(location.protocol)) return;
+  var KEY = 'bewl-update-scroll:' + location.pathname;
+  try {
+    var y = sessionStorage.getItem(KEY);
+    if (y !== null) { sessionStorage.removeItem(KEY); window.addEventListener('load', function () { window.scrollTo(0, +y); }); }
+  } catch (e) {}
+  var loaded = null, shown = false;
+  function version(r) { return r.headers.get('ETag') || r.headers.get('Last-Modified'); }
+  function check() {
+    if (shown || document.hidden) return;
+    fetch(location.pathname, {method: 'HEAD', cache: 'no-store'}).then(function (r) {
+      var v = r.ok && version(r);
+      if (!v) return;
+      if (loaded === null) loaded = v;
+      else if (v !== loaded) show();
+    }).catch(function () {});
+  }
+  function show() {
+    shown = true;
+    var bar = document.createElement('div');
+    bar.setAttribute('role', 'status');
+    bar.style.cssText = 'position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:1000;display:flex;gap:12px;align-items:center;' +
+      'max-width:calc(100% - 32px);padding:10px 12px 10px 16px;border-radius:8px;background:#25488a;color:#fff;font:15px/1.4 system-ui,sans-serif;box-shadow:0 4px 16px rgba(0,0,0,.25)';
+    bar.innerHTML = '<span>A newer version of this page is available.</span>';
+    var reload = document.createElement('button');
+    reload.type = 'button';
+    reload.textContent = 'Reload';
+    reload.style.cssText = 'border:0;border-radius:6px;padding:6px 14px;background:#fff;color:#25488a;font:600 15px system-ui,sans-serif;cursor:pointer';
+    reload.onclick = function () { try { sessionStorage.setItem(KEY, String(window.scrollY)); } catch (e) {} location.reload(); };
+    var close = document.createElement('button');
+    close.type = 'button';
+    close.setAttribute('aria-label', 'Dismiss');
+    close.textContent = '×';
+    close.style.cssText = 'border:0;background:none;color:#fff;font-size:20px;cursor:pointer;padding:0 4px';
+    close.onclick = function () { bar.remove(); };
+    bar.appendChild(reload);
+    bar.appendChild(close);
+    document.body.appendChild(bar);
+  }
+  check();
+  setInterval(check, 60000);
+  document.addEventListener('visibilitychange', check);
+})();
+
 </script>
 </body>
 </html>

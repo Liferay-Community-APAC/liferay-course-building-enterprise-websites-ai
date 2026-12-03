@@ -135,7 +135,7 @@ Casablanca" to the job listing "Retail Associate" as an example.
 ✅ **Verify** (look, don't change anything):
 1. *Global Menu* → *Commerce* → *Products*: eleven products (your three plus eight legacy ones).
 2. The **Eyeglasses** category page now lists products.
-3. *Global Menu* → *CMS* → **HR** → *Categories* → **Location**: 26 categories.
+3. The HR Space's categories screen (the link from 6.3; ask your agent for it again if you need it) → **Location**: 26 categories.
 4. Open the job listing **Retail Associate**: *Morocco, Casablanca* is among its categories.
 
 ![Commerce → Products after the import: the legacy products are listed next to yours, all in the Clarity Eyewear catalog.](screenshots/9-3-products.png)
