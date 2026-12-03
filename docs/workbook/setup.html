@@ -543,6 +543,7 @@ C:\courses\pgsql\bin\psql.exe -U postgres -d postgres -c "CREATE ROLE liferay LO
 <div class="copy-frame copy-frame-code"><button aria-label="Copy to clipboard" class="copy-btn" type="button"><svg class="icon-copy" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="16"><rect height="13" rx="2" width="13" x="9" y="9"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg><svg class="icon-check" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="16"><polyline points="20 6 9 17 4 12"></polyline></svg></button><pre><code>sudo apt install postgresql
 sudo -u postgres psql -c "CREATE ROLE liferay LOGIN PASSWORD 'liferay';" -c "CREATE DATABASE lportal OWNER liferay;"
 </code></pre></div>
+<p><code>apt</code> installs your distribution's PostgreSQL, which may be older than 16 (Ubuntu 22.04 has 14). Check with <code>psql --version</code>; if it's older, install <code>postgresql-16</code> from <a href="https://www.postgresql.org/download/linux/ubuntu/">PostgreSQL's own apt repository</a> instead.</p>
 <p>Each <code>psql</code> line answers <code>CREATE ROLE</code> and <code>CREATE DATABASE</code>. If it says <em>already exists</em>, it was done before: carry on.</p>
 </li>
 <li>

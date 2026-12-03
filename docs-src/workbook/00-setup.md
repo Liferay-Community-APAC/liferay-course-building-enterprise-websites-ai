@@ -222,6 +222,7 @@ Use this if you can't install or run Docker, if Docker can't give Liferay enough
    sudo apt install postgresql
    sudo -u postgres psql -c "CREATE ROLE liferay LOGIN PASSWORD 'liferay';" -c "CREATE DATABASE lportal OWNER liferay;"
    ```
+   `apt` installs your distribution's PostgreSQL, which may be older than 16 (Ubuntu 22.04 has 14). Check with `psql --version`; if it's older, install `postgresql-16` from [PostgreSQL's own apt repository](https://www.postgresql.org/download/linux/ubuntu/) instead.
 
    Each `psql` line answers `CREATE ROLE` and `CREATE DATABASE`. If it says *already exists*, it was done before: carry on.
 3. **Unpack the bundle**, at the workspace root:
