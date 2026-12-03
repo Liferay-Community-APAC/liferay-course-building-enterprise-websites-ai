@@ -25,7 +25,7 @@ walkthrough at the next build:
     {"code": 3}                     the 3rd fenced code block of the scene's section
     {"code": 1, "section": "..."}   ... of another section
     {"prompt": true}                the section's 💬 Prompt block
-    "verify" (a side card)          the section's ✅ Verify list, as cards
+    "verify" (a side card)          the section's ✅ Verify (or ⭐ "Success looks like") list, as cards
     "verify:2" or "verify:2,3"      only those items of it
 A section is named by the start of its heading ("S.0", "Option A: Docker"); the
 page's own title is one too, for the steps above its first exercise.
@@ -139,9 +139,9 @@ class Workbook:
 
     def verify(self, section: str) -> list[str]:
         heading, body = self.section(section)
-        part = body.split("✅ **Verify**", 1)
+        part = re.split(r"✅ \*\*(?:Verify|Success looks like:)\*\*", body, maxsplit=1)
         if len(part) < 2:
-            raise SystemExit(f"Walkthrough: {heading!r} has no Verify list")
+            raise SystemExit(f"Walkthrough: {heading!r} has no Verify or Success list")
         items = []
         for line in part[1].split("\n")[1:]:
             m = re.match(r"^\d+\. (.+)$", line)
