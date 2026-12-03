@@ -4,6 +4,20 @@
 
 **What you'll build:** an Open Positions job search for Clarity's CMS job listings, tuned by a blueprint, and an Events page that lists only upcoming hiring events.
 
+🔄 **First, get the latest course updates.** The course repository can change during the course, with fixes to prompts, skills and catch-up kits. In VS Code's terminal, at the workspace root:
+```bash
+git pull --ff-only
+```
+`Already up to date.` or a list of updated files both mean you're current. If git refuses instead (your own changes are in the way, or it can't fast-forward), ask your agent:
+```
+Get the latest course updates from origin main without losing my work. If
+my uncommitted changes are in the way, stash them, pull, and reapply them.
+If my branch has commits of its own, merge origin main. Show me which
+files changed. If there's a conflict, stop and tell me instead of
+resolving it.
+```
+Then start a new agent session, so it reads the updated skills.
+
 **Key terms**
 - **Search widgets:** Search Bar, Search Results, facets, Search Options and Custom Filter. They build pages where visitors find and filter content, and all widgets on a page share one search.
 - **Search Blueprint:** a set of *query elements* (filters, boosts…) that changes how results are filtered and scored without touching the page.

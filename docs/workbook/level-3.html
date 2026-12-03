@@ -318,6 +318,17 @@ em { color: inherit; }
 <h1 id="level-3-pages-master-pages-and-navigation">Level 3 — Pages, master pages and navigation</h1>
 <p class="wb wb-meta">⏱ <strong>About 70 minutes</strong>, with the talk and the knowledge check · <strong>Builds on:</strong> Level 2</p>
 <p><strong>What you'll build:</strong> Clarity's page hierarchy, the two master pages that frame every page, and the four navigation menus, all in a site initializer your agent deploys.</p>
+<p>🔄 <strong>First, get the latest course updates.</strong> The course repository can change during the course, with fixes to prompts, skills and catch-up kits. In VS Code's terminal, at the workspace root:</p>
+<div class="copy-frame copy-frame-code"><button aria-label="Copy to clipboard" class="copy-btn" type="button"><svg class="icon-copy" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="16"><rect height="13" rx="2" width="13" x="9" y="9"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg><svg class="icon-check" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="16"><polyline points="20 6 9 17 4 12"></polyline></svg></button><pre><code class="language-bash">git pull --ff-only
+</code></pre></div>
+<p><code>Already up to date.</code> or a list of updated files both mean you're current. If git refuses instead (your own changes are in the way, or it can't fast-forward), ask your agent:</p>
+<div class="copy-frame copy-frame-code"><button aria-label="Copy to clipboard" class="copy-btn" type="button"><svg class="icon-copy" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="16"><rect height="13" rx="2" width="13" x="9" y="9"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg><svg class="icon-check" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="16"><polyline points="20 6 9 17 4 12"></polyline></svg></button><pre><code>Get the latest course updates from origin main without losing my work. If
+my uncommitted changes are in the way, stash them, pull, and reapply them.
+If my branch has commits of its own, merge origin main. Show me which
+files changed. If there's a conflict, stop and tell me instead of
+resolving it.
+</code></pre></div>
+<p>Then start a new agent session, so it reads the updated skills.</p>
 <p><strong>Key terms</strong></p>
 <ul>
 <li><strong>Site initializer:</strong> a client extension (code you deploy to Liferay without changing Liferay itself), here in <code>client-extensions/clarity-site/</code>, holding a folder tree of JSON files (pages, master pages, menus, fragments, style books) that Liferay applies to the site every time you deploy it.</li>

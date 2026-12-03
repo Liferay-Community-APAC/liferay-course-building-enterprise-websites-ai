@@ -63,6 +63,7 @@ Most setup problems show up in the first half hour. Before the first slide, put 
 
 ## Running the hands-on blocks
 
+- **Course updates during the course.** Each level starts with `git pull --ff-only`, so learners pick up fixes you push to the course repository between levels (prompts, skills, catch-up kits). When you push one mid-level, tell the room, and have learners who need it pull now and start a new agent session. A learner who copied a catch-up kit before your fix copies it again.
 - **Demo the first prompt of each level** on the projector, including the verify step. Then let learners run the rest. The [instructor demo workbook](demos.html) has the step-by-step for every other demo, with optional prompts.
 - **One agent session per exercise** keeps costs and confusion down. If a learner's agent goes off track, have them start a new session: `solution-context.md` and `solution-index.yaml` carry the context.
 - **Agents differ.** Prompts are written to work with Claude Code, Codex and Copilot in agent mode. A weaker model may need the skill named explicitly (the exercise's **Skills** line) or a follow-up ("read the X skill and try again").
