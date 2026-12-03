@@ -4,6 +4,20 @@
 
 **What you'll build:** Clarity's products in a Commerce catalog, shown on the public site by category, each with its own product page. Clarity's site showcases products without taking orders: visitors browse by category and contact sales.
 
+🔄 **First, get the latest course updates.** The course repository can change during the course, with fixes to prompts, skills and catch-up kits. In VS Code's terminal, at the workspace root:
+```bash
+git pull --ff-only
+```
+`Already up to date.` or a list of updated files both mean you're current. If git refuses instead (your own changes are in the way, or it can't fast-forward), ask your agent:
+```
+Get the latest course updates from origin main without losing my work. If
+my uncommitted changes are in the way, stash them, pull, and reapply them.
+If my branch has commits of its own, merge origin main. Show me which
+files changed. If there's a conflict, stop and tell me instead of
+resolving it.
+```
+Then start a new agent session (the workbook's *Working rules* say how for your agent), so it reads the updated skills.
+
 **Key terms**
 - **Catalog:** the container Liferay Commerce organizes products in.
 - **Specification:** a described product property (Frame Material, Frame Color…), grouped in a *specification group*.
@@ -32,6 +46,8 @@ ERC. Read them back.
 1. *Global Menu* → *Commerce* → *Catalogs*: **Clarity Eyewear** is listed.
 2. *Global Menu* → *Commerce* → *Specifications* → *Specification Labels*: the three labels, with *Frame Description* as their default group.
 3. On the same screen, Frame Material and Frame Color are marked *Use in Faceted Navigation*.
+
+![Commerce → Specifications: the three labels in the Frame Description group, Frame Material and Frame Color used in faceted navigation.](screenshots/8-1-specifications.png)
 
 🧪 **Acceptance criteria** (what the level's Playwright check tests, in ⭐ Extras):
 
@@ -86,6 +102,8 @@ site type B2B. Read it back, with the linked site.
 ✅ **Verify** (look, don't change anything):
 1. *Global Menu* → *Commerce* → *Channels* → **Clarity Public**: the *Type* tab shows **Clarity Public Enterprise Website**.
 2. The *General* tab shows *Commerce Site Type* **B2B**.
+
+![The Clarity Public channel's General tab, with the B2B commerce site type.](screenshots/8-3-channel.png)
 
 🧪 **Acceptance criteria** (what the level's Playwright check tests, in ⭐ Extras):
 

@@ -2,7 +2,7 @@
 
 ⏱ **60-minute block** · **Slides:** [Day 1, 9–12](slides/day-1.html#9) · **Learners:** [Setup](../workbook/setup.html)
 
-**In this block:** Learners clone the course, start Liferay in Docker, save the admin credentials and connect their agent to the MCP server.
+**In this block:** Learners clone the course, start Liferay (Option A, Docker, or Option B, without Docker), save the admin credentials and connect their agent to the MCP server.
 
 **Demos:** D1.2 (5 min), D1.3 (5 min), D1.4 (5 min)
 
@@ -12,15 +12,15 @@
 
 🎯 **Show:** what a healthy first start looks like, so learners recognize it in S.2.
 
-💡 **Say:** you start Liferay in your own terminal, not through the agent: restarting Liferay drops the agent's MCP connection. And `bundles/` on your laptop is shared with the container: the agent deploys into `bundles/osgi/client-extensions` and reads `bundles/logs`.
+💡 **Say:** there are two ways to run Liferay, and both are fine: Option A in Docker, Option B without Docker (PostgreSQL on the laptop, Liferay as a Tomcat bundle). Either way you start Liferay in your own terminal, not through the agent: restarting Liferay drops the agent's MCP connection. And either way Liferay uses `bundles/` in the workspace: the agent deploys into `bundles/osgi/client-extensions` and reads `bundles/logs`. Ask who uses which option, so you know where to help.
 
 🧰 **Prepare** (in the break before):
-1. Stop your demo build (`docker compose stop`) so you can show a start from the beginning. Its data stays; the start just isn't the first one.
-2. If you'd rather not restart, show the log of your dry run instead (`docker compose logs liferay`).
+1. Stop your demo build (Option A: `docker compose stop`; Option B: `blade server stop`) so you can show a start from the beginning. Its data stays; the start just isn't the first one.
+2. If you'd rather not restart, show the log of your dry run instead (Option A: `docker compose logs liferay`; Option B: `bundles/tomcat/logs/catalina.out`).
 
 📋 **Steps:**
-1. In VS Code's terminal: `docker compose up -d` → **expect:** three containers: the database, a one-off `clarity-liferay-init` that prepares `bundles/`, and Liferay.
-2. `docker compose logs -f liferay` → **expect:** `Server startup in [...] milliseconds`. Press `Ctrl+C` (it stops following, not Liferay). `docker compose ps` now shows both as *healthy*. Tell learners their first start also creates the database, so it takes a few minutes longer, and that the commands are the same on macOS, Windows and Linux.
+1. In VS Code's terminal, start Liferay with your option. Option A: `docker compose up -d` → **expect:** three containers: the database, a one-off `clarity-liferay-init` that prepares `bundles/`, and Liferay. Option B: make sure PostgreSQL is running, then `blade server start --tail`.
+2. Option A: `docker compose logs -f liferay`. Option B: the log is already following. → **expect:** `Server startup in [...] milliseconds`. Press `Ctrl+C` (it stops following, not Liferay). With Option A, `docker compose ps` now shows both as *healthy*. Tell learners their first start also creates the database, so it takes a few minutes longer, and show the other option's start command on slide 10, so both groups see theirs.
 3. Open `http://localhost:8080` and sign in as `admin@clarityvisionsolutions.com` → **expect:** you're signed in. Tell learners that on their first sign-in they see a *Terms of Use* notice: they read it and close it with *Done*.
 
 ### D1.3 — The agent connected to Liferay's MCP server

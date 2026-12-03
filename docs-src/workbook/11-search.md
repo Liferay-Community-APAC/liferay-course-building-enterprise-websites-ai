@@ -4,6 +4,20 @@
 
 **What you'll build:** an Open Positions job search for Clarity's CMS job listings, tuned by a blueprint, and an Events page that lists only upcoming hiring events.
 
+🔄 **First, get the latest course updates.** The course repository can change during the course, with fixes to prompts, skills and catch-up kits. In VS Code's terminal, at the workspace root:
+```bash
+git pull --ff-only
+```
+`Already up to date.` or a list of updated files both mean you're current. If git refuses instead (your own changes are in the way, or it can't fast-forward), ask your agent:
+```
+Get the latest course updates from origin main without losing my work. If
+my uncommitted changes are in the way, stash them, pull, and reapply them.
+If my branch has commits of its own, merge origin main. Show me which
+files changed. If there's a conflict, stop and tell me instead of
+resolving it.
+```
+Then start a new agent session (the workbook's *Working rules* say how for your agent), so it reads the updated skills.
+
 **Key terms**
 - **Search widgets:** Search Bar, Search Results, facets, Search Options and Custom Filter. They build pages where visitors find and filter content, and all widgets on a page share one search.
 - **Search Blueprint:** a set of *query elements* (filters, boosts…) that changes how results are filtered and scored without touching the page.
@@ -85,6 +99,8 @@ and run an empty search as Guest, and show the order of results.
 ✅ **Verify** (look, don't change anything):
 1. *Global Menu* → *Applications* → *Blueprints* → open **Boost Associate Job Listings** → *Preview*, and search *Associate*: Associate listings come first, and no FAQ or article appears. Close without saving. *Free key:* skip this step; instead, as the admin, open Open Positions in edit mode: the two Custom Filter widgets are under Search Options (they're hidden from visitors).
 2. On **Open Positions**, run an empty search: it lists only job listings, Associate ones first.
+
+![Applications → Blueprints: Boost Associate Job Listings, and Future Events from 11.3.](screenshots/11-2-blueprints.png)
 
 🧪 **Acceptance criteria** (what the level's Playwright check tests, in ⭐ Extras):
 

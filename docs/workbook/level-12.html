@@ -318,6 +318,17 @@ em { color: inherit; }
 <h1 id="level-12-objects-the-contact-us-form-and-its-follow-up">Level 12 — Objects: the Contact Us form and its follow-up</h1>
 <p class="wb wb-meta">⏱ <strong>About 60 minutes</strong>, with the talk and the knowledge check · <strong>Builds on:</strong> Levels 1 and 3</p>
 <p><strong>What you'll build:</strong> a Contact Us form that stores each visitor's request, a workflow that routes each new request to a Distributor Representative, and a dashboard where they follow up.</p>
+<p>🔄 <strong>First, get the latest course updates.</strong> The course repository can change during the course, with fixes to prompts, skills and catch-up kits. In VS Code's terminal, at the workspace root:</p>
+<div class="copy-frame copy-frame-code"><button aria-label="Copy to clipboard" class="copy-btn" type="button"><svg class="icon-copy" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="16"><rect height="13" rx="2" width="13" x="9" y="9"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg><svg class="icon-check" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="16"><polyline points="20 6 9 17 4 12"></polyline></svg></button><pre><code class="language-bash">git pull --ff-only
+</code></pre></div>
+<p><code>Already up to date.</code> or a list of updated files both mean you're current. If git refuses instead (your own changes are in the way, or it can't fast-forward), ask your agent:</p>
+<div class="copy-frame copy-frame-code"><button aria-label="Copy to clipboard" class="copy-btn" type="button"><svg class="icon-copy" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="16"><rect height="13" rx="2" width="13" x="9" y="9"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg><svg class="icon-check" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="16"><polyline points="20 6 9 17 4 12"></polyline></svg></button><pre><code>Get the latest course updates from origin main without losing my work. If
+my uncommitted changes are in the way, stash them, pull, and reapply them.
+If my branch has commits of its own, merge origin main. Show me which
+files changed. If there's a conflict, stop and tell me instead of
+resolving it.
+</code></pre></div>
+<p>Then start a new agent session (the workbook's <em>Working rules</em> say how for your agent), so it reads the updated skills.</p>
 <p><strong>Key terms</strong></p>
 <ul>
 <li><strong>Object:</strong> a data type you define; Liferay generates its storage, its REST APIs, a basic admin UI and permissions.</li>
@@ -356,6 +367,7 @@ Read the object back with its fields and REST path.
 <li>Switch the language to Spanish: <em>Ventas, Soporte, Asociación, General</em>.</li>
 <li><em>Global Menu</em> → <em>Control Panel</em> → <em>Objects</em> → <strong>Contact Us</strong>: published, scope <em>Site</em>, seven fields.</li>
 </ol>
+<p><img alt="The Contact Us object's fields: the custom fields after Liferay's system fields, with Inquiry Type as a picklist." src="../screenshots/12-1-contact-us-object.png"/></p>
 <p class="wb wb-ac-label">🧪 <strong>Acceptance criteria</strong> (what the level's Playwright check tests, in ⭐ Extras):</p>
 <ul class="wb-list wb-ac">
 <li><strong>AC 12.1-1</strong> · <em>API, as the admin:</em> the picklist <code>INQUIRY_TYPES</code> has the keys <code>sales</code>, <code>support</code>, <code>partnership</code> and <code>general</code>, named <em>Ventas</em>, <em>Soporte</em>, <em>Asociación</em> and <em>General</em> in Spanish.</li>
@@ -410,6 +422,7 @@ object on the site clarity-public. Read the link back.
 <li>Open it: the <em>Follow Up</em> task is assigned to <em>Distributor Representative</em>. Close without saving.</li>
 <li><em>Site Menu</em> → <em>Configuration</em> → <em>Workflow</em>: <strong>Contact Us</strong> uses it.</li>
 </ol>
+<p><img alt="The Contact Us Follow Up workflow: Start, the Follow Up task for a Distributor Representative, then End through Approve." src="../screenshots/12-3-follow-up.png"/></p>
 <p class="wb wb-ac-label">🧪 <strong>Acceptance criteria</strong> (what the level's Playwright check tests, in ⭐ Extras):</p>
 <ul class="wb-list wb-ac">
 <li><strong>AC 12.3-1</strong> · <em>API, as the admin:</em> the workflow <em>Contact Us Follow Up</em> is published, its <em>Follow Up</em> task is assigned to the Distributor Representative role, and it's linked to Contact Us in <code>clarity-public</code>.</li>
@@ -616,6 +629,54 @@ this data set. Deploy.
       window.scrollTo({ top: 0, behavior: "smooth" });
     });
   }
+})();
+
+// New-version check: the course pages change during the course. Every minute, and when the
+// tab comes back into view, ask the server for this page's version (its ETag or Last-Modified).
+// When it differs from the one the page loaded with, offer a reload that keeps the scroll position.
+(function () {
+  if (!/^https?:$/.test(location.protocol)) return;
+  var KEY = 'bewl-update-scroll:' + location.pathname;
+  try {
+    var y = sessionStorage.getItem(KEY);
+    if (y !== null) { sessionStorage.removeItem(KEY); window.addEventListener('load', function () { window.scrollTo(0, +y); }); }
+  } catch (e) {}
+  var loaded = null, shown = false;
+  function version(r) { return r.headers.get('ETag') || r.headers.get('Last-Modified'); }
+  function check() {
+    if (shown || document.hidden) return;
+    fetch(location.pathname, {method: 'HEAD', cache: 'no-store'}).then(function (r) {
+      var v = r.ok && version(r);
+      if (!v) return;
+      if (loaded === null) loaded = v;
+      else if (v !== loaded) show();
+    }).catch(function () {});
+  }
+  function show() {
+    shown = true;
+    var bar = document.createElement('div');
+    bar.setAttribute('role', 'status');
+    bar.style.cssText = 'position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:1000;display:flex;gap:12px;align-items:center;' +
+      'max-width:calc(100% - 32px);padding:10px 12px 10px 16px;border-radius:8px;background:#25488a;color:#fff;font:15px/1.4 system-ui,sans-serif;box-shadow:0 4px 16px rgba(0,0,0,.25)';
+    bar.innerHTML = '<span>A newer version of this page is available.</span>';
+    var reload = document.createElement('button');
+    reload.type = 'button';
+    reload.textContent = 'Reload';
+    reload.style.cssText = 'border:0;border-radius:6px;padding:6px 14px;background:#fff;color:#25488a;font:600 15px system-ui,sans-serif;cursor:pointer';
+    reload.onclick = function () { try { sessionStorage.setItem(KEY, String(window.scrollY)); } catch (e) {} location.reload(); };
+    var close = document.createElement('button');
+    close.type = 'button';
+    close.setAttribute('aria-label', 'Dismiss');
+    close.textContent = '×';
+    close.style.cssText = 'border:0;background:none;color:#fff;font-size:20px;cursor:pointer;padding:0 4px';
+    close.onclick = function () { bar.remove(); };
+    bar.appendChild(reload);
+    bar.appendChild(close);
+    document.body.appendChild(bar);
+  }
+  check();
+  setInterval(check, 60000);
+  document.addEventListener('visibilitychange', check);
 })();
 
 </script>

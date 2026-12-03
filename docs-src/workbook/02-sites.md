@@ -4,6 +4,20 @@
 
 **What you'll build:** Clarity's public enterprise website, configured for launch, and an empty site for a future distributor portal. You also give the Marketing Coordinator role its permissions and point the instance at the public site.
 
+🔄 **First, get the latest course updates.** The course repository can change during the course, with fixes to prompts, skills and catch-up kits. In VS Code's terminal, at the workspace root:
+```bash
+git pull --ff-only
+```
+`Already up to date.` or a list of updated files both mean you're current. If git refuses instead (your own changes are in the way, or it can't fast-forward), ask your agent:
+```
+Get the latest course updates from origin main without losing my work. If
+my uncommitted changes are in the way, stash them, pull, and reapply them.
+If my branch has commits of its own, merge origin main. Show me which
+files changed. If there's a conflict, stop and tell me instead of
+resolving it.
+```
+Then start a new agent session (the workbook's *Working rules* say how for your agent), so it reads the updated skills.
+
 **Key terms**
 - **Site:** a set of pages with its own members and settings. Visitors who aren't signed in can see a public site's public pages.
 - **Site Menu:** the panel on the left of a site, opened with the icon at the top left. It holds the site's *People*, *Site Builder*, *Design* and *Configuration* sections.
@@ -116,6 +130,8 @@ check the accessibility menu is NOT on for the Clarity Distributor Portal.
 3. *Localization*: only English (United States) and Spanish (Spain) are *In Use*.
 4. *Accessibility*: the accessibility menu is enabled.
 
+![Site Settings → Localization for the public site: English (United States) and Spanish (Spain) are in use.](screenshots/2-3-localization.png)
+
 🧪 **Acceptance criteria** (what the level's Playwright check tests, in ⭐ Extras):
 
 - **AC 2.3-1** · *API, as the admin:* `clarity-public` has the membership type Open and the description from the brief.
@@ -158,6 +174,8 @@ difference.
 ✅ **Verify** (look, don't change anything):
 1. *Global Menu* → *Control Panel* → *Roles* → **Marketing Coordinator** → *Define Permissions* → *Summary*: the permissions the agent listed, and nothing else.
 2. Refresh the tab where you're impersonating Christian Carter: the *Site Menu* now has *Site Builder* → **Collections** and *Categorization* → **Categories**, with a **New** button in each. Don't save anything. Close the tab when you're done (*Be Yourself Again* in the user menu).
+
+![The Marketing Coordinator role's permissions summary: categories and collections, in all sites and asset libraries.](screenshots/2-4-permissions.png)
 
 🧪 **Acceptance criteria** (what the level's Playwright check tests, in ⭐ Extras):
 

@@ -4,6 +4,20 @@
 
 **What you'll build:** Clarity's legacy blog post, articles, products and office locations, brought across from the old portal through the same APIs your agent uses. You'll also look at those APIs yourself.
 
+🔄 **First, get the latest course updates.** The course repository can change during the course, with fixes to prompts, skills and catch-up kits. In VS Code's terminal, at the workspace root:
+```bash
+git pull --ff-only
+```
+`Already up to date.` or a list of updated files both mean you're current. If git refuses instead (your own changes are in the way, or it can't fast-forward), ask your agent:
+```
+Get the latest course updates from origin main without losing my work. If
+my uncommitted changes are in the way, stash them, pull, and reapply them.
+If my branch has commits of its own, merge origin main. Show me which
+files changed. If there's a conflict, stop and tell me instead of
+resolving it.
+```
+Then start a new agent session (the workbook's *Working rules* say how for your agent), so it reads the updated skills.
+
 **Key terms**
 - **Headless API:** Liferay's REST (and GraphQL) endpoints for sites, pages, content, users, commerce and more. Everything your agent has done so far went through them.
 - **API Explorer:** the page at `http://localhost:8080/o/api` that documents and runs every headless endpoint in your browser.
@@ -23,6 +37,8 @@
 
 ✅ **Verify** (look, don't change anything):
 1. The response is your own user: the same call your agent made in Setup.
+
+![The API Explorer at /o/api, showing Headless Admin User, the API your agent called.](screenshots/9-1-api-explorer.png)
 
 **Part 2 — The agent finds the batch endpoints**
 
@@ -119,8 +135,10 @@ Casablanca" to the job listing "Retail Associate" as an example.
 ✅ **Verify** (look, don't change anything):
 1. *Global Menu* → *Commerce* → *Products*: eleven products (your three plus eight legacy ones).
 2. The **Eyeglasses** category page now lists products.
-3. *Global Menu* → *CMS* → **HR** → *Categories* → **Location**: 26 categories.
+3. The HR Space's categories screen (the link from 6.3; ask your agent for it again if you need it) → **Location**: 26 categories.
 4. Open the job listing **Retail Associate**: *Morocco, Casablanca* is among its categories.
+
+![Commerce → Products after the import: the legacy products are listed next to yours, all in the Clarity Eyewear catalog.](screenshots/9-3-products.png)
 
 🧪 **Acceptance criteria** (what the level's Playwright check tests, in ⭐ Extras):
 

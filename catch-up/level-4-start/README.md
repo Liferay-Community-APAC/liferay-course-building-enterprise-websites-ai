@@ -23,7 +23,7 @@ Bring this Liferay instance to the end of Level 3 using the catch-up kit I
 just copied. In order:
 1. Run the scripts in scripts/ as catch-up/level-4-start/README.md lists
    them, with the admin credentials from configs/local/admin.properties
-   and Liferay's HTTP port (8080, or with the optional Tomcat bundle the
+   and Liferay's HTTP port (8080, or with Option B, the Tomcat bundle, the
    port in bundles/tomcat/conf/server.xml). Stop at the first error and
    show it to me.
 2. Deploy client-extensions/clarity-site with bash scripts/deploy_site.sh

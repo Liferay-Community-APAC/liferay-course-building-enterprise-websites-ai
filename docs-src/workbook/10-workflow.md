@@ -4,6 +4,20 @@
 
 **What you'll build:** an approval step for Clarity's articles and announcements. Christian submits, Clara reviews, and nothing reaches visitors until it's approved.
 
+🔄 **First, get the latest course updates.** The course repository can change during the course, with fixes to prompts, skills and catch-up kits. In VS Code's terminal, at the workspace root:
+```bash
+git pull --ff-only
+```
+`Already up to date.` or a list of updated files both mean you're current. If git refuses instead (your own changes are in the way, or it can't fast-forward), ask your agent:
+```
+Get the latest course updates from origin main without losing my work. If
+my uncommitted changes are in the way, stash them, pull, and reapply them.
+If my branch has commits of its own, merge origin main. Show me which
+files changed. If there's a conflict, stop and tell me instead of
+resolving it.
+```
+Then start a new agent session (the workbook's *Working rules* say how for your agent), so it reads the updated skills.
+
 **Key terms**
 - **Workflow:** a review step between *submitted* and *published*: an item waits, a reviewer is notified, and approves or rejects it.
 - **Single Approver:** the workflow Liferay ships, which sends new content to a reviewer role.
@@ -33,6 +47,8 @@ now linked to Article in the Marketing Space.
 ✅ **Verify** (look, don't change anything):
 1. *Global Menu* → *CMS* → **Marketing** → its settings → *Workflow*: **Article** uses the workflow the agent named.
 2. *Global Menu* → *Applications* → *Process Builder* → open that workflow: the review task is assigned to **Content Manager**. Close without saving.
+
+![Process Builder: the Clarity Article Approval workflow is published next to Liferay's Single Approver.](screenshots/10-1-workflows.png)
 
 🧪 **Acceptance criteria** (what the level's Playwright check tests, in ⭐ Extras):
 

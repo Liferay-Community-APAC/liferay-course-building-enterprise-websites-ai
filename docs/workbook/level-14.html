@@ -318,6 +318,17 @@ em { color: inherit; }
 <h1 id="level-14-liferay-ai-hub-an-ai-chatbot-for-your-website-bonus">Level 14 — Liferay AI Hub: an AI chatbot for your website (bonus)</h1>
 <p class="wb wb-meta">⏱ <strong>About 45 minutes</strong>, on your own, after the course or when you finish early · <strong>Builds on:</strong> Levels 6 and 7 (content to answer from), and the Clarity site and its master pages</p>
 <p><strong>What you'll build:</strong> with <strong>Liferay AI Hub</strong>, a <strong>Clarity Assistant</strong> chatbot on every page of the public site. A visitor asks a question; the chatbot searches the site's content, and an AI writes a short answer from what it found, with its sources. You build it exactly as you would in AI Hub: a search agent, an answer agent, a chatbot that uses both, then Liferay's <em>Click to Chat</em> to put it on the site. As in the rest of the course, your agent does the setup from your prompts, and you check each step on AI Hub's screens and in Liferay.</p>
+<p>🔄 <strong>First, get the latest course updates.</strong> The course repository can change during the course, with fixes to prompts, skills and catch-up kits. In VS Code's terminal, at the workspace root:</p>
+<div class="copy-frame copy-frame-code"><button aria-label="Copy to clipboard" class="copy-btn" type="button"><svg class="icon-copy" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="16"><rect height="13" rx="2" width="13" x="9" y="9"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg><svg class="icon-check" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="16"><polyline points="20 6 9 17 4 12"></polyline></svg></button><pre><code class="language-bash">git pull --ff-only
+</code></pre></div>
+<p><code>Already up to date.</code> or a list of updated files both mean you're current. If git refuses instead (your own changes are in the way, or it can't fast-forward), ask your agent:</p>
+<div class="copy-frame copy-frame-code"><button aria-label="Copy to clipboard" class="copy-btn" type="button"><svg class="icon-copy" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="16"><rect height="13" rx="2" width="13" x="9" y="9"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg><svg class="icon-check" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="16"><polyline points="20 6 9 17 4 12"></polyline></svg></button><pre><code>Get the latest course updates from origin main without losing my work. If
+my uncommitted changes are in the way, stash them, pull, and reapply them.
+If my branch has commits of its own, merge origin main. Show me which
+files changed. If there's a conflict, stop and tell me instead of
+resolving it.
+</code></pre></div>
+<p>Then start a new agent session (the workbook's <em>Working rules</em> say how for your agent), so it reads the updated skills.</p>
 <p>🚀 <strong>Why Liferay AI Hub:</strong> it's Liferay's cloud service for AI agents and chatbots, built to work with your Liferay.</p>
 <ul>
 <li><strong>Build agents visually</strong> in <em>Agent Builder</em>: each agent is a workflow of nodes (LLM, Liferay Search, HTTP requests, AI decisions, forks), with prompts and variables you set on screen.</li>
@@ -589,10 +600,19 @@ show me the answer, the run log and the task as Liferay stores it.
 <ol class="wb-list wb-verify">
 <li>In the mock's <strong>Agent Builder</strong>, <em>Clarity Task Creator</em> is an <strong>HTTP Request agent</strong>. Its workflow is <strong>Start → HTTP Request → End</strong>, and the node's <strong>Request</strong> shows the <code>POST</code>, the path and the body with its <code>{{variables}}</code>.</li>
 <li><strong>Configurations</strong> → <strong>Liferay Connection</strong>: the Client ID is filled in, and <strong>Test Sign-In</strong> lists the scope <code>c_teamtask.everything</code>.</li>
-<li>In <strong>Try It</strong> on the chatbot, <em>Remind Christian to update the returns FAQ by Friday</em>: the answer confirms the task, <strong>Created in Liferay</strong> lists it, and the run log shows the token (200), the body and the <code>POST</code> (200).</li>
+<li>In <strong>Try It</strong> on the chatbot, <em>Remind Christian to update the returns FAQ by Friday</em>: the answer confirms the task, <strong>Created in Liferay</strong> lists it, and the run log shows the body and the <code>POST</code> (200). The token request (200) shows only when the mock signs in again: right after <strong>Test Sign-In</strong> it reuses that token.</li>
 <li>As Clara Murphy, <em>Global Menu</em> → <em>CMS</em> → <strong>Team Tasks</strong>: the task is there, for <em>Christian Carter</em>, due this Friday.</li>
 <li>Ask <em>What's the weather like?</em>: nothing is created, and the answer explains how to ask for a task.</li>
 </ol>
+<p><img alt="The Clarity Task Creator's workflow in the mock: Start → HTTP Request → End, with the node's prompt." src="../screenshots/14-9-http-request.png"/></p>
+<p class="wb wb-ac-label">🧪 <strong>Acceptance criteria</strong> (in the level's Playwright check, skipped when the mock has no Team Assistant):</p>
+<ul class="wb-list wb-ac">
+<li><strong>AC 14.9-1</strong> · <em>API, as the admin and as Guest:</em> the structure <code>TEAM_TASK_STRUCTURE</code> (<code>/o/c/teamtasks</code>) accepts only <code>space-team-tasks</code> and has <code>title</code>, <code>assignee</code>, <code>dueDate</code> and <code>details</code>; Guest can't list <code>/o/c/teamtasks/scopes/space-team-tasks</code>.</li>
+<li><strong>AC 14.9-2</strong> · <em>API, as the console:</em> <code>CLARITY_TEAM_ASSISTANT</code> is enabled, with an enabled HTTP Request agent that <code>POST</code>s to <code>/o/c/teamtasks/scopes/space-team-tasks</code> and an enabled LLM agent; the Liferay Connection's secret is saved, and its sign-in test lists <code>c_teamtask.everything</code>.</li>
+<li><strong>AC 14.9-3</strong> · <em>API, as the console:</em> <em>Remind Christian to update the returns FAQ by Friday</em> creates one task, for <em>Christian Carter</em>, due the coming Friday. (The check deletes it again.)</li>
+<li><strong>AC 14.9-4</strong> · <em>API, as the console:</em> <em>What's the weather like?</em> creates nothing, and the answer says how to ask for a task.</li>
+<li><strong>AC 14.9-5</strong> · <em>API, as a web page (<code>Origin: http://localhost:8080</code>):</em> the chat answers <code>403</code>.</li>
+</ul>
 <p class="adm-block adm-warning">⚠️ <strong>If it doesn't match:</strong></p>
 <ul>
 <li><em>Liferay refused the OAuth client (401):</em> the client extension was deployed again, which changes its Client ID and Secret. Redo step 1 of the second prompt.</li>
@@ -714,6 +734,54 @@ show me the answer, the run log and the task as Liferay stores it.
       window.scrollTo({ top: 0, behavior: "smooth" });
     });
   }
+})();
+
+// New-version check: the course pages change during the course. Every minute, and when the
+// tab comes back into view, ask the server for this page's version (its ETag or Last-Modified).
+// When it differs from the one the page loaded with, offer a reload that keeps the scroll position.
+(function () {
+  if (!/^https?:$/.test(location.protocol)) return;
+  var KEY = 'bewl-update-scroll:' + location.pathname;
+  try {
+    var y = sessionStorage.getItem(KEY);
+    if (y !== null) { sessionStorage.removeItem(KEY); window.addEventListener('load', function () { window.scrollTo(0, +y); }); }
+  } catch (e) {}
+  var loaded = null, shown = false;
+  function version(r) { return r.headers.get('ETag') || r.headers.get('Last-Modified'); }
+  function check() {
+    if (shown || document.hidden) return;
+    fetch(location.pathname, {method: 'HEAD', cache: 'no-store'}).then(function (r) {
+      var v = r.ok && version(r);
+      if (!v) return;
+      if (loaded === null) loaded = v;
+      else if (v !== loaded) show();
+    }).catch(function () {});
+  }
+  function show() {
+    shown = true;
+    var bar = document.createElement('div');
+    bar.setAttribute('role', 'status');
+    bar.style.cssText = 'position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:1000;display:flex;gap:12px;align-items:center;' +
+      'max-width:calc(100% - 32px);padding:10px 12px 10px 16px;border-radius:8px;background:#25488a;color:#fff;font:15px/1.4 system-ui,sans-serif;box-shadow:0 4px 16px rgba(0,0,0,.25)';
+    bar.innerHTML = '<span>A newer version of this page is available.</span>';
+    var reload = document.createElement('button');
+    reload.type = 'button';
+    reload.textContent = 'Reload';
+    reload.style.cssText = 'border:0;border-radius:6px;padding:6px 14px;background:#fff;color:#25488a;font:600 15px system-ui,sans-serif;cursor:pointer';
+    reload.onclick = function () { try { sessionStorage.setItem(KEY, String(window.scrollY)); } catch (e) {} location.reload(); };
+    var close = document.createElement('button');
+    close.type = 'button';
+    close.setAttribute('aria-label', 'Dismiss');
+    close.textContent = '×';
+    close.style.cssText = 'border:0;background:none;color:#fff;font-size:20px;cursor:pointer;padding:0 4px';
+    close.onclick = function () { bar.remove(); };
+    bar.appendChild(reload);
+    bar.appendChild(close);
+    document.body.appendChild(bar);
+  }
+  check();
+  setInterval(check, 60000);
+  document.addEventListener('visibilitychange', check);
 })();
 
 </script>

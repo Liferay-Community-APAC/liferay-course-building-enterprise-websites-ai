@@ -4,6 +4,20 @@
 
 **What you'll build:** with **Liferay AI Hub**, a **Clarity Assistant** chatbot on every page of the public site. A visitor asks a question; the chatbot searches the site's content, and an AI writes a short answer from what it found, with its sources. You build it exactly as you would in AI Hub: a search agent, an answer agent, a chatbot that uses both, then Liferay's *Click to Chat* to put it on the site. As in the rest of the course, your agent does the setup from your prompts, and you check each step on AI Hub's screens and in Liferay.
 
+🔄 **First, get the latest course updates.** The course repository can change during the course, with fixes to prompts, skills and catch-up kits. In VS Code's terminal, at the workspace root:
+```bash
+git pull --ff-only
+```
+`Already up to date.` or a list of updated files both mean you're current. If git refuses instead (your own changes are in the way, or it can't fast-forward), ask your agent:
+```
+Get the latest course updates from origin main without losing my work. If
+my uncommitted changes are in the way, stash them, pull, and reapply them.
+If my branch has commits of its own, merge origin main. Show me which
+files changed. If there's a conflict, stop and tell me instead of
+resolving it.
+```
+Then start a new agent session (the workbook's *Working rules* say how for your agent), so it reads the updated skills.
+
 🚀 **Why Liferay AI Hub:** it's Liferay's cloud service for AI agents and chatbots, built to work with your Liferay.
 - **Build agents visually** in *Agent Builder*: each agent is a workflow of nodes (LLM, Liferay Search, HTTP requests, AI decisions, forks), with prompts and variables you set on screen.
 - **Start from Liferay's own agents**: ready-made agents for writing, translation, categorization, tagging, SEO titles and descriptions, and image generation. Duplicate one and adapt it.
@@ -320,9 +334,19 @@ show me the answer, the run log and the task as Liferay stores it.
 ✅ **Success looks like:**
 1. In the mock's **Agent Builder**, *Clarity Task Creator* is an **HTTP Request agent**. Its workflow is **Start → HTTP Request → End**, and the node's **Request** shows the `POST`, the path and the body with its `{{variables}}`.
 2. **Configurations** → **Liferay Connection**: the Client ID is filled in, and **Test Sign-In** lists the scope `c_teamtask.everything`.
-3. In **Try It** on the chatbot, *Remind Christian to update the returns FAQ by Friday*: the answer confirms the task, **Created in Liferay** lists it, and the run log shows the token (200), the body and the `POST` (200).
+3. In **Try It** on the chatbot, *Remind Christian to update the returns FAQ by Friday*: the answer confirms the task, **Created in Liferay** lists it, and the run log shows the body and the `POST` (200). The token request (200) shows only when the mock signs in again: right after **Test Sign-In** it reuses that token.
 4. As Clara Murphy, *Global Menu* → *CMS* → **Team Tasks**: the task is there, for *Christian Carter*, due this Friday.
 5. Ask *What's the weather like?*: nothing is created, and the answer explains how to ask for a task.
+
+![The Clarity Task Creator's workflow in the mock: Start → HTTP Request → End, with the node's prompt.](screenshots/14-9-http-request.png)
+
+🧪 **Acceptance criteria** (in the level's Playwright check, skipped when the mock has no Team Assistant):
+
+- **AC 14.9-1** · *API, as the admin and as Guest:* the structure `TEAM_TASK_STRUCTURE` (`/o/c/teamtasks`) accepts only `space-team-tasks` and has `title`, `assignee`, `dueDate` and `details`; Guest can't list `/o/c/teamtasks/scopes/space-team-tasks`.
+- **AC 14.9-2** · *API, as the console:* `CLARITY_TEAM_ASSISTANT` is enabled, with an enabled HTTP Request agent that `POST`s to `/o/c/teamtasks/scopes/space-team-tasks` and an enabled LLM agent; the Liferay Connection's secret is saved, and its sign-in test lists `c_teamtask.everything`.
+- **AC 14.9-3** · *API, as the console:* *Remind Christian to update the returns FAQ by Friday* creates one task, for *Christian Carter*, due the coming Friday. (The check deletes it again.)
+- **AC 14.9-4** · *API, as the console:* *What's the weather like?* creates nothing, and the answer says how to ask for a task.
+- **AC 14.9-5** · *API, as a web page (`Origin: http://localhost:8080`):* the chat answers `403`.
 
 ⚠️ **If it doesn't match:**
 - *Liferay refused the OAuth client (401):* the client extension was deployed again, which changes its Client ID and Secret. Redo step 1 of the second prompt.

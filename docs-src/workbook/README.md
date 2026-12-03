@@ -33,7 +33,8 @@ Level intros also have:
 ## Working rules
 
 - **Your agent builds, you verify.** ✅ **Verify** steps are read-only: open the screen, look, don't change anything. If what you see doesn't match, tell the agent what's wrong and let it fix it.
-- **One fresh agent session per exercise**, or per small group of related ones. A fresh session costs fewer tokens and stays focused. It picks the project up from `solution-context.md` and `solution-index.yaml` (Exercise S.1).
+- **Get the course updates at the start of each level** (`git pull --ff-only`, as each level's first step shows). Fixes to prompts, skills and catch-up kits can land during the course.
+- **One fresh agent session per exercise**, or per small group of related ones. A fresh session costs fewer tokens and stays focused. It picks the project up from `solution-context.md` and `solution-index.yaml` (Exercise S.1). To start one in VS Code: *Claude Code:* type `/clear` in its chat; *OpenAI Codex:* click **New chat** (+) at the top of the Codex panel; *GitHub Copilot:* click **New Chat** (+) at the top of the Chat view, and check it's still in *Agent* mode.
 - **Personas sign in with the password `learn`.** Use a private window for a persona, so you stay signed in as the admin in the other window.
 - **You start and stop Liferay yourself, never the agent.** A server started inside an agent session stops when that session ends (Exercise S.2).
 - **Keep the access lines.** Prompts that create something public say who may see it. Permission gaps fail silently: a page answers, a form saves, and only a visitor notices. Keep those lines when you adapt a prompt.
@@ -76,3 +77,31 @@ Level intros also have:
 Challenge 1 (touring the finished site), Challenge 13 (ChatGPT content creation), the Liferay Data Platform overview and the performance tuning module aren't exercises in this course. Your instructor covers them in the slides.
 
 The course avoids features Liferay has deprecated or moved to maintenance mode on 2026.Q3: it uses Liferay CMS instead of Web Content, Blogs, Documents and Media and Asset Libraries; workflow instead of Publications; Object fields instead of Custom Fields; and user-group targeting instead of DXP segments.
+
+## After the course: keep your work (optional)
+
+Everything your agent built is in your copy of the course repository, on your computer only: nothing has been pushed anywhere, and you can't push to the course repository. If you want to keep your work, push it to a **private repository of your own** on GitHub. It takes about five minutes.
+
+📋 **Steps:**
+1. **Check that nothing secret goes in.** Your admin credentials, your activation key and your agent's MCP configuration are git-ignored. In VS Code's terminal, at the workspace root:
+   ```bash
+   git status --short
+   ```
+   The list shows what you changed and added: `client-extensions/`, `scripts/`, `solution-context.md` and the like. It must not show `admin.properties`, an `.xml` key or `.mcp.json`. If one shows, stop and ask your instructor or your agent why before you go on.
+2. **Commit your work:**
+   ```bash
+   git add -A
+   git commit -m "My Clarity build"
+   ```
+3. **Create an empty private repository** on GitHub: *New repository*, a name such as `bewl-ai-clarity`, **Private**, and **no** README, `.gitignore` or license, so it starts empty. Copy its URL.
+4. **Push to it.** Keep the course repository as a second remote called `course`, so you can still get its updates, and make your new repository `origin`. Replace the URL with yours:
+   ```bash
+   git remote rename origin course
+   git remote add origin https://github.com/<your-account>/bewl-ai-clarity.git
+   git push -u origin main
+   ```
+   GitHub asks you to sign in the first time.
+
+✅ **Verify:** your repository's page on GitHub shows your `client-extensions` folder and the *Private* label.
+
+ℹ️ **Note:** Git keeps your **files**: the site initializer, the theme, the scripts and the context files. It doesn't keep Liferay's **data**: the content, users and settings live in its database (Option A: Docker's volumes; Option B: your PostgreSQL). To rebuild the site on another computer, set up Liferay as in Setup, deploy the client extensions, and rerun the scripts and prompts. To get later updates of the course, run `git pull course main`.

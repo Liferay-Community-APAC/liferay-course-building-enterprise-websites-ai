@@ -4,6 +4,20 @@
 
 **What you'll build:** Clarity's content in Liferay CMS: five Spaces connected to the public site, the structures that model each kind of content, the vocabularies that categorize it, and Clarity's real entries and files.
 
+🔄 **First, get the latest course updates.** The course repository can change during the course, with fixes to prompts, skills and catch-up kits. In VS Code's terminal, at the workspace root:
+```bash
+git pull --ff-only
+```
+`Already up to date.` or a list of updated files both mean you're current. If git refuses instead (your own changes are in the way, or it can't fast-forward), ask your agent:
+```
+Get the latest course updates from origin main without losing my work. If
+my uncommitted changes are in the way, stash them, pull, and reapply them.
+If my branch has commits of its own, merge origin main. Show me which
+files changed. If there's a conflict, stop and tell me instead of
+resolving it.
+```
+Then start a new agent session (the workbook's *Working rules* say how for your agent), so it reads the updated skills.
+
 **Key terms**
 - **Space:** where Liferay CMS keeps content, independent of the sites that display it. Each Space has its own members, folders, structures and categories.
 - **Connected site:** a site a Space is connected to. A Space shows its content on a site only once it's connected.
@@ -133,12 +147,19 @@ upserted so the prompt can run again:
 Access expectations: the vocabularies and categories are shown to site
 visitors (in facets and on cards), so Guest has VIEW on them, nothing more.
 
-Read the vocabularies and category counts back.
+Read the vocabularies and category counts back, and give me the link to
+each Space's categories screen: the CMS doesn't list a Space's
+vocabularies, but its group has Liferay's categories admin, at
+/group/asset-library-<the Space's id>/~/control_panel/manage?p_p_id=com_liferay_asset_categories_admin_web_portlet_AssetCategoriesAdminPortlet
 ```
 
 ✅ **Verify** (look, don't change anything):
-1. *Global Menu* → *CMS* → the **HR** Space → *Categories*: **Location** has 14 categories.
-2. *Global Menu* → *CMS* → the **Marketing** Space → *Categories* → **FAQ**: four categories.
+1. Open the agent's link for the **HR** Space's categories (signed in as the admin): **Location** has 14 categories.
+2. Open the link for the **Marketing** Space and click **FAQ**: four categories.
+
+ℹ️ **Note:** on this release, *Global Menu* → *CMS* → *Categorization* lists only vocabularies shared by all Spaces, and a Space's own vocabularies don't appear in the CMS. Its categories screen above is where you see them; keep the links for Level 9.
+
+![The Marketing Space's categories screen: its FAQ, Articles and Blog Topics vocabularies, and FAQ's four categories.](screenshots/6-3-faq-categories.png)
 
 🧪 **Acceptance criteria** (what the level's Playwright check tests, in ⭐ Extras):
 
