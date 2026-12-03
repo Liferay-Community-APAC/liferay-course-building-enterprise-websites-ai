@@ -373,7 +373,7 @@ git config --global core.longpaths true
 <ul>
 <li><em>Claude Code:</em> click the Claude icon, or run <em>Claude Code: Open</em> from the Command Palette (<em>View</em> → <em>Command Palette…</em>).</li>
 <li><em>OpenAI Codex:</em> click the Codex icon in the left bar.</li>
-<li><em>GitHub Copilot:</em> open the Chat view (<em>View</em> → <em>Chat</em>) and switch the mode to <strong>Agent</strong>.</li>
+<li><em>GitHub Copilot:</em> open the Chat view (<em>View</em> → <em>Chat</em>), switch the mode to <strong>Agent</strong>, and pick the newest <strong>Claude Sonnet</strong> (or newest GPT) model instead of <em>Auto</em>. The workbook's <em>Making GitHub Copilot faster</em> has the rest.</li>
 </ul>
 <p>Sign in if it asks.</p>
 </li>
@@ -584,6 +584,20 @@ sudo -u postgres psql -c "CREATE ROLE liferay LOGIN PASSWORD 'liferay';" -c "CRE
 <p>The first start creates the database and takes several minutes. Wait for <code>Server startup in [...] milliseconds</code>, then press <code>Ctrl+C</code>: that stops following the log, not Liferay.</p>
 </li>
 </ol>
+<p><strong>If Blade or Gradle is blocked on your computer</strong>, do steps 2 and 4 by hand. Instead of step 2, download and unpack the bundle, then copy the workspace's settings into it. On macOS and Linux:</p>
+<div class="copy-frame copy-frame-code"><button aria-label="Copy to clipboard" class="copy-btn" type="button"><svg class="icon-copy" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="16"><rect height="13" rx="2" width="13" x="9" y="9"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg><svg class="icon-check" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="16"><polyline points="20 6 9 17 4 12"></polyline></svg></button><pre><code class="language-bash">curl -fLO https://releases-cdn.liferay.com/dxp/2026.q3.10/liferay-dxp-tomcat-2026.q3.10-1793707249.tar.gz
+mkdir -p bundles
+tar -xzf liferay-dxp-tomcat-2026.q3.10-1793707249.tar.gz -C bundles --strip-components 1
+cp -R configs/common/. configs/local/. bundles/
+</code></pre></div>
+<p>On Windows (PowerShell):</p>
+<div class="copy-frame copy-frame-code"><button aria-label="Copy to clipboard" class="copy-btn" type="button"><svg class="icon-copy" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="16"><rect height="13" rx="2" width="13" x="9" y="9"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg><svg class="icon-check" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="16"><polyline points="20 6 9 17 4 12"></polyline></svg></button><pre><code class="language-powershell">curl.exe -fLO https://releases-cdn.liferay.com/dxp/2026.q3.10/liferay-dxp-tomcat-2026.q3.10-1793707249.zip
+New-Item -ItemType Directory -Force bundles
+tar -xf liferay-dxp-tomcat-2026.q3.10-1793707249.zip -C bundles --strip-components 1
+robocopy configs\common bundles /E
+robocopy configs\local bundles /E
+</code></pre></div>
+<p>If the download is blocked too, get the file from your instructor (on a USB stick, for example) and run the rest from where it is. Then do step 3, and instead of step 4 start Liferay with <code>bundles/tomcat/bin/catalina.sh run</code> (Windows: <code>bundles\tomcat\bin\catalina.bat run</code>). Leave that terminal open: <code>Ctrl+C</code> in it stops Liferay. Deploys don't need Gradle either: the agent uses <code>scripts/build_cx.py</code> (the workbook's <em>Working rules</em>).</p>
 <p>Then go to <em>Verify</em> below. Stop Liferay with <code>blade server stop</code>, and start it again with <code>blade server start --tail</code>. Start PostgreSQL first if it isn't running (on Windows with the zip, after every restart of your computer).</p>
 <h5 id="option-b-last-resort-hypersonic-instead-of-postgresql">Option B, last resort: Hypersonic instead of PostgreSQL</h5>
 <p>If you can't run PostgreSQL either, Liferay can use <strong>Hypersonic</strong>, the small database built into the bundle, as the original BEWL course did. Liferay doesn't recommend it beyond trying things out, and two problems are known on this release in parts of this course: <strong>deleting a CMS structure can hang</strong> (Level 6), and <strong>two notification actions on the same trigger can deadlock Liferay</strong> (Level 12). Either one needs a restart (<code>blade server stop</code>, then <code>blade server start --tail</code>). Use PostgreSQL if you can.</p>

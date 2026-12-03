@@ -27,7 +27,8 @@ just copied. In order:
    and Liferay's HTTP port (8080, or with Option B, the Tomcat bundle, the
    port in bundles/tomcat/conf/server.xml). Stop at the first error and
    show it to me.
-2. Deploy client-extensions/clarity-theme (blade gw clean deploy), then
+2. Deploy client-extensions/clarity-theme with
+   python3 scripts/build_cx.py client-extensions/clarity-theme --deploy, then
    client-extensions/clarity-site with bash scripts/deploy_site.sh (it waits
    for the site initializer, then re-applies the site settings each deploy
    resets). Confirm in the log that the initializer ran for clarity-public.

@@ -25,7 +25,7 @@ Run the deploy command and verify via logs and HTTP. Continue with the Workflow 
 
 ### Path B: Text Only Agent
 
-Provide the user with the exact command (`blade gw deploy`, for this course's Docker container and the Tomcat bundle alike; other Docker workspaces: `./gradlew deploy "-Ddeploy.docker.container.id=$(docker compose ps --quiet liferay)"`). Ask them to paste back any lines containing `STARTED` or `Error`. For UI verification, instruct them to check the "Client Extensions" or "App Manager" Control Panel.
+Provide the user with the exact command (`blade gw deploy`, for this course's Docker container and the Tomcat bundle alike, or `python3 scripts/build_cx.py client-extensions/<name> --deploy` without Gradle; other Docker workspaces: `./gradlew deploy "-Ddeploy.docker.container.id=$(docker compose ps --quiet liferay)"`). Ask them to paste back any lines containing `STARTED` or `Error`. For UI verification, instruct them to check the "Client Extensions" or "App Manager" Control Panel.
 
 ## Workflow
 
@@ -46,9 +46,24 @@ When the target lives across multiple modules (siteInitializer with batch + layo
 
 **Other Docker workspaces**: do NOT use `docker cp` or `docker exec` for deployment. The Gradle deploy targets the running container directly via `-Ddeploy.docker.container.id`. The container must be running and healthy first. Before the first `docker compose up`, run `./gradlew deploy` so artifacts are present when the container initializes.
 
+### Without Gradle or Blade
+
+On a locked-down computer Gradle often can't run: it downloads its plugins on the first build, and a blocked network or a blocked `blade` stops it. This course's `scripts/build_cx.py` builds the same zip with Python alone (no packages, no network) and copies it to `bundles/osgi/client-extensions/`, which both Option A and Option B read:
+
+```bash
+python3 scripts/build_cx.py client-extensions/<name> --deploy
+```
+
+Use it whenever `blade gw deploy` fails to start the build (no `blade`, Gradle download or plugin resolution errors, `Could not resolve`, proxy or certificate errors), or when the user says Gradle isn't available. Don't spend turns repairing Gradle. It covers `siteInitializer`, `batch`, both OAuth application types, and every frontend type. Two limits:
+
+- **`themeCSS`** needs compiled CSS. The script takes it from the project's last Gradle build, or from `scripts/prebuilt/<project>/css` (the course ships the Clarity theme's there). SCSS changes in `src/css` are not compiled: put extra CSS in a `globalCSS` client extension, which needs no compiling, and say so to the user.
+- **Microservice types** (`objectAction`, `workflowAction`, `notificationType`, …) aren't supported: they need their own runtime.
+
+Verify exactly as below: the zip is the same one Gradle writes (compared file by file on 2026.Q3.10).
+
 ### Run the Deploy
 
-Always invoke through Blade (`blade gw deploy`); in other Docker workspaces, Gradle with the container id. Capture the build output. A failure here is a build problem; surface the message and stop.
+Invoke through Blade (`blade gw deploy`); in other Docker workspaces, Gradle with the container id. If Gradle can't run, use `scripts/build_cx.py` (above) instead. Capture the build output. A failure here is a build problem; surface the message and stop.
 
 **Parallel execution**: run the deploy command as a nonblocking background process so log watching can happen concurrently. Use whatever background execution mechanism your tool provides.
 

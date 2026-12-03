@@ -585,6 +585,11 @@ git clone https://github.com/Liferay-Community-APAC/liferay-course-building-ente
 <td>Rerun prompt S.4.</td>
 </tr>
 <tr>
+<td><code>blade</code> or Gradle fails to run (blocked network, proxy, <code>Could not resolve</code>, no Blade)</td>
+<td>A locked-down computer</td>
+<td>Don't fix Gradle in class. Deploys: <code>python3 scripts/build_cx.py client-extensions/&lt;name&gt; --deploy</code> (the catch-up kits' <code>deploy_site.sh</code> already uses it). Option B without Blade: Setup S.2's <em>If Blade or Gradle is blocked</em>. Bring the bundle on a USB stick if downloads are blocked too</td>
+</tr>
+<tr>
 <td>A deploy "succeeds" but nothing changes</td>
 <td>Unchanged zip, or the wrong deploy order</td>
 <td>Ask the agent to <code>blade gw clean deploy</code> and check the <code>Initialized</code> log line, per the site-initializer rules.</td>

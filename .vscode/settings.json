@@ -1,0 +1,13 @@
+{
+	// GitHub Copilot reads this workspace's instructions and skills from several folders by
+	// default. The course keeps identical copies for each agent (AGENTS.md and .claude/CLAUDE.md,
+	// .agents/skills and .claude/skills), so read each once: less to read on every request.
+	"chat.useClaudeMdFile": false,
+	"chat.agentSkillsLocations": {
+		".agents/skills": true,
+		".claude/skills": false
+	},
+	// Let an agent-mode turn run long enough for one exercise without stopping to ask
+	// "Continue?" (the default is 25 requests).
+	"chat.agent.maxRequests": 100
+}

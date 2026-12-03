@@ -57,7 +57,7 @@
 8. **Open your agent's chat**, as you did for the prerequisites check:
    - *Claude Code:* click the Claude icon, or run *Claude Code: Open* from the Command Palette (*View* → *Command Palette…*).
    - *OpenAI Codex:* click the Codex icon in the left bar.
-   - *GitHub Copilot:* open the Chat view (*View* → *Chat*) and switch the mode to **Agent**.
+   - *GitHub Copilot:* open the Chat view (*View* → *Chat*), switch the mode to **Agent**, and pick the newest **Claude Sonnet** (or newest GPT) model instead of *Auto*. The workbook's *Making GitHub Copilot faster* has the rest.
 
    Sign in if it asks.
 9. Send the prompt below. When your agent asks for permission to read files or run a command, read what it wants to do, then allow it. By default your agent asks before it changes files or runs commands; keep it that way for this course.
@@ -238,6 +238,23 @@ Then go to *Verify* below. Stop Liferay and PostgreSQL with `docker compose stop
    blade server start --tail
    ```
    The first start creates the database and takes several minutes. Wait for `Server startup in [...] milliseconds`, then press `Ctrl+C`: that stops following the log, not Liferay.
+
+**If Blade or Gradle is blocked on your computer**, do steps 2 and 4 by hand. Instead of step 2, download and unpack the bundle, then copy the workspace's settings into it. On macOS and Linux:
+```bash
+curl -fLO https://releases-cdn.liferay.com/dxp/2026.q3.10/liferay-dxp-tomcat-2026.q3.10-1793707249.tar.gz
+mkdir -p bundles
+tar -xzf liferay-dxp-tomcat-2026.q3.10-1793707249.tar.gz -C bundles --strip-components 1
+cp -R configs/common/. configs/local/. bundles/
+```
+On Windows (PowerShell):
+```powershell
+curl.exe -fLO https://releases-cdn.liferay.com/dxp/2026.q3.10/liferay-dxp-tomcat-2026.q3.10-1793707249.zip
+New-Item -ItemType Directory -Force bundles
+tar -xf liferay-dxp-tomcat-2026.q3.10-1793707249.zip -C bundles --strip-components 1
+robocopy configs\common bundles /E
+robocopy configs\local bundles /E
+```
+If the download is blocked too, get the file from your instructor (on a USB stick, for example) and run the rest from where it is. Then do step 3, and instead of step 4 start Liferay with `bundles/tomcat/bin/catalina.sh run` (Windows: `bundles\tomcat\bin\catalina.bat run`). Leave that terminal open: `Ctrl+C` in it stops Liferay. Deploys don't need Gradle either: the agent uses `scripts/build_cx.py` (the workbook's *Working rules*).
 
 Then go to *Verify* below. Stop Liferay with `blade server stop`, and start it again with `blade server start --tail`. Start PostgreSQL first if it isn't running (on Windows with the zip, after every restart of your computer).
 
