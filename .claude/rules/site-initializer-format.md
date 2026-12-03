@@ -401,6 +401,8 @@ Entity tokens are keyed by the entity's name or ERC, and are registered by the h
 
 The authoritative list is `stringUtilReplaceValues` in `BundleSiteInitializer`; the delimiters are in `SiteInitializerUtil.replace`.
 
+**Collection tokens race the page handlers.** `[#ASSET_LIST_ENTRY_ID:<KEY>#]` (the collection key in upper case, `asset-list-entries.json`) is registered by `addAssetListEntries`, and `addLayoutPageTemplates` and `addOrUpdateLayoutsContent` don't depend on it, so the order changes from run to run, even within one JVM (verified on 2026.q3.10, 2026-12-03: the collections came last at 03:07 and first at 03:14 on the same instance). When they come last, a page imports with a collection that resolves to nothing and renders "No Results Found", and a master page that shows a collection is skipped, without an error. On a site built before, the skipped master stays the old version. After a deploy, check that every master page's `dateModified` is newer than the deploy and that each page's `collectionReference` with `className` `com.liferay.asset.list.model.AssetListEntry` has a `classPK` above 0 (`headless-delivery` `GET /sites/{siteId}/site-pages/{friendlyUrl}?fields=pageDefinition`). If not, clean-deploy again: a later run usually gets the order right. The catch-up kits' `scripts/deploy_site.sh` does this, up to four runs.
+
 ### Object Definition Tokens Are the Exception — They See the Whole Company
 
 The "registered by the handler that creates the entity" rule holds for most tokens, but **object definitions are exempt**, and assuming otherwise leads to needlessly abandoning the tree. `_addObjectDefinitions` runs a company wide pass *before* it reads a single file:
