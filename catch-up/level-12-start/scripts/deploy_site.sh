@@ -22,6 +22,8 @@ count() {
 before=$(count)
 start_line=$(wc -l < "${LOG}" 2>/dev/null || echo 0)
 
+deploy_started=$(date -u +%s)
+
 rm -f bundles/osgi/client-extensions/clarity-site.zip
 (cd client-extensions/clarity-site && blade gw clean deploy)
 
@@ -42,39 +44,95 @@ fi
 echo "Site initializer ran:"
 tail -n +$((start_line + 1)) "${LOG}" | grep -E "Initialized ${SITE}|WARN|ERROR" | cut -c1-300 | head -20 || true
 
-# On a new instance, the first run can skip a master page that shows a collection: the
-# initializer's handlers run in no fixed order, and when master pages come before the
-# collections, the Primary Master Page (its announcement bar) is skipped without an error.
-# Deploy once more if a master page of the tree is missing on the site.
-missing=$(python3 -I - <<'PY'
-import glob, json, os, sys, time
+# The site initializer's handlers run in no fixed order, and the order changes from run to
+# run. The pages and master pages refer to their collections with [#ASSET_LIST_ENTRY_ID:...#]
+# tokens, which resolve only when the collections were created earlier in the same run.
+# When they weren't, a page keeps a collection that finds nothing ("No Results Found"),
+# and a master page that shows one (the Primary Master Page's announcement bar) is skipped,
+# without an error. On a site built by an earlier kit, the skipped master stays the old one.
+# So check that this run updated every master page of the tree and that every collection
+# of the tree's pages landed; if not, deploy again, up to four runs in all.
+problems=$(DEPLOY_STARTED="${deploy_started}" python3 -I - <<'PY'
+import glob, json, os, re, sys, time
+from datetime import datetime, timezone
 sys.path.insert(0, "scripts")
 from liferay_client import Liferay
-tree = "client-extensions/clarity-site/site-initializer/layout-page-templates/master-pages"
-wanted = {json.load(open(p))["name"] for p in glob.glob(os.path.join(tree, "*", "master-page.json"))}
+
+root = "client-extensions/clarity-site/site-initializer"
+started = int(os.environ["DEPLOY_STARTED"]) - 5
+token = re.compile(r"\[#ASSET_LIST_ENTRY_ID:[^#]+#\]")
 lr = Liferay()
+site_id = lr.get("/o/headless-admin-site/v1.0/sites/clarity-public")["id"]
+
+masters = sorted(json.load(open(p))["name"] for p in glob.glob(os.path.join(root, "layout-page-templates", "master-pages", "*", "master-page.json")))
+pages = []
+
+for path in sorted(glob.glob(os.path.join(root, "layouts", "**", "page-definition.json"), recursive=True)):
+	n = len(token.findall(open(path).read()))
+
+	if n:
+		pages.append((json.load(open(os.path.join(os.path.dirname(path), "page.json")))["friendlyURL"], n))
+
+def epoch(value):
+	return datetime.strptime(value[:19], "%Y-%m-%dT%H:%M:%S").replace(tzinfo=timezone.utc).timestamp()
+
+def collections(node, found):
+	if isinstance(node, dict):
+		ref = node.get("collectionReference")
+
+		if isinstance(ref, dict) and ref.get("className") == "com.liferay.asset.list.model.AssetListEntry":
+			found.append(ref.get("classPK"))
+
+		for value in node.values():
+			collections(value, found)
+	elif isinstance(node, list):
+		for value in node:
+			collections(value, found)
+
+	return found
+
+def problems():
+	out = []
+	have = {m["name"]: m for m in lr.items("/o/headless-admin-site/v1.0/sites/clarity-public/master-pages")}
+
+	for name in masters:
+		if name not in have:
+			out.append(f"master page {name} missing")
+		elif epoch(have[name]["dateModified"]) < started:
+			out.append(f"master page {name} not updated")
+
+	for url, n in pages:
+		page = lr.get(f"/o/headless-delivery/v1.0/sites/{site_id}/site-pages{url}?fields=pageDefinition")
+		landed = [c for c in collections(page.get("pageDefinition") or {}, []) if str(c).isdigit() and int(c) > 0]
+
+		if len(landed) < n:
+			out.append(f"page {url} has {len(landed)} of its {n} collections")
+
+	return out
 
 # The Initialized line comes before the run's transaction commits: give it half a minute.
 for _ in range(10):
-	have = {m["name"] for m in lr.items("/o/headless-admin-site/v1.0/sites/clarity-public/master-pages")}
+	found = problems()
 
-	if wanted <= have:
+	if not found:
 		break
 
 	time.sleep(3)
 
-print(", ".join(sorted(wanted - have)))
+print("; ".join(found))
 PY
 )
 
-if [[ -n "${missing}" ]]; then
-	if [[ "${CLARITY_DEPLOY_RETRY:-}" == "1" ]]; then
-		echo "Master pages still missing after a second deploy: ${missing}. Check ${LOG}" >&2
+attempt=${CLARITY_DEPLOY_ATTEMPT:-1}
+
+if [[ -n "${problems}" ]]; then
+	if (( attempt >= 4 )); then
+		echo "After ${attempt} deploys, the site initializer still missed: ${problems}. Check ${LOG}" >&2
 		exit 1
 	fi
 
-	echo "Master pages missing after this run: ${missing}. Deploying once more..."
-	CLARITY_DEPLOY_RETRY=1 exec bash "$0"
+	echo "This run missed: ${problems}. Deploying again (run $((attempt + 1)) of 4)..."
+	CLARITY_DEPLOY_ATTEMPT=$((attempt + 1)) exec bash "$0"
 fi
 
 echo "Re-applying the site settings..."
