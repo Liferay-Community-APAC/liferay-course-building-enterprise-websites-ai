@@ -25,7 +25,7 @@ just copied. In order:
 1. Run the scripts in scripts/ as catch-up/level-10-start/README.md lists
    them (steps 1 to 15), with the admin credentials from
    configs/local/admin.properties and Liferay's HTTP port (8080, or with
-   the optional Tomcat bundle the port in bundles/tomcat/conf/server.xml).
+   Option B, the Tomcat bundle, the port in bundles/tomcat/conf/server.xml).
    Stop at the first error and show it to me.
 2. Deploy client-extensions/clarity-theme (blade gw clean deploy), then
    client-extensions/clarity-site with bash scripts/deploy_site.sh (it waits

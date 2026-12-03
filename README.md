@@ -13,7 +13,7 @@ A two-day, hands-on course in which you build **Clarity Vision Solutions' public
 | `.claude/` | The skill library for Claude Code: `CLAUDE.md` (entry point), `skills/`, `rules/`. |
 | `.agents/`, `AGENTS.md` | The same skills and rules for other agents (Codex, GitHub Copilot and others). `.claude/` is the reference copy. |
 | `client-extensions/` | Empty at the start. Your agent builds the site here: a site initializer, a theme project, and more. |
-| `configs/` | Liferay configuration per environment. `configs/local/portal-ext.properties` connects DXP to PostgreSQL and turns on the feature flags the course uses. `configs/hypersonic/` is the last-resort database override for a Tomcat bundle without PostgreSQL. |
+| `configs/` | Liferay configuration per environment. `configs/local/portal-ext.properties` connects DXP to PostgreSQL and turns on the feature flags the course uses. `configs/hypersonic/` is Option B's last-resort database override, for a Tomcat bundle without PostgreSQL. |
 | `docker-compose.yml` | PostgreSQL 16 and Liferay DXP 2026.Q3.10 as Docker containers, the same on macOS, Windows and Linux. |
 | `catch-up/` | Starting points for learners who need to catch up. |
 | `docs-src/` | Source of the workbook and instructor materials. |
@@ -33,9 +33,7 @@ You need Git, JDK 21 and Blade CLI 7+ (to build client extensions), Docker with 
    docker compose up -d
    docker compose logs -f liferay
    ```
-   Prefer a Tomcat bundle? Start only the database (`docker compose up -d postgres`), then `blade server init` and `blade server start --tail`. Setup S.2 in the workbook has both, and Docker's memory setting per system.
-
-   **No Docker?** Install PostgreSQL 16 on your computer (a user `liferay`, password `liferay`, and a database `lportal`), then `blade server init`, delete the bundle's sample data (`bundles/data` and `bundles/osgi/state`) before the first start, and `blade server start --tail`. Setup S.2 → *Without Docker* has the steps per system, and Hypersonic as a last resort (`configs/hypersonic/`).
+   That's **Option A, Docker**. **Option B, without Docker,** works just as well: install PostgreSQL 16 on your computer (a user `liferay`, password `liferay`, and a database `lportal`), then `blade server init`, delete the bundle's sample data (`bundles/data` and `bundles/osgi/state`) before the first start, and `blade server start --tail`. Setup S.2 in the workbook has both options step by step per system, Docker's memory setting, and Hypersonic as Option B's last resort (`configs/hypersonic/`).
 4. Open `http://localhost:8080` and sign in as `admin@clarityvisionsolutions.com` / `learn`.
 5. Open your agent's chat in VS Code, and follow the workbook from **Setup S.1**.
 

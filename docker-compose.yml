@@ -6,9 +6,10 @@
 #   docker compose stop                   stop both; your data stays in the volumes below
 #   docker compose down -v                stop both AND delete all data (a clean start)
 #
-# Optional Tomcat bundle instead of the Liferay container: start PostgreSQL only
-# (`docker compose up -d postgres`), then `blade server init` and `blade server start`.
-# Never run both: they share port 8080 and the database.
+# This is Option A (workbook Setup S.2). Option B runs Liferay without Docker, as a Tomcat
+# bundle (`blade server init`, then `blade server start`), with PostgreSQL installed on the
+# computer or started alone here (`docker compose up -d postgres`).
+# Never run both Liferays: they share port 8080 and the database.
 #
 # The Liferay container uses the same workspace paths as a Tomcat bundle, so deploys,
 # logs, OSGi configs and the course scripts work unchanged:
