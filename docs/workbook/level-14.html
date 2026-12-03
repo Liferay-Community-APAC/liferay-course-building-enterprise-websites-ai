@@ -589,10 +589,18 @@ show me the answer, the run log and the task as Liferay stores it.
 <ol class="wb-list wb-verify">
 <li>In the mock's <strong>Agent Builder</strong>, <em>Clarity Task Creator</em> is an <strong>HTTP Request agent</strong>. Its workflow is <strong>Start → HTTP Request → End</strong>, and the node's <strong>Request</strong> shows the <code>POST</code>, the path and the body with its <code>{{variables}}</code>.</li>
 <li><strong>Configurations</strong> → <strong>Liferay Connection</strong>: the Client ID is filled in, and <strong>Test Sign-In</strong> lists the scope <code>c_teamtask.everything</code>.</li>
-<li>In <strong>Try It</strong> on the chatbot, <em>Remind Christian to update the returns FAQ by Friday</em>: the answer confirms the task, <strong>Created in Liferay</strong> lists it, and the run log shows the token (200), the body and the <code>POST</code> (200).</li>
+<li>In <strong>Try It</strong> on the chatbot, <em>Remind Christian to update the returns FAQ by Friday</em>: the answer confirms the task, <strong>Created in Liferay</strong> lists it, and the run log shows the body and the <code>POST</code> (200). The token request (200) shows only when the mock signs in again: right after <strong>Test Sign-In</strong> it reuses that token.</li>
 <li>As Clara Murphy, <em>Global Menu</em> → <em>CMS</em> → <strong>Team Tasks</strong>: the task is there, for <em>Christian Carter</em>, due this Friday.</li>
 <li>Ask <em>What's the weather like?</em>: nothing is created, and the answer explains how to ask for a task.</li>
 </ol>
+<p class="wb wb-ac-label">🧪 <strong>Acceptance criteria</strong> (in the level's Playwright check, skipped when the mock has no Team Assistant):</p>
+<ul class="wb-list wb-ac">
+<li><strong>AC 14.9-1</strong> · <em>API, as the admin and as Guest:</em> the structure <code>TEAM_TASK_STRUCTURE</code> (<code>/o/c/teamtasks</code>) accepts only <code>space-team-tasks</code> and has <code>title</code>, <code>assignee</code>, <code>dueDate</code> and <code>details</code>; Guest can't list <code>/o/c/teamtasks/scopes/space-team-tasks</code>.</li>
+<li><strong>AC 14.9-2</strong> · <em>API, as the console:</em> <code>CLARITY_TEAM_ASSISTANT</code> is enabled, with an enabled HTTP Request agent that <code>POST</code>s to <code>/o/c/teamtasks/scopes/space-team-tasks</code> and an enabled LLM agent; the Liferay Connection's secret is saved, and its sign-in test lists <code>c_teamtask.everything</code>.</li>
+<li><strong>AC 14.9-3</strong> · <em>API, as the console:</em> <em>Remind Christian to update the returns FAQ by Friday</em> creates one task, for <em>Christian Carter</em>, due the coming Friday. (The check deletes it again.)</li>
+<li><strong>AC 14.9-4</strong> · <em>API, as the console:</em> <em>What's the weather like?</em> creates nothing, and the answer says how to ask for a task.</li>
+<li><strong>AC 14.9-5</strong> · <em>API, as a web page (<code>Origin: http://localhost:8080</code>):</em> the chat answers <code>403</code>.</li>
+</ul>
 <p class="adm-block adm-warning">⚠️ <strong>If it doesn't match:</strong></p>
 <ul>
 <li><em>Liferay refused the OAuth client (401):</em> the client extension was deployed again, which changes its Client ID and Secret. Redo step 1 of the second prompt.</li>
