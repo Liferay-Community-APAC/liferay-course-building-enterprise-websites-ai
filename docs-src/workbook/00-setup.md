@@ -371,4 +371,4 @@ sites already exist in the instance.
 1. `gradle.properties` and `configs/local/portal-ext.properties` in VS Code: they match what the agent reported.
 2. *Global Menu* → *Control Panel* → *Sites*: the only sites are Liferay's defaults. The Clarity sites don't exist yet.
 
-ℹ️ **Note:** from here on, start a new agent session (or `/clear`) when you move to an exercise that doesn't build directly on the previous one, as the workbook's *Working rules* describe.
+ℹ️ **Note:** from here on, start a new agent session when you move to an exercise that doesn't build directly on the previous one, as the workbook's *Working rules* describe. To start one in VS Code: *Claude Code:* type `/clear` in its chat; *OpenAI Codex:* click **New chat** (+) at the top of the Codex panel; *GitHub Copilot:* click **New Chat** (+) at the top of the Chat view, and check it's still in *Agent* mode.

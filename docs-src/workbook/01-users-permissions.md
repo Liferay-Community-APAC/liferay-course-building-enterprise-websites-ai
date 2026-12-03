@@ -16,7 +16,7 @@ If my branch has commits of its own, merge origin main. Show me which
 files changed. If there's a conflict, stop and tell me instead of
 resolving it.
 ```
-Then start a new agent session, so it reads the updated skills.
+Then start a new agent session (the workbook's *Working rules* say how for your agent), so it reads the updated skills.
 
 **Key terms**
 - **Persona:** one of Clarity's seven test users, from `context-source/data/personas.csv`. Their password is `learn`.
