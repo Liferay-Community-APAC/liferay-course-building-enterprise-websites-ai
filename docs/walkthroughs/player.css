@@ -43,8 +43,27 @@ body {
 	margin: 0;
 }
 
+html:lang(ja) body {
+	font-family: "Source Sans 3", "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic UI", "Yu Gothic", Meiryo, "Noto Sans JP", system-ui, sans-serif;
+	line-break: strict;
+}
+
 a {
 	color: var(--page-link);
+}
+
+/* The link to the walkthrough in its other language */
+.wt-lang {
+	border: 1px solid var(--page-line);
+	border-radius: 999px;
+	font-size: 14px;
+	padding: 1px 10px;
+	text-decoration: none;
+	white-space: nowrap;
+}
+
+.wt-head .wt-lang {
+	float: right;
 }
 
 .wt-head {
@@ -97,6 +116,12 @@ a {
 
 .wt-list span {
 	color: var(--page-muted);
+	margin-left: 8px;
+}
+
+.wt-list .wt-lang {
+	font-size: 14px;
+	font-weight: 400;
 	margin-left: 8px;
 }
 

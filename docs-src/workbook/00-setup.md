@@ -4,7 +4,7 @@
 
 **What you'll build:** the course repository open in VS Code, Liferay DXP running on PostgreSQL, your AI agent connected to Liferay's MCP server, and the two context files every later session reads. Do this once, on the first morning.
 
-▶ **Watch first:** [Setup with Option A (Docker)](../walkthroughs/setup-option-a.html), a 4-minute narrated walkthrough of S.0 to S.5.
+▶ **Watch first:** [Setup with Option A (Docker)](../walkthroughs/setup-option-a.html) ([日本語](../walkthroughs/setup-option-a.ja.html)), a 4-minute narrated walkthrough of S.0 to S.5.
 
 **Key terms**
 - **Workspace root:** the `bewl-ai` folder you open in VS Code. Its terminal opens there, and every command runs there unless a step says otherwise.
