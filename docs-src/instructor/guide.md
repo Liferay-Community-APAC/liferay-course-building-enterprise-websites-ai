@@ -138,6 +138,7 @@ After the course, read the answers to questions 1 and 2 against your own notes o
 | Port 8080 or 5432 in use | Another Liferay or PostgreSQL, or Options A and B both started | Stop the other one, or change the port in `docker-compose.yml` and `portal-ext.properties` (and `server.xml` for Option B). |
 | The agent's MCP server shows connected with no tools | Liferay restarted since the session started | Reconnect or restart the agent session. |
 | `/o/mcp` answers 404 | The MCP Server instance setting is off | Rerun prompt S.4. |
+| `blade` or Gradle fails to run (blocked network, proxy, `Could not resolve`, no Blade) | A locked-down computer | Don't fix Gradle in class. Deploys: `python3 scripts/build_cx.py client-extensions/<name> --deploy` (the catch-up kits' `deploy_site.sh` already uses it). Option B without Blade: Setup S.2's *If Blade or Gradle is blocked*. Bring the bundle on a USB stick if downloads are blocked too |
 | A deploy "succeeds" but nothing changes | Unchanged zip, or the wrong deploy order | Ask the agent to `blade gw clean deploy` and check the `Initialized` log line, per the site-initializer rules. |
 | A page shows content for the admin, not for Guest | Permissions, or the Space isn't connected to the site | Ask the agent to check Guest access (`rules/guest-access.md`) and the Space's connected sites. |
 | The first sign-in shows a *Terms of Use* notice | Liferay Enterprise Search notice on first admin sign-in | Read and close it with **Done**. Until then it covers the admin screens, and the reference tests that read them fail. |

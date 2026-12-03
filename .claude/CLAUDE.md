@@ -53,6 +53,7 @@ Use Blade as the primary CLI. Prefer `blade gw <task>` over invoking Gradle dire
 - `blade server init` and `blade server start --tail` only for Option B, the Tomcat bundle (with PostgreSQL installed on the computer, or `docker compose up -d postgres`)
 - `blade gw deploy` to package and deploy a module or client extension; it writes to `bundles/osgi/`, which the container reads, so it works the same for Docker and the bundle
 - `blade gw tasks` to list available Gradle tasks
+- **No Gradle or Blade?** Build and deploy a client extension with `python3 scripts/build_cx.py client-extensions/<name> --deploy` (Python only, no network). It makes the same zip for site initializers, OAuth apps and frontend types, not microservices. Switch to it as soon as Gradle fails to run; see `deploy-and-verify`
 
 ## AI Agent Guidelines
 

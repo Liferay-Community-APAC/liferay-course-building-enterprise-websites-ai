@@ -25,7 +25,13 @@ start_line=$(wc -l < "${LOG}" 2>/dev/null || echo 0)
 deploy_started=$(date -u +%s)
 
 rm -f bundles/osgi/client-extensions/clarity-site.zip
-(cd client-extensions/clarity-site && blade gw clean deploy)
+# Built with scripts/build_cx.py, which needs only Python: no Gradle, Blade or network.
+# Set DEPLOY_WITH=gradle to build with Blade instead.
+if [[ "${DEPLOY_WITH:-python}" == "gradle" ]]; then
+	(cd client-extensions/clarity-site && blade gw clean deploy)
+else
+	python3 scripts/build_cx.py client-extensions/clarity-site --deploy
+fi
 
 now=${before}
 

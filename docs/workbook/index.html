@@ -311,7 +311,7 @@ em { color: inherit; }
   <nav class="sidebar" aria-label="Table of contents">
     <details class="wb-levels" open><summary><span class="wb-levels-title">Workbook</span> <span class="wb-pos">Start here</span></summary><a href="index.html" class="current">Start here</a><p class="day">Day 1</p><a href="setup.html">Setup</a><a href="level-1.html">1 · Users and permissions</a><a href="level-2.html">2 · Sites</a><a href="level-3.html">3 · Pages, master pages and navigation</a><a href="level-4.html">4 · Fragments and page compositions</a><a href="level-5.html">5 · Design</a><a href="level-6.html">6 · Content in Liferay CMS</a><p class="day">Day 2</p><a href="level-7.html">7 · Displaying content</a><a href="level-8.html">8 · Commerce</a><a href="level-9.html">9 · Headless APIs</a><a href="level-10.html">10 · Workflow and publishing</a><a href="level-11.html">11 · Search</a><a href="level-12.html">12 · Objects</a><a href="level-13.html">13 · Personalization</a><p class="day">Bonus</p><a href="level-14.html">14 · Liferay AI Hub</a></details>
     <input class="toc-filter" type="search" placeholder="Filter this guide&hellip;" aria-label="Filter table of contents">
-    <div class="toc"><ul><li class="toc-level-2"><a href="#how-the-workbook-works">How the workbook works</a></li><li class="toc-level-2"><a href="#working-rules">Working rules</a></li><li class="toc-level-2"><a href="#glossary">Glossary</a></li><li class="toc-level-2"><a href="#roadmap">Roadmap</a></li><li class="toc-level-2"><a href="#after-the-course-keep-your-work-optional">After the course: keep your work (optional)</a></li></ul></div>
+    <div class="toc"><ul><li class="toc-level-2"><a href="#how-the-workbook-works">How the workbook works</a></li><li class="toc-level-2"><a href="#working-rules">Working rules</a></li><li class="toc-level-2"><a href="#making-github-copilot-faster">Making GitHub Copilot faster</a></li><li class="toc-level-2"><a href="#glossary">Glossary</a></li><li class="toc-level-2"><a href="#roadmap">Roadmap</a></li><li class="toc-level-2"><a href="#after-the-course-keep-your-work-optional">After the course: keep your work (optional)</a></li></ul></div>
   </nav>
   <div class="content-wrap">
     <main class="doc-content">
@@ -403,10 +403,31 @@ em { color: inherit; }
 <li><strong>Your agent builds, you verify.</strong> ✅ <strong>Verify</strong> steps are read-only: open the screen, look, don't change anything. If what you see doesn't match, tell the agent what's wrong and let it fix it.</li>
 <li><strong>Get the course updates at the start of each level</strong> (<code>git pull --ff-only</code>, as each level's first step shows). Fixes to prompts, skills and catch-up kits can land during the course.</li>
 <li><strong>One fresh agent session per exercise</strong>, or per small group of related ones. A fresh session costs fewer tokens and stays focused. It picks the project up from <code>solution-context.md</code> and <code>solution-index.yaml</code> (Exercise S.1). To start one in VS Code: <em>Claude Code:</em> type <code>/clear</code> in its chat; <em>OpenAI Codex:</em> click <strong>New chat</strong> (+) at the top of the Codex panel; <em>GitHub Copilot:</em> click <strong>New Chat</strong> (+) at the top of the Chat view, and check it's still in <em>Agent</em> mode.</li>
+<li><strong>Using GitHub Copilot?</strong> Set it up as in <em>Making GitHub Copilot faster</em> below before Level 1. It's slower than the other agents and more likely to wander off; a stronger model and one exercise per chat fix most of it.</li>
+<li><strong>Gradle or Blade blocked on your computer?</strong> Deploys don't need them: your agent builds and deploys client extensions with <code>python3 scripts/build_cx.py client-extensions/&lt;name&gt; --deploy</code>, which needs only Python. If it tries Gradle and fails, tell it to use that.</li>
 <li><strong>Personas sign in with the password <code>learn</code>.</strong> Use a private window for a persona, so you stay signed in as the admin in the other window.</li>
 <li><strong>You start and stop Liferay yourself, never the agent.</strong> A server started inside an agent session stops when that session ends (Exercise S.2).</li>
 <li><strong>Keep the access lines.</strong> Prompts that create something public say who may see it. Permission gaps fail silently: a page answers, a form saves, and only a visitor notices. Keep those lines when you adapt a prompt.</li>
 </ul>
+<h2 id="making-github-copilot-faster">Making GitHub Copilot faster<a aria-hidden="true" class="heading-anchor" href="#making-github-copilot-faster" tabindex="-1">#</a></h2>
+<p>Copilot runs the same prompts and skills as Claude Code and Codex, but it picks a model for you, stops often for approval and keeps a long chat's history, which all slow it down. Before Level 1, and whenever it starts to drag:</p>
+<ol>
+<li><strong>Pick a stronger model, not <em>Auto</em>.</strong> Click the model name under the chat box and choose the newest <strong>Claude Sonnet</strong> in the list (or the newest GPT model if your organization doesn't offer Claude). <em>Auto</em> can route a step to a small model, and small models are the ones that invent API calls and repeat steps. Don't raise its thinking effort (the <strong>&gt;</strong> next to the model): the default is right for this course, and higher is slower.</li>
+<li><strong>Stay in <em>Agent</em> mode</strong>, and start a <strong>New Chat</strong> (+) for every exercise. A long chat makes every request slower, and Copilot starts mixing up exercises.</li>
+<li><strong>Approve once per session.</strong> When Copilot asks to run a tool, open the arrow next to <strong>Allow</strong> and choose to allow it for this session, so it doesn't stop at every call. Read what it wants to do first, as always.</li>
+<li><strong>Send the prompt as written, then let it run.</strong> If it asks "Continue?", click <strong>Continue</strong>. The workspace raises that limit for you (<code>.vscode/settings.json</code>), so it should be rare.</li>
+<li>
+<p><strong>Stop it when it wanders.</strong> Signs: it reads the same files again, retries a call that failed the same way, runs <code>gradle</code> or <code>blade</code> after they failed, or edits files the exercise doesn't mention. Click <strong>Stop</strong>, start a <strong>New Chat</strong>, and send the prompt again with this line added at the top:</p>
+<div class="copy-frame copy-frame-code"><button aria-label="Copy to clipboard" class="copy-btn" type="button"><svg class="icon-copy" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="16"><rect height="13" rx="2" width="13" x="9" y="9"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg><svg class="icon-check" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="16"><polyline points="20 6 9 17 4 12"></polyline></svg></button><pre><code>Read solution-context.md and the skill this exercise names first. Do only this
+exercise. Deploy with python3 scripts/build_cx.py if Gradle fails. Stop and ask me
+if something fails twice.
+</code></pre></div>
+</li>
+<li>
+<p><strong>Behind on time?</strong> Use the catch-up kit your instructor names (<code>catch-up/</code>), rather than letting Copilot rebuild missed levels.</p>
+</li>
+</ol>
+<p>The workspace's <code>.vscode/settings.json</code> also stops Copilot from reading the course's instructions and skills twice: the course keeps one copy for each agent, and Copilot reads all of them by default.</p>
 <h2 id="glossary">Glossary<a aria-hidden="true" class="heading-anchor" href="#glossary" tabindex="-1">#</a></h2>
 <ul>
 <li><strong>Global Menu:</strong> the grid icon, top right. It opens the <em>Control Panel</em>, <em>CMS</em>, <em>Applications</em> and <em>Commerce</em>.</li>

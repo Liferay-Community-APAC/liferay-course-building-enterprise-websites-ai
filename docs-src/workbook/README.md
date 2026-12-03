@@ -35,9 +35,29 @@ Level intros also have:
 - **Your agent builds, you verify.** ✅ **Verify** steps are read-only: open the screen, look, don't change anything. If what you see doesn't match, tell the agent what's wrong and let it fix it.
 - **Get the course updates at the start of each level** (`git pull --ff-only`, as each level's first step shows). Fixes to prompts, skills and catch-up kits can land during the course.
 - **One fresh agent session per exercise**, or per small group of related ones. A fresh session costs fewer tokens and stays focused. It picks the project up from `solution-context.md` and `solution-index.yaml` (Exercise S.1). To start one in VS Code: *Claude Code:* type `/clear` in its chat; *OpenAI Codex:* click **New chat** (+) at the top of the Codex panel; *GitHub Copilot:* click **New Chat** (+) at the top of the Chat view, and check it's still in *Agent* mode.
+- **Using GitHub Copilot?** Set it up as in *Making GitHub Copilot faster* below before Level 1. It's slower than the other agents and more likely to wander off; a stronger model and one exercise per chat fix most of it.
+- **Gradle or Blade blocked on your computer?** Deploys don't need them: your agent builds and deploys client extensions with `python3 scripts/build_cx.py client-extensions/<name> --deploy`, which needs only Python. If it tries Gradle and fails, tell it to use that.
 - **Personas sign in with the password `learn`.** Use a private window for a persona, so you stay signed in as the admin in the other window.
 - **You start and stop Liferay yourself, never the agent.** A server started inside an agent session stops when that session ends (Exercise S.2).
 - **Keep the access lines.** Prompts that create something public say who may see it. Permission gaps fail silently: a page answers, a form saves, and only a visitor notices. Keep those lines when you adapt a prompt.
+
+## Making GitHub Copilot faster
+
+Copilot runs the same prompts and skills as Claude Code and Codex, but it picks a model for you, stops often for approval and keeps a long chat's history, which all slow it down. Before Level 1, and whenever it starts to drag:
+
+1. **Pick a stronger model, not *Auto*.** Click the model name under the chat box and choose the newest **Claude Sonnet** in the list (or the newest GPT model if your organization doesn't offer Claude). *Auto* can route a step to a small model, and small models are the ones that invent API calls and repeat steps. Don't raise its thinking effort (the **>** next to the model): the default is right for this course, and higher is slower.
+2. **Stay in *Agent* mode**, and start a **New Chat** (+) for every exercise. A long chat makes every request slower, and Copilot starts mixing up exercises.
+3. **Approve once per session.** When Copilot asks to run a tool, open the arrow next to **Allow** and choose to allow it for this session, so it doesn't stop at every call. Read what it wants to do first, as always.
+4. **Send the prompt as written, then let it run.** If it asks "Continue?", click **Continue**. The workspace raises that limit for you (`.vscode/settings.json`), so it should be rare.
+5. **Stop it when it wanders.** Signs: it reads the same files again, retries a call that failed the same way, runs `gradle` or `blade` after they failed, or edits files the exercise doesn't mention. Click **Stop**, start a **New Chat**, and send the prompt again with this line added at the top:
+   ```
+   Read solution-context.md and the skill this exercise names first. Do only this
+   exercise. Deploy with python3 scripts/build_cx.py if Gradle fails. Stop and ask me
+   if something fails twice.
+   ```
+6. **Behind on time?** Use the catch-up kit your instructor names (`catch-up/`), rather than letting Copilot rebuild missed levels.
+
+The workspace's `.vscode/settings.json` also stops Copilot from reading the course's instructions and skills twice: the course keeps one copy for each agent, and Copilot reads all of them by default.
 
 ## Glossary
 
