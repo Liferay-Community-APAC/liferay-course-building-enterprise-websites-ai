@@ -367,6 +367,7 @@ Read the object back with its fields and REST path.
 <li>Switch the language to Spanish: <em>Ventas, Soporte, Asociación, General</em>.</li>
 <li><em>Global Menu</em> → <em>Control Panel</em> → <em>Objects</em> → <strong>Contact Us</strong>: published, scope <em>Site</em>, seven fields.</li>
 </ol>
+<p><img alt="The Contact Us object's fields: the custom fields after Liferay's system fields, with Inquiry Type as a picklist." src="../screenshots/12-1-contact-us-object.png"/></p>
 <p class="wb wb-ac-label">🧪 <strong>Acceptance criteria</strong> (what the level's Playwright check tests, in ⭐ Extras):</p>
 <ul class="wb-list wb-ac">
 <li><strong>AC 12.1-1</strong> · <em>API, as the admin:</em> the picklist <code>INQUIRY_TYPES</code> has the keys <code>sales</code>, <code>support</code>, <code>partnership</code> and <code>general</code>, named <em>Ventas</em>, <em>Soporte</em>, <em>Asociación</em> and <em>General</em> in Spanish.</li>
@@ -421,6 +422,7 @@ object on the site clarity-public. Read the link back.
 <li>Open it: the <em>Follow Up</em> task is assigned to <em>Distributor Representative</em>. Close without saving.</li>
 <li><em>Site Menu</em> → <em>Configuration</em> → <em>Workflow</em>: <strong>Contact Us</strong> uses it.</li>
 </ol>
+<p><img alt="The Contact Us Follow Up workflow: Start, the Follow Up task for a Distributor Representative, then End through Approve." src="../screenshots/12-3-follow-up.png"/></p>
 <p class="wb wb-ac-label">🧪 <strong>Acceptance criteria</strong> (what the level's Playwright check tests, in ⭐ Extras):</p>
 <ul class="wb-list wb-ac">
 <li><strong>AC 12.3-1</strong> · <em>API, as the admin:</em> the workflow <em>Contact Us Follow Up</em> is published, its <em>Follow Up</em> task is assigned to the Distributor Representative role, and it's linked to Contact Us in <code>clarity-public</code>.</li>

@@ -100,6 +100,8 @@ and run an empty search as Guest, and show the order of results.
 1. *Global Menu* → *Applications* → *Blueprints* → open **Boost Associate Job Listings** → *Preview*, and search *Associate*: Associate listings come first, and no FAQ or article appears. Close without saving. *Free key:* skip this step; instead, as the admin, open Open Positions in edit mode: the two Custom Filter widgets are under Search Options (they're hidden from visitors).
 2. On **Open Positions**, run an empty search: it lists only job listings, Associate ones first.
 
+![Applications → Blueprints: Boost Associate Job Listings, and Future Events from 11.3.](screenshots/11-2-blueprints.png)
+
 🧪 **Acceptance criteria** (what the level's Playwright check tests, in ⭐ Extras):
 
 - **AC 11.2-1** · *API, as the admin:* the blueprint *Boost Associate Job Listings* exists. *Free key:* searching *Engineer* on Open Positions, as Guest, lists only job listings, *Associate Optical Engineer (Level 2)* first.

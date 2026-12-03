@@ -51,6 +51,8 @@ fragment compiled.
 1. *Site Menu* → *Design* → *Fragments* → **Clarity Components**: **Clarity Audience Container** is listed.
 2. Open it: the *Configuration* tab shows *userGroup* and *mode*. Close without publishing.
 
+![Design → Fragments → Clarity Components, searched for Audience: the Clarity Audience Container fragment.](screenshots/13-1-audience-container.png)
+
 🧪 **Acceptance criteria** (what the level's Playwright check tests, in ⭐ Extras):
 
 - **AC 13.1-1** · *Browser, as the admin:* *Design* → *Fragments* → **Clarity Components** lists Clarity Audience Container; *API, as the admin:* Home's page definition places it with `userGroup` and `mode` set.

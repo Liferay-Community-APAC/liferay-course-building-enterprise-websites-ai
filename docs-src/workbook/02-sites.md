@@ -130,6 +130,8 @@ check the accessibility menu is NOT on for the Clarity Distributor Portal.
 3. *Localization*: only English (United States) and Spanish (Spain) are *In Use*.
 4. *Accessibility*: the accessibility menu is enabled.
 
+![Site Settings → Localization for the public site: English (United States) and Spanish (Spain) are in use.](screenshots/2-3-localization.png)
+
 🧪 **Acceptance criteria** (what the level's Playwright check tests, in ⭐ Extras):
 
 - **AC 2.3-1** · *API, as the admin:* `clarity-public` has the membership type Open and the description from the brief.
@@ -172,6 +174,8 @@ difference.
 ✅ **Verify** (look, don't change anything):
 1. *Global Menu* → *Control Panel* → *Roles* → **Marketing Coordinator** → *Define Permissions* → *Summary*: the permissions the agent listed, and nothing else.
 2. Refresh the tab where you're impersonating Christian Carter: the *Site Menu* now has *Site Builder* → **Collections** and *Categorization* → **Categories**, with a **New** button in each. Don't save anything. Close the tab when you're done (*Be Yourself Again* in the user menu).
+
+![The Marketing Coordinator role's permissions summary: categories and collections, in all sites and asset libraries.](screenshots/2-4-permissions.png)
 
 🧪 **Acceptance criteria** (what the level's Playwright check tests, in ⭐ Extras):
 

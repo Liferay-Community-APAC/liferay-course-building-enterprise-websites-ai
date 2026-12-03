@@ -342,6 +342,8 @@ of this workspace's running DXP.
 2. Your agent's MCP server list (Claude Code: type `/mcp`; Copilot: *MCP: List Servers* in the Command Palette; Codex: its MCP settings): `liferay` is listed as connected.
 3. Ask the agent *"Using the liferay MCP server, list the tool sets it offers"*: it answers from the server, not from memory.
 
+![Instance Settings → MCP Server, with Enabled checked. The notice that the configuration isn't saved is expected: the agent turned it on with a configuration file, not this form.](screenshots/s-4-mcp-server.png)
+
 🧪 **Acceptance criteria** (Level 1's Playwright bonus, 1.3, tests these):
 
 - **AC S.4-1** · *API, as the admin:* a JSON-RPC `initialize` request to `/o/mcp` answers with a `serverInfo`.

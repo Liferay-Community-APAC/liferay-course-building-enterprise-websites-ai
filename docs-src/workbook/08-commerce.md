@@ -47,6 +47,8 @@ ERC. Read them back.
 2. *Global Menu* → *Commerce* → *Specifications* → *Specification Labels*: the three labels, with *Frame Description* as their default group.
 3. On the same screen, Frame Material and Frame Color are marked *Use in Faceted Navigation*.
 
+![Commerce → Specifications: the three labels in the Frame Description group, Frame Material and Frame Color used in faceted navigation.](screenshots/8-1-specifications.png)
+
 🧪 **Acceptance criteria** (what the level's Playwright check tests, in ⭐ Extras):
 
 - **AC 8.1-1** · *API, as the admin:* the catalog Clarity Eyewear exists, with the currency USD and the language en_US.
@@ -100,6 +102,8 @@ site type B2B. Read it back, with the linked site.
 ✅ **Verify** (look, don't change anything):
 1. *Global Menu* → *Commerce* → *Channels* → **Clarity Public**: the *Type* tab shows **Clarity Public Enterprise Website**.
 2. The *General* tab shows *Commerce Site Type* **B2B**.
+
+![The Clarity Public channel's General tab, with the B2B commerce site type.](screenshots/8-3-channel.png)
 
 🧪 **Acceptance criteria** (what the level's Playwright check tests, in ⭐ Extras):
 

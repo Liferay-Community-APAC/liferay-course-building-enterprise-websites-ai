@@ -38,6 +38,8 @@ Then start a new agent session (the workbook's *Working rules* say how for your 
 ✅ **Verify** (look, don't change anything):
 1. The response is your own user: the same call your agent made in Setup.
 
+![The API Explorer at /o/api, showing Headless Admin User, the API your agent called.](screenshots/9-1-api-explorer.png)
+
 **Part 2 — The agent finds the batch endpoints**
 
 💬 **Prompt:**
@@ -135,6 +137,8 @@ Casablanca" to the job listing "Retail Associate" as an example.
 2. The **Eyeglasses** category page now lists products.
 3. *Global Menu* → *CMS* → **HR** → *Categories* → **Location**: 26 categories.
 4. Open the job listing **Retail Associate**: *Morocco, Casablanca* is among its categories.
+
+![Commerce → Products after the import: the legacy products are listed next to yours, all in the Clarity Eyewear catalog.](screenshots/9-3-products.png)
 
 🧪 **Acceptance criteria** (what the level's Playwright check tests, in ⭐ Extras):
 
