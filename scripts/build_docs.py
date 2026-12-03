@@ -15,6 +15,7 @@ Writes:
     docs/instructor/demos.html    the instructor demo workbook's start page
     docs/instructor/demos-kickoff.html … demos-operations.html  one page per teaching block
     docs/screenshots/             copied from docs-src/workbook/screenshots/
+    docs/walkthroughs/            the narrated walkthroughs (scripts/build_walkthroughs.py)
 
 The landing page (docs/index.html) and the slides (docs/instructor/slides/)
 are hand-written HTML and are not touched here.
@@ -31,6 +32,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
 
+import build_walkthroughs  # noqa: E402
 from md_to_html import build_page  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -247,6 +249,8 @@ def main() -> None:
     shots = SRC / "workbook" / "screenshots"
     if shots.is_dir():
         shutil.copytree(shots, OUT / "screenshots", dirs_exist_ok=True)
+    # After the workbook, whose built pages give the walkthroughs their links.
+    build_walkthroughs.main()
 
 
 if __name__ == "__main__":
