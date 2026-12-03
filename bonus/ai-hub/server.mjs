@@ -8,6 +8,10 @@
 //   (GET /o/search/v1.0/search, optionally through a Search Blueprint), then its LLM agent
 //   hands the question and the search results to YOUR AI agent's command line (Claude Code,
 //   Codex, Copilot or Gemini), run with no tools in an empty folder.
+// - HTTP Request agents (bonus 14.9) add entries to Liferay: your AI agent's command line turns
+//   the request into the values of the agent's request body, and the mock POSTs it to the one
+//   /o/c/<plural>/scopes/<space> path the agent names, signed in with an OAuth client
+//   (client_credentials) you set in Configurations. A chatbot with one only answers the console.
 // - Serves widget.js, the chat bubble: Liferay's Click to Chat loads it as AI Hub's
 //   /documents/d/global/index-js when the AI Hub Service URL points here, and the chatbot's
 //   Chatbot Code loads it the same way (or as /widget.js).
@@ -127,6 +131,10 @@ function runCli(prompt) {
 
 const DEFAULT_STATE = {agents: [], chatbots: [], configuration: {environmentURL: 'http://localhost:8080'}};
 
+// The OAuth client the mock signs in to Liferay with, for HTTP Request agents only. Never sent back
+// by the console's API: GET /api/state only says whether a secret is set.
+const LIFERAY_CLIENT_KEYS = ['liferayClientId', 'liferayClientSecret'];
+
 function readState() {
 	try {
 		return {...DEFAULT_STATE, ...JSON.parse(fs.readFileSync(DATA_FILE, 'utf8'))};
@@ -146,8 +154,33 @@ const ERC = /^[A-Za-z0-9_-]{1,80}$/;
 // An agent saved without a User Message gets the one AI Hub starts it with, as in the console.
 const DEFAULT_USER_MESSAGES = {
 	answer: 'Original user request:\n{{originalRequest}}\n\nGathered information:\n{{gatheredInformation}}',
+	http: '{{request}}',
 	search: '{{request}}',
 };
+
+// What an HTTP Request agent may call: POST only, to a CMS structure's or an object's scoped
+// collection. The model fills in values of the body; it never chooses the method or the path.
+const HTTP_PATH = /^\/o\/c\/[a-z0-9]+\/scopes\/[A-Za-z0-9_-]+$/;
+
+function validHttp(h) {
+	if (!h || typeof h !== 'object') {
+		throw new Error('An HTTP Request agent needs {"http": {"method": "POST", "path": ..., "body": {...}}}.');
+	}
+
+	if (String(h.method || 'POST').toUpperCase() !== 'POST') {
+		throw new Error('The mock\'s HTTP Request agents only POST.');
+	}
+
+	if (!HTTP_PATH.test(String(h.path || ''))) {
+		throw new Error('The path must be an entry collection in a scope, like /o/c/teamtasks/scopes/space-team-tasks.');
+	}
+
+	if (!h.body || typeof h.body !== 'object' || Array.isArray(h.body)) {
+		throw new Error('The body must be a JSON object, with {{variables}} for the values the model fills in.');
+	}
+
+	return {body: h.body, method: 'POST', path: h.path};
+}
 
 function validAgent(a) {
 	if (!a || !ERC.test(a.erc || '')) {
@@ -158,7 +191,7 @@ function validAgent(a) {
 		throw new Error('Give the agent a title.');
 	}
 
-	if (!['answer', 'search'].includes(a.type)) {
+	if (!['answer', 'http', 'search'].includes(a.type)) {
 		throw new Error('Unknown agent type.');
 	}
 
@@ -170,7 +203,8 @@ function validAgent(a) {
 		description: String(a.description || ''),
 		enabled: Boolean(a.enabled),
 		erc: a.erc,
-		inputVariables: a.type === 'search' ? 'request' : 'originalRequest,gatheredInformation',
+		...(a.type === 'http' ? {http: validHttp(a.http)} : {}),
+		inputVariables: a.type === 'answer' ? 'originalRequest,gatheredInformation' : 'request',
 		outputVariable: 'response',
 		prompt: String(a.prompt || ''),
 		rag: a.type === 'search' ? {blueprintExternalReferenceCode: String(a.rag?.blueprintExternalReferenceCode || ''), key: 'liferay'} : null,
@@ -285,16 +319,29 @@ async function chat(state, bot, message, history) {
 	const log = [];
 	const agents = bot.agents.map((erc) => state.agents.find((a) => a.erc === erc)).filter((a) => a && a.enabled);
 	const searchAgents = agents.filter((a) => a.type === 'search');
+	const httpAgents = agents.filter((a) => a.type === 'http');
 	const answerAgent = agents.find((a) => a.type === 'answer');
 	const started = Date.now();
 
 	log.push(`Question: ${message}`);
 
-	if (!searchAgents.length) {
+	if (!searchAgents.length && !httpAgents.length) {
 		throw new Error(`The chatbot ${bot.erc} has no enabled Liferay Search agent assigned.`);
 	}
 
 	const hits = [];
+	const actions = [];
+	const outcomes = [];
+
+	for (const agent of httpAgents) {
+		const outcome = await runHttpAgent(state, agent, message, log);
+
+		outcomes.push(outcome.text);
+
+		if (outcome.action) {
+			actions.push(outcome.action);
+		}
+	}
 
 	for (const agent of searchAgents) {
 		const request = keywords(message) || message;
@@ -308,10 +355,19 @@ async function chat(state, bot, message, history) {
 		hits.push(...found.map((h) => ({...h, agent})));
 	}
 
-	const gatheredInformation = hits.length
+	const found = hits.length
 		? hits.map((h, i) => `[${i + 1}] ${h.title} (${h.type})\n${h.text}`).join('\n\n')
 		: 'No content was found.';
+	const gatheredInformation = httpAgents.length
+		? [...outcomes, ...(searchAgents.length ? [found] : [])].join('\n\n')
+		: found;
 	const sources = hits.slice(0, 3).map((h) => ({title: h.title, url: h.url})); // the top three; the answer step sees all
+
+	if (httpAgents.length && (!answerAgent || !CLI)) {
+		log.push('No enabled LLM agent assigned: reporting what the HTTP Request agents did.');
+
+		return {actions, answer: outcomes.join('\n'), log, sources};
+	}
 
 	if (!answerAgent || !CLI) {
 		log.push(!answerAgent ? 'No enabled LLM agent assigned: listing the results.' : 'No agent CLI found: listing the results.');
@@ -341,10 +397,182 @@ async function chat(state, bot, message, history) {
 
 	log.push(`  answered in ${((Date.now() - t) / 1000).toFixed(1)} s`, `Total: ${((Date.now() - started) / 1000).toFixed(1)} s`);
 
-	return {answer, log, sources};
+	return httpAgents.length ? {actions, answer, log, sources} : {answer, log, sources};
+}
+
+// ---------- HTTP Request agents: add an entry to Liferay ----------
+
+const tokens = new Map(); // client ID -> {expires, value}
+
+async function liferayToken(configuration, log) {
+	const clientId = configuration.liferayClientId || '';
+	const clientSecret = configuration.liferayClientSecret || '';
+
+	if (!clientId || !clientSecret) {
+		throw new Error('Set the Liferay OAuth client (Client ID and Client Secret) in Configurations → Liferay Connection first.');
+	}
+
+	const cached = tokens.get(clientId);
+
+	if (cached && cached.expires > Date.now()) {
+		return cached.value;
+	}
+
+	const started = Date.now();
+	const response = await fetch(new URL('/o/oauth2/token', configuration.environmentURL), {
+		body: new URLSearchParams({client_id: clientId, client_secret: clientSecret, grant_type: 'client_credentials'}),
+		headers: {Accept: 'application/json'},
+		method: 'POST',
+		signal: AbortSignal.timeout(20000),
+	});
+
+	log.push(`  POST /o/oauth2/token (client_credentials) → ${response.status} (${Date.now() - started} ms)`);
+
+	const data = await response.json().catch(() => ({}));
+
+	if (!response.ok || !data.access_token) {
+		throw new Error(`Liferay refused the OAuth client (${response.status}${data.error ? `, ${data.error}` : ''}). ` +
+			'Every deploy of its client extension changes the Client ID and Secret: copy them again from bundles/routes.');
+	}
+
+	tokens.set(clientId, {expires: Date.now() + (Number(data.expires_in || 600) - 30) * 1000, scope: data.scope, value: data.access_token});
+
+	return data.access_token;
+}
+
+function variablesOf(value, names = new Set()) {
+	if (typeof value === 'string') {
+		for (const m of value.matchAll(/\{\{\s*(\w+)\s*\}\}/g)) {
+			names.add(m[1]);
+		}
+	}
+	else if (value && typeof value === 'object') {
+		Object.values(value).forEach((v) => variablesOf(v, names));
+	}
+
+	return names;
+}
+
+// "{{x}}" alone becomes the value (left out when empty); inside longer text it's replaced.
+function fillBody(value, values) {
+	if (typeof value === 'string') {
+		const only = value.match(/^\{\{\s*(\w+)\s*\}\}$/);
+
+		return only ? (values[only[1]] ?? '') : fill(value, values);
+	}
+
+	if (Array.isArray(value)) {
+		return value.map((v) => fillBody(v, values));
+	}
+
+	if (value && typeof value === 'object') {
+		return Object.fromEntries(Object.entries(value).map(([k, v]) => [k, fillBody(v, values)]).filter(([, v]) => v !== ''));
+	}
+
+	return value;
+}
+
+function parseJSON(text) {
+	const start = text.indexOf('{');
+	const end = text.lastIndexOf('}');
+
+	if (start < 0 || end < start) {
+		throw new Error('the model\'s reply had no JSON object');
+	}
+
+	return JSON.parse(text.slice(start, end + 1));
+}
+
+async function runHttpAgent(state, agent, message, log) {
+	const names = [...variablesOf(agent.http.body)];
+
+	log.push(`${agent.title} (HTTP Request agent): ${agent.http.method} ${agent.http.path}`);
+
+	if (!CLI) {
+		throw new Error('An HTTP Request agent needs your agent\'s command line to fill in the request: none was found.');
+	}
+
+	const today = new Date();
+	const prompt = [
+		'You fill in the values of an HTTP request for a chatbot. Reply with one JSON object only, no Markdown and no other text: ' +
+			'{"create": true or false, "reason": "<one short sentence>", "values": {' + names.map((n) => `"${n}": "<string>"`).join(', ') + '}}. ' +
+			'Use an empty string for a value the request doesn\'t give. Never run tools or read files.',
+		`Today is ${today.toLocaleDateString('en-US', {weekday: 'long'})}, ${today.toISOString().slice(0, 10)}.`,
+		agent.prompt,
+		`Request:\n${fill(agent.userMessage || '{{request}}', {request: message})}`,
+	].filter(Boolean).join('\n\n');
+
+	const t = Date.now();
+	let decision;
+
+	try {
+		decision = parseJSON(await runCli(prompt));
+	}
+	catch (error) {
+		throw new Error(`${agent.title} couldn't read the request: ${error.message}`);
+	}
+
+	log.push(`  ${CLIS[CLI].label} filled the request in ${((Date.now() - t) / 1000).toFixed(1)} s: create = ${Boolean(decision.create)}`);
+
+	if (!decision.create) {
+		return {text: `No entry was created${decision.reason ? `: ${decision.reason}` : '.'}`};
+	}
+
+	const values = Object.fromEntries(names.map((n) => [n, String(decision.values?.[n] ?? '').slice(0, 2000)]));
+	const requestBody = fillBody(agent.http.body, values);
+
+	log.push(`  body: ${JSON.stringify(requestBody)}`);
+
+	const token = await liferayToken(state.configuration, log);
+	const started = Date.now();
+	const response = await fetch(new URL(agent.http.path, state.configuration.environmentURL), {
+		body: JSON.stringify(requestBody),
+		headers: {Accept: 'application/json', Authorization: `Bearer ${token}`, 'Content-Type': 'application/json'},
+		method: 'POST',
+		signal: AbortSignal.timeout(20000),
+	});
+	const raw = await response.text();
+
+	log.push(`  POST ${agent.http.path} as the OAuth client → ${response.status} (${Date.now() - started} ms)`);
+
+	let data = {};
+
+	try {
+		data = raw ? JSON.parse(raw) : {};
+	}
+	catch {
+		// not JSON: a proxy's or a server error page
+	}
+
+	if (response.status === 401) {
+		tokens.clear();
+	}
+
+	if (!response.ok) {
+		const hint = response.status === 403 && !raw.trim()
+			? ' An empty 403 means the OAuth client lacks the structure\'s c_<name>.everything scope: deploy its client extension again, after the structure exists.'
+			: '';
+
+		throw new Error(`Liferay refused the entry (${response.status}): ${data.title || data.detail || raw.slice(0, 200) || 'no details'}.${hint}`);
+	}
+
+	const shown = Object.fromEntries(Object.entries(data).filter(([k, v]) => !META.has(k) && !k.endsWith('_i18n') && v !== null && typeof v !== 'object'));
+	const action = {externalReferenceCode: data.externalReferenceCode, id: data.id, path: agent.http.path, status: data.status?.label, title: data.title, values: shown};
+
+	log.push(`  created entry ${data.id}${data.title ? ` "${data.title}"` : ''}`);
+
+	return {action, text: `Entry created in Liferay (id ${data.id}, status ${data.status?.label || 'unknown'}): ` +
+		JSON.stringify({title: data.title, ...shown})};
 }
 
 // ---------- HTTP ----------
+
+// The configuration as the console's API shows it: the Liferay client's secret never leaves the mock.
+function publicConfiguration(configuration) {
+	const {liferayClientSecret, ...rest} = configuration;
+
+	return {...rest, liferayClientId: rest.liferayClientId || '', liferayClientSecretSet: Boolean(liferayClientSecret)};
+}
 
 const TYPES = {'.css': 'text/css', '.html': 'text/html', '.js': 'text/javascript'};
 
@@ -412,6 +640,13 @@ const server = http.createServer(async (req, res) => {
 					return send(res, 400, {error: 'Send a message of up to 1000 characters.'}, true);
 				}
 
+				// A chatbot that writes to Liferay answers the console (and a terminal) only, never a web page.
+				const writes = bot.agents.some((erc) => state.agents.find((a) => a.erc === erc && a.enabled && a.type === 'http'));
+
+				if (writes && !sameOrigin(req)) {
+					return send(res, 403, {error: 'This chatbot adds entries to Liferay, so it only answers the AI Hub console.'}, true);
+				}
+
 				const result = await chat(state, bot, message.trim(), history);
 
 				console.log(result.log.join('\n'));
@@ -428,17 +663,39 @@ const server = http.createServer(async (req, res) => {
 			const state = readState();
 
 			if (parts[1] === 'state' && req.method === 'GET') {
-				return send(res, 200, {...state, runtime: {cli: CLI, cliLabel: CLI ? CLIS[CLI].label : null}});
+				return send(res, 200, {...state, configuration: publicConfiguration(state.configuration),
+					runtime: {cli: CLI, cliLabel: CLI ? CLIS[CLI].label : null}});
 			}
 
 			if (parts[1] === 'configuration' && req.method === 'PUT') {
-				const {environmentURL} = await body(req);
+				const changes = await body(req);
 
-				new URL(environmentURL); // throws on a bad URL
-				state.configuration.environmentURL = environmentURL.replace(/\/+$/, '');
+				if (changes.environmentURL !== undefined || !LIFERAY_CLIENT_KEYS.some((k) => k in changes)) {
+					new URL(changes.environmentURL); // throws on a bad URL
+					state.configuration.environmentURL = changes.environmentURL.replace(/\/+$/, '');
+				}
+
+				for (const key of LIFERAY_CLIENT_KEYS) {
+					if (typeof changes[key] === 'string' && changes[key].trim()) {
+						state.configuration[key] = changes[key].trim();
+						tokens.clear();
+					}
+				}
+
 				writeState(state);
 
-				return send(res, 200, state.configuration);
+				return send(res, 200, publicConfiguration(state.configuration));
+			}
+
+			if (parts[1] === 'test-liferay-client' && req.method === 'POST') {
+				const log = [];
+
+				tokens.clear();
+				await liferayToken(state.configuration, log);
+
+				const scope = tokens.get(state.configuration.liferayClientId)?.scope || '';
+
+				return send(res, 200, {message: `Liferay signed the OAuth client in: ${log[0].trim()}. Scopes: ${scope || 'none'}`, scope});
 			}
 
 			if (parts[1] === 'test-connection' && req.method === 'POST') {

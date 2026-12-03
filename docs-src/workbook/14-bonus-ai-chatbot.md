@@ -258,3 +258,75 @@ chatbot code in the HTML.
 ```
 
 ✅ **Success looks like:** turn Click to Chat off in Clarity's *Site Settings*: the bubble still shows on every page, now from the fragment. One page shows one bubble, even with both on.
+
+### ⭐ 14.9 — Bonus: a team assistant that adds tasks to Liferay CMS
+
+🎯 **Goal:** a **Clarity Team Assistant** chatbot that turns a request such as *"Remind Christian to update the returns FAQ by Friday"* into a task in a **Team Tasks** Space of Liferay CMS. It does this with AI Hub's **HTTP Request** node, signed in to Liferay with an OAuth client of its own.
+
+⏱ **About 30 minutes.** **Builds on:** Level 6 (Spaces, structures and Space roles) and 14.1 (the mock running). It doesn't need the search policy from 14.2: this chatbot doesn't search.
+
+ℹ️ **Note:** so far the chatbot only *read* Liferay, as Guest. To *write*, it needs an identity. Here it's an `oAuthApplicationHeadlessServer` client extension, allowed to touch Team Task entries and nothing else, which the mock signs in with (`client_credentials`). This chatbot is for Clarity's team, not for visitors: the mock lets it answer its own console only, so you try it in **Try It**, and it never goes on the public site. See *HTTP Request agents* in `bonus/ai-hub/README.md`.
+
+💬 **Prompt 1, in Liferay:**
+```
+Using the manage-cms, manage-roles-permissions, scaffold-client-extension
+and setup-oauth skills, set up a task list for Clarity's team in CMS:
+1. A Space "Team Tasks" (ERC space-team-tasks), connected to no site,
+   with the Marketing and IT user groups as members and Clara Murphy as
+   its administrator.
+2. A structure "Team Task" (name TeamTask, ERC TEAM_TASK_STRUCTURE),
+   accepted only in space-team-tasks, with a field ERC for every field:
+   title (the task, required), assignee (text), dueDate (date) and
+   details (long text).
+   Access expectations: Space members can add, view and update tasks;
+   only the Space administrator can delete; Guest gets nothing.
+3. A client extension project client-extensions/clarity-ai-hub-oauth
+   with only an oAuthApplicationHeadlessServer entry (ERC
+   clarity-ai-hub-oauth) whose one scope is c_teamtask.everything.
+   Deploy it after the structure exists.
+Then prove it: get a token with that client without printing its secret,
+create a task "Test the team task list" in space-team-tasks with it,
+read it back, show that Guest can't list the Space's tasks, and delete
+the test task twice, so it leaves the Recycle Bin too.
+```
+
+💬 **Prompt 2, in the AI Hub mock:**
+```
+Using the AI Hub mock's API (bonus/ai-hub/README.md, "HTTP Request
+agents"), build a team assistant:
+1. Save the clarity-ai-hub-oauth client's ID and secret from
+   bundles/routes as the mock's Liferay connection, without printing
+   the secret, and run its sign-in test.
+2. An enabled HTTP Request agent "Clarity Task Creator" (ERC
+   CLARITY_TASK_CREATOR, description "Adds a task to the Clarity team's
+   task list.") that POSTs title, assignee, dueDate and details to
+   /o/c/teamtasks/scopes/space-team-tasks. Its prompt: create a task only
+   when the request asks for one; title is a short task in the imperative;
+   assignee is the full name of the Clarity team member named (list the
+   people in context-source/data/personas.csv in the prompt); dueDate is
+   YYYY-MM-DD, or empty when no date is given; details holds anything else.
+3. An enabled LLM agent "Clarity Task Reporter" (ERC
+   CLARITY_TASK_REPORTER) whose prompt says: in one or two sentences,
+   confirm what was added, for whom and by when; if nothing was added,
+   say so and give an example of how to ask for a task.
+4. An enabled chatbot "Clarity Team Assistant" (ERC
+   CLARITY_TEAM_ASSISTANT) with both agents, the placeholder "Add a task
+   for the team" and the intro "Hi! Tell me a task for the Clarity team,
+   who it's for and when it's due."
+Then ask it "Remind Christian to update the returns FAQ by Friday", and
+show me the answer, the run log and the task as Liferay stores it.
+```
+
+✅ **Success looks like:**
+1. In the mock's **Agent Builder**, *Clarity Task Creator* is an **HTTP Request agent**. Its workflow is **Start → HTTP Request → End**, and the node's **Request** shows the `POST`, the path and the body with its `{{variables}}`.
+2. **Configurations** → **Liferay Connection**: the Client ID is filled in, and **Test Sign-In** lists the scope `c_teamtask.everything`.
+3. In **Try It** on the chatbot, *Remind Christian to update the returns FAQ by Friday*: the answer confirms the task, **Created in Liferay** lists it, and the run log shows the token (200), the body and the `POST` (200).
+4. As Clara Murphy, *Global Menu* → *CMS* → **Team Tasks**: the task is there, for *Christian Carter*, due this Friday.
+5. Ask *What's the weather like?*: nothing is created, and the answer explains how to ask for a task.
+
+⚠️ **If it doesn't match:**
+- *Liferay refused the OAuth client (401):* the client extension was deployed again, which changes its Client ID and Secret. Redo step 1 of the second prompt.
+- *Liferay refused the entry (403)* with nothing else: the token lacks `c_teamtask.everything`, because the client extension was deployed before the structure existed. Deploy it again, then redo step 1 of the second prompt.
+- *Liferay refused the entry (404):* the structure doesn't accept `space-team-tasks`, or the path's plural isn't `teamtasks`. Ask the agent to read the structure's REST path and accepted Space back.
+
+📖 **Why it matters:** reading and writing need different identities. Search runs as Guest, so it sees only what any visitor sees. A write needs a sign-in, and this client's one scope means it can add Team Tasks and nothing else in Liferay. The model only fills in the values: the method and the path are fixed in the agent, which is a guardrail you set, not one you hope the model keeps. The mock signs in as one service account, so every task is created by that account. The real AI Hub can act on behalf of the person chatting, so Liferay's permissions and history would show who asked.

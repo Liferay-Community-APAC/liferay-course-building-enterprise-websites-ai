@@ -29,8 +29,11 @@ const ICONS = {
 
 const NODE_HINT = 'Generate content, summarize and classify data using LLM models.';
 
+const HTTP_HINT = 'Make outbound calls to REST APIs or client extensions.';
+
 const TYPES = {
 	answer: {edges: ['TRANSITION LABEL', 'TRANSITION LABEL'], label: 'LLM agent', node: 'LLM', rag: '[]'},
+	http: {edges: ['HTTP REQUEST', 'END'], hint: HTTP_HINT, label: 'HTTP Request agent', node: 'HTTP Request'},
 	search: {edges: ['LIFERAY SEARCH', 'END'], label: 'Liferay Search agent', node: 'Liferay Search'},
 };
 
@@ -44,7 +47,7 @@ const PALETTE = [
 	['Join', 'All interactions need to be closed.'],
 	['Join XOR', 'Only one interaction needs to be closed.'],
 	['LLM', NODE_HINT],
-	['HTTP Request', 'Make outbound calls to REST APIs or client extensions.'],
+	['HTTP Request', HTTP_HINT],
 	['Service', 'Execute custom business logic using a Java delegate.'],
 	['Start', 'Begin a workflow.'],
 	['State', 'Execute actions in the workflow.'],
@@ -269,6 +272,7 @@ function agentList() {
 			<div class="menu new-menu" hidden>
 				<button type="button" data-new="search">${ICONS.sparkle} Liferay Search agent</button>
 				<button type="button" data-new="answer">${ICONS.sparkle} LLM agent</button>
+				<button type="button" data-new="http">${ICONS.sparkle} HTTP Request agent</button>
 				<span class="menu-note">${MOCK} In AI Hub, you pick the node in the workflow.</span>
 			</div></div>`)}
 		<div class="list">${rows || '<div class="empty">No agents yet. Start with a Liferay Search agent, then an LLM agent.</div>'}</div>
@@ -318,14 +322,21 @@ function chatbotList() {
 
 // ---------- Agent editor ----------
 
+// A new HTTP Request agent starts with the shape of a request; its path and body are yours to set.
+const BLANK_HTTP = {body: {title: '{{title}}'}, method: 'POST', path: '/o/c/<plural>/scopes/<space-erc>'};
+
 function blankAgent(type) {
+	if (type === 'http') {
+		return {description: '', enabled: false, erc: '', http: structuredClone(BLANK_HTTP), prompt: '', rag: null, title: '', type, userMessage: '{{request}}'};
+	}
+
 	return type === 'search'
 		? {description: '', enabled: false, erc: '', prompt: '', rag: {blueprintExternalReferenceCode: '', key: 'liferay'}, title: '', type, userMessage: '{{request}}'}
 		: {description: '', enabled: false, erc: '', prompt: '', rag: null, title: '', type,
 			userMessage: 'Original user request:\n{{originalRequest}}\n\nGathered information:\n{{gatheredInformation}}'};
 }
 
-const inputVariables = (type) => (type === 'search' ? ['request'] : ['originalRequest', 'gatheredInformation']);
+const inputVariables = (type) => (type === 'answer' ? ['originalRequest', 'gatheredInformation'] : ['request']);
 const variablesJSON = (names) => JSON.stringify(names.map((name) => ({name, type: 'string'})), null, 2);
 
 async function saveAgent(agent, changes) {
@@ -444,7 +455,7 @@ function workflowEditor(erc) {
 			<div class="canvas">
 				${node('start', ICONS.start, 'Start', 'Begin a workflow.')}
 				${edge(type.edges[0])}
-				${node('step', ICONS.sparkle, type.node, NODE_HINT)}
+				${node('step', ICONS.sparkle, type.node, type.hint || NODE_HINT)}
 				${edge(type.edges[1])}
 				${node('end', ICONS.end, 'End', 'Conclude the workflow.')}
 				<div class="zoom soon" title="Not in the course mock"><span>+</span><span>−</span></div>
@@ -453,14 +464,20 @@ function workflowEditor(erc) {
 		</div>`;
 
 	const panel = document.getElementById('panel');
-	const edits = {prompt: agent.prompt, rag: null, userMessage: agent.userMessage};
+	const edits = {http: null, prompt: agent.prompt, rag: null, userMessage: agent.userMessage};
 
 	// Keep what was typed in the node's panel when another node is selected, until Update.
 	function keep() {
 		if (document.getElementById('prompt')) {
 			edits.prompt = val('prompt');
 			edits.userMessage = val('userMessage');
-			edits.rag = val('rag');
+
+			if (document.getElementById('httpRequest')) {
+				edits.http = val('httpRequest');
+			}
+			else {
+				edits.rag = val('rag');
+			}
 		}
 	}
 
@@ -491,6 +508,24 @@ function workflowEditor(erc) {
 			return;
 		}
 
+		if (agent.type === 'http') {
+			const request = edits.http ?? JSON.stringify(agent.http, null, 2);
+
+			panel.innerHTML = `
+				<p class="node-name">${type.node}</p><p class="sub" style="margin-bottom:20px">${HTTP_HINT}</p>
+				<h4>Prompt ${ICONS.chevron}</h4>
+				<div class="field"><textarea id="prompt" style="min-height:150px">${esc(edits.prompt)}</textarea>
+					<span class="hint">${MOCK} How to fill in the request's {{variables}} from the user's request.</span></div>
+				${field('inVars', 'Input Variables', variablesJSON(inputVariables(agent.type)), {code: true, readonly: true, textarea: true})}
+				${field('outVars', 'Output Variables', variablesJSON(['response']), {code: true, readonly: true, textarea: true})}
+				${field('userMessage', 'User Message', edits.userMessage, {placeholder: '', textarea: true})}
+				<h4>Request ${ICONS.chevron}</h4>
+				<div class="field"><textarea id="httpRequest" class="code" rows="${request.split('\n').length}" aria-label="Request">${esc(request)}</textarea>
+					<span class="hint">${MOCK} POST only, to <code>/o/c/&lt;plural&gt;/scopes/&lt;space&gt;</code>, signed in with the Liferay Connection's OAuth client (Configurations).</span></div>`;
+
+			return;
+		}
+
 		// As AI Hub writes it: the retriever's key first, and a blueprint only when there is one.
 		const retriever = agent.rag ? {key: agent.rag.key, ...(agent.rag.blueprintExternalReferenceCode ? {blueprintExternalReferenceCode: agent.rag.blueprintExternalReferenceCode} : {})} : null;
 		const rag = edits.rag ?? (agent.type === 'search' ? JSON.stringify({contentRetriever: retriever}, null, 2) : type.rag);
@@ -516,11 +551,15 @@ function workflowEditor(erc) {
 				changes.rag = JSON.parse(edits.rag).contentRetriever;
 			}
 
+			if (agent.type === 'http' && edits.http !== null) {
+				changes.http = JSON.parse(edits.http);
+			}
+
 			Object.assign(agent, await saveAgent(agent, changes));
 			flash('Workflow saved.');
 		}
 		catch (error) {
-			flash(error instanceof SyntaxError ? `The Retrieval-Augmented Generation configuration isn't valid JSON: ${error.message}` : error.message, false);
+			flash(error instanceof SyntaxError ? `The ${agent.type === 'http' ? 'Request' : 'Retrieval-Augmented Generation configuration'} isn't valid JSON: ${error.message}` : error.message, false);
 		}
 	};
 
@@ -695,9 +734,11 @@ function chatbotEditor(erc) {
 
 		try {
 			const data = await api('POST', `/api/chatbots/${encodeURIComponent(bot.erc)}/chat`, {message: question.value});
+			const actions = (data.actions || []).map((a) => `<li>${esc(a.title || `Entry ${a.id}`)} <span class="sub">(id ${esc(a.id)}, ${esc(a.status || '')}, ${esc(a.path)})</span></li>`).join('');
 			const sources = data.sources.map((s) => `<li>${s.url ? `<a href="${esc(s.url)}" target="_blank">${esc(s.title)}</a>` : esc(s.title)}</li>`).join('');
 
 			result.innerHTML = `<div class="answer">${esc(data.answer)}</div>
+				${actions ? `<p class="label" style="margin:16px 0 4px">Created in Liferay</p><ul style="margin:0">${actions}</ul>` : ''}
 				${sources ? `<p class="label" style="margin:16px 0 4px">Sources</p><ul style="margin:0">${sources}</ul>` : ''}
 				<p class="label" style="margin:16px 0 8px">Run Log</p><div class="log">${esc(data.log.join('\n'))}</div>`;
 		}
@@ -740,7 +781,39 @@ function configurations() {
 				<button class="btn" id="test">Test Connection</button>
 				<div id="testMsg"></div>
 			</div>
+			<div class="card mock-card">
+				<div class="card-head"><h2>Liferay Connection</h2>${MOCK}</div>
+				<p class="sub" style="margin-bottom:20px">For HTTP Request agents only: the OAuth client (an <code>oAuthApplicationHeadlessServer</code> client extension) the mock signs in to Liferay with, to add entries. Search stays anonymous. Every deploy of the client extension changes both values.</p>
+				${field('liferayClientId', 'Client ID', state.configuration.liferayClientId || '', {placeholder: 'id-…'})}
+				<div class="field"><label for="liferayClientSecret">Client Secret</label>
+					<input type="password" id="liferayClientSecret" value="" placeholder="${state.configuration.liferayClientSecretSet ? 'Set: type a new one to replace it' : 'secret-…'}" autocomplete="off">
+					<span class="hint">Never shown again once saved.</span></div>
+				<div class="actions"><button class="btn primary" id="saveClient">Save</button><button class="btn" id="testClient">Test Sign-In</button></div>
+				<div id="clientMsg"></div>
+			</div>
 		</div>`;
+
+	const clientMsg = (text, ok) => document.getElementById('clientMsg').innerHTML = `<div class="msg ${ok ? 'ok' : 'err'}">${esc(text)}</div>`;
+
+	document.getElementById('saveClient').onclick = async () => {
+		try {
+			await api('PUT', '/api/configuration', {liferayClientId: val('liferayClientId'), liferayClientSecret: val('liferayClientSecret')});
+			await load();
+			configurations();
+			clientMsg('Saved.', true);
+		}
+		catch (error) {
+			clientMsg(error.message, false);
+		}
+	};
+	document.getElementById('testClient').onclick = async () => {
+		try {
+			clientMsg((await api('POST', '/api/test-liferay-client', {})).message, true);
+		}
+		catch (error) {
+			clientMsg(error.message, false);
+		}
+	};
 
 	document.getElementById('copyId').onclick = () => navigator.clipboard?.writeText(CREDENTIALS.clientId);
 	document.getElementById('reveal').onclick = (event) => {
