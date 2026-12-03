@@ -19,7 +19,7 @@
   <p class="kicker">Liferay enablement · Instructor slides</p>
   <h1>Building Enterprise Websites with Liferay and AI</h1>
   <p class="subtitle">Day 1: foundations to content</p>
-  <p class="meta"><span>Liferay DXP 2026.Q3.10</span><span>PostgreSQL in Docker</span><span>Your own AI coding agent</span></p>
+  <p class="meta"><span>Liferay DXP 2026.Q3.10</span><span>Docker or no Docker</span><span>Your own AI coding agent</span></p>
   <aside class="notes">
     <p>Welcome everyone and introduce yourself. This is the Building Enterprise Websites with Liferay course in two days instead of three, rebuilt so an AI coding agent does the building and each learner does the checking. Share the repository URL now: it isn't on the prerequisites page, and the workbook is also on the repository's GitHub Pages. A common question is whether they need a specific agent: Claude Code, Codex and Copilot in agent mode all work, with their own subscription.</p>
   </aside>
@@ -93,7 +93,7 @@
       <ul>
         <li>Two full days on DXP 2026.Q3.10</li>
         <li>One prompt per exercise, then a read-only check in the UI</li>
-        <li>PostgreSQL in Docker, empty instance: the agent builds everything</li>
+        <li>PostgreSQL, in Docker or not: an empty instance, and the agent builds everything</li>
         <li>Liferay CMS: Spaces, content and file structures</li>
         <li>The site is code: a site initializer client extension</li>
         <li>No deprecated or maintenance-mode features</li>
@@ -247,14 +247,15 @@
   <h2>Running Liferay locally</h2>
   <div class="split even">
     <ul class="bullets">
-      <li>PostgreSQL and DXP 2026.Q3.10 in Docker: <code>docker compose up -d</code>, the same on macOS, Windows and Linux</li>
-      <li>Give Docker 8 GB of memory or more</li>
+      <li><b>Option A</b>, Docker: PostgreSQL and DXP 2026.Q3.10 as containers, <code>docker compose up -d</code>; give Docker 8 GB or more</li>
+      <li><b>Option B</b>, without Docker: PostgreSQL on your computer, DXP as a Tomcat bundle, <code>blade server start</code></li>
+      <li>Both are fine: same Liferay, same <code>bundles/</code>, same exercises</li>
       <li><b>You</b> start and stop Liferay, never the agent</li>
       <li>Admin credentials: <code>configs/local/admin.properties</code>, git-ignored</li>
       <li>Activation key: <code>configs/local/deploy/</code>, never leaves your machine</li>
     </ul>
     <div class="diagram">
-      <svg viewBox="0 0 520 400" role="img" aria-label="Local setup: your AI agent edits the workspace and calls Liferay through the MCP server and REST APIs; the workspace deploys client extensions with blade; Liferay DXP runs in a Docker container on port 8080, sharing the workspace's bundles folder, and stores data in PostgreSQL in another container.">
+      <svg viewBox="0 0 520 400" role="img" aria-label="Local setup: your AI agent edits the workspace and calls Liferay through the MCP server and REST APIs; the workspace deploys client extensions with blade; Liferay DXP runs on port 8080, as a Docker container sharing the workspace's bundles folder (Option A) or as a Tomcat bundle in it (Option B), and stores data in PostgreSQL, in another container or installed on the computer.">
         <defs><marker id="ah10" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0B5FFF"/></marker></defs>
         <rect class="box soft" x="10" y="10" width="220" height="70" rx="10"/>
         <text class="t" x="120" y="40" text-anchor="middle">Your AI agent</text>
@@ -272,16 +273,16 @@
         <text class="lbl" x="410" y="134">bundles/osgi</text>
         <rect class="box dark" x="10" y="170" width="500" height="90" rx="10"/>
         <text class="t w" x="260" y="206" text-anchor="middle">Liferay DXP 2026.Q3.10</text>
-        <text class="s w" x="260" y="230" text-anchor="middle">Container clarity-liferay on localhost:8080. You start and stop it.</text>
+        <text class="s w" x="260" y="230" text-anchor="middle">A: container clarity-liferay. B: Tomcat bundle. localhost:8080. You start and stop it.</text>
         <path class="edge" d="M260,260 L260,318" marker-end="url(#ah10)"/>
         <rect class="box cyan" x="130" y="320" width="260" height="70" rx="10"/>
-        <text class="t" x="260" y="350" text-anchor="middle">PostgreSQL in Docker</text>
-        <text class="s" x="260" y="372" text-anchor="middle">container clarity-postgres</text>
+        <text class="t" x="260" y="350" text-anchor="middle">PostgreSQL 16</text>
+        <text class="s" x="260" y="372" text-anchor="middle">A: container clarity-postgres. B: local.</text>
       </svg>
     </div>
   </div>
   <aside class="notes">
-    <p>Clarity chose Liferay SaaS, so learners may ask why they work locally. The local setup simulates it: everyone gets their own data they can keep, it works on every operating system, and it doesn't depend on the classroom network. Both run as Docker containers, so the commands are the same on macOS, Windows and Linux; the only per-system step is giving Docker 8 GB of memory (Setup S.2). Use the diagram to show the moving parts: the agent edits the workspace and calls Liferay, but only you start and stop the server, because a restart drops the agent's MCP connection. The container shares the workspace's bundles folder, so the agent deploys there and reads the log there. Demo the first start with docker compose up -d and docker compose logs -f liferay and show the startup line; it takes a few minutes the first time. A Tomcat bundle is still an option for anyone Docker can't give enough memory.</p>
+    <p>Clarity chose Liferay SaaS, so learners may ask why they work locally. The local setup simulates it: everyone gets their own data they can keep, it works on every operating system, and it doesn't depend on the classroom network. There are two options, and both are fine (Setup S.2). Option A runs both as Docker containers, so the commands are the same on macOS, Windows and Linux; the only per-system step is giving Docker 8 GB of memory. Option B is for laptops that can't run Docker: PostgreSQL installed on the computer, and Liferay as a Tomcat bundle started with blade server start. Ask who uses which. Use the diagram to show the moving parts: the agent edits the workspace and calls Liferay, but only you start and stop the server, because a restart drops the agent's MCP connection. Either way Liferay uses the workspace's bundles folder, so the agent deploys there and reads the log there. Demo the first start with the option you use (docker compose up -d and docker compose logs -f liferay, or blade server start --tail) and show the startup line; it takes a few minutes the first time.</p>
   </aside>
 </section>
 
