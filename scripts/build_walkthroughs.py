@@ -22,8 +22,10 @@ walkthrough at the next build:
     {"code": 3}                     the 3rd fenced code block of the scene's section
     {"code": 1, "section": "..."}   ... of another section
     {"prompt": true}                the section's 💬 Prompt block
-    {"verify": true}                the section's ✅ Verify list (as cards)
-A section is named by the start of its heading ("S.0", "Option A: Docker").
+    "verify" (a side card)          the section's ✅ Verify list, as cards
+    "verify:2" or "verify:2,3"      only those items of it
+A section is named by the start of its heading ("S.0", "Option A: Docker"); the
+page's own title is one too, for the steps above its first exercise.
 
 The build never fails on narration: a scene whose clip is missing is read by
 the browser's own voice, and a scene whose workbook text changed since its clip
@@ -71,7 +73,7 @@ class Workbook:
         for n, line in enumerate(lines):
             if line.lstrip().startswith("```"):
                 fence = not fence
-            m = None if fence else re.match(r"^(#{2,5}) (.+)$", line)
+            m = None if fence else re.match(r"^(#{1,5}) (.+)$", line)
             if m:
                 starts.append((n, len(m.group(1)), m.group(2).strip()))
         for i, (n, level, heading) in enumerate(starts):
@@ -85,7 +87,7 @@ class Workbook:
         raise SystemExit(f"Walkthrough: no workbook section starts with {name!r}")
 
     def anchor(self, heading: str) -> str:
-        m = re.search(r'<h[2-5] id="([^"]+)">' + re.escape(html.escape(heading, quote=False)), self.built)
+        m = re.search(r'<h[1-5] id="([^"]+)">' + re.escape(html.escape(heading, quote=False)), self.built)
         return f"../workbook/{self.page}#{m.group(1)}" if m else f"../workbook/{self.page}"
 
     @staticmethod
@@ -172,8 +174,11 @@ def build_one(spec_path: Path, books: dict[str, Workbook]) -> tuple[str, dict, l
             v["img"] = [[f"{name}/media/{src}", at] for src, at in v["img"]]
         cards = []
         for card in sc.get("side", []):
-            if card == "verify":
-                for item in book.verify(section):
+            if isinstance(card, str) and card.startswith("verify"):
+                items = book.verify(section)
+                if ":" in card:  # "verify:2" or "verify:2,3": only those items
+                    items = [items[int(n) - 1] for n in card.split(":", 1)[1].split(",")]
+                for item in items:
                     used.append(item)
                     cards.append({"label": "Check", "html": inline_md(item)})
             else:
@@ -262,7 +267,10 @@ def main() -> list[str]:
     for asset in ("player.js", "player.css"):
         shutil.copy2(SRC / asset, OUT / asset)
     items, all_warnings = [], []
-    for spec_path in sorted(SRC.glob("*.json")):
+    # In workbook order (Setup, then Level 1, 2, ...), then by name.
+    specs = sorted(SRC.glob("*.json"),
+                   key=lambda p: (json.loads(p.read_text(encoding="utf-8"))["workbook"], p.stem))
+    for spec_path in specs:
         name, data, warnings = build_one(spec_path, books)
         all_warnings += warnings
         folder = SRC / name
