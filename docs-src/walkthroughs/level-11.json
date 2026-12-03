@@ -1,0 +1,522 @@
+{
+ "title": "Level 11: Search",
+ "intro": "Exercises 11.1 to 11.3, their checks, and the ⭐ extras: the Open Positions job search, a blueprint that keeps only job listings and boosts Associates, upcoming hiring events from a blueprint, a user found by an external id, then Level 11's tests. Every screen and agent answer comes from a real run of the workbook's steps, with Claude Code as the agent.",
+ "workbook": "11-search",
+ "chapters": [
+  [
+   "Start",
+   "intro"
+  ],
+  [
+   "11.1",
+   "l111-prompt"
+  ],
+  [
+   "11.2",
+   "l112-prompt"
+  ],
+  [
+   "11.3",
+   "l113-prompt"
+  ],
+  [
+   "Quiz",
+   "quiz"
+  ],
+  [
+   "⭐ 11.4",
+   "x114-prompt"
+  ],
+  [
+   "⭐ 11.5",
+   "x115-prompt"
+  ]
+ ],
+ "scenes": [
+  {
+   "id": "intro",
+   "section": "Level 11",
+   "chip": "Level 11",
+   "title": "Search: job openings, blueprints and events",
+   "say": "Level 11 is about search. The agent builds the Open Positions job search, tunes it with a blueprint that keeps only job listings and puts Associate roles first, and lists upcoming hiring events from a second blueprint.",
+   "visual": {
+    "type": "title",
+    "items": [
+     "11.1 · The Open Positions job search",
+     "11.2 · A blueprint: job listings only, Associates first",
+     "11.3 · Upcoming hiring events",
+     "⭐ 11.4 and 11.5 · A user found by an external id, and Playwright"
+    ]
+   }
+  },
+  {
+   "id": "pull",
+   "section": "Level 11",
+   "chip": "Level 11",
+   "title": "Get the latest course updates",
+   "say": "First, get the latest course updates. In VS Code's terminal, run git pull. A list of updated files, or already up to date, both mean you're current. Then start a new agent session, so it reads the updated skills.",
+   "cap": "First, get the latest course updates. In VS Code's terminal, run git pull --ff-only. A list of updated files, or Already up to date, both mean you're current. Then start a new agent session, so it reads the updated skills.",
+   "visual": {
+    "type": "term",
+    "bar": "VS Code · Terminal",
+    "prompt": "~/courses/bewl-ai $ ",
+    "lines": [
+     {
+      "cmd": {
+       "code": 1
+      },
+      "out": "Already up to date.",
+      "hit": "Already up to date."
+     }
+    ]
+   },
+   "side": [
+    [
+     "Also fine",
+     "A list of updated files"
+    ],
+    [
+     "Git refuses?",
+     "The workbook has a prompt that asks your agent to pull without losing your work"
+    ]
+   ]
+  },
+  {
+   "id": "l111-prompt",
+   "section": "11.1",
+   "title": "The Open Positions job search",
+   "say": "Exercise 11.1 builds Open Positions: a banner with a search bar, a category facet grouped by vocabulary, search results, and empty searches allowed. The default facet display can't group, so the agent writes a Clarity Search Category template. It also notes the search covers the whole site, and offers a filter, which 11.2 adds.",
+   "visual": {
+    "type": "chat",
+    "prompt": {
+     "prompt": true
+    },
+    "answer": "l111.md",
+    "at": 0.3
+   },
+   "side": [
+    [
+     "Skills",
+     "`manage-search`, `manage-pages`"
+    ],
+    [
+     "Facet template",
+     "Clarity Search Category"
+    ]
+   ]
+  },
+  {
+   "id": "l111-careers",
+   "section": "11.1",
+   "chip": "11.1 · Verify",
+   "title": "Explore Open Positions",
+   "say": "Open Careers in a private window: its banner has an Explore Open Positions button, which opens Open Positions.",
+   "visual": {
+    "type": "shot",
+    "img": [
+     [
+      "careers.webp",
+      0
+     ]
+    ],
+    "hl": [
+     0.4,
+     0.39,
+     0.6,
+     0.49
+    ],
+    "at": 0.3,
+    "tag": "Careers, as Guest"
+   },
+   "side": [
+    "verify:1"
+   ]
+  },
+  {
+   "id": "l111-search",
+   "section": "11.1",
+   "chip": "11.1 · Verify",
+   "title": "Search, then narrow",
+   "say": "Search for Developer: both web developer listings come first. Then tick Remote in the Location group of the facet: the results narrow to those two.",
+   "visual": {
+    "type": "shot",
+    "img": [
+     [
+      "op_dev.webp",
+      0
+     ],
+     [
+      "op_remote2.webp",
+      0.45
+     ]
+    ],
+    "hl": [
+     0,
+     0.53,
+     0.16,
+     0.58
+    ],
+    "hlImg": 1,
+    "at": 0.7,
+    "tag": "Open Positions, as Guest"
+   },
+   "side": [
+    "verify:2,3"
+   ]
+  },
+  {
+   "id": "l112-prompt",
+   "section": "11.2",
+   "title": "A blueprint for job listings",
+   "say": "Exercise 11.2 creates the Boost Associate Job Listings blueprint. The agent reads a job listing's indexed fields and filters on the object definition's ERC, rather than a class name with a random suffix. It boosts titles matching Associate, validates the blueprint, saves it, and adds a Blueprints Options widget to Open Positions. Searching Engineer now returns only the two job listings.",
+   "visual": {
+    "type": "chat",
+    "prompt": {
+     "prompt": true
+    },
+    "answer": "l112.md",
+    "at": 0.3
+   },
+   "side": [
+    [
+     "Blueprint",
+     "Boost Associate Job Listings"
+    ],
+    [
+     "Filter",
+     "objectDefinitionExternalReferenceCode = job_listing_structure"
+    ]
+   ]
+  },
+  {
+   "id": "l112-fix",
+   "section": "11.2",
+   "chip": "11.2 · Verify",
+   "title": "Preview found nothing",
+   "say": "On our run, the blueprint's Preview returned no results, and its filter showed an empty field. The page worked, but the Blueprints UI expects the field in another shape. We asked the agent to fix it, and it did, without touching the page.",
+   "visual": {
+    "type": "chat",
+    "prompt": "Use the manage-search skill.\nIn Applications → Blueprints → Boost Associate Job Listings → Preview,\nsearching \"Associate\" returns no results, and the filter element's Field\nis empty in the Query Builder. Fix the blueprint so the Blueprints UI shows\nthe field and its Preview returns the job listings, Associate ones first.\nKeep Open Positions working. Don't change the page.",
+    "answer": "l112fix.md",
+    "at": 0.3
+   },
+   "side": [
+    [
+     "If Preview is empty",
+     "Ask your agent to fix the element's shape"
+    ],
+    [
+     "Cause",
+     "The UI expects {field, locale} and {label, value}"
+    ]
+   ]
+  },
+  {
+   "id": "l112-preview",
+   "section": "11.2",
+   "chip": "11.2 · Verify",
+   "title": "Associates first",
+   "say": "In Applications, Blueprints, open Boost Associate Job Listings, then Preview, and search Associate: the five Associate job listings, and no FAQ or article. Close without saving.",
+   "visual": {
+    "type": "shot",
+    "img": [
+     [
+      "bp_list.webp",
+      0
+     ],
+     [
+      "bp_preview.webp",
+      0.4
+     ]
+    ],
+    "hl": [
+     0.53,
+     0.33,
+     1,
+     0.99
+    ],
+    "hlImg": 1,
+    "at": 0.7,
+    "tag": "Global Menu → Applications → Blueprints"
+   },
+   "side": [
+    "verify:1"
+   ]
+  },
+  {
+   "id": "l112-empty",
+   "section": "11.2",
+   "chip": "11.2 · Verify",
+   "title": "An empty search",
+   "say": "On Open Positions, run an empty search: only job listings, the Associate ones first.",
+   "visual": {
+    "type": "shot",
+    "img": [
+     [
+      "op_empty.webp",
+      0
+     ]
+    ],
+    "hl": [
+     0.25,
+     0.0,
+     1,
+     1
+    ],
+    "at": 0.3,
+    "tag": "Open Positions, as Guest"
+   },
+   "side": [
+    "verify:2"
+   ]
+  },
+  {
+   "id": "l113-prompt",
+   "section": "11.3",
+   "title": "Upcoming hiring events",
+   "say": "Exercise 11.3 creates the hiring events in the Events Space, then a Future Events search element and blueprint that keep only events starting after now, soonest first. The blueprint is a collection provider, so the new Events page lists its results in a Collection Display. Events joins the footer after Careers.",
+   "visual": {
+    "type": "chat",
+    "prompt": {
+     "prompt": true
+    },
+    "answer": "l113.md",
+    "at": 0.3
+   },
+   "side": [
+    [
+     "Skills",
+     "`manage-search`, `manage-cms`, `manage-pages`"
+    ],
+    [
+     "Blueprint",
+     "Future Events, a collection provider"
+    ]
+   ]
+  },
+  {
+   "id": "l113-events",
+   "section": "11.3",
+   "chip": "11.3 · Verify",
+   "title": "Soonest first",
+   "say": "Open Events in a private window: Upcoming Events lists Summer Job Fair, Campus Recruiting Event and Clarity Vision Showcase 2027, soonest first. The past Spring Job Fair isn't there, and Events is in the footer after Careers.",
+   "visual": {
+    "type": "shot",
+    "img": [
+     [
+      "events.webp",
+      0
+     ]
+    ],
+    "hl": [
+     0,
+     0.26,
+     0.38,
+     0.48
+    ],
+    "at": 0.3,
+    "tag": "Events, as Guest"
+   },
+   "side": [
+    "verify:1",
+    [
+     "Footer",
+     "Blog · FAQ · Careers · Events"
+    ]
+   ]
+  },
+  {
+   "id": "l113-preview",
+   "section": "11.3",
+   "chip": "11.3 · Verify",
+   "title": "The blueprint's preview",
+   "say": "In Blueprints, open Future Events and Preview it: the same three, in the same order.",
+   "visual": {
+    "type": "shot",
+    "img": [
+     [
+      "fe_preview.webp",
+      0
+     ]
+    ],
+    "hl": [
+     0.53,
+     0.33,
+     1,
+     0.99
+    ],
+    "at": 0.3,
+    "tag": "Applications → Blueprints → Future Events → Preview"
+   },
+   "side": [
+    "verify:2"
+   ]
+  },
+  {
+   "id": "quiz",
+   "section": "🧠 Knowledge check",
+   "chip": "Quiz",
+   "title": "Knowledge check",
+   "say": "That's Level 11. While your last prompt runs, answer the three knowledge check questions on your own. Your instructor then goes over them with the class.",
+   "visual": {
+    "type": "title",
+    "items": [
+     "1 · Saved blueprint, page unchanged: what's missing?",
+     "2 · Without Allow Empty Searches, what does a visitor see?",
+     "3 · Why does a past event leave the list on its own?"
+    ]
+   },
+   "side": [
+    [
+     "Next",
+     "Level 12: Objects"
+    ],
+    [
+     "Optional",
+     "⭐ 11.4 and ⭐ 11.5 in the workbook's Extras"
+    ]
+   ]
+  },
+  {
+   "id": "x114-prompt",
+   "section": "⭐ 11.4",
+   "chip": "⭐ 11.4",
+   "title": "A user by an external id",
+   "say": "Extra 11.4 asks you to make Ian Miller findable by a registration id. Our prompt adds an Object field to the User system object, sets Ian's id, and creates a Registration ID blueprint. Everything saves, but the search returns nothing: on this release Liferay doesn't index Object fields on User. We checked the index ourselves. The agent explains why and lists the options.",
+   "visual": {
+    "type": "chat",
+    "prompt": "Use the manage-objects and manage-search skills.\nClarity's benefits system knows employees by a registration id. Add an\nObject field \"registrationId\" (Integer) to the User system object, not a\nCustom Field, and set Ian Miller's registrationId to 555777. Then create a\nSearch Blueprint \"Registration ID\" (with an ERC) that searches users only\nand filters on that field with the search keywords. Call\nPOST /o/search/v1.0/search with the blueprint and the keyword 555777, and\nshow me what it returns.",
+    "answer": "l114.md",
+    "at": 0.3
+   },
+   "side": [
+    [
+     "Prompt",
+     "Yours to write; this is ours"
+    ],
+    [
+     "On 2026.Q3.10",
+     "User's Object fields aren't in the search index"
+    ]
+   ]
+  },
+  {
+   "id": "x115-prompt",
+   "section": "⭐ 11.5",
+   "chip": "⭐ 11.5",
+   "title": "Level 11's tests",
+   "say": "Extra 11.5 adds Level 11's tests. All seven pass, and so does the whole suite.",
+   "visual": {
+    "type": "chat",
+    "prompt": "Using the browser-verify skill as a reference, add tests/e2e/level-11.spec.ts\nto the Playwright suite in tests/e2e/, from the acceptance criteria (🧪)\nin docs-src/workbook/11-search.md:\n\n- One test per acceptance criterion, titled with its id (\"AC 11.1-1 ..\").\n- Reuse the helpers in tests/e2e/support/; add to them rather than\n  duplicating.\n- Check what Liferay returns, not what the prompts intended. Where a\n  criterion says \"only\", \"no\" or \"not\", assert the absence too.\n- Tests only read.\n\nRun npx playwright test level-11, then the whole suite, and show me the\nresult of each test. If a test fails, tell me whether the test or my\nbuild is wrong before changing either.",
+    "answer": "l115.md",
+    "at": 0.3
+   },
+   "side": [
+    [
+     "Before",
+     "Do ⭐ 1.3 first: it sets up the suite"
+    ]
+   ]
+  },
+  {
+   "id": "x115-run",
+   "section": "⭐ 11.5",
+   "chip": "⭐ 11.5 · Verify",
+   "title": "Seven tests pass",
+   "say": "In tests slash e2e, run n p x playwright test level-11. Seven tests, one per acceptance criterion, all pass, and the whole suite passes.",
+   "cap": "In tests/e2e, run npx playwright test level-11. Seven tests, one per acceptance criterion, all pass, and the whole suite passes.",
+   "visual": {
+    "type": "term",
+    "bar": "VS Code · Terminal",
+    "prompt": "~/courses/bewl-ai/tests/e2e $ ",
+    "lines": [
+     {
+      "cmd": "npx playwright test level-11",
+      "out": "  ✓  AC 11.1-1 as Guest, Careers has an Explore Open Positions link to Open Positions\n  ✓  AC 11.1-2 as Guest, searching Developer on Open Positions lists both web developer job listings\n  ✓  AC 11.1-3 as Guest, the facet groups its categories by Job Positions, Location and Region, and selecting Remote narrows the results\n  ✓  AC 11.2-1 the blueprint Boost Associate Job Listings exists\n  ✓  AC 11.2-2 as Guest, an empty search on Open Positions lists only job listings, Associate ones first\n  ✓  AC 11.3-1 as Guest, Events lists Summer Job Fair, Campus Recruiting Event and Clarity Vision Showcase 2027, in that order, and not Spring Job Fair\n  ✓  AC 11.3-2 the Footer Resources Menu has Events right after Careers\n\n  7 passed (14.1s)",
+      "hit": "7 passed"
+     },
+     {
+      "cmd": "npx playwright test",
+      "out": "  99 passed (2.0m)",
+      "hit": "99 passed"
+     }
+    ]
+   },
+   "side": [
+    "verify:1,3"
+   ]
+  },
+  {
+   "id": "x115-break",
+   "section": "⭐ 11.5",
+   "chip": "⭐ 11.5 · Verify",
+   "title": "Turn off the boost",
+   "say": "In Blueprints, open Boost Associate Job Listings, turn off the boost element, and save.",
+   "visual": {
+    "type": "shot",
+    "img": [
+     [
+      "x115_off.webp",
+      0
+     ]
+    ],
+    "hl": [
+     0.03,
+     0.67,
+     0.69,
+     0.77
+    ],
+    "at": 0.3,
+    "tag": "Applications → Blueprints → Boost Associate Job Listings"
+   },
+   "side": [
+    "verify:2"
+   ]
+  },
+  {
+   "id": "x115-fail",
+   "section": "⭐ 11.5",
+   "chip": "⭐ 11.5 · Verify",
+   "title": "Fail, then pass",
+   "say": "Run the tests: A C 11.2-2 fails, because Director of Technology and others now come between the Associate listings. Turn the boost on again, save, and run them again: all seven pass.",
+   "cap": "Run the tests: AC 11.2-2 fails, because Director of Technology and others now come between the Associate listings. Turn the boost on again, save, and run them again: all seven pass.",
+   "visual": {
+    "type": "term",
+    "bar": "VS Code · Terminal",
+    "prompt": "~/courses/bewl-ai/tests/e2e $ ",
+    "lines": [
+     {
+      "cmd": "npx playwright test level-11",
+      "out": "  ✓  AC 11.1-1 as Guest, Careers has an Explore Open Positions link to Open Positions\n  ✓  AC 11.1-2 as Guest, searching Developer on Open Positions lists both web developer job listings\n  ✓  AC 11.1-3 as Guest, the facet groups its categories by Job Positions, Location and Region, and selecting Remote narrows the results\n  ✓  AC 11.2-1 the blueprint Boost Associate Job Listings exists\n  ✘  AC 11.2-2 as Guest, an empty search on Open Positions lists only job listings, Associate ones first\n  ✓  AC 11.3-1 as Guest, Events lists Summer Job Fair, Campus Recruiting Event and Clarity Vision Showcase 2027, in that order, and not Spring Job Fair\n  ✓  AC 11.3-2 the Footer Resources Menu has Events right after Careers\n\n  1 failed\n  6 passed (14.2s)",
+      "hit": "1 failed"
+     },
+     {
+      "cmd": "npx playwright test level-11",
+      "out": "  7 passed (14.1s)",
+      "hit": "7 passed"
+     }
+    ]
+   },
+   "side": [
+    "verify:2"
+   ]
+  },
+  {
+   "id": "end",
+   "section": "⭐ 11.5",
+   "chip": "Level 11",
+   "title": "Next: Objects",
+   "say": "That's Level 11. Open Positions is a job search tuned by a blueprint, and Events lists upcoming hiring events from another. Next is Level 12, objects.",
+   "visual": {
+    "type": "title",
+    "items": [
+     "Open Positions, with facets",
+     "Job listings only, Associates first",
+     "Upcoming events, from a blueprint",
+     "Next · Level 12: Objects"
+    ]
+   }
+  }
+ ]
+}
