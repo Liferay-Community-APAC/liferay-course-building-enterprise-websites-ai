@@ -1,0 +1,535 @@
+{
+	"title": "Level 4: Fragments and page compositions",
+	"intro": "Exercises 4.1 to 4.3, their checks, and the ⭐ 4.4 and ⭐ 4.5 extras: Clarity's own fragments, the header's search and sign-in, and the Home and FAQ wireframes. Every screen and agent answer comes from a real run of the workbook's steps, with Claude Code as the agent.",
+	"workbook": "04-fragments",
+	"chapters": [
+		[
+			"Start",
+			"intro"
+		],
+		[
+			"4.1",
+			"l41-prompt"
+		],
+		[
+			"4.2",
+			"l42-prompt"
+		],
+		[
+			"4.3",
+			"l43-prompt"
+		],
+		[
+			"Quiz",
+			"quiz"
+		],
+		[
+			"⭐ 4.4",
+			"x44"
+		],
+		[
+			"⭐ 4.5",
+			"x45-prompt"
+		]
+	],
+	"scenes": [
+		{
+			"id": "intro",
+			"section": "Level 4",
+			"chip": "Level 4",
+			"title": "Fragments and page compositions",
+			"say": "Level 4 builds Clarity's own fragments: a search button, a sign-in and user menu, a button, a card, and an FAQ pair. They go in a fragment set called Clarity Components. The header gets the first two, and Home and FAQ get their layouts. Every fragment lives in the site initializer, like the rest of the site.",
+			"visual": {
+				"type": "title",
+				"items": [
+					"4.1 · The Clarity Components fragments",
+					"4.2 · Fragments in the master pages",
+					"4.3 · Home and FAQ wireframes",
+					"⭐ 4.4 · A configurable sign-in URL",
+					"⭐ 4.5 · Check Level 4 with Playwright"
+				]
+			}
+		},
+		{
+			"id": "pull",
+			"section": "Level 4",
+			"chip": "Level 4",
+			"title": "Get the latest course updates",
+			"say": "First, get the latest course updates. In VS Code's terminal, run git pull. A list of updated files, or already up to date, both mean you're current. Then start a new agent session, so it reads the updated skills.",
+			"cap": "First, get the latest course updates. In VS Code's terminal, run git pull --ff-only. A list of updated files, or Already up to date, both mean you're current. Then start a new agent session, so it reads the updated skills.",
+			"visual": {
+				"type": "term",
+				"bar": "VS Code · Terminal",
+				"prompt": "~/courses/bewl-ai $ ",
+				"lines": [
+					{
+						"cmd": {
+							"code": 1
+						},
+						"out": "Already up to date.",
+						"hit": "Already up to date."
+					}
+				]
+			},
+			"side": [
+				[
+					"Also fine",
+					"A list of updated files"
+				],
+				[
+					"Git refuses?",
+					"The workbook has a prompt that asks your agent to pull without losing your work"
+				]
+			]
+		},
+		{
+			"id": "l41-prompt",
+			"section": "4.1",
+			"title": "Five fragments",
+			"say": "Exercise 4.1 adds the Clarity Components set, with five fragments. The prompt points at the design reference, but asks for clean code that uses CSS variables, and needs no theme but Classic. It also lists each fragment's options and editable ids, so later levels can map content to them.",
+			"visual": {
+				"type": "chat",
+				"prompt": {
+					"prompt": true
+				},
+				"answer": "l41.md",
+				"at": 0.3
+			},
+			"side": [
+				[
+					"Skill",
+					"`scaffold-fragment`"
+				],
+				[
+					"Editable ids",
+					"Written exactly, so Level 7 can map them"
+				]
+			]
+		},
+		{
+			"id": "l41-deploy",
+			"section": "4.1",
+			"title": "Compiled, not drafts",
+			"say": "The agent deploys, and checks the log: add fragment entries ran, and no fragment failed to compile. A fragment that fails to compile stays a draft, and later deploys don't replace it.",
+			"cap": "The agent deploys, and checks the log: addFragmentEntries ran, and no fragment failed to compile. A fragment that fails to compile stays a draft, and later deploys don't replace it.",
+			"visual": {
+				"type": "term",
+				"bar": "VS Code · Terminal",
+				"prompt": "~/courses/bewl-ai $ ",
+				"lines": [
+					{
+						"cmd": "scripts/deploy_site.sh",
+						"out": "> Task :client-extensions:clarity-site:deploy\nBUILD SUCCESSFUL in 1s\nWaiting for \"Initialized Clarity Public Enterprise Website\" …\nInvoking addFragmentEntries took 161 ms\nInitialized Clarity Public Enterprise Website for group 37651 in 537 ms",
+						"hit": "addFragmentEntries"
+					}
+				]
+			}
+		},
+		{
+			"id": "l41-verify",
+			"section": "4.1",
+			"chip": "4.1 · Verify",
+			"title": "The set",
+			"say": "In Design, Fragments, the Clarity Components set lists the five fragments, all approved. Open Search Button. The Configuration tab has the five options from the prompt, and the Code tab's preview shows a search icon. The preview also shows the label, which the live page hides. Close it without publishing.",
+			"visual": {
+				"type": "shot",
+				"img": [
+					[
+						"frags.webp",
+						0
+					],
+					[
+						"sb_config.webp",
+						0.45
+					],
+					[
+						"sb_code.webp",
+						0.75
+					]
+				],
+				"hl": [
+					0.29,
+					0.24,
+					0.93,
+					0.74
+				],
+				"hlImg": 0,
+				"at": 0.2,
+				"tag": "Site Menu → Design → Fragments"
+			},
+			"side": [
+				"verify"
+			]
+		},
+		{
+			"id": "l42-prompt",
+			"section": "4.2",
+			"title": "Into the header",
+			"say": "Exercise 4.2 puts the Search Button and the Login and User Menu in both master pages' Header User Actions container, with the search linking to the Search page. The deploy order matters. Pages copy a fragment's code when they're imported, so the fragments deploy first, and the masters after.",
+			"visual": {
+				"type": "chat",
+				"prompt": {
+					"prompt": true
+				},
+				"answer": "l42.md",
+				"at": 0.3
+			},
+			"side": [
+				[
+					"Skills",
+					"`scaffold-fragment`, `manage-pages`"
+				],
+				[
+					"Deploy order",
+					"Fragments first, then the pages that place them"
+				]
+			]
+		},
+		{
+			"id": "l42-guest",
+			"section": "4.2",
+			"chip": "4.2 · Verify",
+			"title": "As Guest",
+			"say": "In a private window, open Home. The header shows a search icon and a Sign In button. Click the search icon, and you land on the Search page.",
+			"visual": {
+				"type": "shot",
+				"img": [
+					[
+						"g_home.webp",
+						0
+					],
+					[
+						"g_search.webp",
+						0.6
+					]
+				],
+				"hl": [
+					0.82,
+					0.03,
+					0.95,
+					0.1
+				],
+				"at": 0.15,
+				"tag": "A private window · /web/clarity/home"
+			},
+			"side": [
+				"verify:1,2"
+			]
+		},
+		{
+			"id": "l42-signed",
+			"section": "4.2",
+			"chip": "4.2 · Verify",
+			"title": "Signed in",
+			"say": "Sign in as any persona, here Christian Carter. Sign In is gone, and his avatar menu takes its place.",
+			"visual": {
+				"type": "shot",
+				"img": [
+					[
+						"c_home.webp",
+						0
+					]
+				],
+				"hl": [
+					0.86,
+					0.03,
+					0.94,
+					0.1
+				],
+				"at": 0.3,
+				"tag": "Signed in as Christian Carter"
+			},
+			"side": [
+				"verify:3"
+			]
+		},
+		{
+			"id": "l43-prompt",
+			"section": "4.3",
+			"title": "Home and FAQ wireframes",
+			"say": "Exercise 4.3 lays out Home and FAQ, using Clarity's old page compositions as a reference. The agent reads them, but doesn't import them. It builds the layout from built-in fragments and the Clarity Button, names every container as written, and lists where it differed from the reference.",
+			"visual": {
+				"type": "chat",
+				"prompt": {
+					"prompt": true
+				},
+				"answer": "l43.md",
+				"at": 0.2
+			},
+			"side": [
+				[
+					"Skills",
+					"`manage-pages`, `scaffold-fragment`"
+				],
+				[
+					"Read the answer",
+					"It lists text it wrote, and where it left the reference"
+				]
+			]
+		},
+		{
+			"id": "l43-home",
+			"section": "4.3",
+			"chip": "4.3 · Verify",
+			"title": "Home",
+			"say": "Here's Home, as a Guest sees it. The banner with Explore Products, the Clarity Solutions promo, See the difference, the Helpful Articles heading, and the distributor promo with its Contact Us button. Images are placeholders until Level 7.",
+			"visual": {
+				"type": "shot",
+				"img": [
+					[
+						"h_top.webp",
+						0
+					],
+					[
+						"h_mid.webp",
+						0.35
+					],
+					[
+						"h_bot.webp",
+						0.65
+					]
+				],
+				"hl": [
+					0.25,
+					0.44,
+					0.76,
+					0.66
+				],
+				"hlImg": 2,
+				"at": 0.8,
+				"tag": "http://localhost:8080/web/clarity/home"
+			},
+			"side": [
+				[
+					"Not yet",
+					"Images and articles come in Level 7"
+				]
+			]
+		},
+		{
+			"id": "l43-editor",
+			"section": "4.3",
+			"chip": "4.3 · Verify",
+			"title": "Named containers",
+			"say": "Open Home in edit mode, with the pencil icon, and open the Browser panel. The containers carry the prompt's names: Banner, Banner Content, Clarity Solutions Promo, Content Wrapper, See the Difference, and so on. Then FAQ: four FAQ sections, headed with the categories from the FAQ data, inside FAQ Content. Leave both without publishing.",
+			"visual": {
+				"type": "shot",
+				"img": [
+					[
+						"e43_home.webp",
+						0
+					],
+					[
+						"faq43.webp",
+						0.45
+					],
+					[
+						"e43_faq.webp",
+						0.65
+					]
+				],
+				"hl": [
+					0.03,
+					0.33,
+					0.25,
+					0.95
+				],
+				"hlImg": 0,
+				"at": 0.1,
+				"tag": "Home and FAQ · Edit mode → Browser"
+			},
+			"side": [
+				"verify"
+			]
+		},
+		{
+			"id": "quiz",
+			"section": "🧠 Knowledge check",
+			"chip": "Quiz",
+			"title": "Knowledge check",
+			"say": "That's Level 4. While your last prompt runs, answer the three knowledge check questions on your own. Your instructor then goes over them with the class.",
+			"visual": {
+				"type": "title",
+				"items": [
+					"1 · A teammate renames the card-title editable: what happens to the cards?",
+					"2 · What must a fragment provide so authors can map a title?",
+					"3 · You change the Clarity Button's CSS and deploy only the fragment: what does Home show?"
+				]
+			},
+			"side": [
+				[
+					"Next",
+					"Level 5: Design"
+				],
+				[
+					"Optional",
+					"⭐ 4.4 and ⭐ 4.5 in the workbook's Extras"
+				]
+			]
+		},
+		{
+			"id": "x44",
+			"section": "⭐ 4.4",
+			"chip": "⭐ 4.4",
+			"title": "A configurable sign-in URL",
+			"say": "Extra 4.4: make the Sign In button's target a fragment option. Here's one prompt for it. The agent adds a Sign In URL option. Left at its default, the button keeps Liferay's sign-in link, which brings visitors back to the page they were on.",
+			"visual": {
+				"type": "chat",
+				"prompt": "Using the scaffold-fragment skill, make the Login and User Menu fragment's\nSign In button target configurable: add a URL option to its configuration,\ndefaulting to the current sign-in URL, and use it for the button's link.\nKeep everything else as it is. Deploy (fragment first, then the masters\nthat place it, as the site-initializer rules describe), and check as Guest\nthat Sign In still opens the sign-in page.",
+				"answer": "l44.md",
+				"at": 0.2
+			},
+			"side": [
+				[
+					"Your prompt",
+					"Say what the default is, and to deploy in order"
+				]
+			]
+		},
+		{
+			"id": "x44-verify",
+			"section": "⭐ 4.4",
+			"chip": "⭐ 4.4 · Verify",
+			"title": "The option",
+			"say": "Open the Primary Master Page, and select the Login and User Menu in the header. Its General tab now has a Sign In URL option. Set a URL there, and publish, and Sign In goes to it.",
+			"visual": {
+				"type": "shot",
+				"img": [
+					[
+						"x44_config.webp",
+						0
+					]
+				],
+				"hl": [
+					0.785,
+					0.4,
+					0.99,
+					0.6
+				],
+				"at": 0.3,
+				"tag": "Design → Page Templates → Masters → Primary Master Page"
+			},
+			"side": [
+				"verify"
+			]
+		},
+		{
+			"id": "x45-prompt",
+			"section": "⭐ 4.5",
+			"chip": "⭐ 4.5",
+			"title": "Level 4's tests",
+			"say": "Extra 4.5 adds Level 4's tests to the suite, with the same prompt as 3.5, pointed at Level 4. One test failed at first, and the agent found the test was wrong: the card's Cached label isn't a status. Fixed, all nine pass, and so does the whole suite.",
+			"visual": {
+				"type": "chat",
+				"prompt": "Using the browser-verify skill as a reference, add tests/e2e/level-4.spec.ts\nto the Playwright suite in tests/e2e/, from the acceptance criteria (🧪)\nin docs-src/workbook/04-fragments.md:\n\n- One test per acceptance criterion, titled with its id (\"AC 4.1-1 ..\").\n- Reuse the helpers in tests/e2e/support/; add to them rather than\n  duplicating.\n- Check what Liferay returns, not what the prompts intended. Where a\n  criterion says \"only\", \"no\" or \"not\", assert the absence too.\n- Tests only read.\n\nRun npx playwright test level-4, then the whole suite, and show me the\nresult of each test. If a test fails, tell me whether the test or my\nbuild is wrong before changing either.",
+				"answer": "l45.md",
+				"at": 0.35
+			},
+			"side": [
+				[
+					"Before",
+					"Do ⭐ 1.3 first: it sets up the suite"
+				]
+			]
+		},
+		{
+			"id": "x45-run",
+			"section": "⭐ 4.5",
+			"chip": "⭐ 4.5 · Verify",
+			"title": "Nine tests pass",
+			"say": "In tests slash e2e, run n p x playwright test level-4. Nine tests, one per acceptance criterion, all pass.",
+			"cap": "In tests/e2e, run npx playwright test level-4. Nine tests, one per acceptance criterion, all pass.",
+			"visual": {
+				"type": "term",
+				"bar": "VS Code · Terminal",
+				"prompt": "~/courses/bewl-ai/tests/e2e $ ",
+				"lines": [
+					{
+						"cmd": "npx playwright test level-4",
+						"out": "Running 9 tests using 2 workers\n\n  ✓  AC 4.1-1 Clarity Components lists the five fragments, all approved\n  ✓  AC 4.1-2 Search Button has the five options, with the defaults\n  ✓  AC 4.1-3 Clarity Card has the five editables\n  ✓  AC 4.2-1 as Guest, a search icon link and a Sign In button\n  ✓  AC 4.2-2 as Guest, the search icon link goes to /web/clarity/search-results\n  ✓  AC 4.2-3 as Christian Carter, no Sign In, and his user menu\n  ✓  AC 4.3-1 as Guest, Home's heading and Explore Products link\n  ✓  AC 4.3-2 as Guest, Become a Clarity Distributor, linking to Contact Us\n  ✓  AC 4.3-3 as Guest, FAQ has the four sections of faqs.json\n\n  9 passed (16.8s)",
+						"hit": "9 passed"
+					}
+				]
+			},
+			"side": [
+				"verify:1"
+			]
+		},
+		{
+			"id": "x45-break",
+			"section": "⭐ 4.5",
+			"chip": "⭐ 4.5 · Verify",
+			"title": "Break it",
+			"say": "In the Primary Master Page, select the Search Button, and set its URL to slash home. Click Publish Master, and confirm: the change reaches every page that uses the master.",
+			"cap": "In the Primary Master Page, select the Search Button, and set its URL to /home. Click Publish Master, and confirm: the change reaches every page that uses the master.",
+			"visual": {
+				"type": "shot",
+				"img": [
+					[
+						"x45_link.webp",
+						0
+					]
+				],
+				"hl": [
+					0.785,
+					0.7,
+					0.99,
+					0.79
+				],
+				"at": 0.3,
+				"tag": "Primary Master Page → Search Button → Link"
+			},
+			"side": [
+				"verify:2"
+			]
+		},
+		{
+			"id": "x45-undo",
+			"section": "⭐ 4.5",
+			"chip": "⭐ 4.5 · Verify",
+			"title": "Fail, then fix",
+			"say": "Run the tests again: A C 4.2-2 fails, because the link is now slash home. Redeploy the site with the deploy script. It re-imports the masters from the code, and the whole suite passes, forty-three tests.",
+			"cap": "Run the tests again: AC 4.2-2 fails, because the link is now /home. Redeploy the site with the deploy script. It re-imports the masters from the code, and the whole suite passes: 43 tests.",
+			"visual": {
+				"type": "term",
+				"bar": "VS Code · Terminal",
+				"prompt": "~/courses/bewl-ai $ ",
+				"lines": [
+					{
+						"cmd": "npx playwright test level-4",
+						"out": "  ✘  AC 4.2-2 as Guest, the search icon link goes to /web/clarity/search-results\n\n    Expected: \"/web/clarity/search-results\"\n    Received: \"/home\"\n\n  1 failed\n  8 passed (17.0s)",
+						"hit": "1 failed"
+					},
+					{
+						"cmd": "scripts/deploy_site.sh",
+						"out": "Initialized Clarity Public Enterprise Website for group 37651 in 769 ms",
+						"hit": "Initialized"
+					},
+					{
+						"cmd": "npx playwright test",
+						"out": "  43 passed (31.5s)",
+						"hit": "43 passed"
+					}
+				]
+			},
+			"side": [
+				"verify:2,3"
+			]
+		},
+		{
+			"id": "end",
+			"section": "⭐ 4.5",
+			"chip": "Level 4",
+			"title": "Next: design",
+			"say": "That's Level 4. Clarity has its own fragments, a working header, and the Home and FAQ layouts. Next is Level 5, where Clarity gets its real look: a style book, theme CSS, a favicon and a logo.",
+			"visual": {
+				"type": "title",
+				"items": [
+					"Fragments live in the site initializer",
+					"Deploy fragments before the pages that place them",
+					"Next · Level 5: Design"
+				]
+			}
+		}
+	]
+}
