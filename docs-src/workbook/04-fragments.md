@@ -81,6 +81,7 @@ fragments failed to compile.
 
 💬 **Prompt:**
 ```
+Use the scaffold-fragment and manage-pages skills.
 In client-extensions/clarity-site, add the Search Button and Login and User
 Menu fragments to the "Header User Actions" container of both master pages,
 in that order. Configure the Search Button's link to the Search page

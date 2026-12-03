@@ -34,6 +34,7 @@ Then start a new agent session (the workbook's *Working rules* say how for your 
 
 💬 **Prompt:**
 ```
+Use the manage-sites skill.
 Create Clarity's two sites as blank sites (no template, no initializer),
 as described in section 3 of context-source/clarity-brief.md:
 
@@ -101,6 +102,7 @@ the API on this release.
 
 💬 **Prompt:**
 ```
+Use the manage-sites skill.
 Configure the site clarity-public as described in section 3 of
 context-source/clarity-brief.md:
 
@@ -192,6 +194,7 @@ difference.
 
 💬 **Prompt:**
 ```
+Use the manage-sites skill.
 I want the instance's Home URL, Default Landing Page and Default Logout
 Page to be /web/clarity. Check whether this release has a supported API or
 OSGi configuration for these fields. If it has, set them and read them

@@ -32,10 +32,11 @@ Then start a new agent session (the workbook's *Working rules* say how for your 
 
 🎯 **Goal:** Open Positions is a working job search: a search bar, a category facet grouped by vocabulary, results, and empty searches allowed. The Careers page links to it.
 
-**Requirement:** R11 · **Skills:** `manage-pages`
+**Requirement:** R11 · **Skills:** `manage-search`, `manage-pages`
 
 💬 **Prompt:**
 ```
+Use the manage-search and manage-pages skills.
 In client-extensions/clarity-site, build the Open Positions page as a job
 search, laid out like this: a "Banner" container with a heading and a
 Search Bar widget (minimum width 500px); then a fixed-width "Search Results
@@ -68,10 +69,11 @@ what the results show.
 
 🎯 **Goal:** a **Boost Associate Job Listings** blueprint: only Job Listing entries, with *Associate* positions first, applied to Open Positions.
 
-**Requirement:** R11 · **Skills:** `manage-pages`
+**Requirement:** R11 · **Skills:** `manage-search`, `manage-pages`
 
 💬 **Prompt:**
 ```
+Use the manage-search and manage-pages skills.
 Create a Search Blueprint "Boost Associate Job Listings" (with an ERC) that
 1) filters to Job Listing CMS entries only, using the field that identifies
 an object entry's definition (read the indexed fields of one job listing
@@ -115,6 +117,7 @@ and run an empty search as Guest, and show the order of results.
 
 💬 **Prompt:**
 ```
+Use the manage-search, manage-cms and manage-pages skills.
 1. Create the hiring events in context-source/content/hiring-events.json
    as Event Information entries in the Events Space, in a Contents folder
    "Hiring Events", dated relative to today as the file says, viewable by
