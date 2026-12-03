@@ -320,9 +320,17 @@ show me the answer, the run log and the task as Liferay stores it.
 ✅ **Success looks like:**
 1. In the mock's **Agent Builder**, *Clarity Task Creator* is an **HTTP Request agent**. Its workflow is **Start → HTTP Request → End**, and the node's **Request** shows the `POST`, the path and the body with its `{{variables}}`.
 2. **Configurations** → **Liferay Connection**: the Client ID is filled in, and **Test Sign-In** lists the scope `c_teamtask.everything`.
-3. In **Try It** on the chatbot, *Remind Christian to update the returns FAQ by Friday*: the answer confirms the task, **Created in Liferay** lists it, and the run log shows the token (200), the body and the `POST` (200).
+3. In **Try It** on the chatbot, *Remind Christian to update the returns FAQ by Friday*: the answer confirms the task, **Created in Liferay** lists it, and the run log shows the body and the `POST` (200). The token request (200) shows only when the mock signs in again: right after **Test Sign-In** it reuses that token.
 4. As Clara Murphy, *Global Menu* → *CMS* → **Team Tasks**: the task is there, for *Christian Carter*, due this Friday.
 5. Ask *What's the weather like?*: nothing is created, and the answer explains how to ask for a task.
+
+🧪 **Acceptance criteria** (in the level's Playwright check, skipped when the mock has no Team Assistant):
+
+- **AC 14.9-1** · *API, as the admin and as Guest:* the structure `TEAM_TASK_STRUCTURE` (`/o/c/teamtasks`) accepts only `space-team-tasks` and has `title`, `assignee`, `dueDate` and `details`; Guest can't list `/o/c/teamtasks/scopes/space-team-tasks`.
+- **AC 14.9-2** · *API, as the console:* `CLARITY_TEAM_ASSISTANT` is enabled, with an enabled HTTP Request agent that `POST`s to `/o/c/teamtasks/scopes/space-team-tasks` and an enabled LLM agent; the Liferay Connection's secret is saved, and its sign-in test lists `c_teamtask.everything`.
+- **AC 14.9-3** · *API, as the console:* *Remind Christian to update the returns FAQ by Friday* creates one task, for *Christian Carter*, due the coming Friday. (The check deletes it again.)
+- **AC 14.9-4** · *API, as the console:* *What's the weather like?* creates nothing, and the answer says how to ask for a task.
+- **AC 14.9-5** · *API, as a web page (`Origin: http://localhost:8080`):* the chat answers `403`.
 
 ⚠️ **If it doesn't match:**
 - *Liferay refused the OAuth client (401):* the client extension was deployed again, which changes its Client ID and Secret. Redo step 1 of the second prompt.
