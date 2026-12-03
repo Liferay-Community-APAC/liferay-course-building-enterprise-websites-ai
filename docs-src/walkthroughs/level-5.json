@@ -1,0 +1,446 @@
+{
+	"title": "Level 5: Design",
+	"intro": "Exercises 5.1 to 5.3, their checks, and the ⭐ 5.4 extra: a style book, Clarity's Theme CSS and favicon client extensions, and the brand on both master pages. Every screen and agent answer comes from a real run of the workbook's steps, with Claude Code as the agent.",
+	"workbook": "05-design",
+	"chapters": [
+		[
+			"Start",
+			"intro"
+		],
+		[
+			"5.1",
+			"l51-prompt"
+		],
+		[
+			"5.2",
+			"l52-prompt"
+		],
+		[
+			"5.3",
+			"l53-prompt"
+		],
+		[
+			"Quiz",
+			"quiz"
+		],
+		[
+			"⭐ 5.4",
+			"x54-prompt"
+		]
+	],
+	"scenes": [
+		{
+			"id": "intro",
+			"section": "Level 5",
+			"chip": "Level 5",
+			"title": "Design: style book, Theme CSS, favicon and logo",
+			"say": "Level 5 gives Clarity its look. First a style book, for a quick check of the brand color. Then Clarity's real brand, in a Theme CSS client extension, with a favicon. Then the master pages use them, and the site gets its logo.",
+			"visual": {
+				"type": "title",
+				"items": [
+					"5.1 · A style book for a quick brand check",
+					"5.2 · The Theme CSS and favicon client extensions",
+					"5.3 · The brand on the site and its masters",
+					"⭐ 5.4 · Check Level 5 with Playwright"
+				]
+			}
+		},
+		{
+			"id": "pull",
+			"section": "Level 5",
+			"chip": "Level 5",
+			"title": "Get the latest course updates",
+			"say": "First, get the latest course updates. In VS Code's terminal, run git pull. A list of updated files, or already up to date, both mean you're current. Then start a new agent session, so it reads the updated skills.",
+			"cap": "First, get the latest course updates. In VS Code's terminal, run git pull --ff-only. A list of updated files, or Already up to date, both mean you're current. Then start a new agent session, so it reads the updated skills.",
+			"visual": {
+				"type": "term",
+				"bar": "VS Code · Terminal",
+				"prompt": "~/courses/bewl-ai $ ",
+				"lines": [
+					{
+						"cmd": {
+							"code": 1
+						},
+						"out": "Already up to date.",
+						"hit": "Already up to date."
+					}
+				]
+			},
+			"side": [
+				[
+					"Also fine",
+					"A list of updated files"
+				],
+				[
+					"Git refuses?",
+					"The workbook has a prompt that asks your agent to pull without losing your work"
+				]
+			]
+		},
+		{
+			"id": "l51-prompt",
+			"section": "5.1",
+			"title": "A style book",
+			"say": "Exercise 5.1 adds a Clarity Style Book for the Classic theme, setting only the Primary color, and makes it the site's default. The agent checks the token's name in the running Classic theme, so the style book editor shows the value too.",
+			"visual": {
+				"type": "chat",
+				"prompt": {
+					"prompt": true
+				},
+				"answer": "l51.md",
+				"at": 0.3
+			},
+			"side": [
+				[
+					"Skill",
+					"`theme-and-design`"
+				]
+			]
+		},
+		{
+			"id": "l51-verify",
+			"section": "5.1",
+			"chip": "5.1 · Verify",
+			"title": "Teal, from the style book",
+			"say": "In Design, Style Books: Clarity Style Book is marked as the default for the Classic theme. Open it, and under Color System, Theme Colors, Primary is 1 8 7 3 7 3. Leave without publishing. On Home, the Explore Products button is teal.",
+			"cap": "In Design, Style Books: Clarity Style Book is marked as the default for the Classic theme. Open it, and under Color System → Theme Colors, Primary is #187373. Leave without publishing. On Home, the Explore Products button is teal.",
+			"visual": {
+				"type": "shot",
+				"img": [
+					[
+						"sbooks.webp",
+						0
+					],
+					[
+						"sb_theme.webp",
+						0.3
+					],
+					[
+						"home51.webp",
+						0.7
+					]
+				],
+				"hl": [
+					0.51,
+					0.2,
+					0.745,
+					0.565
+				],
+				"hlImg": 0,
+				"at": 0.1,
+				"tag": "Site Menu → Design → Style Books"
+			},
+			"side": [
+				"verify"
+			]
+		},
+		{
+			"id": "l52-prompt",
+			"section": "5.2",
+			"title": "Theme CSS and favicon",
+			"say": "Exercise 5.2 builds Clarity's real brand, from section 5 of the brief, as a Theme CSS client extension built on Classic's CSS, with a favicon beside it. Both go in their own project: a frontend project can't share one with the site initializer. The agent also flags that some of the brief's colors fall short of WCAG contrast.",
+			"visual": {
+				"type": "chat",
+				"prompt": {
+					"prompt": true
+				},
+				"answer": "l52.md",
+				"at": 0.3
+			},
+			"side": [
+				[
+					"Skills",
+					"`theme-and-design`, `scaffold-client-extension`, `deploy-and-verify`"
+				],
+				[
+					"Read the answer",
+					"It names two contrast problems in the brief's colors"
+				]
+			]
+		},
+		{
+			"id": "l52-verify",
+			"section": "5.2",
+			"chip": "5.2 · Verify",
+			"title": "Client Extensions",
+			"say": "In the Global Menu, Applications, Client Extensions: Clarity Theme CSS and Clarity Favicon are listed, with the status Approved.",
+			"visual": {
+				"type": "shot",
+				"img": [
+					[
+						"cx_list.webp",
+						0
+					]
+				],
+				"hl": [
+					0.005,
+					0.27,
+					0.995,
+					0.425
+				],
+				"at": 0.3,
+				"tag": "Global Menu → Applications → Client Extensions"
+			},
+			"side": [
+				"verify"
+			]
+		},
+		{
+			"id": "l53-prompt",
+			"section": "5.3",
+			"title": "Apply the brand",
+			"say": "Exercise 5.3 binds Clarity Theme CSS and the favicon to both master pages, and gives the site its logo. The site initializer supports all three, so no API calls were needed. The Theme CSS must be registered before the initializer imports the masters, so the agent checks that first.",
+			"visual": {
+				"type": "chat",
+				"prompt": {
+					"prompt": true
+				},
+				"answer": "l53.md",
+				"at": 0.25
+			},
+			"side": [
+				[
+					"Skills",
+					"`theme-and-design`, `manage-pages`"
+				],
+				[
+					"Deploy order",
+					"Theme first, then the site"
+				]
+			]
+		},
+		{
+			"id": "l53-home",
+			"section": "5.3",
+			"chip": "5.3 · Verify",
+			"title": "Home, branded",
+			"say": "Open Home in a private window: Poppins text, and teal buttons. This teal is the brief's, from the Theme CSS: the style book no longer applies to these pages.",
+			"visual": {
+				"type": "shot",
+				"img": [
+					[
+						"home53.webp",
+						0
+					]
+				],
+				"hl": [
+					0.07,
+					0.515,
+					0.215,
+					0.59
+				],
+				"at": 0.5,
+				"tag": "A private window · /web/clarity/home"
+			},
+			"side": [
+				"verify:1"
+			]
+		},
+		{
+			"id": "l53-master",
+			"section": "5.3",
+			"chip": "5.3 · Verify",
+			"title": "The master's Theme CSS",
+			"say": "Open the Primary Master Page, and the Page Design Options panel, with the brush icon. Its style book now comes from Clarity Theme CSS. Click the gear icon, More Page Design Options: Theme CSS shows Clarity Theme CSS. Leave without saving.",
+			"visual": {
+				"type": "shot",
+				"img": [
+					[
+						"m_pdo.webp",
+						0
+					],
+					[
+						"m_more.webp",
+						0.45
+					]
+				],
+				"hl": [
+					0.28,
+					0.66,
+					0.88,
+					0.775
+				],
+				"hlImg": 1,
+				"at": 0.7,
+				"tag": "Masters → Primary Master Page → Page Design Options"
+			},
+			"side": [
+				"verify:2"
+			]
+		},
+		{
+			"id": "l53-colors",
+			"section": "5.3",
+			"chip": "5.3 · Verify",
+			"title": "Brand colors in the editor",
+			"say": "In the master's editor, select the Header Announcement Bar, and open Styles, then Background Color. Switch the picker to Value from Stylebook: Clarity Brand Colors are there, with Color Brand Primary first. Leave without publishing.",
+			"visual": {
+				"type": "shot",
+				"img": [
+					[
+						"m_bg.webp",
+						0
+					]
+				],
+				"hl": [
+					0.78,
+					0.19,
+					0.99,
+					0.345
+				],
+				"at": 0.4,
+				"tag": "Header Announcement Bar → Styles → Background Color"
+			},
+			"side": [
+				"verify:3"
+			]
+		},
+		{
+			"id": "quiz",
+			"section": "🧠 Knowledge check",
+			"chip": "Quiz",
+			"title": "Knowledge check",
+			"say": "That's Level 5. While your last prompt runs, answer the three knowledge check questions on your own. Your instructor then goes over them with the class.",
+			"visual": {
+				"type": "title",
+				"items": [
+					"1 · The style book's Primary turns red: what changes on Primary Master pages?",
+					"2 · Why does the Theme CSS live in its own project?",
+					"3 · clarity-site deploys before clarity-theme, and every page looks like Classic: why?"
+				]
+			},
+			"side": [
+				[
+					"Next",
+					"Level 6: Content in Liferay CMS"
+				],
+				[
+					"Optional",
+					"⭐ 5.4 in the workbook's Extras"
+				]
+			]
+		},
+		{
+			"id": "x54-prompt",
+			"section": "⭐ 5.4",
+			"chip": "⭐ 5.4",
+			"title": "Level 5's tests",
+			"say": "Extra 5.4 adds Level 5's tests, with the same prompt as before, pointed at Level 5. Liferay has no API listing client extensions, so the tests read them from the admin screen. All six pass first time. The agent also notes that Explore Products isn't a pill, though the brief asks for one.",
+			"visual": {
+				"type": "chat",
+				"prompt": "Using the browser-verify skill as a reference, add tests/e2e/level-5.spec.ts\nto the Playwright suite in tests/e2e/, from the acceptance criteria (🧪)\nin docs-src/workbook/05-design.md:\n\n- One test per acceptance criterion, titled with its id (\"AC 5.1-1 ..\").\n- Reuse the helpers in tests/e2e/support/; add to them rather than\n  duplicating.\n- Check what Liferay returns, not what the prompts intended. Where a\n  criterion says \"only\", \"no\" or \"not\", assert the absence too.\n- Tests only read.\n\nRun npx playwright test level-5, then the whole suite, and show me the\nresult of each test. If a test fails, tell me whether the test or my\nbuild is wrong before changing either.",
+				"answer": "l54.md",
+				"at": 0.3
+			},
+			"side": [
+				[
+					"Before",
+					"Do ⭐ 1.3 first: it sets up the suite"
+				]
+			]
+		},
+		{
+			"id": "x54-run",
+			"section": "⭐ 5.4",
+			"chip": "⭐ 5.4 · Verify",
+			"title": "Six tests pass",
+			"say": "In tests slash e2e, run n p x playwright test level-5. Six tests, one per acceptance criterion, all pass.",
+			"cap": "In tests/e2e, run npx playwright test level-5. Six tests, one per acceptance criterion, all pass.",
+			"visual": {
+				"type": "term",
+				"bar": "VS Code · Terminal",
+				"prompt": "~/courses/bewl-ai/tests/e2e $ ",
+				"lines": [
+					{
+						"cmd": "npx playwright test level-5",
+						"out": "Running 6 tests using 2 workers\n\n  ✓  AC 5.1-1 Clarity Style Book, marked as the default\n  ✓  AC 5.2-1 Clarity Theme CSS and Clarity Favicon, both Approved\n  ✓  AC 5.2-2 as Guest, the stylesheet answers 200 with CSS\n  ✓  AC 5.3-1 as Guest, Home links the stylesheet and the favicon\n  ✓  AC 5.3-2 as Guest, Poppins, and Explore Products in the brand primary\n  ✓  AC 5.3-3 both master pages use Clarity Theme CSS\n\n  6 passed (14.8s)",
+						"hit": "6 passed"
+					}
+				]
+			},
+			"side": [
+				"verify:1"
+			]
+		},
+		{
+			"id": "x54-break",
+			"section": "⭐ 5.4",
+			"chip": "⭐ 5.4 · Verify",
+			"title": "Remove the Theme CSS",
+			"say": "In the Primary Master Page's More Page Design Options, remove the Theme CSS with the trash icon, and save. Save doesn't publish, so open the master again, and click Publish Master. Home loses Clarity's look.",
+			"visual": {
+				"type": "shot",
+				"img": [
+					[
+						"x54_none.webp",
+						0
+					],
+					[
+						"x54_editor.webp",
+						0.55
+					]
+				],
+				"hl": [
+					0.89,
+					0.1,
+					0.995,
+					0.145
+				],
+				"hlImg": 1,
+				"at": 0.75,
+				"tag": "Primary Master Page → More Page Design Options"
+			},
+			"side": [
+				"verify:2"
+			]
+		},
+		{
+			"id": "x54-undo",
+			"section": "⭐ 5.4",
+			"chip": "⭐ 5.4 · Verify",
+			"title": "Fail, then fix",
+			"say": "Run the tests: A C 5.3-3 fails, and so do the three tests that check Home's stylesheet, font and color. Redeploy the site, and it binds the Theme CSS again. The whole suite passes: forty-nine tests.",
+			"cap": "Run the tests: AC 5.3-3 fails, and so do the three tests that check Home's stylesheet, font and color. Redeploy the site, and it binds the Theme CSS again. The whole suite passes: 49 tests.",
+			"visual": {
+				"type": "term",
+				"bar": "VS Code · Terminal",
+				"prompt": "~/courses/bewl-ai $ ",
+				"lines": [
+					{
+						"cmd": "npx playwright test level-5",
+						"out": "  ✓  AC 5.1-1 Clarity Style Book, marked as the default\n  ✓  AC 5.2-1 Clarity Theme CSS and Clarity Favicon, both Approved\n  ✘  AC 5.2-2 as Guest, the stylesheet answers 200 with CSS\n  ✘  AC 5.3-1 as Guest, Home links the stylesheet and the favicon\n  ✘  AC 5.3-2 as Guest, Poppins, and Explore Products in the brand primary\n  ✘  AC 5.3-3 both master pages use Clarity Theme CSS\n\n  4 failed\n  2 passed (15.9s)",
+						"hit": "4 failed"
+					},
+					{
+						"cmd": "scripts/deploy_site.sh",
+						"out": "Initialized Clarity Public Enterprise Website for group 37651 in 534 ms",
+						"hit": "Initialized"
+					},
+					{
+						"cmd": "npx playwright test",
+						"out": "  49 passed (43.0s)",
+						"hit": "49 passed"
+					}
+				]
+			},
+			"side": [
+				"verify:2,3"
+			]
+		},
+		{
+			"id": "end",
+			"section": "⭐ 5.4",
+			"chip": "Level 5",
+			"title": "Next: CMS",
+			"say": "That's Level 5, and the end of Day 1. Clarity has its brand, its favicon and its logo. Next is Level 6, where Clarity's content moves into Liferay CMS.",
+			"visual": {
+				"type": "title",
+				"items": [
+					"The brand lives in client-extensions/clarity-theme",
+					"Deploy the theme before the site",
+					"Next · Level 6: Content in Liferay CMS"
+				]
+			}
+		}
+	]
+}
