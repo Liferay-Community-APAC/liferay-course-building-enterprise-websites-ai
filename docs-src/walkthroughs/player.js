@@ -18,6 +18,34 @@
 	}
 
 	var data = JSON.parse(dataEl.textContent);
+
+	// The player's own words, in the walkthrough's language (data.lang).
+	var STRINGS = {
+		en: {
+			agent: "Agent", agentChat: "Agent chat", captions: "Captions", chapters: "Chapters",
+			full: "Full screen", inWorkbook: "In the workbook", next: "Next scene",
+			note: "Some narration clips are missing, so your browser's own voice reads those scenes.",
+			openStep: "Open this step in the workbook", pause: "Pause", play: "Play", playFrom: "Play from ",
+			playWalkthrough: "Play the walkthrough", position: "Position", prev: "Previous scene",
+			real: "Real answer · Claude Code", region: "Walkthrough: ",
+			regionKeys: ". Space plays or pauses; arrow keys move between scenes.",
+			screenshot: "Screenshot", speed: "Speed", terminal: "Terminal", watchAgain: "Watch again",
+			working: "Working…", you: "You"
+		},
+		ja: {
+			agent: "エージェント", agentChat: "エージェントのチャット", captions: "字幕", chapters: "チャプター",
+			full: "全画面", inWorkbook: "ワークブックで見る", next: "次のシーン",
+			note: "一部のナレーション音声がないため、そのシーンはブラウザーの音声で読み上げます。",
+			openStep: "この手順をワークブックで開く", pause: "一時停止", play: "再生", playFrom: "続きから再生: ",
+			playWalkthrough: "ウォークスルーを再生", position: "再生位置", prev: "前のシーン",
+			real: "実際の回答 · Claude Code", region: "ウォークスルー: ",
+			regionKeys: "。スペースキーで再生と一時停止、矢印キーでシーンを移動します。",
+			screenshot: "スクリーンショット", speed: "速度", terminal: "ターミナル", watchAgain: "もう一度見る",
+			working: "作業中…", you: "あなた"
+		}
+	};
+	var lang = STRINGS[data.lang] ? data.lang : "en";
+	var T = STRINGS[lang];
 	var scenes = data.scenes;
 	var starts = [];
 	var total = 0;
@@ -99,7 +127,7 @@
 
 	stage.tabIndex = 0;
 	stage.setAttribute("role", "region");
-	stage.setAttribute("aria-label", "Walkthrough: " + data.title + ". Space plays or pauses; arrow keys move between scenes.");
+	stage.setAttribute("aria-label", T.region + data.title + T.regionKeys);
 
 	var top = el("div", "wt-top");
 	var chipEl = el("span", "wt-chip");
@@ -124,8 +152,8 @@
 
 	big.type = "button";
 	big.innerHTML = "<b>▶</b><span></span>";
-	big.querySelector("span").textContent = "Play · " + fmt(total);
-	big.setAttribute("aria-label", "Play the walkthrough");
+	big.querySelector("span").textContent = T.play + " · " + fmt(total);
+	big.setAttribute("aria-label", T.playWalkthrough);
 
 	stage.append(top, body, capEl, big);
 
@@ -143,9 +171,9 @@
 		return b;
 	}
 
-	var prevBtn = button("Previous scene", ICONS.prev, function () { go(state.cur - 1); });
-	var playBtn = button("Play", ICONS.play, toggle);
-	var nextBtn = button("Next scene", ICONS.next, function () { go(state.cur + 1); });
+	var prevBtn = button(T.prev, ICONS.prev, function () { go(state.cur - 1); });
+	var playBtn = button(T.play, ICONS.play, toggle);
+	var nextBtn = button(T.next, ICONS.next, function () { go(state.cur + 1); });
 	var timeEl = el("span", "wt-time");
 	var seekWrap = el("div", "wt-seekwrap");
 	var seek = el("input", "wt-seek");
@@ -155,13 +183,13 @@
 	seek.max = total.toFixed(1);
 	seek.step = 0.1;
 	seek.value = 0;
-	seek.setAttribute("aria-label", "Position");
+	seek.setAttribute("aria-label", T.position);
 	seekWrap.append(seek);
 
 	var speedSel = el("select");
 
-	speedSel.title = "Speed";
-	speedSel.setAttribute("aria-label", "Speed");
+	speedSel.title = T.speed;
+	speedSel.setAttribute("aria-label", T.speed);
 	SPEEDS.forEach(function (r) {
 		var o = el("option", null, r + "×");
 
@@ -170,15 +198,16 @@
 		speedSel.append(o);
 	});
 
-	var ccBtn = button("Captions", ICONS.cc, function () { setCC(!state.cc); });
+	var ccBtn = button(T.captions, ICONS.cc, function () { setCC(!state.cc); });
 	var wbLink = el("a", "wt-wb");
 
 	wbLink.target = "_blank";
 	wbLink.rel = "noopener";
-	wbLink.innerHTML = icon(ICONS.open) + "<span>In the workbook</span>";
-	wbLink.title = "Open this step in the workbook";
+	wbLink.innerHTML = icon(ICONS.open) + "<span></span>";
+	wbLink.querySelector("span").textContent = T.inWorkbook;
+	wbLink.title = T.openStep;
 
-	var fullBtn = button("Full screen", ICONS.full, function () {
+	var fullBtn = button(T.full, ICONS.full, function () {
 		if (document.fullscreenElement) {
 			document.exitFullscreen();
 		}
@@ -189,13 +218,13 @@
 
 	bar.append(prevBtn, playBtn, nextBtn, timeEl, seekWrap, speedSel, ccBtn, wbLink, fullBtn);
 
-	var note = el("div", "wt-voice-note", "Some narration clips are missing, so your browser's own voice reads those scenes.");
+	var note = el("div", "wt-voice-note", T.note);
 
 	note.hidden = true;
 
 	var chaptersEl = el("nav", "wt-chapters");
 
-	chaptersEl.setAttribute("aria-label", "Chapters");
+	chaptersEl.setAttribute("aria-label", T.chapters);
 
 	var chapterBtns = (data.chapters || []).map(function (ch) {
 		var idx = scenes.findIndex(function (s) { return s.id === ch[1]; });
@@ -252,12 +281,12 @@
 
 	var builders = {
 		chat: function (v) {
-			var w = windowEl("Agent chat", el("span", "wt-real", "Real answer · Claude Code"));
+			var w = windowEl(T.agentChat, el("span", "wt-real", T.real));
 			var chat = el("div", "wt-chat");
-			var who1 = el("div", "wt-who", "You");
+			var who1 = el("div", "wt-who", T.you);
 			var prompt = el("div", "wt-prompt");
-			var who2 = el("div", "wt-who", "Agent");
-			var dots = el("div", "wt-dots", "Working…");
+			var who2 = el("div", "wt-who", T.agent);
+			var dots = el("div", "wt-dots", T.working);
 			var answer = el("div", "wt-answer");
 
 			who1.style.textAlign = "right";
@@ -332,7 +361,7 @@
 				var img = el("img");
 
 				img.src = pair[0];
-				img.alt = i === 0 ? (v.tag || "Screenshot") : "";
+				img.alt = i === 0 ? (v.tag || T.screenshot) : "";
 				img.decoding = "async";
 				zoom.append(img);
 
@@ -388,7 +417,7 @@
 		},
 
 		term: function (v) {
-			var w = windowEl(v.bar || "Terminal", null);
+			var w = windowEl(v.bar || T.terminal, null);
 			var pre = el("pre", "wt-term" + (v.wide ? " wt-wide" : ""));
 
 			w.win.append(pre);
@@ -518,7 +547,8 @@
 		update = (builders[s.visual.type] || builders.title)(s.visual);
 
 		// Captions: one sentence at a time, timed by its share of the text.
-		var parts = s.cap.match(/.+?(?:[.?!](?=\s|$)|$)/g) || [s.cap];
+		// A Japanese sentence ends with 。, ？ or ！, with no space after it.
+		var parts = s.cap.match(/.+?(?:[.?!](?=\s|$)|[。？！]|$)/g) || [s.cap];
 		var count = 0;
 		var length = s.cap.length || 1;
 
@@ -609,10 +639,13 @@
 		state.spokenFor = state.cur;
 
 		var u = new SpeechSynthesisUtterance(s.say);
-		var voices = speech.getVoices().filter(function (x) { return /^en(-|_|$)/i.test(x.lang); });
+		var prefix = new RegExp("^" + lang + "(-|_|$)", "i");
+		var voices = speech.getVoices().filter(function (x) { return prefix.test(x.lang); });
+
+		u.lang = lang === "ja" ? "ja-JP" : "en-US";
 
 		if (voices.length) {
-			u.voice = voices.find(function (x) { return /natural|neural|google|samantha|aria|jenny/i.test(x.name); }) || voices[0];
+			u.voice = voices.find(function (x) { return /natural|neural|google|samantha|aria|jenny|kyoko|nanami/i.test(x.name); }) || voices[0];
 		}
 
 		u.rate = state.rate;
@@ -734,7 +767,7 @@
 				pause();
 				big.hidden = false;
 				big.querySelector("b").textContent = "↻";
-				big.querySelector("span").textContent = "Watch again";
+				big.querySelector("span").textContent = T.watchAgain;
 			}
 			else {
 				var idx = sceneAt(state.t);
@@ -764,8 +797,8 @@
 		state.playing = true;
 		big.hidden = true;
 		playBtn.innerHTML = icon(ICONS.pause);
-		playBtn.title = "Pause";
-		playBtn.setAttribute("aria-label", "Pause");
+		playBtn.title = T.pause;
+		playBtn.setAttribute("aria-label", T.pause);
 
 		var local = state.t - starts[state.cur];
 
@@ -780,8 +813,8 @@
 		state.playing = false;
 		stopVoice();
 		playBtn.innerHTML = icon(ICONS.play);
-		playBtn.title = "Play";
-		playBtn.setAttribute("aria-label", "Play");
+		playBtn.title = T.play;
+		playBtn.setAttribute("aria-label", T.play);
 	}
 
 	function toggle() {
@@ -921,7 +954,7 @@
 	state.t = startAt > 0 ? starts[startAt] + scenes[startAt].len * 0.85 : scenes[0].len * 0.5;
 
 	if (startAt > 0) {
-		big.querySelector("span").textContent = "Play from " + scenes[startAt].chip + " · " + scenes[startAt].title;
+		big.querySelector("span").textContent = T.playFrom + scenes[startAt].chip + " · " + scenes[startAt].title;
 	}
 
 	if (speech) {

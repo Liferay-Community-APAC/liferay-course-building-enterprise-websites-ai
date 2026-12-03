@@ -4,6 +4,8 @@
 
 **What you'll build:** the accounts of the team that builds Clarity's website, grouped by department, each with a role that grants only what their work requires.
 
+▶ **Watch first:** [Level 1: Users and permissions](../walkthroughs/level-1.html) ([日本語](../walkthroughs/level-1.ja.html)), a 2-minute narrated walkthrough of 1.1 and its checks.
+
 🔄 **First, get the latest course updates.** The course repository can change during the course, with fixes to prompts, skills and catch-up kits. In VS Code's terminal, at the workspace root:
 ```bash
 git pull --ff-only
