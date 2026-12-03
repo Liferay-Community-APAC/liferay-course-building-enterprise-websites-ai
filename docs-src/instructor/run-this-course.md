@@ -19,7 +19,7 @@
 
 - **Liferay know-how.** You should be able to answer questions on everything the course covers: users and permissions, sites, pages, fragments, design, Liferay CMS, collections, commerce, the headless APIs, workflow, search, objects and personalization. The [BEWL certification](https://learn.liferay.com/certification/building-enterprise-websites-with-liferay-certification) is a good benchmark.
 - **One AI coding agent you know well.** Claude Code, OpenAI Codex or GitHub Copilot in agent mode. You demo with it, and learners will ask you about theirs.
-- **A laptop that runs the course:** the [prerequisites](https://liferay-community-apac.github.io/resources/bewl-ai-prerequisites/), with Docker given at least 8 GB of memory.
+- **A laptop that runs the course:** the [prerequisites](https://liferay-community-apac.github.io/resources/bewl-ai-prerequisites/), with either option for running Liferay: Docker given at least 8 GB of memory (Option A), or PostgreSQL 16 and the DXP bundle without Docker (Option B).
 - **A DXP developer key** from one.liferay.com, so your demo build has the Search Blueprints of Level 11. Learners can use the free key from the [Liferay DXP Free Tier](https://one.liferay.com/p/liferay-dxp-free-tier); the workbook has paths for it.
 - **Two full days and a room for up to 16 learners**, with a projector and reliable internet. Each learner brings a laptop and their own agent subscription.
 
