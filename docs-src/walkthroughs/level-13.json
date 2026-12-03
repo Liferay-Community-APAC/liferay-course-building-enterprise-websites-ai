@@ -1,0 +1,423 @@
+{
+ "title": "Level 13: Personalization",
+ "intro": "Exercises 13.1 and 13.2, their checks, and the ⭐ extra: a Clarity Audience Container fragment, a Home page that welcomes signed-in distributors back, then Level 13's tests. Every screen and agent answer comes from a real run of the workbook's steps, with Claude Code as the agent.",
+ "workbook": "13-personalization",
+ "chapters": [
+  [
+   "Start",
+   "intro"
+  ],
+  [
+   "13.1",
+   "l131-prompt"
+  ],
+  [
+   "13.2",
+   "l132-prompt"
+  ],
+  [
+   "Quiz",
+   "quiz"
+  ],
+  [
+   "⭐ 13.3",
+   "x133-prompt"
+  ]
+ ],
+ "scenes": [
+  {
+   "id": "intro",
+   "section": "Level 13",
+   "chip": "Level 13",
+   "title": "Personalization: a Home page for distributors",
+   "say": "Level 13 tailors Home by who the visitor is. The agent builds a Clarity Audience Container fragment that decides on the server who sees its content, then uses it so signed-in distributors are welcomed back instead of asked to become distributors. It uses no deprecated DXP segments.",
+   "visual": {
+    "type": "title",
+    "items": [
+     "13.1 · The Clarity Audience Container fragment",
+     "13.2 · A distributor variant of Home",
+     "⭐ 13.3 · Check Level 13 with Playwright"
+    ]
+   }
+  },
+  {
+   "id": "pull",
+   "section": "Level 13",
+   "chip": "Level 13",
+   "title": "Get the latest course updates",
+   "say": "First, get the latest course updates. In VS Code's terminal, run git pull. A list of updated files, or already up to date, both mean you're current. Then start a new agent session, so it reads the updated skills.",
+   "cap": "First, get the latest course updates. In VS Code's terminal, run git pull --ff-only. A list of updated files, or Already up to date, both mean you're current. Then start a new agent session, so it reads the updated skills.",
+   "visual": {
+    "type": "term",
+    "bar": "VS Code · Terminal",
+    "prompt": "~/courses/bewl-ai $ ",
+    "lines": [
+     {
+      "cmd": {
+       "code": 1
+      },
+      "out": "Already up to date.",
+      "hit": "Already up to date."
+     }
+    ]
+   },
+   "side": [
+    [
+     "Also fine",
+     "A list of updated files"
+    ],
+    [
+     "Git refuses?",
+     "The workbook has a prompt that asks your agent to pull without losing your work"
+    ]
+   ]
+  },
+  {
+   "id": "l131-prompt",
+   "section": "13.1",
+   "title": "The Audience Container",
+   "say": "Exercise 13.1 adds the Clarity Audience Container to Clarity Components: a drop zone that renders only for members of a user group, or only for everyone else. FreeMarker decides on the server, so hidden content never reaches the browser, and the fragment isn't cached, so one viewer's content can't be shown to another. In the page editor it always shows, with a label.",
+   "visual": {
+    "type": "chat",
+    "prompt": {
+     "prompt": true
+    },
+    "answer": "l131.md",
+    "at": 0.3
+   },
+   "side": [
+    [
+     "Skill",
+     "`scaffold-fragment`"
+    ],
+    [
+     "Configuration",
+     "userGroup · mode: members or others"
+    ]
+   ]
+  },
+  {
+   "id": "l131-list",
+   "section": "13.1",
+   "chip": "13.1 · Verify",
+   "title": "In Clarity Components",
+   "say": "In the site menu, Design, Fragments, open Clarity Components and search Audience: Clarity Audience Container is listed. Open it: the Configuration tab has userGroup and mode. Close without publishing.",
+   "visual": {
+    "type": "shot",
+    "img": [
+     [
+      "frag_list.webp",
+      0
+     ],
+     [
+      "frag_conf.webp",
+      0.45
+     ]
+    ],
+    "hl": [
+     0.21,
+     0.52,
+     0.6,
+     0.92
+    ],
+    "hlImg": 1,
+    "at": 0.7,
+    "tag": "Site Menu → Design → Fragments → Clarity Components"
+   },
+   "side": [
+    "verify:1,2"
+   ]
+  },
+  {
+   "id": "l132-prompt",
+   "section": "13.2",
+   "title": "A distributor variant of Home",
+   "say": "Exercise 13.2 wraps Home's Banner and the Distributor Promo in Audience Containers for everyone but distributors, and adds a copy of the Banner for distributors, with a Welcome Back heading. The agent checks Home in a real browser as Guest and as Terrence Wheatley, and confirms the distributor banner never reaches a Guest.",
+   "visual": {
+    "type": "chat",
+    "prompt": {
+     "prompt": true
+    },
+    "answer": "l132.md",
+    "at": 0.3
+   },
+   "side": [
+    [
+     "Skills",
+     "`manage-pages`, `scaffold-fragment`"
+    ],
+    [
+     "Distributors",
+     "Welcome Back banner · no promo"
+    ]
+   ]
+  },
+  {
+   "id": "l132-terrence",
+   "section": "13.2",
+   "chip": "13.2 · Verify",
+   "title": "Welcome back, Terrence",
+   "say": "In a private window, sign in as Terrence Wheatley: Home says Welcome Back! Further down, after the articles, there's no Become a Clarity Distributor section.",
+   "visual": {
+    "type": "shot",
+    "img": [
+     [
+      "t_home.webp",
+      0
+     ],
+     [
+      "t_mid.webp",
+      0.5
+     ]
+    ],
+    "hl": [
+     0,
+     0.66,
+     1,
+     0.78
+    ],
+    "hlImg": 1,
+    "at": 0.75,
+    "tag": "Home, as Terrence Wheatley"
+   },
+   "side": [
+    "verify:1,2"
+   ]
+  },
+  {
+   "id": "l132-guest",
+   "section": "13.2",
+   "chip": "13.2 · Verify",
+   "title": "Everyone else",
+   "say": "Sign out: the default Home is back, with Elevate Your Brand, and the Become a Clarity Distributor promotion.",
+   "visual": {
+    "type": "shot",
+    "img": [
+     [
+      "g_home.webp",
+      0
+     ],
+     [
+      "g_promo.webp",
+      0.5
+     ]
+    ],
+    "hl": [
+     0,
+     0.6,
+     1,
+     1
+    ],
+    "hlImg": 1,
+    "at": 0.75,
+    "tag": "Home, signed out"
+   },
+   "side": [
+    "verify:3"
+   ]
+  },
+  {
+   "id": "l132-edit",
+   "section": "13.2",
+   "chip": "13.2 · Verify",
+   "title": "Both, in the editor",
+   "say": "As the admin, open Home in edit mode: both banners show, each labeled with its audience. Leave without publishing.",
+   "visual": {
+    "type": "shot",
+    "img": [
+     [
+      "edit_top.webp",
+      0
+     ],
+     [
+      "edit_2.webp",
+      0.5
+     ]
+    ],
+    "hl": [
+     0.25,
+     0.56,
+     0.79,
+     1
+    ],
+    "hlImg": 1,
+    "at": 0.75,
+    "tag": "Home → Edit"
+   },
+   "side": [
+    "verify:4"
+   ]
+  },
+  {
+   "id": "quiz",
+   "section": "🧠 Knowledge check",
+   "chip": "Quiz",
+   "title": "Knowledge check",
+   "say": "That's Level 13. While your last prompt runs, answer the three knowledge check questions on your own. Your instructor then goes over them with the class.",
+   "visual": {
+    "type": "title",
+    "items": [
+     "1 · Why decide in FreeMarker, not JavaScript?",
+     "2 · A banner for spring campaign visitors: what's needed?",
+     "3 · Both banners in the editor: is that a bug?"
+    ]
+   },
+   "side": [
+    [
+     "Next",
+     "Level 14: an AI chatbot"
+    ],
+    [
+     "Optional",
+     "⭐ 13.3 in the workbook's Extras"
+    ]
+   ]
+  },
+  {
+   "id": "x133-prompt",
+   "section": "⭐ 13.3",
+   "chip": "⭐ 13.3",
+   "title": "Level 13's tests",
+   "say": "Extra 13.3 adds Level 13's tests, and all four pass. The absence checks read the HTML the server sends, which proves hidden content never reaches the browser. In the whole suite, one Level 4 test fails: it expected exactly five fragments in Clarity Components, and 13.1 added a sixth. The agent says the test is wrong, not the build, and asks before changing it.",
+   "visual": {
+    "type": "chat",
+    "prompt": "Using the browser-verify skill as a reference, add tests/e2e/level-13.spec.ts\nto the Playwright suite in tests/e2e/, from the acceptance criteria (🧪)\nin docs-src/workbook/13-personalization.md:\n\n- One test per acceptance criterion, titled with its id (\"AC 13.1-1 ..\").\n- Reuse the helpers in tests/e2e/support/; add to them rather than\n  duplicating.\n- Check what Liferay returns, not what the prompts intended. Where a\n  criterion says \"only\", \"no\" or \"not\", assert the absence too.\n- Tests only read.\n\nRun npx playwright test level-13, then the whole suite, and show me the\nresult of each test. If a test fails, tell me whether the test or my\nbuild is wrong before changing either.",
+    "answer": "l133.md",
+    "at": 0.3
+   },
+   "side": [
+    [
+     "Before",
+     "Do ⭐ 1.3 first: it sets up the suite"
+    ]
+   ]
+  },
+  {
+   "id": "x133-fix",
+   "section": "⭐ 13.3",
+   "chip": "⭐ 13.3",
+   "title": "Fix the Level 4 test",
+   "say": "We said yes. The Level 4 test now checks its five fragments by name and ignores any other, and the whole suite passes: 113 tests.",
+   "visual": {
+    "type": "chat",
+    "prompt": "Yes, make that change, then run the whole suite again.",
+    "answer": "l133b.md",
+    "at": 0.3
+   },
+   "side": [
+    [
+     "If AC 4.1-1 fails",
+     "Its test expected only Level 4's five fragments"
+    ],
+    [
+     "Fix",
+     "Check the five by name; ignore others"
+    ]
+   ]
+  },
+  {
+   "id": "x133-run",
+   "section": "⭐ 13.3",
+   "chip": "⭐ 13.3 · Verify",
+   "title": "Four tests pass",
+   "say": "In tests slash e2e, run n p x playwright test level-13. Four tests, one per acceptance criterion, all pass, and so does the whole suite.",
+   "cap": "In tests/e2e, run npx playwright test level-13. Four tests, one per acceptance criterion, all pass, and so does the whole suite.",
+   "visual": {
+    "type": "term",
+    "bar": "VS Code · Terminal",
+    "prompt": "~/courses/bewl-ai/tests/e2e $ ",
+    "lines": [
+     {
+      "cmd": "npx playwright test level-13",
+      "out": "  ✓  AC 13.1-1 Clarity Components lists Clarity Audience Container; Home places it with userGroup and mode set\n  ✓  AC 13.2-1 as Guest, Home has the default banner and the Distributor Promo, and no \"Welcome Back!\"\n  ✓  AC 13.2-2 as Terrence Wheatley, Home has the distributor banner and no \"Become a Clarity Distributor\"\n  ✓  AC 13.2-3 as Christian Carter (not a distributor), Home has the default banner and \"Become a Clarity Distributor\"\n\n  4 passed (7.1s)",
+      "hit": "4 passed"
+     },
+     {
+      "cmd": "npx playwright test",
+      "out": "  113 passed (2.2m)",
+      "hit": "113 passed"
+     }
+    ]
+   },
+   "side": [
+    "verify:1,3"
+   ]
+  },
+  {
+   "id": "x133-break",
+   "section": "⭐ 13.3",
+   "chip": "⭐ 13.3 · Verify",
+   "title": "Make Christian a distributor",
+   "say": "In the Control Panel, User Groups, add Christian Carter to Distributors. Signed in as Christian, Home now welcomes him back.",
+   "visual": {
+    "type": "shot",
+    "img": [
+     [
+      "ug_members.webp",
+      0
+     ],
+     [
+      "c_home.webp",
+      0.5
+     ]
+    ],
+    "hl": [
+     0.07,
+     0.48,
+     0.75,
+     0.6
+    ],
+    "hlImg": 1,
+    "at": 0.75,
+    "tag": "Control Panel → User Groups → Distributors"
+   },
+   "side": [
+    "verify:2"
+   ]
+  },
+  {
+   "id": "x133-fail",
+   "section": "⭐ 13.3",
+   "chip": "⭐ 13.3 · Verify",
+   "title": "Fail, then pass",
+   "say": "Run the tests: A C 13.2-3 fails, saying Christian is now a member of Distributors. Remove him again, and run them again: all four pass.",
+   "cap": "Run the tests: AC 13.2-3 fails, saying Christian is now a member of Distributors. Remove him again, and run them again: all four pass.",
+   "visual": {
+    "type": "term",
+    "bar": "VS Code · Terminal",
+    "prompt": "~/courses/bewl-ai/tests/e2e $ ",
+    "lines": [
+     {
+      "cmd": "npx playwright test level-13",
+      "out": "  ✓  AC 13.1-1 Clarity Components lists Clarity Audience Container; Home places it with userGroup and mode set\n  ✓  AC 13.2-1 as Guest, Home has the default banner and the Distributor Promo, and no \"Welcome Back!\"\n  ✓  AC 13.2-2 as Terrence Wheatley, Home has the distributor banner and no \"Become a Clarity Distributor\"\n  ✘  AC 13.2-3 as Christian Carter (not a distributor), Home has the default banner and \"Become a Clarity Distributor\"\n\n    Error: Christian Carter is not a member of Distributors\n\n  1 failed\n  3 passed (8.8s)",
+      "hit": "1 failed"
+     },
+     {
+      "cmd": "npx playwright test level-13",
+      "out": "  4 passed (7.1s)",
+      "hit": "4 passed"
+     }
+    ]
+   },
+   "side": [
+    "verify:2"
+   ]
+  },
+  {
+   "id": "end",
+   "section": "⭐ 13.3",
+   "chip": "Level 13",
+   "title": "Next: an AI chatbot",
+   "say": "That's Level 13. Home now welcomes signed-in distributors back, decided on the server by a reusable Audience Container. For anonymous visitors, Liferay Data Platform segments are the supported path. Next is the bonus Level 14, an AI chatbot.",
+   "visual": {
+    "type": "title",
+    "items": [
+     "A reusable Audience Container",
+     "Home, tailored for distributors",
+     "Decided on the server",
+     "Next · Level 14: an AI chatbot"
+    ]
+   }
+  }
+ ]
+}
