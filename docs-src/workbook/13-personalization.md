@@ -4,6 +4,8 @@
 
 **What you'll build:** a reusable **Clarity Audience Container** fragment, and a Home page that welcomes signed-in distributors back instead of asking them to become distributors. It tailors the page by **who the visitor is**, using only non-deprecated features.
 
+▶ **Watch first:** [Level 13: Personalization](../walkthroughs/level-13.html), a 4-minute narrated walkthrough of 13.1 and 13.2, their checks and the ⭐ extra.
+
 🔄 **First, get the latest course updates.** The course repository can change during the course, with fixes to prompts, skills and catch-up kits. In VS Code's terminal, at the workspace root:
 ```bash
 git pull --ff-only

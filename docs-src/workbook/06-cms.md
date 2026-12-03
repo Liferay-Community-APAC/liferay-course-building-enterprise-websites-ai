@@ -4,6 +4,8 @@
 
 **What you'll build:** Clarity's content in Liferay CMS: five Spaces connected to the public site, the structures that model each kind of content, the vocabularies that categorize it, and Clarity's real entries and files.
 
+▶ **Watch first:** [Level 6: Content in Liferay CMS](../walkthroughs/level-6.html), a 6-minute narrated walkthrough of 6.1 to 6.4, their checks and the ⭐ extras.
+
 🔄 **First, get the latest course updates.** The course repository can change during the course, with fixes to prompts, skills and catch-up kits. In VS Code's terminal, at the workspace root:
 ```bash
 git pull --ff-only
