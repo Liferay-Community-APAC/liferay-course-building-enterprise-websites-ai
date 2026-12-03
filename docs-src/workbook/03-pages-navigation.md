@@ -16,7 +16,7 @@ If my branch has commits of its own, merge origin main. Show me which
 files changed. If there's a conflict, stop and tell me instead of
 resolving it.
 ```
-Then start a new agent session, so it reads the updated skills.
+Then start a new agent session (the workbook's *Working rules* say how for your agent), so it reads the updated skills.
 
 **Key terms**
 - **Site initializer:** a client extension (code you deploy to Liferay without changing Liferay itself), here in `client-extensions/clarity-site/`, holding a folder tree of JSON files (pages, master pages, menus, fragments, style books) that Liferay applies to the site every time you deploy it.
