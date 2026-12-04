@@ -88,7 +88,7 @@
 			"side": [
 				[
 					"確認",
-					"管理者として **Home** を編集モードで開き、バナーの *Image* フラグメント → *image-square* 要素を選ぶ: *Source Selection* が **Mapping** で、Marketing のファイルを指している。公開せずに閉じる。"
+					"管理者として **Home** を編集モードで開き、バナーの *Image* フラグメント → *image-square* 要素を選ぶ: 画像は Marketing のファイル。*Source Selection* は、ページがファイルそのものを参照していれば **Direct**（通常はこちら）、エージェントがファイルにマッピングしていれば **Mapping** で、どちらも正しい。公開せずに閉じる。"
 				]
 			]
 		},
