@@ -138,6 +138,30 @@ A file type is a structure in **`L_CMS_FILE_TYPES`** instead of `L_CMS_CONTENT_S
 - **An empty `Integer` field reads `0`, not `null`**, whether omitted or sent as `null`; the column stores `0`.
 - **`enableObjectEntryHistory` is always `false` on create.** `ObjectDefinitionLocalServiceImpl.addCustomObjectDefinition` passes a literal `false` for it, whatever the body says, over `object-admin` and from a site initializer alike. An update honors the body, so the next initializer run (a PATCH) turns it on, and a fresh build then differs from a re-run. Write `false` in a definition file unless you also turn it on yourself afterwards. The OOTB file types have it on. Versioning, draft, schedule and comments are kept as sent. Verified on 2026.q3.5.
 
+#### Related-Content Fields (Verified on 2026.q3.10)
+
+The structure builder's **Related Content** field is an object relationship, not an object field. Its shape comes from `buildObjectDefinition.ts` / `buildObjectRelationships.ts` in `com.liferay.site.cms.site.initializer.jar`:
+
+| Builder setting | Relationship it creates |
+| --- | --- |
+| Multiselection **on** (several items) | `manyToMany` **from this structure** (`objectDefinitionExternalReferenceCode1` = this structure, `…2` = the related one), `deletionType: disassociate` |
+| Multiselection off (one item) | `oneToMany` **from the related structure to this one**, `deletionType: disassociate` (the FK sits on this structure) |
+
+The builder lists a `manyToMany` with `reverse: false` as a multiselect related-content field (`buildStructure.ts` → `isRelatedContent`), so one created over REST appears in the builder too:
+
+```bash
+curl \
+	--data '{"deletionType": "disassociate", "externalReferenceCode": "<STRUCTURE_ERC>_IMAGES", "label": {"en_US": "Images"}, "name": "images", "objectDefinitionExternalReferenceCode1": "<STRUCTURE_ERC>", "objectDefinitionExternalReferenceCode2": "<RELATED_ERC>", "type": "manyToMany"}' \
+	--header "Content-Type: application/json" \
+	--request POST \
+	--url "http://localhost:${PORT}/o/object-admin/v1.0/object-definitions/by-external-reference-code/<STRUCTURE_ERC>/object-relationships" \
+	--user "test@liferay.com:test"
+```
+
+- **It takes effect at once on a published structure.** `POST …/{id}/publish` then answers `400 "The object definition is already published."` On an existing structure the builder's Publish button posts the whole definition to `/c/cms/update-structure`, not to `/publish`. The REST equivalent is `PUT /object-definitions/{id}` with the definition's own GET body: `200`, and nothing changes except `dateModified`.
+- **Linking entries:** `PUT /o/c/<plural>/{entryId}/<relationshipName>/{relatedEntryId}` (no body, no scope segment, both ids numeric).
+- **Reading back:** `GET /o/c/<plural>/{entryId}/<relationshipName>` (`totalCount`), or `GET /o/c/<plural>/{entryId}?nestedFields=<relationshipName>`, which returns the related entries inline, each with its `file` for a file type.
+
 #### Which Spaces a Structure Accepts
 
 | `objectDefinitionSettings` | Scoped entry write in an accepted Space | …in any other Space |
