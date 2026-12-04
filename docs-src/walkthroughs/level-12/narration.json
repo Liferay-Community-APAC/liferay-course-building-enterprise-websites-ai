@@ -1,0 +1,115 @@
+{
+	"voice": "kokoro-v1.0/af_heart/1.05",
+	"clips": {
+		"033f6ca6afd0": {
+			"dur": 13.61
+		},
+		"124a631eee81": {
+			"dur": 9.53
+		},
+		"1a7251b21a68": {
+			"dur": 11.45
+		},
+		"2f5bc5797304": {
+			"dur": 7.13
+		},
+		"373d06db96ca": {
+			"dur": 4.61
+		},
+		"3d2b8e185797": {
+			"dur": 13.44
+		},
+		"42d3554a8d3f": {
+			"dur": 21.46
+		},
+		"598d6d22f108": {
+			"dur": 6.38
+		},
+		"615e23380b97": {
+			"dur": 4.75
+		},
+		"665fcced0f88": {
+			"dur": 23.52
+		},
+		"6b23bae54cb8": {
+			"dur": 6.07
+		},
+		"7196cb669551": {
+			"dur": 24.05
+		},
+		"85fa246662e4": {
+			"dur": 11.26
+		},
+		"8fd1ff9e5fa8": {
+			"dur": 12.19
+		},
+		"9a8b8f3501ed": {
+			"dur": 11.62
+		},
+		"a90706677542": {
+			"dur": 11.76
+		},
+		"aefe22a27d5d": {
+			"dur": 14.86
+		},
+		"b81c254e7fb2": {
+			"dur": 21.96
+		},
+		"bb9a123be976": {
+			"dur": 8.88
+		},
+		"bfe05bdf775d": {
+			"dur": 6.24
+		},
+		"c82f1dc141fd": {
+			"dur": 9.98
+		},
+		"cee57d903762": {
+			"dur": 5.35
+		},
+		"da76a8b5e4e2": {
+			"dur": 12.0
+		},
+		"e5b9c42b57b9": {
+			"dur": 7.18
+		},
+		"eeb6f670e6fe": {
+			"dur": 12.79
+		},
+		"fd7a2d433350": {
+			"dur": 19.97
+		},
+		"ff44cdec25af": {
+			"dur": 15.94
+		}
+	},
+	"sources": {
+		"intro": "f70781426a7a",
+		"pull": "8d92e16a50b8",
+		"l121-prompt": "26c6c1f44100",
+		"l121-picklist": "125922b632ef",
+		"l121-object": "20de1a1deada",
+		"l122-prompt": "30aacf9cb3f7",
+		"l122-form": "977977a1478e",
+		"l122-sent": "533ce1a79f8d",
+		"l123-prompt": "95ffd5142899",
+		"l123-pb": "de920855497d",
+		"l123-site": "9ba6f0c0477d",
+		"l124-prompt": "0e244407fb2f",
+		"l124-tasks": "b7075dc2aa50",
+		"l124-approve": "b7075dc2aa50",
+		"l124-notif": "de545d17e7ad",
+		"l124-list": "341ad450d1f2",
+		"l124-sort": "a51bfc321c01",
+		"quiz": "30bb3b64e051",
+		"x125-prompt": "9bdab547c954",
+		"x125-steps": "3c8e9b2d4a29",
+		"x126-prompt": "7f6a63066c74",
+		"x126-fix": "e9de9da0891d",
+		"x126-steps": "cacbe082ffdd",
+		"x126-run": "19416654dc59",
+		"x126-break": "708a26298c84",
+		"x126-fail": "b83b968fe295",
+		"end": "cacbe082ffdd"
+	}
+}

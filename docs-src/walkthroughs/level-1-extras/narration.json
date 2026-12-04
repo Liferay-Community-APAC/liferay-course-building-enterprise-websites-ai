@@ -1,0 +1,51 @@
+{
+	"voice": "kokoro-v1.0/af_heart/1.05",
+	"clips": {
+		"08b391f83dba": {
+			"dur": 12.31
+		},
+		"1a8c36743976": {
+			"dur": 8.88
+		},
+		"1facc4293904": {
+			"dur": 12.74
+		},
+		"2ecd569c425d": {
+			"dur": 11.78
+		},
+		"36b03ad8e67d": {
+			"dur": 18.41
+		},
+		"40f6520b6813": {
+			"dur": 17.11
+		},
+		"7b56f51bcf38": {
+			"dur": 21.1
+		},
+		"9b938774f504": {
+			"dur": 15.86
+		},
+		"a83b2f2e2d3f": {
+			"dur": 17.9
+		},
+		"cf3a4cabc83a": {
+			"dur": 10.34
+		},
+		"d5fc1ec94abb": {
+			"dur": 16.49
+		}
+	},
+	"sources": {
+		"intro": "8c53d17c055c",
+		"x12-prompt": "6f9ff569fc68",
+		"x12-manual": "87244af36c28",
+		"x12-gap": "6f9ff569fc68",
+		"x12-done": "6f9ff569fc68",
+		"x12-list": "35613d823359",
+		"x12-add": "b3c285c22d3c",
+		"x13-prompt": "0c19cd9acb07",
+		"x13-run": "cd17036f2abe",
+		"x13-break": "f50275867d43",
+		"end": "45f7be160d72"
+	}
+}

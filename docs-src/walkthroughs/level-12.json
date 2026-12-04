@@ -1,0 +1,808 @@
+{
+ "title": "Level 12: Objects",
+ "intro": "Exercises 12.1 to 12.4, their checks, and the ⭐ extras: the Inquiry Types picklist and Contact Us object, a form for visitors, a follow-up workflow for Distributor Representatives, a dashboard of pending requests, a two-step form, then Level 12's tests. Every screen and agent answer comes from a real run of the workbook's steps, with Claude Code as the agent.",
+ "workbook": "12-objects",
+ "chapters": [
+  [
+   "Start",
+   "intro"
+  ],
+  [
+   "12.1",
+   "l121-prompt"
+  ],
+  [
+   "12.2",
+   "l122-prompt"
+  ],
+  [
+   "12.3",
+   "l123-prompt"
+  ],
+  [
+   "12.4",
+   "l124-prompt"
+  ],
+  [
+   "Quiz",
+   "quiz"
+  ],
+  [
+   "⭐ 12.5",
+   "x125-prompt"
+  ],
+  [
+   "⭐ 12.6",
+   "x126-prompt"
+  ]
+ ],
+ "scenes": [
+  {
+   "id": "intro",
+   "section": "Level 12",
+   "chip": "Level 12",
+   "title": "Objects: the Contact Us form and its follow-up",
+   "say": "Level 12 builds a Contact Us form that stores each visitor's request in an object, a workflow that sends each new request to a Distributor Representative, and a dashboard where they follow up.",
+   "visual": {
+    "type": "title",
+    "items": [
+     "12.1 · The Inquiry Types picklist and the Contact Us object",
+     "12.2 · The Contact Us form",
+     "12.3 · A follow-up workflow",
+     "12.4 · The Contact Us Responses dashboard",
+     "⭐ 12.5 and 12.6 · A two-step form, and Playwright"
+    ]
+   }
+  },
+  {
+   "id": "pull",
+   "section": "Level 12",
+   "chip": "Level 12",
+   "title": "Get the latest course updates",
+   "say": "First, get the latest course updates. In VS Code's terminal, run git pull. A list of updated files, or already up to date, both mean you're current. Then start a new agent session, so it reads the updated skills.",
+   "cap": "First, get the latest course updates. In VS Code's terminal, run git pull --ff-only. A list of updated files, or Already up to date, both mean you're current. Then start a new agent session, so it reads the updated skills.",
+   "visual": {
+    "type": "term",
+    "bar": "VS Code · Terminal",
+    "prompt": "~/courses/bewl-ai $ ",
+    "lines": [
+     {
+      "cmd": {
+       "code": 1
+      },
+      "out": "Already up to date.",
+      "hit": "Already up to date."
+     }
+    ]
+   },
+   "side": [
+    [
+     "Also fine",
+     "A list of updated files"
+    ],
+    [
+     "Git refuses?",
+     "The workbook has a prompt that asks your agent to pull without losing your work"
+    ]
+   ]
+  },
+  {
+   "id": "l121-prompt",
+   "section": "12.1",
+   "title": "A picklist and an object",
+   "say": "Exercise 12.1 creates the Inquiry Types picklist in English and Spanish, and the site-scoped Contact Us object with seven fields. Web Developer gets every permission; Guest can only add entries, so visitors submit but never read submissions. The agent tests that as an anonymous visitor, and offers to move it all into the site initializer.",
+   "visual": {
+    "type": "chat",
+    "prompt": {
+     "prompt": true
+    },
+    "answer": "l121.md",
+    "at": 0.3
+   },
+   "side": [
+    [
+     "Skill",
+     "`manage-objects`"
+    ],
+    [
+     "REST path",
+     "/o/c/contactuses/scopes/clarity-public"
+    ]
+   ]
+  },
+  {
+   "id": "l121-picklist",
+   "section": "12.1",
+   "chip": "12.1 · Verify",
+   "title": "Four items, in Spanish too",
+   "say": "In the Control Panel, open Picklists, then Inquiry Types: four items. Switch the language to Spanish: Ventas, Soporte, Asociación and General.",
+   "visual": {
+    "type": "shot",
+    "img": [
+     [
+      "pl_es.webp",
+      0
+     ]
+    ],
+    "hl": [
+     0.38,
+     0.44,
+     0.96,
+     0.74
+    ],
+    "at": 0.3,
+    "tag": "Control Panel → Picklists → Inquiry Types, in Spanish"
+   },
+   "side": [
+    "verify:1,2"
+   ]
+  },
+  {
+   "id": "l121-object",
+   "section": "12.1",
+   "chip": "12.1 · Verify",
+   "title": "The Contact Us object",
+   "say": "In Objects, open Contact Us: published, site-scoped, with its seven custom fields after Liferay's system fields. Inquiry Type is a picklist, and it and Comment are translatable.",
+   "visual": {
+    "type": "shot",
+    "img": [
+     [
+      "obj_fields2.webp",
+      0
+     ]
+    ],
+    "hl": [
+     0,
+     0.37,
+     1,
+     0.9
+    ],
+    "at": 0.3,
+    "tag": "Control Panel → Objects → Contact Us → Fields"
+   },
+   "side": [
+    "verify:3"
+   ]
+  },
+  {
+   "id": "l122-prompt",
+   "section": "12.2",
+   "title": "The Contact Us form",
+   "say": "Exercise 12.2 puts a Form Container for Contact Us on the Contact Us page, in a styled Contact Form container, with a localization selector and the seven fields in order. The agent also grants Guest permission to add entries in the site initializer: without it, the form doesn't appear for visitors at all. It deploys and submits a test entry as Guest.",
+   "visual": {
+    "type": "chat",
+    "prompt": {
+     "prompt": true
+    },
+    "answer": "l122.md",
+    "at": 0.3
+   },
+   "side": [
+    [
+     "Skills",
+     "`manage-form-containers`, `manage-pages`"
+    ],
+    [
+     "Without Guest's permission",
+     "No form, and no error"
+    ]
+   ]
+  },
+  {
+   "id": "l122-form",
+   "section": "12.2",
+   "chip": "12.2 · After the prompt",
+   "title": "Submit an entry yourself",
+   "say": "Open Contact Us in a private window: the form shows its seven fields and a submit button. Fill it in and submit it.",
+   "visual": {
+    "type": "shot",
+    "img": [
+     [
+      "form_top.webp",
+      0
+     ],
+     [
+      "form_filled.webp",
+      0.45
+     ]
+    ],
+    "hl": [
+     0,
+     0.8,
+     0.12,
+     0.9
+    ],
+    "hlImg": 1,
+    "at": 0.7,
+    "tag": "Contact Us, in a private window"
+   },
+   "side": [
+    [
+     "After the prompt",
+     "Submit an entry yourself, in a private window"
+    ],
+    [
+     "Check 1",
+     "The form shows its seven fields and a submit button"
+    ]
+   ]
+  },
+  {
+   "id": "l122-sent",
+   "section": "12.2",
+   "chip": "12.2 · Verify",
+   "title": "Received",
+   "say": "The form thanks you, and as the admin, Contact Us under Content and Data lists your entry and the agent's.",
+   "cap": "The form thanks you, and as the admin, Contact Us under Content & Data lists your entry and the agent's.",
+   "visual": {
+    "type": "shot",
+    "img": [
+     [
+      "form_sent.webp",
+      0
+     ],
+     [
+      "entries.webp",
+      0.4
+     ]
+    ],
+    "hl": [
+     0,
+     0.28,
+     1,
+     0.7
+    ],
+    "hlImg": 1,
+    "at": 0.7,
+    "tag": "Site Menu → Content & Data → Contact Us"
+   },
+   "side": [
+    "verify:2"
+   ]
+  },
+  {
+   "id": "l123-prompt",
+   "section": "12.3",
+   "title": "A follow-up workflow",
+   "say": "Exercise 12.3 creates the Contact Us Follow Up workflow: Review leads to a Follow Up task for the Distributor Representative role, who is notified, and Approve leads to the end, which approves the entry. The agent links it to Contact Us on clarity-public and reads the link back. It warns that it hasn't run the workflow yet, and that Guest submissions may not start it. We check both next.",
+   "visual": {
+    "type": "chat",
+    "prompt": {
+     "prompt": true
+    },
+    "answer": "l123.md",
+    "at": 0.3
+   },
+   "side": [
+    [
+     "Skill",
+     "`manage-object-logic`"
+    ],
+    [
+     "Workflow",
+     "Review → Follow Up → Approve"
+    ]
+   ]
+  },
+  {
+   "id": "l123-pb",
+   "section": "12.3",
+   "chip": "12.3 · Verify",
+   "title": "In Process Builder",
+   "say": "In Applications, Process Builder, Contact Us Follow Up is published. Open it and select Follow Up: the task is assigned to the Distributor Representative role. Close without saving.",
+   "visual": {
+    "type": "shot",
+    "img": [
+     [
+      "pb_fu.webp",
+      0
+     ]
+    ],
+    "hl": [
+     0.78,
+     0.83,
+     1,
+     0.99
+    ],
+    "at": 0.3,
+    "tag": "Applications → Process Builder → Contact Us Follow Up"
+   },
+   "side": [
+    "verify:1,2"
+   ]
+  },
+  {
+   "id": "l123-site",
+   "section": "12.3",
+   "chip": "12.3 · Verify",
+   "title": "Contact Us uses it",
+   "say": "In the site menu, Configuration, Workflow: Contact Us uses Contact Us Follow Up.",
+   "visual": {
+    "type": "shot",
+    "img": [
+     [
+      "site_wf.webp",
+      0
+     ]
+    ],
+    "hl": [
+     0.01,
+     0.67,
+     1,
+     0.74
+    ],
+    "at": 0.3,
+    "tag": "Site Menu → Configuration → Workflow"
+   },
+   "side": [
+    "verify:3"
+   ]
+  },
+  {
+   "id": "l124-prompt",
+   "section": "12.4",
+   "title": "The Contact Us Responses dashboard",
+   "say": "Exercise 12.4 creates the Contact Us Responses data set: pending entries only, in a list, with a date and an Inquiry Type filter, three sorts, and View and Delete actions. Distributor Representatives can view and delete entries, and a hidden page holds the data set for them. The agent checks it as Daniel Raymond and as Guest. One gap: View opens an admin screen Daniel isn't allowed to open.",
+   "visual": {
+    "type": "chat",
+    "prompt": {
+     "prompt": true
+    },
+    "answer": "l124.md",
+    "at": 0.3
+   },
+   "side": [
+    [
+     "Skills",
+     "`manage-data-sets`, `manage-pages`"
+    ],
+    [
+     "Page",
+     "/contact-us-responses, hidden, not for Guest"
+    ]
+   ]
+  },
+  {
+   "id": "l124-tasks",
+   "section": "12.4",
+   "chip": "12.4 · After the prompt",
+   "title": "Two requests for Daniel",
+   "say": "Submit two entries on Contact Us as Guest, in a private window. Then sign in as Daniel Raymond, and from the user menu open My Workflow Tasks, then Assigned to My Roles: a Follow Up task for each.",
+   "visual": {
+    "type": "shot",
+    "img": [
+     [
+      "d_roles.webp",
+      0
+     ]
+    ],
+    "hl": [
+     0,
+     0.4,
+     0.98,
+     0.58
+    ],
+    "at": 0.3,
+    "tag": "Daniel · My Workflow Tasks → Assigned to My Roles"
+   },
+   "side": [
+    [
+     "After the prompt 1",
+     "As Guest, submit two entries on Contact Us"
+    ],
+    [
+     "After the prompt 2",
+     "As Daniel Raymond: My Workflow Tasks → Assigned to My Roles"
+    ]
+   ]
+  },
+  {
+   "id": "l124-approve",
+   "section": "12.4",
+   "chip": "12.4 · After the prompt",
+   "title": "Assign, then approve",
+   "say": "From one task's menu, choose Assign to Me, then Done. From the same menu, choose Approve, then Done. The task is completed.",
+   "visual": {
+    "type": "shot",
+    "img": [
+     [
+      "d_assign.webp",
+      0
+     ],
+     [
+      "d_approve.webp",
+      0.3
+     ],
+     [
+      "d_after.webp",
+      0.6
+     ]
+    ],
+    "hl": [
+     0,
+     0.38,
+     1,
+     0.47
+    ],
+    "hlImg": 2,
+    "at": 0.8,
+    "tag": "Daniel · My Workflow Tasks"
+   },
+   "side": [
+    [
+     "After the prompt 2",
+     "Assign one task to yourself, then Approve it"
+    ],
+    [
+     "Then",
+     "Assigned to Me lists it as completed"
+    ]
+   ]
+  },
+  {
+   "id": "l124-notif",
+   "section": "12.4",
+   "chip": "12.4 · Verify",
+   "title": "A notification per request",
+   "say": "Still as Daniel, open the notifications: one announces each new request.",
+   "visual": {
+    "type": "shot",
+    "img": [
+     [
+      "d_notif.webp",
+      0
+     ]
+    ],
+    "hl": [
+     0,
+     0.27,
+     0.5,
+     0.44
+    ],
+    "at": 0.3,
+    "tag": "Daniel · Notifications"
+   },
+   "side": [
+    "verify:1"
+   ]
+  },
+  {
+   "id": "l124-list",
+   "section": "12.4",
+   "chip": "12.4 · Verify",
+   "title": "Only pending requests",
+   "say": "Open slash web slash clarity slash contact-us-responses. The entry you approved is gone; the pending ones are listed. On our run, that's Aiko Tanaka, and Ben Okafor, submitted later.",
+   "cap": "Open /web/clarity/contact-us-responses. The entry you approved is gone; the pending ones are listed. On our run, that's Aiko Tanaka, and Ben Okafor, submitted later.",
+   "visual": {
+    "type": "shot",
+    "img": [
+     [
+      "r_all.webp",
+      0
+     ]
+    ],
+    "hl": [
+     0,
+     0.29,
+     1,
+     0.48
+    ],
+    "at": 0.3,
+    "tag": "Daniel · /web/clarity/contact-us-responses"
+   },
+   "side": [
+    "verify:2"
+   ]
+  },
+  {
+   "id": "l124-sort",
+   "section": "12.4",
+   "chip": "12.4 · Verify",
+   "title": "Sort and filter",
+   "say": "Sort the list by Name, then filter it by Inquiry Type, Support: the list follows, down to Aiko's request.",
+   "visual": {
+    "type": "shot",
+    "img": [
+     [
+      "r_order.webp",
+      0
+     ],
+     [
+      "r_filtered.webp",
+      0.45
+     ]
+    ],
+    "hl": [
+     0,
+     0.28,
+     1,
+     0.47
+    ],
+    "hlImg": 1,
+    "at": 0.7,
+    "tag": "Daniel · Contact Us Responses"
+   },
+   "side": [
+    "verify:3"
+   ]
+  },
+  {
+   "id": "quiz",
+   "section": "🧠 Knowledge check",
+   "chip": "Quiz",
+   "title": "Knowledge check",
+   "say": "That's Level 12. While your last prompt runs, answer the three knowledge check questions on your own. Your instructor then goes over them with the class.",
+   "visual": {
+    "type": "title",
+    "items": [
+     "1 · Why not grant Guest VIEW too?",
+     "2 · Without ADD_OBJECT_ENTRY, what do visitors see?",
+     "3 · Where did the approved request go?"
+    ]
+   },
+   "side": [
+    [
+     "Next",
+     "Level 13: Distributor portal"
+    ],
+    [
+     "Optional",
+     "⭐ 12.5 and ⭐ 12.6 in the workbook's Extras"
+    ]
+   ]
+  },
+  {
+   "id": "x125-prompt",
+   "section": "⭐ 12.5",
+   "chip": "⭐ 12.5",
+   "title": "A two-step form",
+   "say": "Extra 12.5 turns the form into two steps with a Stepper. Our prompt puts the contact details first and Inquiry Type and Comment second. The agent completes both steps as Guest in Chrome, and one entry is created. It didn't enable saving entries as drafts: Submit stores the entry directly, so the form doesn't need it.",
+   "visual": {
+    "type": "chat",
+    "prompt": "Using the manage-form-containers and manage-objects skills, turn the\nContact Us form in client-extensions/clarity-site into two steps with a\nStepper: step 1 \"Contact Details\" (Full Name, Email Address, Phone, State\nor Province, City) with a Next button; step 2 \"Your Request\" (Inquiry\nType, Comment) with Previous and Submit. Enable \"Allow Users to Save\nEntries as Draft\" on Contact Us if a multistep form needs it. Keep the\ncontainer's styling and the localization selector. Deploy, then complete\nboth steps as Guest in a real browser and show me that one entry was\ncreated.",
+    "answer": "l125.md",
+    "at": 0.3
+   },
+   "side": [
+    [
+     "Prompt",
+     "Yours to write; this is ours"
+    ],
+    [
+     "Drafts",
+     "Not needed for a two-step form"
+    ]
+   ]
+  },
+  {
+   "id": "x125-steps",
+   "section": "⭐ 12.5",
+   "chip": "⭐ 12.5 · Verify",
+   "title": "Next, then Previous and Submit",
+   "say": "In a private window, step one has the contact details and Next. Step two has Previous and Submit.",
+   "visual": {
+    "type": "shot",
+    "img": [
+     [
+      "x125_step1.webp",
+      0
+     ],
+     [
+      "x125_step2.webp",
+      0.45
+     ]
+    ],
+    "hl": [
+     0,
+     0.35,
+     1,
+     0.92
+    ],
+    "hlImg": 1,
+    "at": 0.7,
+    "tag": "Contact Us, in a private window"
+   },
+   "side": [
+    [
+     "Check 2",
+     "Two steps: contact details, then the request"
+    ],
+    [
+     "Check 3",
+     "Step one has Next; step two, Previous and Submit"
+    ]
+   ]
+  },
+  {
+   "id": "x126-prompt",
+   "section": "⭐ 12.6",
+   "chip": "⭐ 12.6",
+   "title": "Level 12's tests",
+   "say": "Extra 12.6 adds Level 12's tests. Nine of the ten pass. The agent says A C 12.2-1 fails because the build is wrong, not the test: our two-step form moved Inquiry Type away from its place after Phone.",
+   "cap": "Extra 12.6 adds Level 12's tests. Nine of the ten pass. The agent says AC 12.2-1 fails because the build is wrong, not the test: our two-step form moved Inquiry Type away from its place after Phone.",
+   "visual": {
+    "type": "chat",
+    "prompt": "Using the browser-verify skill as a reference, add tests/e2e/level-12.spec.ts\nto the Playwright suite in tests/e2e/, from the acceptance criteria (🧪)\nin docs-src/workbook/12-objects.md:\n\n- One test per acceptance criterion, titled with its id (\"AC 12.1-1 ..\").\n- Reuse the helpers in tests/e2e/support/; add to them rather than\n  duplicating.\n- Check what Liferay returns, not what the prompts intended. Where a\n  criterion says \"only\", \"no\" or \"not\", assert the absence too.\n- Tests only read.\n\nRun npx playwright test level-12, then the whole suite, and show me the\nresult of each test. If a test fails, tell me whether the test or my\nbuild is wrong before changing either.",
+    "answer": "l126.md",
+    "at": 0.3
+   },
+   "side": [
+    [
+     "Before",
+     "Do ⭐ 1.3 first: it sets up the suite"
+    ]
+   ]
+  },
+  {
+   "id": "x126-fix",
+   "section": "⭐ 12.6",
+   "chip": "⭐ 12.6",
+   "title": "Keep 12.2's order",
+   "say": "The test is right: the two exercises don't have to conflict. We asked the agent to keep both steps but follow 12.2's order across them. Step one now ends with Inquiry Type; step two holds State or Province, City and Comment. All ten tests pass.",
+   "visual": {
+    "type": "chat",
+    "prompt": "AC 12.2-1 fails: the two-step form moved Inquiry Type to step 2, so a\nvisitor no longer meets the seven fields in the order Level 12.2 defines.\nKeep the two steps, but keep the 12.2 order across them: step 1 \"Contact\nDetails\" with Full Name, Email Address, Phone and Inquiry Type; step 2\n\"Your Request\" with State or Province, City and Comment. Redeploy, then\nrun npx playwright test level-12 in tests/e2e and show me the result.",
+    "answer": "l126fix.md",
+    "at": 0.3
+   },
+   "side": [
+    [
+     "If AC 12.2-1 fails",
+     "Check 12.5 kept 12.2's field order"
+    ],
+    [
+     "Step 1",
+     "Full Name, Email Address, Phone, Inquiry Type"
+    ],
+    [
+     "Step 2",
+     "State or Province, City, Comment"
+    ]
+   ]
+  },
+  {
+   "id": "x126-steps",
+   "section": "⭐ 12.6",
+   "chip": "⭐ 12.6",
+   "title": "Two steps, in order",
+   "say": "In a private window, the seven fields come in 12.2's order across the two steps.",
+   "visual": {
+    "type": "shot",
+    "img": [
+     [
+      "x126_step1.webp",
+      0
+     ],
+     [
+      "x126_step2.webp",
+      0.45
+     ]
+    ],
+    "hl": [
+     0,
+     0.35,
+     1,
+     0.98
+    ],
+    "hlImg": 1,
+    "at": 0.7,
+    "tag": "Contact Us, in a private window"
+   },
+   "side": [
+    [
+     "Step 1",
+     "Full Name, Email Address, Phone, Inquiry Type · Next"
+    ],
+    [
+     "Step 2",
+     "State or Province, City, Comment · Previous, Submit"
+    ]
+   ]
+  },
+  {
+   "id": "x126-run",
+   "section": "⭐ 12.6",
+   "chip": "⭐ 12.6 · Verify",
+   "title": "Ten tests pass",
+   "say": "In tests slash e2e, run n p x playwright test level-12. Ten tests, one per acceptance criterion, all pass, and so does the whole suite.",
+   "cap": "In tests/e2e, run npx playwright test level-12. Ten tests, one per acceptance criterion, all pass, and so does the whole suite.",
+   "visual": {
+    "type": "term",
+    "bar": "VS Code · Terminal",
+    "prompt": "~/courses/bewl-ai/tests/e2e $ ",
+    "lines": [
+     {
+      "cmd": "npx playwright test level-12",
+      "out": "  ✓  AC 12.1-1 the picklist INQUIRY_TYPES has the keys sales, support, partnership and general, named Ventas, Soporte, Asociación and General in Spanish\n  ✓  AC 12.1-2 the object ContactUs (CONTACT_US) is published, site-scoped, with the seven fields of the prompt, their types and which are required\n  ✓  AC 12.1-3 as Guest, listing Contact Us entries is refused or returns none, even when entries exist\n  ✓  AC 12.2-1 as Guest, Contact Us shows a form with the seven fields in order and a submit button\n  ✓  AC 12.2-2 as Guest, submitting the form creates a Contact Us entry with the values entered\n  ✓  AC 12.3-1 the workflow Contact Us Follow Up is published, its Follow Up task is assigned to Distributor Representative, and it is linked to Contact Us in clarity-public\n  ✓  AC 12.3-2 a new Contact Us entry is pending, with a followUp (Follow Up) task for the Distributor Representative role\n  ✓  AC 12.4-1 the data set CONTACT_US_RESPONSES exists, with the Name, Create Date and City sorts and the date and Inquiry Type filters\n  ✓  AC 12.4-2 as Guest, /web/clarity/contact-us-responses is not viewable\n  ✓  AC 12.4-3 as Daniel Raymond, Contact Us Responses lists pending entries, and an entry approved through its Follow Up task leaves the list\n\n  10 passed (28.4s)",
+      "hit": "10 passed"
+     },
+     {
+      "cmd": "npx playwright test",
+      "out": "  109 passed (2.1m)",
+      "hit": "109 passed"
+     }
+    ]
+   },
+   "side": [
+    "verify:1,3"
+   ]
+  },
+  {
+   "id": "x126-break",
+   "section": "⭐ 12.6",
+   "chip": "⭐ 12.6 · Verify",
+   "title": "Remove Guest's Add Object Entry",
+   "say": "In the Control Panel, Roles, open Guest, then Define Permissions, and search Contact Us. Clear Add Object Entry, and save. In a private window, Contact Us now has no form, and no error.",
+   "visual": {
+    "type": "shot",
+    "img": [
+     [
+      "role_off.webp",
+      0
+     ],
+     [
+      "noform.webp",
+      0.5
+     ]
+    ],
+    "hl": [
+     0,
+     0.14,
+     1,
+     0.24
+    ],
+    "hlImg": 1,
+    "at": 0.75,
+    "tag": "Control Panel → Roles → Guest → Define Permissions → Contact Us"
+   },
+   "side": [
+    "verify:2"
+   ]
+  },
+  {
+   "id": "x126-fail",
+   "section": "⭐ 12.6",
+   "chip": "⭐ 12.6 · Verify",
+   "title": "Fail, then pass",
+   "say": "Run the tests: A C 12.2-1 fails, and so does 12.2-2, which submits the form. Grant Add Object Entry again, save, and run them again: all ten pass.",
+   "cap": "Run the tests: AC 12.2-1 fails, and so does 12.2-2, which submits the form. Grant Add Object Entry again, save, and run them again: all ten pass.",
+   "visual": {
+    "type": "term",
+    "bar": "VS Code · Terminal",
+    "prompt": "~/courses/bewl-ai/tests/e2e $ ",
+    "lines": [
+     {
+      "cmd": "npx playwright test level-12",
+      "out": "  ✓  AC 12.1-1 the picklist INQUIRY_TYPES has the keys sales, support, partnership and general, named Ventas, Soporte, Asociación and General in Spanish\n  ✓  AC 12.1-2 the object ContactUs (CONTACT_US) is published, site-scoped, with the seven fields of the prompt, their types and which are required\n  ✓  AC 12.1-3 as Guest, listing Contact Us entries is refused or returns none, even when entries exist\n  ✘  AC 12.2-1 as Guest, Contact Us shows a form with the seven fields in order and a submit button\n  ✘  AC 12.2-2 as Guest, submitting the form creates a Contact Us entry with the values entered\n  ✓  AC 12.3-1 the workflow Contact Us Follow Up is published, its Follow Up task is assigned to Distributor Representative, and it is linked to Contact Us in clarity-public\n  ✓  AC 12.3-2 a new Contact Us entry is pending, with a followUp (Follow Up) task for the Distributor Representative role\n  ✓  AC 12.4-1 the data set CONTACT_US_RESPONSES exists, with the Name, Create Date and City sorts and the date and Inquiry Type filters\n  ✓  AC 12.4-2 as Guest, /web/clarity/contact-us-responses is not viewable\n  ✓  AC 12.4-3 as Daniel Raymond, Contact Us Responses lists pending entries, and an entry approved through its Follow Up task leaves the list\n\n  2 failed\n  8 passed (34.4s)",
+      "hit": "2 failed"
+     },
+     {
+      "cmd": "npx playwright test level-12",
+      "out": "  10 passed (28.4s)",
+      "hit": "10 passed"
+     }
+    ]
+   },
+   "side": [
+    "verify:2"
+   ]
+  },
+  {
+   "id": "end",
+   "section": "⭐ 12.6",
+   "chip": "Level 12",
+   "title": "Next: the distributor portal",
+   "say": "That's Level 12. Visitors submit requests through the Contact Us form, each one goes to a Distributor Representative, and the Contact Us Responses dashboard lists those still pending. Next is Level 13.",
+   "visual": {
+    "type": "title",
+    "items": [
+     "A Contact Us object, with a picklist",
+     "A form for visitors",
+     "A follow-up workflow",
+     "A dashboard of pending requests",
+     "Next · Level 13"
+    ]
+   }
+  }
+ ]
+}

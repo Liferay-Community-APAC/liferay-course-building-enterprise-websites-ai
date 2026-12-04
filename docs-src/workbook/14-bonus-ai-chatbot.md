@@ -4,6 +4,8 @@
 
 **What you'll build:** with **Liferay AI Hub**, a **Clarity Assistant** chatbot on every page of the public site. A visitor asks a question; the chatbot searches the site's content, and an AI writes a short answer from what it found, with its sources. You build it exactly as you would in AI Hub: a search agent, an answer agent, a chatbot that uses both, then Liferay's *Click to Chat* to put it on the site. As in the rest of the course, your agent does the setup from your prompts, and you check each step on AI Hub's screens and in Liferay.
 
+▶ **Watch first:** [Level 14: An AI chatbot (bonus)](../walkthroughs/level-14.html), a 10-minute narrated walkthrough of 14.1 to 14.5, their checks and the ⭐ extras.
+
 🔄 **First, get the latest course updates.** The course repository can change during the course, with fixes to prompts, skills and catch-up kits. In VS Code's terminal, at the workspace root:
 ```bash
 git pull --ff-only

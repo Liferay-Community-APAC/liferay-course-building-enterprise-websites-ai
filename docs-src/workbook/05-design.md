@@ -4,6 +4,8 @@
 
 **What you'll build:** Clarity's brand on every page: first a quick style book check, then Clarity's own Theme CSS and favicon client extensions, bound to the master pages, and the site logo.
 
+▶ **Watch first:** [Level 5: Design](../walkthroughs/level-5.html), a 4-minute narrated walkthrough of 5.1 to 5.3, their checks and the ⭐ extra.
+
 🔄 **First, get the latest course updates.** The course repository can change during the course, with fixes to prompts, skills and catch-up kits. In VS Code's terminal, at the workspace root:
 ```bash
 git pull --ff-only

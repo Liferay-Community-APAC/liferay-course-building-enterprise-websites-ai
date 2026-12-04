@@ -4,6 +4,8 @@
 
 **What you'll build:** a Contact Us form that stores each visitor's request, a workflow that routes each new request to a Distributor Representative, and a dashboard where they follow up.
 
+▶ **Watch first:** [Level 12: Objects](../walkthroughs/level-12.html), a 6-minute narrated walkthrough of 12.1 to 12.4, their checks and the ⭐ extras.
+
 🔄 **First, get the latest course updates.** The course repository can change during the course, with fixes to prompts, skills and catch-up kits. In VS Code's terminal, at the workspace root:
 ```bash
 git pull --ff-only

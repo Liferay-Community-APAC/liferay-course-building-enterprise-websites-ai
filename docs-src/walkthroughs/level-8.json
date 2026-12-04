@@ -1,0 +1,610 @@
+{
+ "title": "Level 8: Commerce",
+ "intro": "Exercises 8.1 to 8.5, their checks, and the ⭐ extra: a catalog with specifications, the products, a channel for the public site, category cards on Products, and the Product List and product pages, then Level 8's tests. Every screen and agent answer comes from a real run of the workbook's steps, with Claude Code as the agent.",
+ "workbook": "08-commerce",
+ "chapters": [
+  [
+   "Start",
+   "intro"
+  ],
+  [
+   "8.1",
+   "l81-prompt"
+  ],
+  [
+   "8.2",
+   "l82-prompt"
+  ],
+  [
+   "8.3",
+   "l83-prompt"
+  ],
+  [
+   "8.4",
+   "l84-prompt"
+  ],
+  [
+   "8.5",
+   "l85-prompt"
+  ],
+  [
+   "Quiz",
+   "quiz"
+  ],
+  [
+   "⭐ 8.6",
+   "x86-prompt"
+  ]
+ ],
+ "scenes": [
+  {
+   "id": "intro",
+   "section": "Level 8",
+   "chip": "Level 8",
+   "title": "Commerce",
+   "say": "Level 8 puts Clarity's products in a Commerce catalog and shows them on the public site. Visitors browse by category and open a page per product, then contact sales: Clarity showcases products without taking orders.",
+   "visual": {
+    "type": "title",
+    "items": [
+     "8.1 · The catalog and its specifications",
+     "8.2 · The products",
+     "8.3 · A channel for the public site",
+     "8.4 · Category cards on Products",
+     "8.5 · Product List and product pages",
+     "⭐ 8.6 · Level 8's Playwright check"
+    ]
+   }
+  },
+  {
+   "id": "pull",
+   "section": "Level 8",
+   "chip": "Level 8",
+   "title": "Get the latest course updates",
+   "say": "First, get the latest course updates. In VS Code's terminal, run git pull. A list of updated files, or already up to date, both mean you're current. Then start a new agent session, so it reads the updated skills.",
+   "cap": "First, get the latest course updates. In VS Code's terminal, run git pull --ff-only. A list of updated files, or Already up to date, both mean you're current. Then start a new agent session, so it reads the updated skills.",
+   "visual": {
+    "type": "term",
+    "bar": "VS Code · Terminal",
+    "prompt": "~/courses/bewl-ai $ ",
+    "lines": [
+     {
+      "cmd": {
+       "code": 1
+      },
+      "out": "Already up to date.",
+      "hit": "Already up to date."
+     }
+    ]
+   },
+   "side": [
+    [
+     "Also fine",
+     "A list of updated files"
+    ],
+    [
+     "Git refuses?",
+     "The workbook has a prompt that asks your agent to pull without losing your work"
+    ]
+   ]
+  },
+  {
+   "id": "l81-prompt",
+   "section": "8.1",
+   "title": "Catalog and specifications",
+   "say": "Exercise 8.1 creates the Clarity Eyewear catalog, the Frame Description group and three specifications. The agent found that a specification is matched by its external reference code, not its key, so it sets each code to the key. It fixes the skill too, as the workspace rules ask.",
+   "visual": {
+    "type": "chat",
+    "prompt": {
+     "prompt": true
+    },
+    "answer": "l81.md",
+    "at": 0.3
+   },
+   "side": [
+    [
+     "Skill",
+     "`commerce-catalogs`"
+    ],
+    [
+     "Upsert by",
+     "ERC, set to each key"
+    ]
+   ]
+  },
+  {
+   "id": "l81-verify",
+   "section": "8.1",
+   "chip": "8.1 · Verify",
+   "title": "Catalogs and labels",
+   "say": "In the Global Menu, Commerce, Catalogs lists Clarity Eyewear. Under Specifications, the three labels have Frame Description as their default group, and Frame Material and Frame Color are used in faceted navigation.",
+   "visual": {
+    "type": "shot",
+    "img": [
+     [
+      "catalogs.webp",
+      0
+     ],
+     [
+      "specs.webp",
+      0.4
+     ]
+    ],
+    "hl": [
+     0.41,
+     0.27,
+     0.58,
+     0.53
+    ],
+    "hlImg": 1,
+    "at": 0.7,
+    "tag": "Global Menu → Commerce"
+   },
+   "side": [
+    "verify"
+   ]
+  },
+  {
+   "id": "l82-prompt",
+   "section": "8.2",
+   "title": "The products",
+   "say": "Exercise 8.2 creates the three products in the products file, with their categories, specifications, images and a full description the agent writes. It also creates the Clarity Products vocabulary, and gives Guest view permission on it, which the API doesn't do by itself. It points out that Single Vision Lenses gets a toric lenses image, because that's what the file names.",
+   "visual": {
+    "type": "chat",
+    "prompt": {
+     "prompt": true
+    },
+    "answer": "l82.md",
+    "at": 0.3
+   },
+   "side": [
+    [
+     "Skill",
+     "`commerce-catalogs`"
+    ],
+    [
+     "Vocabulary",
+     "Clarity Products, global, Guest can view"
+    ],
+    [
+     "Check",
+     "The image the file names for Single Vision Lenses"
+    ]
+   ]
+  },
+  {
+   "id": "l82-products",
+   "section": "8.2",
+   "chip": "8.2 · Verify",
+   "title": "Three products",
+   "say": "Under Commerce, Products lists three products, all approved. Open Classic Aviator Sunglasses: the Details tab shows the descriptions, and the Sunglasses category on the right.",
+   "visual": {
+    "type": "shot",
+    "img": [
+     [
+      "products.webp",
+      0
+     ],
+     [
+      "p_details.webp",
+      0.4
+     ]
+    ],
+    "hl": [
+     0.84,
+     0.25,
+     0.99,
+     0.32
+    ],
+    "hlImg": 1,
+    "at": 0.7,
+    "tag": "Global Menu → Commerce → Products"
+   },
+   "side": [
+    "verify:1,2"
+   ]
+  },
+  {
+   "id": "l82-specs",
+   "section": "8.2",
+   "chip": "8.2 · Verify",
+   "title": "Specifications and media",
+   "say": "Specifications isn't a tab: it's a section near the bottom of the Details tab. It lists Metal, Gold and 54-20. The Media tab shows the image.",
+   "visual": {
+    "type": "shot",
+    "img": [
+     [
+      "p_specs.webp",
+      0
+     ],
+     [
+      "p_media.webp",
+      0.5
+     ]
+    ],
+    "hl": [
+     0.02,
+     0.62,
+     0.98,
+     0.87
+    ],
+    "at": 0.2,
+    "tag": "Classic Aviator Sunglasses → Details, then Media"
+   },
+   "side": [
+    "verify:3,4"
+   ]
+  },
+  {
+   "id": "l83-prompt",
+   "section": "8.3",
+   "title": "A channel for the public site",
+   "say": "Exercise 8.3 creates the Clarity Public channel, linked to the public site. No API sets or returns the B2B site type, so the agent puts the channel and that setting in the site initializer, deploys, and checks the setting in the database.",
+   "visual": {
+    "type": "chat",
+    "prompt": {
+     "prompt": true
+    },
+    "answer": "l83.md",
+    "at": 0.3
+   },
+   "side": [
+    [
+     "Skill",
+     "`commerce-catalogs`"
+    ],
+    [
+     "In the tree",
+     "`commerce-channel.json` and `commerce-channel.config.json`"
+    ]
+   ]
+  },
+  {
+   "id": "l83-verify",
+   "section": "8.3",
+   "chip": "8.3 · Verify",
+   "title": "Linked, and B2B",
+   "say": "Under Commerce, Channels, open Clarity Public. The Type tab shows the Clarity Public Enterprise Website, and the General tab shows the Commerce site type B2B.",
+   "visual": {
+    "type": "shot",
+    "img": [
+     [
+      "ch_type.webp",
+      0
+     ],
+     [
+      "ch_general.webp",
+      0.5
+     ]
+    ],
+    "hl": [
+     0.03,
+     0.71,
+     0.48,
+     0.8
+    ],
+    "hlImg": 1,
+    "at": 0.75,
+    "tag": "Global Menu → Commerce → Channels → Clarity Public"
+   },
+   "side": [
+    "verify"
+   ]
+  },
+  {
+   "id": "l84-prompt",
+   "section": "8.4",
+   "title": "Category cards on Products",
+   "say": "Exercise 8.4 adds the category cards to the Products page, with a widget template in the site initializer. A template can't look files up for Guest while the page renders, so a script finds the four Marketing images by name and writes their addresses into the widget's settings. The Explore buttons lead nowhere until 8.5, and the agent says so.",
+   "visual": {
+    "type": "chat",
+    "prompt": {
+     "prompt": true
+    },
+    "answer": "l84.md",
+    "at": 0.3
+   },
+   "side": [
+    [
+     "Skill",
+     "`manage-pages`"
+    ],
+    [
+     "Template",
+     "`ddm-templates/clarity-category-cards`"
+    ],
+    [
+     "Images by name",
+     "`scripts/setup_category_cards.py`"
+    ]
+   ]
+  },
+  {
+   "id": "l84-page",
+   "section": "8.4",
+   "chip": "8.4 · Verify",
+   "title": "A bento grid of categories",
+   "say": "Open Products in a private window. Eyeglasses and Sunglasses fill the first row, wide then narrow, and Contacts and Lenses the second, narrow then wide. Each card has its image, a description and an Explore button.",
+   "visual": {
+    "type": "shot",
+    "img": [
+     [
+      "g_products.webp",
+      0
+     ],
+     [
+      "g_cards2.webp",
+      0.5
+     ]
+    ],
+    "hl": [
+     0.01,
+     0.6,
+     0.99,
+     0.85
+    ],
+    "hlImg": 1,
+    "at": 0.7,
+    "tag": "A private window · /web/clarity/products"
+   },
+   "side": [
+    "verify:1"
+   ]
+  },
+  {
+   "id": "l84-template",
+   "section": "8.4",
+   "chip": "8.4 · Verify",
+   "title": "The widget template",
+   "say": "In the Site Menu, Design, Templates, the Widget Templates tab lists Clarity Category Cards, a Commerce Categories Navigation template.",
+   "visual": {
+    "type": "shot",
+    "img": [
+     [
+      "wtemplates.webp",
+      0
+     ]
+    ],
+    "hl": [
+     0.02,
+     0.34,
+     0.98,
+     0.5
+    ],
+    "at": 0.3,
+    "tag": "Site Menu → Design → Templates → Widget Templates"
+   },
+   "side": [
+    "verify:2"
+   ]
+  },
+  {
+   "id": "l85-prompt",
+   "section": "8.5",
+   "title": "Product List and product pages",
+   "say": "Exercise 8.5 builds the Product List page, with facets and search result cards, and a Product Details display page template for products. No initializer file sets the channel's default category display page, so the agent sets it over the API and warns that a rebuild could clear it.",
+   "visual": {
+    "type": "chat",
+    "prompt": {
+     "prompt": true
+    },
+    "answer": "l85.md",
+    "at": 0.3
+   },
+   "side": [
+    [
+     "Skill",
+     "`manage-pages`"
+    ],
+    [
+     "Set over REST",
+     "The channel's default category display page"
+    ],
+    [
+     "Empty for now",
+     "Attachments: no product has one"
+    ]
+   ]
+  },
+  {
+   "id": "l85-category",
+   "section": "8.5",
+   "chip": "8.5 · Verify",
+   "title": "The Sunglasses page",
+   "say": "In a private window, open Products and click Explore on Sunglasses. The category page has the Category, Frame Color and Frame Material facets on the left, and Classic Aviator Sunglasses as a card, with its Metal badge.",
+   "visual": {
+    "type": "shot",
+    "img": [
+     [
+      "cat_list.webp",
+      0
+     ]
+    ],
+    "hl": [
+     0.62,
+     0.41,
+     0.75,
+     0.89
+    ],
+    "at": 0.4,
+    "tag": "A private window · /web/clarity/g/sunglasses"
+   },
+   "side": [
+    "verify:1,2"
+   ]
+  },
+  {
+   "id": "l85-product",
+   "section": "8.5",
+   "chip": "8.5 · Verify",
+   "title": "A page per product",
+   "say": "Click the card. The product's page shows its name, SKU and description, a Contact Sales button, and the three specifications.",
+   "visual": {
+    "type": "shot",
+    "img": [
+     [
+      "prod_top.webp",
+      0
+     ],
+     [
+      "prod_specs.webp",
+      0.55
+     ]
+    ],
+    "hl": [
+     0.0,
+     0.03,
+     0.14,
+     0.1
+    ],
+    "hlImg": 1,
+    "at": 0.75,
+    "tag": "A private window · /web/clarity/p/classic-aviator-sunglasses"
+   },
+   "side": [
+    "verify:3"
+   ]
+  },
+  {
+   "id": "quiz",
+   "section": "🧠 Knowledge check",
+   "chip": "Quiz",
+   "title": "Knowledge check",
+   "say": "That's Level 8. While your last prompt runs, answer the three knowledge check questions on your own. Your instructor then goes over them with the class.",
+   "visual": {
+    "type": "title",
+    "items": [
+     "1 · A second site's Commerce Search Results show no products: why?",
+     "2 · Why does the Specification Facet leave out Frame Size?",
+     "3 · Where does a New badge on the category cards go?"
+    ]
+   },
+   "side": [
+    [
+     "Next",
+     "Level 9: Headless APIs"
+    ],
+    [
+     "Optional",
+     "⭐ 8.6 in the workbook's Extras"
+    ]
+   ]
+  },
+  {
+   "id": "x86-prompt",
+   "section": "⭐ 8.6",
+   "chip": "⭐ 8.6",
+   "title": "Level 8's tests",
+   "say": "Extra 8.6 adds Level 8's tests, with the same prompt as before, pointed at this level. All nine pass, and so does the whole suite. The agent adds a commerce helper, and checks absences too: exactly four cards, and no Frame Size facet.",
+   "visual": {
+    "type": "chat",
+    "prompt": "Using the browser-verify skill as a reference, add tests/e2e/level-8.spec.ts\nto the Playwright suite in tests/e2e/, from the acceptance criteria (🧪)\nin docs-src/workbook/08-commerce.md:\n\n- One test per acceptance criterion, titled with its id (\"AC 8.1-1 ..\").\n- Reuse the helpers in tests/e2e/support/; add to them rather than\n  duplicating.\n- Check what Liferay returns, not what the prompts intended. Where a\n  criterion says \"only\", \"no\" or \"not\", assert the absence too.\n- Tests only read.\n\nRun npx playwright test level-8, then the whole suite, and show me the\nresult of each test. If a test fails, tell me whether the test or my\nbuild is wrong before changing either.",
+    "answer": "l86.md",
+    "at": 0.3
+   },
+   "side": [
+    [
+     "Before",
+     "Do ⭐ 1.3 first: it sets up the suite"
+    ]
+   ]
+  },
+  {
+   "id": "x86-run",
+   "section": "⭐ 8.6",
+   "chip": "⭐ 8.6 · Verify",
+   "title": "Nine tests pass",
+   "say": "In tests slash e2e, run n p x playwright test level-8. Nine tests, one per acceptance criterion, all pass.",
+   "cap": "In tests/e2e, run npx playwright test level-8. Nine tests, one per acceptance criterion, all pass.",
+   "visual": {
+    "type": "term",
+    "bar": "VS Code · Terminal",
+    "prompt": "~/courses/bewl-ai/tests/e2e $ ",
+    "lines": [
+     {
+      "cmd": "npx playwright test level-8",
+      "out": "  ✓  AC 8.1-1 the catalog Clarity Eyewear exists, with USD and en_US\n  ✓  AC 8.1-2 the three specifications are in frame-description; only Frame Material and Frame Color are facetable\n  ✓  AC 8.2-1 the three products of products.csv are published, each with category, specifications and an image\n  ✓  AC 8.2-2 Classic Aviator Sunglasses has Metal, Gold and 54-20\n  ✓  AC 8.3-1 Clarity Public (USD) is linked to clarity-public; its General tab shows B2B\n  ✓  AC 8.4-1 as Guest, Products shows the four category cards in order\n  ✓  AC 8.4-2 Widget Templates lists Clarity Category Cards\n  ✓  AC 8.5-1 as Guest, Explore on Sunglasses shows the facets and the card\n  ✓  AC 8.5-2 as Guest, the product page shows name, SKU, description, specifications and Contact Sales\n\n  9 passed (19.2s)",
+      "hit": "9 passed"
+     }
+    ]
+   },
+   "side": [
+    "verify:1"
+   ]
+  },
+  {
+   "id": "x86-break",
+   "section": "⭐ 8.6",
+   "chip": "⭐ 8.6 · Verify",
+   "title": "Untick a facet",
+   "say": "Under Commerce, Specifications, open Frame Color, turn off Use in Faceted Navigation, and save.",
+   "visual": {
+    "type": "shot",
+    "img": [
+     [
+      "x86_off_saved.webp",
+      0
+     ]
+    ],
+    "hl": [
+     0.04,
+     0.52,
+     0.25,
+     0.58
+    ],
+    "at": 0.3,
+    "tag": "Global Menu → Commerce → Specifications → Frame Color"
+   },
+   "side": [
+    "verify:2"
+   ]
+  },
+  {
+   "id": "x86-fail",
+   "section": "⭐ 8.6",
+   "chip": "⭐ 8.6 · Verify",
+   "title": "Fail, then pass",
+   "say": "Run the tests. A C 8.1-2 fails, and so does A C 8.5-1, because the Frame Color facet is gone from the category page. Turn the setting back on and run them again: all nine pass.",
+   "cap": "Run the tests. AC 8.1-2 fails, and so does AC 8.5-1, because the Frame Color facet is gone from the category page. Turn the setting back on and run them again: all nine pass.",
+   "visual": {
+    "type": "term",
+    "bar": "VS Code · Terminal",
+    "prompt": "~/courses/bewl-ai/tests/e2e $ ",
+    "lines": [
+     {
+      "cmd": "npx playwright test level-8",
+      "out": "  ✓  AC 8.1-1 the catalog Clarity Eyewear exists, with USD and en_US\n  ✘  AC 8.1-2 the three specifications are in frame-description; only Frame Material and Frame Color are facetable\n  ✓  AC 8.2-1 the three products of products.csv are published, each with category, specifications and an image\n  ✓  AC 8.2-2 Classic Aviator Sunglasses has Metal, Gold and 54-20\n  ✓  AC 8.3-1 Clarity Public (USD) is linked to clarity-public; its General tab shows B2B\n  ✓  AC 8.4-1 as Guest, Products shows the four category cards in order\n  ✓  AC 8.4-2 Widget Templates lists Clarity Category Cards\n  ✘  AC 8.5-1 as Guest, Explore on Sunglasses shows the facets and the card\n  ✓  AC 8.5-2 as Guest, the product page shows name, SKU, description, specifications and Contact Sales\n\n  2 failed\n  7 passed (19.3s)",
+      "hit": "2 failed"
+     },
+     {
+      "cmd": "npx playwright test level-8",
+      "out": "  9 passed (16.7s)",
+      "hit": "9 passed"
+     }
+    ]
+   },
+   "side": [
+    "verify:2,3",
+    [
+     "Also fails",
+     "AC 8.5-1: the facet leaves the category page"
+    ]
+   ]
+  },
+  {
+   "id": "end",
+   "section": "⭐ 8.6",
+   "chip": "Level 8",
+   "title": "Next: Headless APIs",
+   "say": "That's Level 8. Clarity's products are in a Commerce catalog, browsable by category on the public site, each with its own page. Next is Level 9, importing legacy data through the headless APIs.",
+   "visual": {
+    "type": "title",
+    "items": [
+     "A catalog with specifications and products",
+     "A channel for the public site",
+     "Category cards, a product list and product pages",
+     "Next · Level 9: Headless APIs"
+    ]
+   }
+  }
+ ]
+}

@@ -4,6 +4,8 @@
 
 **What you'll build:** Clarity's products in a Commerce catalog, shown on the public site by category, each with its own product page. Clarity's site showcases products without taking orders: visitors browse by category and contact sales.
 
+▶ **Watch first:** [Level 8: Commerce](../walkthroughs/level-8.html), a 5-minute narrated walkthrough of 8.1 to 8.5, their checks and the ⭐ extra.
+
 🔄 **First, get the latest course updates.** The course repository can change during the course, with fixes to prompts, skills and catch-up kits. In VS Code's terminal, at the workspace root:
 ```bash
 git pull --ff-only

@@ -4,6 +4,8 @@
 
 **What you'll build:** Clarity's pages show CMS content instead of copies of it. Home, FAQ and the announcement bar read from the Marketing Space, and every article and leadership profile gets its own page.
 
+▶ **Watch first:** [Level 7: Displaying content](../walkthroughs/level-7.html), a 6-minute narrated walkthrough of 7.1 to 7.5, their checks and the ⭐ extras.
+
 🔄 **First, get the latest course updates.** The course repository can change during the course, with fixes to prompts, skills and catch-up kits. In VS Code's terminal, at the workspace root:
 ```bash
 git pull --ff-only
