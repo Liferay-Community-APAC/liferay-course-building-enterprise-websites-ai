@@ -4,7 +4,7 @@
 
 **What you'll build:** Clarity's page hierarchy, the two master pages that frame every page, and the four navigation menus, all in a site initializer your agent deploys.
 
-▶ **Watch first:** [Level 3: Pages, master pages and navigation](../walkthroughs/level-3.html), a 5-minute narrated walkthrough of 3.1 to 3.3, their checks and the ⭐ extras.
+▶ **Watch first:** [Level 3: Pages, master pages and navigation](../walkthroughs/level-3.html) ([日本語](../walkthroughs/level-3.ja.html)), a 5-minute narrated walkthrough of 3.1 to 3.3, their checks and the ⭐ extras.
 
 🔄 **First, get the latest course updates.** The course repository can change during the course, with fixes to prompts, skills and catch-up kits. In VS Code's terminal, at the workspace root:
 ```bash

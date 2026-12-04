@@ -4,7 +4,7 @@
 
 **What you'll build:** Clarity's own fragments in a **Clarity Components** fragment set, placed in the master pages' header, and the Home and FAQ pages laid out like Clarity's previous site.
 
-▶ **Watch first:** [Level 4: Fragments and page compositions](../walkthroughs/level-4.html), a 5-minute narrated walkthrough of 4.1 to 4.3, their checks and the ⭐ extras.
+▶ **Watch first:** [Level 4: Fragments and page compositions](../walkthroughs/level-4.html) ([日本語](../walkthroughs/level-4.ja.html)), a 5-minute narrated walkthrough of 4.1 to 4.3, their checks and the ⭐ extras.
 
 🔄 **First, get the latest course updates.** The course repository can change during the course, with fixes to prompts, skills and catch-up kits. In VS Code's terminal, at the workspace root:
 ```bash

@@ -543,7 +543,7 @@
    "side": [
     [
      "Next",
-     "Level 13: Distributor portal"
+     "Level 13: Personalization"
     ],
     [
      "Optional",
@@ -791,7 +791,7 @@
    "id": "end",
    "section": "⭐ 12.6",
    "chip": "Level 12",
-   "title": "Next: the distributor portal",
+   "title": "Next: personalization",
    "say": "That's Level 12. Visitors submit requests through the Contact Us form, each one goes to a Distributor Representative, and the Contact Us Responses dashboard lists those still pending. Next is Level 13.",
    "visual": {
     "type": "title",

@@ -1,0 +1,147 @@
+{
+	"voice": "kokoro-v1.0/jf_alpha/1.1",
+	"clips": {
+		"00df784a33f9": {
+			"dur": 19.63
+		},
+		"07361a6c23c3": {
+			"dur": 19.94
+		},
+		"1d492909d8bf": {
+			"dur": 20.06
+		},
+		"22c5ced03c03": {
+			"dur": 4.75
+		},
+		"24aeb1b099b3": {
+			"dur": 26.42
+		},
+		"342b7db8a652": {
+			"dur": 18.58
+		},
+		"3901422611c2": {
+			"dur": 17.18
+		},
+		"3c314bad616e": {
+			"dur": 10.61
+		},
+		"45a574c5bc4a": {
+			"dur": 6.38
+		},
+		"4720bdce4024": {
+			"dur": 25.42
+		},
+		"48aad63a7bbf": {
+			"dur": 11.9
+		},
+		"48b3e2fc2d44": {
+			"dur": 23.21
+		},
+		"4c77f136f217": {
+			"dur": 33.74
+		},
+		"54a2c9ea1664": {
+			"dur": 16.06
+		},
+		"5d8b21527f7e": {
+			"dur": 24.1
+		},
+		"5dd0cf0839ab": {
+			"dur": 13.15
+		},
+		"6c7d08c43f3a": {
+			"dur": 9.91
+		},
+		"772edfbbfede": {
+			"dur": 28.27
+		},
+		"78107a14106b": {
+			"dur": 26.74
+		},
+		"7bade5e04d3d": {
+			"dur": 17.42
+		},
+		"828ed65d08e6": {
+			"dur": 22.15
+		},
+		"82bf11483852": {
+			"dur": 23.11
+		},
+		"86be283fbd62": {
+			"dur": 25.92
+		},
+		"897ee6b0a3f5": {
+			"dur": 19.82
+		},
+		"89aee206aafc": {
+			"dur": 18.94
+		},
+		"90c29c52c8a1": {
+			"dur": 25.78
+		},
+		"93a853d8c715": {
+			"dur": 19.78
+		},
+		"a74ed12a0b5a": {
+			"dur": 16.75
+		},
+		"ac9960afe819": {
+			"dur": 27.1
+		},
+		"bfdde88496cb": {
+			"dur": 19.01
+		},
+		"c27e7fea2353": {
+			"dur": 12.19
+		},
+		"c51ccb03d5c0": {
+			"dur": 16.03
+		},
+		"ca8ac3031515": {
+			"dur": 22.13
+		},
+		"d32ff854a58c": {
+			"dur": 10.42
+		},
+		"ece79dbf8709": {
+			"dur": 22.78
+		}
+	},
+	"sources": {
+		"intro": "0a4a4d3ed01b",
+		"pull": "97646ac66bb8",
+		"l141-start": "452a88c3e2fd",
+		"l141-console": "55c9d24b741e",
+		"l142-prompt": "888c8f2ae9dd",
+		"l142-sap": "04925ab3a72a",
+		"l142-done": "bad32ad29688",
+		"l142-conf": "3ce3832345ae",
+		"l142-json": "122c554f6837",
+		"l143-prompt": "c66bb0a8f6bf",
+		"l143-list": "e3279689888f",
+		"l143-nodes": "a86a3e23c16c",
+		"l144-prompt": "d71fed2e5451",
+		"l144-try": "bb7b949163b4",
+		"l144-warranty": "1c0cac6ff3a5",
+		"l145-prompt": "41630d45523f",
+		"l145-settings": "30d872dc89cd",
+		"l145-bubble": "a81454d02f9d",
+		"l145-faq": "660b0eb7ad34",
+		"quiz": "30bb3b64e051",
+		"x146-prompt": "cef5c97a9d2a",
+		"x146-verify": "fd7aa8318eba",
+		"x147-prompt": "be55aa130613",
+		"x147-run": "216fc5d0fa4a",
+		"x147-stop": "4dea8cf18dc5",
+		"x148-prompt": "61af0e10b776",
+		"x148-verify": "a862ffc3d111",
+		"x149-prompt1": "4ca227ed9e9e",
+		"x149-prompt2": "8ebdbef37132",
+		"x149-agent": "a8dbf11e6838",
+		"x149-signin": "48a432d25bdf",
+		"x149-try": "96e09bb4910a",
+		"x149-cms": "a0c61edd3e76",
+		"x149-weather": "b4a31be6e0a7",
+		"end": "9d10f4f61b8f"
+	}
+}
