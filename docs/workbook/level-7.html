@@ -367,7 +367,7 @@ Deploy, then fetch Home as Guest and list the image URLs it renders.
 <ol class="wb-list wb-verify">
 <li>Open <strong>Home</strong> in a private window: the banner shows the eyewear image, and the promotion shows the shelves photo over the gradient.</li>
 <li>In the same window, the header and footer show Clarity's logo. Click it: you're on Home.</li>
-<li>As the admin, open <strong>Home</strong> in edit mode and select the banner's <em>Image</em> fragment → its <em>image-square</em> element: <em>Source Selection</em> is <strong>Mapping</strong>, pointing at the Marketing file. Leave without publishing.</li>
+<li>As the admin, open <strong>Home</strong> in edit mode and select the banner's <em>Image</em> fragment → its <em>image-square</em> element: the image is the Marketing file. <em>Source Selection</em> reads <strong>Direct</strong> when the page references the file itself, the usual result, or <strong>Mapping</strong> if the agent mapped it to the file; either is correct. Leave without publishing.</li>
 </ol>
 <p><img alt="Home as a visitor sees it after 7.1: the teal announcement bar, Clarity's logo, the banner heading with the eyewear image." src="../screenshots/7-1-home.png"/></p>
 <p class="wb wb-ac-label">🧪 <strong>Acceptance criteria</strong> (what the level's Playwright check tests, in ⭐ Extras):</p>

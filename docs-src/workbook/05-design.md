@@ -81,7 +81,7 @@ registered and the CSS URL answers 200.
 ```
 
 ✅ **Verify** (look, don't change anything):
-1. *Global Menu* → *Applications* → *Client Extensions*: **Clarity Theme CSS** and **Clarity Favicon** are listed and *Ready*.
+1. *Global Menu* → *Applications* → *Client Extensions*: **Clarity Theme CSS** and **Clarity Favicon** are listed and *Approved*.
 
 ![Applications → Client Extensions listing Clarity Theme CSS and Clarity Favicon.](screenshots/5-2-client-extensions.png)
 

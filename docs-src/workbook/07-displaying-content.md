@@ -60,7 +60,7 @@ Deploy, then fetch Home as Guest and list the image URLs it renders.
 ✅ **Verify** (look, don't change anything):
 1. Open **Home** in a private window: the banner shows the eyewear image, and the promotion shows the shelves photo over the gradient.
 2. In the same window, the header and footer show Clarity's logo. Click it: you're on Home.
-3. As the admin, open **Home** in edit mode and select the banner's *Image* fragment → its *image-square* element: *Source Selection* is **Mapping**, pointing at the Marketing file. Leave without publishing.
+3. As the admin, open **Home** in edit mode and select the banner's *Image* fragment → its *image-square* element: the image is the Marketing file. *Source Selection* reads **Direct** when the page references the file itself, the usual result, or **Mapping** if the agent mapped it to the file; either is correct. Leave without publishing.
 
 ![Home as a visitor sees it after 7.1: the teal announcement bar, Clarity's logo, the banner heading with the eyewear image.](screenshots/7-1-home.png)
 
