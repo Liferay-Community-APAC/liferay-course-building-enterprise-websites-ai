@@ -4,7 +4,7 @@
 
 **What you'll build:** an approval step for Clarity's articles and announcements. Christian submits, Clara reviews, and nothing reaches visitors until it's approved.
 
-▶ **Watch first:** [Level 10: Workflow and publishing](../walkthroughs/level-10.html), a 5-minute narrated walkthrough of 10.1 to 10.3, their checks and the ⭐ extras.
+▶ **Watch first:** [Level 10: Workflow and publishing](../walkthroughs/level-10.html) ([日本語](../walkthroughs/level-10.ja.html)), a 5-minute narrated walkthrough of 10.1 to 10.3, their checks and the ⭐ extras.
 
 🔄 **First, get the latest course updates.** The course repository can change during the course, with fixes to prompts, skills and catch-up kits. In VS Code's terminal, at the workspace root:
 ```bash

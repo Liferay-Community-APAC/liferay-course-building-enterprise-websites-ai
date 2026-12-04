@@ -4,7 +4,7 @@
 
 **What you'll build:** Clarity's legacy blog post, articles, products and office locations, brought across from the old portal through the same APIs your agent uses. You'll also look at those APIs yourself.
 
-▶ **Watch first:** [Level 9: Headless APIs](../walkthroughs/level-9.html), a 5-minute narrated walkthrough of 9.1 to 9.3, their checks and the ⭐ extra.
+▶ **Watch first:** [Level 9: Headless APIs](../walkthroughs/level-9.html) ([日本語](../walkthroughs/level-9.ja.html)), a 5-minute narrated walkthrough of 9.1 to 9.3, their checks and the ⭐ extra.
 
 🔄 **First, get the latest course updates.** The course repository can change during the course, with fixes to prompts, skills and catch-up kits. In VS Code's terminal, at the workspace root:
 ```bash
