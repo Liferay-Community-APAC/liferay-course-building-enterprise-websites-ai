@@ -110,7 +110,7 @@
    "section": "10.1",
    "chip": "10.1 · Verify",
    "title": "Article's workflow",
-   "say": "The Space's settings have no Workflow tab. The link is on the structure: in the CMS, open Content Structures, then Article, then its Workflow tab. Under Workflow per Space, Marketing uses Clarity Article Approval.",
+   "say": "The link is on the structure: in the CMS, open Content Structures, then Article, then its Workflow tab. Under Workflow per Space, Marketing uses Clarity Article Approval.",
    "visual": {
     "type": "shot",
     "img": [
@@ -129,14 +129,7 @@
     "tag": "CMS → Content Structures → Article → Workflow"
    },
    "side": [
-    [
-     "Check",
-     "Article uses the workflow the agent named, in the Marketing Space"
-    ],
-    [
-     "Where",
-     "Content Structures → Article → Workflow, not the Space's settings"
-    ]
+    "verify:1"
    ]
   },
   {
@@ -251,7 +244,7 @@
    "section": "10.2",
    "chip": "10.2 · Verify",
    "title": "Approved, with the comment",
-   "say": "As Clara, My Workflow Tasks lists the task as completed. On our instance it's under Assigned to Me, with the Filter set to Completed. Open it: the activities show Clara completed the review, with her comment.",
+   "say": "As Clara, open My Workflow Tasks, then Assigned to Me, with the Filter set to Completed: the task is there. Open it: the activities show Clara completed the review, with her comment.",
    "visual": {
     "type": "shot",
     "img": [
@@ -275,14 +268,7 @@
     "tag": "Clara · My Workflow Tasks → Filter: Completed"
    },
    "side": [
-    [
-     "Check 1",
-     "As Clara, the task is completed, approved, with the comment"
-    ],
-    [
-     "Where",
-     "Assigned to Me, Filter → Completed"
-    ]
+    "verify:1"
    ]
   },
   {
@@ -632,7 +618,7 @@
    "section": "⭐ 10.4",
    "chip": "⭐ 10.4 · Verify",
    "title": "Remove the workflow",
-   "say": "Set Announcement to no workflow. The workbook says the Space's settings; on our instance it's the structure's Workflow tab: set Marketing to Default, No Workflow, and publish.",
+   "say": "Set Announcement to no workflow, on the structure's Workflow tab: set Marketing to Default, No Workflow, and publish.",
    "visual": {
     "type": "shot",
     "img": [
@@ -651,11 +637,7 @@
     "tag": "Content Structures → Announcement → Workflow"
    },
    "side": [
-    "verify:2",
-    [
-     "Where",
-     "Content Structures → Announcement → Workflow"
-    ]
+    "verify:2"
    ]
   },
   {

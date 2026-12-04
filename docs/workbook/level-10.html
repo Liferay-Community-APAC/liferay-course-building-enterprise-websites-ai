@@ -353,8 +353,8 @@ now linked to Article in the Marketing Space.
 </code></pre></div>
 <p class="wb wb-verify-label">✅ <strong>Verify</strong> (look, don't change anything):</p>
 <ol class="wb-list wb-verify">
-<li><em>Global Menu</em> → <em>CMS</em> → <strong>Marketing</strong> → its settings → <em>Workflow</em>: <strong>Article</strong> uses the workflow the agent named.</li>
-<li><em>Global Menu</em> → <em>Applications</em> → <em>Process Builder</em> → open that workflow: the review task is assigned to <strong>Content Manager</strong>. Close without saving.</li>
+<li><em>Global Menu</em> → <em>CMS</em> → <em>Content Structures</em> → <strong>Article</strong> → <em>Workflow</em> tab: under <em>Workflow per Space</em>, <strong>Marketing</strong> uses the workflow the agent named.</li>
+<li><em>Global Menu</em> → <em>Applications</em> → <em>Process Builder</em> → open that workflow and select the review task: its assignments include <strong>Content Manager</strong> (expand the list if it ends in <em>and N more</em>). Close without saving.</li>
 </ol>
 <p><img alt="Process Builder: the Clarity Article Approval workflow is published next to Liferay's Single Approver." src="../screenshots/10-1-workflows.png"/></p>
 <p class="wb wb-ac-label">🧪 <strong>Acceptance criteria</strong> (what the level's Playwright check tests, in ⭐ Extras):</p>
@@ -390,8 +390,8 @@ completed each with which transition and comment, and the entry's status.
 </code></pre></div>
 <p class="wb wb-verify-label">✅ <strong>Verify</strong> (look, don't change anything):</p>
 <ol class="wb-list wb-verify">
-<li>As Clara, <em>My Workflow Tasks</em> → <em>Completed</em>: the task, approved, with the comment.</li>
-<li><em>Global Menu</em> → <em>CMS</em> → <strong>Marketing</strong> → <em>Articles</em>: the article is <strong>Approved</strong>, and it's published.</li>
+<li>As Clara, <em>My Workflow Tasks</em> → <em>Assigned to Me</em>, with the <em>Filter</em> set to <em>Completed</em>: the task, approved, with the comment.</li>
+<li><em>Global Menu</em> → <em>CMS</em> → <strong>Marketing</strong> → <em>Articles</em>: the article is <strong>Approved</strong>, and it's published. The <em>Author</em> column shows Clara, who approved it last; its creator is still Christian.</li>
 </ol>
 <p class="wb wb-ac-label">🧪 <strong>Acceptance criteria</strong> (what the level's Playwright check tests, in ⭐ Extras):</p>
 <ul class="wb-list wb-ac">
@@ -411,7 +411,7 @@ Article and Announcement uses there.
 </code></pre></div>
 <p class="wb wb-verify-label">✅ <strong>Verify</strong> (look, don't change anything):</p>
 <ol class="wb-list wb-verify">
-<li><em>Global Menu</em> → <em>CMS</em> → <strong>Marketing</strong> → its settings → <em>Workflow</em>: <strong>Announcement</strong> uses the same workflow as <strong>Article</strong>.</li>
+<li><em>Global Menu</em> → <em>CMS</em> → <em>Content Structures</em> → <strong>Announcement</strong> → <em>Workflow</em> tab: under <em>Workflow per Space</em>, <strong>Marketing</strong> uses the same workflow as <strong>Article</strong>.</li>
 </ol>
 <h3 id="part-2-christian-prepares-the-announcement">Part 2 — Christian prepares the announcement<a aria-hidden="true" class="heading-anchor" href="#part-2-christian-prepares-the-announcement" tabindex="-1">#</a></h3>
 <p class="wb wb-prompt-label">💬 <strong>Prompt:</strong></p>
@@ -492,7 +492,7 @@ announcement bar's text on each.
 <p class="wb wb-verify-label">✅ <strong>Success looks like:</strong></p>
 <ol class="wb-list wb-verify">
 <li>In <code>tests/e2e</code>, <code>npx playwright test level-10</code> runs one test per acceptance criterion of Level 10, each named by its id, and all pass.</li>
-<li>In the Marketing Space's settings → <em>Workflow</em>, set Announcement to no workflow, and run the tests again: <strong>AC 10.3-1</strong> fails. To undo it, link it to the same workflow as Article again, and run them again: all pass.</li>
+<li>In <em>CMS</em> → <em>Content Structures</em> → <strong>Announcement</strong> → <em>Workflow</em> tab, set Marketing to <em>No Workflow</em> and publish, and run the tests again: <strong>AC 10.3-1</strong> fails. To undo it, set it to the same workflow as Article again, publish, and run them again: all pass.</li>
 <li><code>npx playwright test</code> still passes for every level you've added.</li>
 </ol>
 <nav class="wb-pager" aria-label="Workbook pages"><a class="prev" href="level-9.html"><span>← Previous</span>Level 9 — Headless APIs: importing legacy data</a><a class="next" href="level-11.html"><span>Next →</span>Level 11 — Search: job openings, blueprints and events</a></nav>

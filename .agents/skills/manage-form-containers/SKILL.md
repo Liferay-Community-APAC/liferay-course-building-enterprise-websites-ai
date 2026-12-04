@@ -232,6 +232,22 @@ Rows and spacers in the tree are `Row` → `Column` → `Fragment`, inside the `
 
 - The importer reads `rowViewports[].rowViewportDefinition` and `columnViewports[].columnViewportDefinition` with **lowerCamel** viewport ids (`landscapeMobile`, `portraitMobile`, `tablet`); the flat `modulesPerRow` and `size` are the Desktop values (`RowLayoutStructureItemImporter`, `ColumnLayoutStructureItemImporter`, 2026.q3.2 bytecode).
 - A spacer is `{"definition": {"fragment": {"key": "BASIC_COMPONENT-spacer"}, "fragmentConfig": {"height": "py-2"}}, "type": "Fragment"}`.
+### Multistep in the Tree (Verified on 2026.q3.10)
+
+`formType` and `numberOfSteps` go **inside `formConfig`**, and `formType` is lowercase `multistep` (`FormLayoutStructureItemImporter`, `LayoutStructure._isMultistepFormTypeFormStyledLayoutStructureItem`). The importer does not create steps on its own, so write them out:
+
+```text
+Form  {"formConfig": {"formReference": {...}, "formType": "multistep", "numberOfSteps": 2}}
+├─ localization-select                  (optional; stays above the steps)
+├─ INPUTS-stepper  fragmentConfig {"numberOfSteps": "2", "showNumbers": true, "showTitles": true}
+│                  fragmentFields: "step-1-text", "step-2-text" → text.value_i18n (the step titles)
+└─ FormStepContainer  {"definition": {}}
+   ├─ FormStep {"definition": {}} → Section → step 1 fields + INPUTS-submit-button {"type": "next"}
+   └─ FormStep {"definition": {}} → Section → step 2 fields + {"type": "previous"} + {"type": "submit", "submittedEntryStatus": "0"}
+```
+
+Button labels default to Next / Previous / Submit (editables `next-button-text`, `previous-button-text`, `submit-button-text`). The object does **not** need `enableObjectEntryDraft` for this: with `submittedEntryStatus` `"0"`, a Guest completed both steps in Chrome and one entry stored every field of both steps. Next blocks on empty required fields of the current step. In Playwright, the select-from-list options open **outside** the field wrapper: use `page.getByRole('option', {name: …})`, not a locator scoped to `[data-field-name=…]`.
+
 - Read back over the live API, `Row` becomes `Grid` and `Column` becomes `Module`, and **the `Form` reads back as `formContainerType: "Multistep"` with `numberOfSteps: 0`** even when the tree says nothing about steps. It still renders and submits as one step — not a manual change when comparing a live page with its tree.
 
 ## Custom Input Fragments as Fields

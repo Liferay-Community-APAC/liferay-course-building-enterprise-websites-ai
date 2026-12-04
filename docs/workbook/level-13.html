@@ -432,7 +432,7 @@ for each.
 <ol class="wb-list wb-verify">
 <li>In <code>tests/e2e</code>, <code>npx playwright test level-13</code> runs one test per acceptance criterion of Level 13, each named by its id, and all pass.</li>
 <li>Add Christian Carter to the Distributors user group, and run the tests again: <strong>AC 13.2-3</strong> fails. To undo it, remove Christian again, and run them again: all pass.</li>
-<li><code>npx playwright test</code> still passes for every level you've added.</li>
+<li><code>npx playwright test</code> still passes for every level you've added. If your AC 4.1-1 test expects exactly five fragments in Clarity Components, it now fails: 13.1 added a sixth. The test is wrong, not the build: AC 4.1-1 asks for those five to be listed, so ask your agent to check that they're there rather than count them.</li>
 </ol>
 <nav class="wb-pager" aria-label="Workbook pages"><a class="prev" href="level-12.html"><span>← Previous</span>Level 12 — Objects: the Contact Us form and its follow-up</a><a class="next" href="level-14.html"><span>Next →</span>Level 14 — Liferay AI Hub: an AI chatbot for your website (bonus)</a></nav>
     </main>

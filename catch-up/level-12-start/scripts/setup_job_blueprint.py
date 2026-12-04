@@ -79,9 +79,12 @@ def main():
 		},
 		"description_i18n": {"en_US": "Job Listing CMS entries only; titles matching all keywords of \"Associate\" first."},
 		"elementInstances": [
+			# The Blueprints UI (Query Builder and Preview) rebuilds each element's query from
+			# these values: a fieldMapping is {field, locale} and a multiselect is [{label, value}].
+			# Plain strings pass the REST API but render an empty Field and a Preview with no hits.
 			element(lr, "FILTER_BY_EXACT_TERMS_MATCH", {
-				"field": "objectDefinitionExternalReferenceCode",
-				"values": [STRUCTURE_ERC.lower()],
+				"field": {"field": "objectDefinitionExternalReferenceCode", "locale": ""},
+				"values": [{"label": STRUCTURE_ERC.lower(), "value": STRUCTURE_ERC.lower()}],
 			}),
 			element(lr, "BOOST_ALL_KEYWORDS_MATCH", {
 				"boost": 100,

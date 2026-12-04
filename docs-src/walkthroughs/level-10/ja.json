@@ -57,16 +57,12 @@
 		"l101-link": {
 			"chip": "10.1 · 確認",
 			"title": "Article のワークフロー",
-			"say": "スペースの設定には、ワークフローのタブがありません。つながりはストラクチャーの側にあります。シーエムエスで、コンテント ストラクチャーズ、アーティクル、そのワークフロー タブを開きます。ワークフロー パー スペースで、マーケティングは、クラリティ アーティクル アプルーバルを使っています。",
-			"cap": "スペースの設定には Workflow タブがありません。つながりはストラクチャーの側にあります。CMS で Content Structures → Article → Workflow タブを開きます。Workflow per Space で、Marketing は Clarity Article Approval を使っています。",
+			"say": "つながりはストラクチャーの側にあります。シーエムエスで、コンテント ストラクチャーズ、アーティクル、そのワークフロー タブを開きます。ワークフロー パー スペースで、マーケティングは、クラリティ アーティクル アプルーバルを使っています。",
+			"cap": "つながりはストラクチャーの側にあります。CMS で Content Structures → Article → Workflow タブを開きます。Workflow per Space で、Marketing は Clarity Article Approval を使っています。",
 			"side": [
 				[
 					"確認",
-					"Marketing スペースで、Article がエージェントの挙げたワークフローを使っている"
-				],
-				[
-					"場所",
-					"スペースの設定ではなく、Content Structures → Article → Workflow"
+					"*Global Menu* → *CMS* → *Content Structures* → **Article** → *Workflow* タブ: *Workflow per Space* で、**Marketing** がエージェントの挙げたワークフローを使っている。"
 				]
 			]
 		},
@@ -78,7 +74,7 @@
 			"side": [
 				[
 					"確認",
-					"*Global Menu* → *Applications* → *Process Builder* → そのワークフローを開く: レビューのタスクが **Content Manager** に割り当てられている。保存せずに閉じる。"
+					"*Global Menu* → *Applications* → *Process Builder* → そのワークフローを開き、レビューのタスクを選ぶ: 割り当て先に **Content Manager** が含まれる（一覧が *and N more* で終わるなら広げる）。保存せずに閉じる。"
 				]
 			]
 		},
@@ -131,16 +127,12 @@
 		"l102-done": {
 			"chip": "10.2 · 確認",
 			"title": "コメント付きで承認済み",
-			"say": "クララとして、マイ ワークフロー タスクスに、完了したタスクがあります。私たちの環境では、アサインド トゥ ミーで、フィルターをコンプリーテッドにすると表示されました。開くと、アクティビティに、クララがコメント付きでレビューを完了したことが表示されます。",
-			"cap": "Clara として、My Workflow Tasks に完了したタスクがあります。私たちの環境では、Assigned to Me で Filter を Completed にすると表示されました。開くと、アクティビティに、Clara がコメント付きでレビューを完了したことが表示されます。",
+			"say": "クララとして、マイ ワークフロー タスクスで、アサインド トゥ ミーを開き、フィルターをコンプリーテッドにすると、タスクがあります。開くと、アクティビティに、クララがコメント付きでレビューを完了したことが表示されます。",
+			"cap": "Clara として、My Workflow Tasks で Assigned to Me を開き、Filter を Completed にすると、タスクがあります。開くと、アクティビティに、Clara がコメント付きでレビューを完了したことが表示されます。",
 			"side": [
 				[
-					"確認 1",
-					"Clara として、タスクが完了し、コメント付きで承認されている"
-				],
-				[
-					"場所",
-					"Assigned to Me、Filter → Completed"
+					"確認",
+					"Clara として、*My Workflow Tasks* → *Assigned to Me*、*Filter* を *Completed* にする: タスクが、コメント付きで承認されている。"
 				]
 			]
 		},
@@ -335,16 +327,12 @@
 		"x104-break": {
 			"chip": "⭐ 10.4 · 確認",
 			"title": "ワークフローを外す",
-			"say": "アナウンスメントを、ワークフローなしにします。ワークブックではスペースの設定とありますが、私たちの環境では、ストラクチャーのワークフロー タブでした。マーケティングを、デフォルト、ノー ワークフローにして、公開します。",
-			"cap": "Announcement をワークフローなしにします。ワークブックではスペースの設定とありますが、私たちの環境ではストラクチャーの Workflow タブでした。Marketing を Default, No Workflow にして、公開します。",
+			"say": "アナウンスメントを、ストラクチャーのワークフロー タブで、ワークフローなしにします。マーケティングを、デフォルト、ノー ワークフローにして、公開します。",
+			"cap": "Announcement を、ストラクチャーの Workflow タブでワークフローなしにします。Marketing を Default, No Workflow にして、公開します。",
 			"side": [
 				[
 					"確認",
-					"Marketing スペースの設定 → *Workflow* で、Announcement をワークフローなしにし、テストをもう一度実行する: **AC 10.3-1** が失敗する。元に戻すには Article と同じワークフローに再びつなげ、もう一度実行する: すべて合格する。"
-				],
-				[
-					"場所",
-					"Content Structures → Announcement → Workflow"
+					"*CMS* → *Content Structures* → **Announcement** → *Workflow* タブで、Marketing を *No Workflow* にして公開し、テストをもう一度実行する: **AC 10.3-1** が失敗する。元に戻すには Article と同じワークフローに戻して公開し、もう一度実行する: すべて合格する。"
 				]
 			]
 		},
@@ -356,7 +344,7 @@
 			"side": [
 				[
 					"確認",
-					"Marketing スペースの設定 → *Workflow* で、Announcement をワークフローなしにし、テストをもう一度実行する: **AC 10.3-1** が失敗する。元に戻すには Article と同じワークフローに再びつなげ、もう一度実行する: すべて合格する。"
+					"*CMS* → *Content Structures* → **Announcement** → *Workflow* タブで、Marketing を *No Workflow* にして公開し、テストをもう一度実行する: **AC 10.3-1** が失敗する。元に戻すには Article と同じワークフローに戻して公開し、もう一度実行する: すべて合格する。"
 				]
 			]
 		},

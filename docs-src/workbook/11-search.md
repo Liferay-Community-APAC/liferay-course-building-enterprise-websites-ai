@@ -76,13 +76,14 @@ what the results show.
 💬 **Prompt:**
 ```
 Use the manage-search and manage-pages skills.
-Create a Search Blueprint "Boost Associate Job Listings" (with an ERC) that
-1) filters to Job Listing CMS entries only, using the field that identifies
-an object entry's definition (read the indexed fields of one job listing
-first to find it), and 2) boosts results whose title matches all the
-keywords of "Associate". Use the search-experiences REST API; validate the
-blueprint with its preview/search endpoint before saving. Then add a
-Blueprints Options widget with this blueprint to the Open Positions page in
+Create a Search Blueprint "Boost Associate Job Listings" (ERC
+BOOST_ASSOCIATE_JOB_LISTINGS) that 1) filters to Job Listing CMS entries
+only, using the field that identifies an object entry's definition (read
+the indexed fields of one job listing first to find it), and 2) boosts
+results whose title matches all the keywords of "Associate". Use the
+search-experiences REST API; validate the blueprint with its
+preview/search endpoint before saving. Then add a Blueprints Options
+widget with this blueprint to the Open Positions page in
 client-extensions/clarity-site, under Search Options, and deploy. Search
 "Engineer" as Guest and show the order of results before and after.
 ```
@@ -205,17 +206,17 @@ Using the manage-cms and manage-pages skills:
 
 Optional, for when you finish early. The next level doesn't depend on them.
 
-### ⭐ 11.4 — Bonus: find a user by an external id through search
+### ⭐ 11.4 — Bonus: find an employee by an external id through search
 
 🎯 **Goal:** Clarity's benefits system knows employees by a registration id. Make Ian Miller findable by that id through a blueprint. You write the prompt yourself.
 
-⚠️ **Before you start:** use an Object field, not a Custom Field: Liferay recommends Objects for extending system entities.
+⚠️ **Before you start:** keep the id in its own object, related to User. Liferay recommends Objects over Custom Fields for extending system entities, but on this release it doesn't put Object fields added to **User** in the search index, so a blueprint can't find users by them. Entries of a custom object are indexed.
 
 ✅ **Success looks like:**
-1. The **User** system object has an Object field **registrationId** (Integer).
-2. Ian Miller's registrationId is `555777`.
-3. A **Registration ID** blueprint filters users on that field with the search keywords.
-4. Your agent calls `POST /o/search/v1.0/search` with the blueprint and the keyword `555777`: the response returns Ian Miller and no one else.
+1. A company-scoped **Benefits Registration** object with a **registrationId** Text field and an employee name as its title, related to the **User** system object.
+2. Ian Miller has a Benefits Registration with registrationId `555777`, related to his user.
+3. A **Registration ID** blueprint keeps only Benefits Registration entries and matches them on the search keywords.
+4. Your agent calls `POST /o/search/v1.0/search` with the blueprint and the keyword `555777`: the response returns Ian Miller's registration and nothing else.
 
 ### ⭐ 11.5 — Bonus: check Level 11 with Playwright
 

@@ -386,7 +386,7 @@ titles.
 <p class="wb wb-verify-label">✅ <strong>Verify</strong> (look, don't change anything):</p>
 <ol class="wb-list wb-verify">
 <li>In the mock's <strong>Configurations</strong>, <em>Environment URL</em> is your Liferay (<code>http://localhost:8080</code>). In the <strong>Course Mock</strong> card below it, click <strong>Test Connection</strong>: <em>Liferay answered a search as Guest: … → 200</em>.</li>
-<li>In a private window, open <code>http://localhost:8080/o/search/v1.0/search?search=return%20policy</code>: JSON with Clarity's FAQ entries about returns.</li>
+<li>In a private window, open <code>http://localhost:8080/o/search/v1.0/search?search=return%20policy</code>: Clarity's FAQ entries about returns come first. Chrome shows the response as XML, because a browser asks for XML first; the mock asks for JSON and gets the same results.</li>
 </ol>
 <p class="wb wb-why">📖 <strong>Why it matters:</strong> two gates protect your content from an API call. The Service Access Policy decides whether the API method can be reached at all; then permissions decide which results come back. This policy opens only the first gate, for one read method: the search still runs as Guest, so it returns only what Guest may view (your public FAQs, products and articles), never a persona's or the admin's content. A public chatbot is only as public as its content's permissions. The real AI Hub is a cloud service: it needs a public HTTPS URL for your Liferay, and signs in with an OAuth client. The mock runs next to your Liferay, so <code>localhost</code> works.</p>
 <h2 id="143-build-the-two-agents">14.3 — Build the two agents<a aria-hidden="true" class="heading-anchor" href="#143-build-the-two-agents" tabindex="-1">#</a></h2>
@@ -518,17 +518,19 @@ open Home as Guest, click the chat bubble and show me its first message.
 <div class="copy-frame copy-frame-code"><button aria-label="Copy to clipboard" class="copy-btn" type="button"><svg class="icon-copy" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="16"><rect height="13" rx="2" width="13" x="9" y="9"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg><svg class="icon-check" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="16"><polyline points="20 6 9 17 4 12"></polyline></svg></button><pre><code>Using the AI Hub mock's API, add an enabled Liferay Search agent "Clarity
 Jobs Search" (ERC CLARITY_JOBS_SEARCH, description "Job openings at
 Clarity.") that searches through the BOOST_ASSOCIATE_JOB_LISTINGS
-blueprint, and assign it to CLARITY_ASSISTANT too. Then ask the chatbot
-"Are you hiring warehouse staff?" and show me the run log.
+blueprint (if no blueprint has that ERC, use the ERC of the "Boost
+Associate Job Listings" blueprint), and assign it to CLARITY_ASSISTANT
+too. Then ask the chatbot "Are you hiring warehouse staff?" and show me
+the run log.
 </code></pre></div>
-<p class="wb wb-verify-label">✅ <strong>Success looks like:</strong> the agent's workflow panel in the console shows <code>"blueprintExternalReferenceCode": "BOOST_ASSOCIATE_JOB_LISTINGS"</code>, and <strong>Try It</strong>'s run log for the same question shows two searches, the second with <code>blueprintExternalReferenceCode</code>.</p>
+<p class="wb wb-verify-label">✅ <strong>Success looks like:</strong> the agent's workflow panel in the console shows <code>"blueprintExternalReferenceCode": "BOOST_ASSOCIATE_JOB_LISTINGS"</code> (or your blueprint's ERC), and <strong>Try It</strong>'s run log for the same question shows two searches, the second with <code>blueprintExternalReferenceCode</code>.</p>
 <p class="wb wb-note">ℹ️ <strong>Note:</strong> blueprints are part of Liferay Enterprise Search, which the DXP Free Tier key doesn't include (<em>Setup</em>, S.2). If <em>Applications</em> has no <em>Blueprints</em>, skip this bonus; if you took 11.2's free-key path, you have no blueprint to search through anyway.</p>
 <h2 id="147-bonus-check-level-14-with-playwright">⭐ 14.7 — Bonus: check Level 14 with Playwright<a aria-hidden="true" class="heading-anchor" href="#147-bonus-check-level-14-with-playwright" tabindex="-1">#</a></h2>
 <p class="wb wb-goal">🎯 <strong>Goal:</strong> <code>tests/e2e/level-14.spec.ts</code>, with one test per acceptance criterion (🧪) of Level 14, added to the Playwright suite from 1.3. Write the prompt yourself: start from 1.3's and point it at this level's criteria. AC 14.4-2 waits for your agent's answer, so give it a 2-minute timeout.</p>
 <p class="wb wb-verify-label">✅ <strong>Success looks like:</strong></p>
 <ol class="wb-list wb-verify">
 <li>With the mock running, <code>npx playwright test level-14</code> runs one test per acceptance criterion, each named by its id, and all pass.</li>
-<li>Stop the mock: AC 14.4-1, AC 14.4-2 and AC 14.5-1 fail, and AC 14.2-1 still passes. Start it again: all pass.</li>
+<li>Stop the mock: AC 14.4-1, AC 14.4-2 and AC 14.5-1 fail, and AC 14.2-1 still passes. If you've already built 14.9, its five tests fail too: its chat goes through the mock. Start it again: all pass.</li>
 </ol>
 <h2 id="148-bonus-the-embed-snippet-instead-of-click-to-chat">⭐ 14.8 — Bonus: the embed snippet instead of Click to Chat<a aria-hidden="true" class="heading-anchor" href="#148-bonus-the-embed-snippet-instead-of-click-to-chat" tabindex="-1">#</a></h2>
 <p class="wb wb-goal">🎯 <strong>Goal:</strong> the same bubble from a fragment, for a site that doesn't use Click to Chat. It uses the <strong>Chatbot Code</strong> that AI Hub shows at the bottom of a chatbot's page, as the mock does.</p>
