@@ -604,11 +604,11 @@
    },
    "side": [
     [
-     "Check 2",
+     "Check 1",
      "Two steps: contact details, then the request"
     ],
     [
-     "Check 3",
+     "Check 2",
      "Step one has Next; step two, Previous and Submit"
     ]
    ]

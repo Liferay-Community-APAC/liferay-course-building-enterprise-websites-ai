@@ -364,7 +364,7 @@ function agentEditor(erc, newType) {
 	const inputs = inputVariables(agent.type).join(',');
 
 	fullPage(true);
-	main.innerHTML = `${editBar('Create Agent', '#agents')}
+	main.innerHTML = `${editBar(existing ? 'Edit Agent' : 'Create Agent', '#agents')}
 		<div class="edit-body">
 			<div id="msg"></div>
 			<div class="card">

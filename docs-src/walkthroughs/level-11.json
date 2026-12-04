@@ -381,11 +381,11 @@
    "id": "x114-prompt",
    "section": "⭐ 11.4",
    "chip": "⭐ 11.4",
-   "title": "A user by an external id",
-   "say": "Extra 11.4 asks you to make Ian Miller findable by a registration id. Our prompt adds an Object field to the User system object, sets Ian's id, and creates a Registration ID blueprint. Everything saves, but the search returns nothing: on this release Liferay doesn't index Object fields on User. We checked the index ourselves. The agent explains why and lists the options.",
+   "title": "An employee by an external id",
+   "say": "Extra 11.4 makes Ian Miller findable by a registration id. Object fields on User aren't indexed on this release, so the id goes in a Benefits Registration object, related to User. The agent creates it, gives Ian a registration with id 555777, and builds a Registration ID blueprint. Searching 555777 returns Ian Miller's registration, and nothing else.",
    "visual": {
     "type": "chat",
-    "prompt": "Use the manage-objects and manage-search skills.\nClarity's benefits system knows employees by a registration id. Add an\nObject field \"registrationId\" (Integer) to the User system object, not a\nCustom Field, and set Ian Miller's registrationId to 555777. Then create a\nSearch Blueprint \"Registration ID\" (with an ERC) that searches users only\nand filters on that field with the search keywords. Call\nPOST /o/search/v1.0/search with the blueprint and the keyword 555777, and\nshow me what it returns.",
+    "prompt": "Use the manage-objects and manage-search skills.\nClarity's benefits system knows employees by a registration id. Create a\ncompany-scoped \"Benefits Registration\" object with a registrationId Text\nfield and the employee's name as its title, related to the User system\nobject. Give Ian Miller a registration with registrationId 555777, related\nto his user. Then create a Search Blueprint \"Registration ID\" (with an ERC)\nthat keeps only Benefits Registration entries and matches them on the\nsearch keywords. Call POST /o/search/v1.0/search with the blueprint and\nthe keyword 555777, and show me what it returns.",
     "answer": "l114.md",
     "at": 0.3
    },
@@ -395,7 +395,7 @@
      "Yours to write; this is ours"
     ],
     [
-     "On 2026.Q3.10",
+     "Why an object",
      "User's Object fields aren't in the search index"
     ]
    ]

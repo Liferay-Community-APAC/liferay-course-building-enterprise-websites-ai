@@ -168,6 +168,8 @@ this data set. Deploy.
 2. Open `/web/clarity/contact-us-responses`: the entry you approved is gone; the other one is listed, pending.
 3. Sort the list by Name and filter it by Inquiry Type: the list follows.
 
+ℹ️ **Note:** *View* opens the entry's admin page, which the Distributor Representative role can't open: Daniel gets *You do not have the roles required to access this portlet*. The prompt asks only for the entries to be viewable; giving the role the Contact Us admin screen too is your call.
+
 ![Contact Us Responses as Daniel Raymond: one pending request from Priya Sharma, with filter, sort and row actions.](screenshots/12-4-responses.png)
 
 🧪 **Acceptance criteria** (what the level's Playwright check tests, in ⭐ Extras):
@@ -214,10 +216,9 @@ Optional, for when you finish early. The next level doesn't depend on them.
 🎯 **Goal:** the Contact Us form in two steps with a Stepper: contact details, then the request. You write the prompt yourself.
 
 ✅ **Success looks like:**
-1. *Allow Users to Save Entries as Draft* is enabled on Contact Us.
-2. The form has two steps: contact details, then the request.
-3. Step one has *Next*; step two has *Previous* and *Submit*.
-4. A visitor completes both steps and one entry is created.
+1. The form has two steps: contact details, then the request, with the seven fields still in 12.2's order (step one ends with Inquiry Type, so AC 12.2-1 keeps passing).
+2. Step one has *Next*; step two has *Previous* and *Submit*.
+3. A visitor completes both steps and one entry is created. Saving entries as drafts isn't needed: *Submit* stores the entry directly.
 
 ### ⭐ 12.6 — Bonus: check Level 12 with Playwright
 
@@ -228,5 +229,5 @@ Optional, for when you finish early. The next level doesn't depend on them.
 
 ✅ **Success looks like:**
 1. In `tests/e2e`, `npx playwright test level-12` runs one test per acceptance criterion of Level 12, each named by its id, and all pass.
-2. Remove Guest's *Add Object Entry* permission on Contact Us, and run the tests again: **AC 12.2-1** fails. To undo it, grant it again. The form disappeared for visitors without any error: that's why the check exists, and run them again: all pass.
+2. Remove Guest's *Add Object Entry* permission on Contact Us, and run the tests again: **AC 12.2-1** and **AC 12.2-2** fail. The form disappeared for visitors without any error: that's why the check exists. To undo it, grant it again, and run them again: all pass.
 3. `npx playwright test` still passes for every level you've added.

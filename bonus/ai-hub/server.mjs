@@ -361,7 +361,8 @@ async function chat(state, bot, message, history) {
 	const gatheredInformation = httpAgents.length
 		? [...outcomes, ...(searchAgents.length ? [found] : [])].join('\n\n')
 		: found;
-	const sources = hits.slice(0, 3).map((h) => ({title: h.title, url: h.url})); // the top three; the answer step sees all
+	const toSource = (h) => ({title: h.title, url: h.url});
+	const sources = hits.slice(0, 3).map(toSource); // without an answer step to say which it used, the top three
 
 	if (httpAgents.length && (!answerAgent || !CLI)) {
 		log.push('No enabled LLM agent assigned: reporting what the HTTP Request agents did.');
@@ -375,7 +376,7 @@ async function chat(state, bot, message, history) {
 		return {
 			answer: hits.length ? `Here's what I found:\n${hits.map((h) => `• ${h.title}: ${h.text.slice(0, 200)}`).join('\n')}` : 'I found nothing about that.',
 			log,
-			sources,
+			sources: hits.map(toSource), // the answer lists them all
 		};
 	}
 
@@ -388,12 +389,23 @@ async function chat(state, bot, message, history) {
 		searchAgents.map((a) => a.prompt).filter(Boolean).map((p) => `How to use the search results: ${p}`).join('\n'),
 		conversation && `Conversation so far:\n${conversation}`,
 		fill(answerAgent.userMessage, {gatheredInformation, originalRequest: message}),
+		hits.length && 'After the answer, on a last line of its own, write "SOURCES:" followed by the numbers of the results in ' +
+			'brackets that the answer actually used, separated by commas, or "SOURCES: none".',
 	].filter(Boolean).join('\n\n');
 
 	log.push(`${answerAgent.title} (LLM agent): ${CLIS[CLI].label}, prompt of ${prompt.length} characters`);
 
 	const t = Date.now();
-	const answer = await runCli(prompt);
+	const raw = await runCli(prompt);
+	const cited = raw.match(/\n?\s*SOURCES:\s*([^\n]*)\s*$/i);
+	const answer = cited ? raw.slice(0, cited.index).trim() : raw;
+
+	if (cited) {
+		const used = [...new Set((cited[1].match(/\d+/g) || []).map(Number))].filter((n) => n >= 1 && n <= hits.length);
+
+		sources.splice(0, sources.length, ...used.map((n) => toSource(hits[n - 1])));
+		log.push(`  sources used: ${used.length ? used.map((n) => `[${n}]`).join(' ') : 'none'}`);
+	}
 
 	log.push(`  answered in ${((Date.now() - t) / 1000).toFixed(1)} s`, `Total: ${((Date.now() - started) / 1000).toFixed(1)} s`);
 

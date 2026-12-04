@@ -156,7 +156,7 @@ Visitor's browser ──(chat bubble)──► mock /api/chatbots/<ERC>/chat
 
 1. **Search agents** turn the question into keywords and search Liferay **as Guest**, so the chatbot only ever sees what an anonymous visitor may see. Liferay's Service Access Policy blocks that API for Guest until you allow `SearchResultResourceImpl#getSearchPage` (Level 14.2).
 2. **The LLM agent** gets one prompt: its own *Prompt*, the search agents' *Prompt*, the conversation so far, and its *User Message* with `{{originalRequest}}` and `{{gatheredInformation}}` filled in.
-3. The answer, and the top three results as sources, go back to the chat bubble.
+3. The answer goes back to the chat bubble with its sources: the results the LLM agent says it used (the top three when it doesn't say, and every result when no LLM agent answers). Liferay's search API returns no URL for these results, so the sources are titles without links.
 
 The real AI Hub differs in ways the mock skips: a chatbot's agents are chosen by a supervising model reading their descriptions (the mock always runs every search agent, then the LLM agent); the Liferay Search node summarizes its results with a model before passing them on; and AI Hub signs in to Liferay with an OAuth client, on behalf of the visitor.
 

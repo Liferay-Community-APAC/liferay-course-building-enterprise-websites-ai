@@ -47,8 +47,8 @@ now linked to Article in the Marketing Space.
 ```
 
 ✅ **Verify** (look, don't change anything):
-1. *Global Menu* → *CMS* → **Marketing** → its settings → *Workflow*: **Article** uses the workflow the agent named.
-2. *Global Menu* → *Applications* → *Process Builder* → open that workflow: the review task is assigned to **Content Manager**. Close without saving.
+1. *Global Menu* → *CMS* → *Content Structures* → **Article** → *Workflow* tab: under *Workflow per Space*, **Marketing** uses the workflow the agent named.
+2. *Global Menu* → *Applications* → *Process Builder* → open that workflow and select the review task: its assignments include **Content Manager** (expand the list if it ends in *and N more*). Close without saving.
 
 ![Process Builder: the Clarity Article Approval workflow is published next to Liferay's Single Approver.](screenshots/10-1-workflows.png)
 
@@ -91,8 +91,8 @@ completed each with which transition and comment, and the entry's status.
 ```
 
 ✅ **Verify** (look, don't change anything):
-1. As Clara, *My Workflow Tasks* → *Completed*: the task, approved, with the comment.
-2. *Global Menu* → *CMS* → **Marketing** → *Articles*: the article is **Approved**, and it's published.
+1. As Clara, *My Workflow Tasks* → *Assigned to Me*, with the *Filter* set to *Completed*: the task, approved, with the comment.
+2. *Global Menu* → *CMS* → **Marketing** → *Articles*: the article is **Approved**, and it's published. The *Author* column shows Clara, who approved it last; its creator is still Christian.
 
 🧪 **Acceptance criteria** (what the level's Playwright check tests, in ⭐ Extras):
 
@@ -118,7 +118,7 @@ Article and Announcement uses there.
 ```
 
 ✅ **Verify** (look, don't change anything):
-1. *Global Menu* → *CMS* → **Marketing** → its settings → *Workflow*: **Announcement** uses the same workflow as **Article**.
+1. *Global Menu* → *CMS* → *Content Structures* → **Announcement** → *Workflow* tab: under *Workflow per Space*, **Marketing** uses the same workflow as **Article**.
 
 **Part 2 — Christian prepares the announcement**
 
@@ -214,5 +214,5 @@ Optional, for when you finish early. The next level doesn't depend on them.
 
 ✅ **Success looks like:**
 1. In `tests/e2e`, `npx playwright test level-10` runs one test per acceptance criterion of Level 10, each named by its id, and all pass.
-2. In the Marketing Space's settings → *Workflow*, set Announcement to no workflow, and run the tests again: **AC 10.3-1** fails. To undo it, link it to the same workflow as Article again, and run them again: all pass.
+2. In *CMS* → *Content Structures* → **Announcement** → *Workflow* tab, set Marketing to *No Workflow* and publish, and run the tests again: **AC 10.3-1** fails. To undo it, set it to the same workflow as Article again, publish, and run them again: all pass.
 3. `npx playwright test` still passes for every level you've added.
