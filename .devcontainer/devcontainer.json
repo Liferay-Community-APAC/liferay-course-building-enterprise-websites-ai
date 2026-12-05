@@ -19,7 +19,9 @@
 		"ghcr.io/devcontainers/features/node:1": {
 			"version": "lts"
 		},
-		"ghcr.io/anthropics/devcontainer-features/claude-code:1": {}
+		"ghcr.io/anthropics/devcontainer-features/claude-code:1": {},
+		// For gh codespace ssh (the instructor checking a learner's codespace, for example).
+		"ghcr.io/devcontainers/features/sshd:1": {}
 	},
 	// Liferay needs about 6 GB and PostgreSQL some more: 4 cores and 16 GB at least.
 	"hostRequirements": {
