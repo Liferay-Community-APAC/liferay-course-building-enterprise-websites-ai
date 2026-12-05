@@ -9,8 +9,12 @@ set -o errexit
 set -o nounset
 set -o pipefail
 
-# docker compose reads .env at the workspace root: add the Codespaces settings for Liferay.
-echo "COMPOSE_FILE=docker-compose.yml:.devcontainer/compose.codespaces.yml" > .env
+# docker compose reads .env at the workspace root: add the Codespaces settings for Liferay,
+# and the address the browser opens Liferay at.
+cat > .env <<EOF
+COMPOSE_FILE=docker-compose.yml:.devcontainer/compose.codespaces.yml
+CODESPACE_LIFERAY_HOST=${CODESPACE_NAME:-localhost}-8080.${GITHUB_CODESPACES_PORT_FORWARDING_DOMAIN:-app.github.dev}
+EOF
 
 echo "Installing Blade..."
 curl --fail --location --silent --show-error \
