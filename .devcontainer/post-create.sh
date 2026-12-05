@@ -21,6 +21,9 @@ curl --fail --location --silent --show-error \
 	https://raw.githubusercontent.com/liferay/liferay-blade-cli/master/cli/installers/local | sh
 "${HOME}/jpm/bin/blade" version
 
+# remoteEnv puts Blade on VS Code's PATH; this does the same for other shells (gh codespace ssh).
+echo 'export PATH="${HOME}/jpm/bin:${PATH}"' | tee --append "${HOME}/.bashrc" "${HOME}/.profile" > /dev/null
+
 # The browser-verify skill drives Google Chrome with playwright-core.
 echo "Installing Google Chrome..."
 npx --yes playwright@1.64.1 install --with-deps chrome
