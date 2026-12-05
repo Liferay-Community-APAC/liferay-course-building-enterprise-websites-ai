@@ -43,8 +43,6 @@
 		}
 	},
 	"remoteEnv": {
-		// docker compose also reads the Codespaces settings for Liferay.
-		"COMPOSE_FILE": "docker-compose.yml:.devcontainer/compose.codespaces.yml",
 		"PATH": "${containerEnv:HOME}/jpm/bin:${containerEnv:PATH}"
 	},
 	"postCreateCommand": "bash .devcontainer/post-create.sh",

@@ -1,4 +1,5 @@
-# Added to docker-compose.yml in a codespace (COMPOSE_FILE in devcontainer.json).
+# Added to docker-compose.yml in a codespace: post-create.sh writes COMPOSE_FILE to .env,
+# which docker compose reads in every shell (VS Code's terminal, an agent, gh codespace ssh).
 #
 # In a browser, a codespace serves Liferay at https://<codespace>-8080.app.github.dev,
 # behind GitHub's proxy. These settings make Liferay build its links and redirects from the
