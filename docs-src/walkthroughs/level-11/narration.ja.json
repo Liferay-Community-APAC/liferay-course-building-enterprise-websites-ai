@@ -1,0 +1,83 @@
+{
+	"voice": "kokoro-v1.0/jf_alpha/1.1",
+	"clips": {
+		"0111dfb7a156": {
+			"dur": 33.38
+		},
+		"1b87da5ce0ee": {
+			"dur": 26.35
+		},
+		"31e721adf932": {
+			"dur": 12.65
+		},
+		"342b7db8a652": {
+			"dur": 18.58
+		},
+		"3dfcb77641b6": {
+			"dur": 15.77
+		},
+		"4d704707333e": {
+			"dur": 25.49
+		},
+		"5872f78b07e7": {
+			"dur": 7.44
+		},
+		"5e7a1576bd15": {
+			"dur": 12.74
+		},
+		"676b45549bec": {
+			"dur": 12.1
+		},
+		"6e52e55c25f1": {
+			"dur": 28.61
+		},
+		"91c7f55ff2a0": {
+			"dur": 7.3
+		},
+		"924c475657c3": {
+			"dur": 15.02
+		},
+		"ac8dd1d1519b": {
+			"dur": 19.22
+		},
+		"ae1ec2fbda23": {
+			"dur": 8.57
+		},
+		"ba565936dcc9": {
+			"dur": 16.94
+		},
+		"bd7bd1c7518e": {
+			"dur": 6.38
+		},
+		"cf5922a40a07": {
+			"dur": 8.74
+		},
+		"e42a8e03a03f": {
+			"dur": 18.14
+		},
+		"ec564d22392e": {
+			"dur": 17.33
+		}
+	},
+	"sources": {
+		"intro": "e6fd28bd9b28",
+		"pull": "35118ff9cf2a",
+		"l111-prompt": "dc509ce681d4",
+		"l111-careers": "86947915c173",
+		"l111-search": "ac8679941ceb",
+		"l112-prompt": "2865440a9824",
+		"l112-fix": "fa157eb009da",
+		"l112-preview": "806c86566dc3",
+		"l112-empty": "7ad7f1929f88",
+		"l113-prompt": "df351e474f43",
+		"l113-events": "b4eb98a49b1f",
+		"l113-preview": "d7fdddc61070",
+		"quiz": "30bb3b64e051",
+		"x114-prompt": "85234ac8af3d",
+		"x115-prompt": "a841ce850515",
+		"x115-run": "5a39ccabcd8d",
+		"x115-break": "5048a555a12e",
+		"x115-fail": "f044b44017bb",
+		"end": "b2dedf335a2f"
+	}
+}

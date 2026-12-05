@@ -310,7 +310,7 @@ em { color: inherit; }
   <nav class="sidebar" aria-label="Table of contents">
     <details class="wb-levels"><summary><span class="wb-levels-title">Workbook</span> <span class="wb-pos">Level 11 of 13</span></summary><a href="index.html">Start here</a><p class="day">Day 1</p><a href="setup.html">Setup</a><a href="level-1.html">1 · Users and permissions</a><a href="level-2.html">2 · Sites</a><a href="level-3.html">3 · Pages, master pages and navigation</a><a href="level-4.html">4 · Fragments and page compositions</a><a href="level-5.html">5 · Design</a><a href="level-6.html">6 · Content in Liferay CMS</a><p class="day">Day 2</p><a href="level-7.html">7 · Displaying content</a><a href="level-8.html">8 · Commerce</a><a href="level-9.html">9 · Headless APIs</a><a href="level-10.html">10 · Workflow and publishing</a><a href="level-11.html" class="current">11 · Search</a><a href="level-12.html">12 · Objects</a><a href="level-13.html">13 · Personalization</a><p class="day">Bonus</p><a href="level-14.html">14 · Liferay AI Hub</a></details>
     <input class="toc-filter" type="search" placeholder="Filter this guide&hellip;" aria-label="Filter table of contents">
-    <div class="toc"><ul><li class="toc-level-2"><a href="#111-the-open-positions-job-search">11.1 — The Open Positions job search</a></li><li class="toc-level-2"><a href="#112-a-blueprint-that-keeps-only-job-listings-and-boosts-associates">11.2 — A blueprint that keeps only job listings and boosts associates</a></li><li class="toc-level-2"><a href="#113-the-events-page-of-upcoming-hiring-events">11.3 — The Events page of upcoming hiring events</a></li><li class="toc-level-2"><a href="#knowledge-check">🧠 Knowledge check</a></li><li class="toc-level-2"><a href="#extras">⭐ Extras</a></li><li class="toc-level-2"><a href="#114-bonus-find-a-user-by-an-external-id-through-search">⭐ 11.4 — Bonus: find a user by an external id through search</a></li><li class="toc-level-2"><a href="#115-bonus-check-level-11-with-playwright">⭐ 11.5 — Bonus: check Level 11 with Playwright</a></li></ul></div>
+    <div class="toc"><ul><li class="toc-level-2"><a href="#111-the-open-positions-job-search">11.1 — The Open Positions job search</a></li><li class="toc-level-2"><a href="#112-a-blueprint-that-keeps-only-job-listings-and-boosts-associates">11.2 — A blueprint that keeps only job listings and boosts associates</a></li><li class="toc-level-2"><a href="#113-the-events-page-of-upcoming-hiring-events">11.3 — The Events page of upcoming hiring events</a></li><li class="toc-level-2"><a href="#knowledge-check">🧠 Knowledge check</a></li><li class="toc-level-2"><a href="#extras">⭐ Extras</a></li><li class="toc-level-2"><a href="#114-bonus-find-an-employee-by-an-external-id-through-search">⭐ 11.4 — Bonus: find an employee by an external id through search</a></li><li class="toc-level-2"><a href="#115-bonus-check-level-11-with-playwright">⭐ 11.5 — Bonus: check Level 11 with Playwright</a></li></ul></div>
   </nav>
   <div class="content-wrap">
     <main class="doc-content">
@@ -318,6 +318,7 @@ em { color: inherit; }
 <h1 id="level-11-search-job-openings-blueprints-and-events">Level 11 — Search: job openings, blueprints and events</h1>
 <p class="wb wb-meta">⏱ <strong>About 55 minutes</strong>, with the talk and the knowledge check · <strong>Builds on:</strong> Levels 6 and 7</p>
 <p><strong>What you'll build:</strong> an Open Positions job search for Clarity's CMS job listings, tuned by a blueprint, and an Events page that lists only upcoming hiring events.</p>
+<p>▶ <strong>Watch first:</strong> <a href="../walkthroughs/level-11.html">Level 11: Search</a> (<a href="../walkthroughs/level-11.ja.html">日本語</a>), a 4-minute narrated walkthrough of 11.1 to 11.3, their checks and the ⭐ extras.</p>
 <p>🔄 <strong>First, get the latest course updates.</strong> The course repository can change during the course, with fixes to prompts, skills and catch-up kits. In VS Code's terminal, at the workspace root:</p>
 <div class="copy-frame copy-frame-code"><button aria-label="Copy to clipboard" class="copy-btn" type="button"><svg class="icon-copy" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="16"><rect height="13" rx="2" width="13" x="9" y="9"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg><svg class="icon-check" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="16"><polyline points="20 6 9 17 4 12"></polyline></svg></button><pre><code class="language-bash">git pull --ff-only
 </code></pre></div>
@@ -376,13 +377,14 @@ what the results show.
 <p class="wb wb-tags"><strong>Requirement:</strong> R11 · <strong>Skills:</strong> <code>manage-search</code>, <code>manage-pages</code></p>
 <p class="wb wb-prompt-label">💬 <strong>Prompt:</strong></p>
 <div class="copy-frame copy-frame-code"><button aria-label="Copy to clipboard" class="copy-btn" type="button"><svg class="icon-copy" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="16"><rect height="13" rx="2" width="13" x="9" y="9"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg><svg class="icon-check" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="16"><polyline points="20 6 9 17 4 12"></polyline></svg></button><pre><code>Use the manage-search and manage-pages skills.
-Create a Search Blueprint "Boost Associate Job Listings" (with an ERC) that
-1) filters to Job Listing CMS entries only, using the field that identifies
-an object entry's definition (read the indexed fields of one job listing
-first to find it), and 2) boosts results whose title matches all the
-keywords of "Associate". Use the search-experiences REST API; validate the
-blueprint with its preview/search endpoint before saving. Then add a
-Blueprints Options widget with this blueprint to the Open Positions page in
+Create a Search Blueprint "Boost Associate Job Listings" (ERC
+BOOST_ASSOCIATE_JOB_LISTINGS) that 1) filters to Job Listing CMS entries
+only, using the field that identifies an object entry's definition (read
+the indexed fields of one job listing first to find it), and 2) boosts
+results whose title matches all the keywords of "Associate". Use the
+search-experiences REST API; validate the blueprint with its
+preview/search endpoint before saving. Then add a Blueprints Options
+widget with this blueprint to the Open Positions page in
 client-extensions/clarity-site, under Search Options, and deploy. Search
 "Engineer" as Guest and show the order of results before and after.
 </code></pre></div>
@@ -487,15 +489,15 @@ and run an empty search as Guest, and show the order of results.
 </ul>
 <h2 id="extras">⭐ Extras<a aria-hidden="true" class="heading-anchor" href="#extras" tabindex="-1">#</a></h2>
 <p>Optional, for when you finish early. The next level doesn't depend on them.</p>
-<h2 id="114-bonus-find-a-user-by-an-external-id-through-search">⭐ 11.4 — Bonus: find a user by an external id through search<a aria-hidden="true" class="heading-anchor" href="#114-bonus-find-a-user-by-an-external-id-through-search" tabindex="-1">#</a></h2>
+<h2 id="114-bonus-find-an-employee-by-an-external-id-through-search">⭐ 11.4 — Bonus: find an employee by an external id through search<a aria-hidden="true" class="heading-anchor" href="#114-bonus-find-an-employee-by-an-external-id-through-search" tabindex="-1">#</a></h2>
 <p class="wb wb-goal">🎯 <strong>Goal:</strong> Clarity's benefits system knows employees by a registration id. Make Ian Miller findable by that id through a blueprint. You write the prompt yourself.</p>
-<p class="adm-block adm-warning">⚠️ <strong>Before you start:</strong> use an Object field, not a Custom Field: Liferay recommends Objects for extending system entities.</p>
+<p class="adm-block adm-warning">⚠️ <strong>Before you start:</strong> keep the id in its own object, related to User. Liferay recommends Objects over Custom Fields for extending system entities, but on this release it doesn't put Object fields added to <strong>User</strong> in the search index, so a blueprint can't find users by them. Entries of a custom object are indexed.</p>
 <p class="wb wb-verify-label">✅ <strong>Success looks like:</strong></p>
 <ol class="wb-list wb-verify">
-<li>The <strong>User</strong> system object has an Object field <strong>registrationId</strong> (Integer).</li>
-<li>Ian Miller's registrationId is <code>555777</code>.</li>
-<li>A <strong>Registration ID</strong> blueprint filters users on that field with the search keywords.</li>
-<li>Your agent calls <code>POST /o/search/v1.0/search</code> with the blueprint and the keyword <code>555777</code>: the response returns Ian Miller and no one else.</li>
+<li>A company-scoped <strong>Benefits Registration</strong> object with a <strong>registrationId</strong> Text field and an employee name as its title, related to the <strong>User</strong> system object.</li>
+<li>Ian Miller has a Benefits Registration with registrationId <code>555777</code>, related to his user.</li>
+<li>A <strong>Registration ID</strong> blueprint keeps only Benefits Registration entries and matches them on the search keywords.</li>
+<li>Your agent calls <code>POST /o/search/v1.0/search</code> with the blueprint and the keyword <code>555777</code>: the response returns Ian Miller's registration and nothing else.</li>
 </ol>
 <h2 id="115-bonus-check-level-11-with-playwright">⭐ 11.5 — Bonus: check Level 11 with Playwright<a aria-hidden="true" class="heading-anchor" href="#115-bonus-check-level-11-with-playwright" tabindex="-1">#</a></h2>
 <p class="wb wb-goal">🎯 <strong>Goal:</strong> <code>tests/e2e/level-11.spec.ts</code>, with one test per acceptance criterion (🧪) of Level 11, added to the Playwright suite from 1.3. Write the prompt yourself: start from 1.3's and point it at this level's criteria.</p>

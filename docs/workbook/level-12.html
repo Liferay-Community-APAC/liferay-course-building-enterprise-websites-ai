@@ -318,6 +318,7 @@ em { color: inherit; }
 <h1 id="level-12-objects-the-contact-us-form-and-its-follow-up">Level 12 — Objects: the Contact Us form and its follow-up</h1>
 <p class="wb wb-meta">⏱ <strong>About 60 minutes</strong>, with the talk and the knowledge check · <strong>Builds on:</strong> Levels 1 and 3</p>
 <p><strong>What you'll build:</strong> a Contact Us form that stores each visitor's request, a workflow that routes each new request to a Distributor Representative, and a dashboard where they follow up.</p>
+<p>▶ <strong>Watch first:</strong> <a href="../walkthroughs/level-12.html">Level 12: Objects</a> (<a href="../walkthroughs/level-12.ja.html">日本語</a>), a 6-minute narrated walkthrough of 12.1 to 12.4, their checks and the ⭐ extras.</p>
 <p>🔄 <strong>First, get the latest course updates.</strong> The course repository can change during the course, with fixes to prompts, skills and catch-up kits. In VS Code's terminal, at the workspace root:</p>
 <div class="copy-frame copy-frame-code"><button aria-label="Copy to clipboard" class="copy-btn" type="button"><svg class="icon-copy" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="16"><rect height="13" rx="2" width="13" x="9" y="9"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg><svg class="icon-check" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="16"><polyline points="20 6 9 17 4 12"></polyline></svg></button><pre><code class="language-bash">git pull --ff-only
 </code></pre></div>
@@ -461,6 +462,7 @@ this data set. Deploy.
 <li>Open <code>/web/clarity/contact-us-responses</code>: the entry you approved is gone; the other one is listed, pending.</li>
 <li>Sort the list by Name and filter it by Inquiry Type: the list follows.</li>
 </ol>
+<p class="wb wb-note">ℹ️ <strong>Note:</strong> <em>View</em> opens the entry's admin page, which the Distributor Representative role can't open: Daniel gets <em>You do not have the roles required to access this portlet</em>. The prompt asks only for the entries to be viewable; giving the role the Contact Us admin screen too is your call.</p>
 <p><img alt="Contact Us Responses as Daniel Raymond: one pending request from Priya Sharma, with filter, sort and row actions." src="../screenshots/12-4-responses.png"/></p>
 <p class="wb wb-ac-label">🧪 <strong>Acceptance criteria</strong> (what the level's Playwright check tests, in ⭐ Extras):</p>
 <ul class="wb-list wb-ac">
@@ -498,10 +500,9 @@ this data set. Deploy.
 <p class="wb wb-goal">🎯 <strong>Goal:</strong> the Contact Us form in two steps with a Stepper: contact details, then the request. You write the prompt yourself.</p>
 <p class="wb wb-verify-label">✅ <strong>Success looks like:</strong></p>
 <ol class="wb-list wb-verify">
-<li><em>Allow Users to Save Entries as Draft</em> is enabled on Contact Us.</li>
-<li>The form has two steps: contact details, then the request.</li>
+<li>The form has two steps: contact details, then the request, with the seven fields still in 12.2's order (step one ends with Inquiry Type, so AC 12.2-1 keeps passing).</li>
 <li>Step one has <em>Next</em>; step two has <em>Previous</em> and <em>Submit</em>.</li>
-<li>A visitor completes both steps and one entry is created.</li>
+<li>A visitor completes both steps and one entry is created. Saving entries as drafts isn't needed: <em>Submit</em> stores the entry directly.</li>
 </ol>
 <h2 id="126-bonus-check-level-12-with-playwright">⭐ 12.6 — Bonus: check Level 12 with Playwright<a aria-hidden="true" class="heading-anchor" href="#126-bonus-check-level-12-with-playwright" tabindex="-1">#</a></h2>
 <p class="wb wb-goal">🎯 <strong>Goal:</strong> <code>tests/e2e/level-12.spec.ts</code>, with one test per acceptance criterion (🧪) of Level 12, added to the Playwright suite from 1.3. Write the prompt yourself: start from 1.3's and point it at this level's criteria.</p>
@@ -512,7 +513,7 @@ this data set. Deploy.
 <p class="wb wb-verify-label">✅ <strong>Success looks like:</strong></p>
 <ol class="wb-list wb-verify">
 <li>In <code>tests/e2e</code>, <code>npx playwright test level-12</code> runs one test per acceptance criterion of Level 12, each named by its id, and all pass.</li>
-<li>Remove Guest's <em>Add Object Entry</em> permission on Contact Us, and run the tests again: <strong>AC 12.2-1</strong> fails. To undo it, grant it again. The form disappeared for visitors without any error: that's why the check exists, and run them again: all pass.</li>
+<li>Remove Guest's <em>Add Object Entry</em> permission on Contact Us, and run the tests again: <strong>AC 12.2-1</strong> and <strong>AC 12.2-2</strong> fail. The form disappeared for visitors without any error: that's why the check exists. To undo it, grant it again, and run them again: all pass.</li>
 <li><code>npx playwright test</code> still passes for every level you've added.</li>
 </ol>
 <nav class="wb-pager" aria-label="Workbook pages"><a class="prev" href="level-11.html"><span>← Previous</span>Level 11 — Search: job openings, blueprints and events</a><a class="next" href="level-13.html"><span>Next →</span>Level 13 — Personalization: a Home page for distributors</a></nav>

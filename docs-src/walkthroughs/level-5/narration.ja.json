@@ -1,0 +1,71 @@
+{
+	"voice": "kokoro-v1.0/jf_alpha/1.1",
+	"clips": {
+		"1ff13fb18f18": {
+			"dur": 24.02
+		},
+		"328440fc8b39": {
+			"dur": 10.32
+		},
+		"342b7db8a652": {
+			"dur": 18.58
+		},
+		"4605c8976f0f": {
+			"dur": 17.52
+		},
+		"4f172c2c1ccd": {
+			"dur": 11.62
+		},
+		"54a29a91187a": {
+			"dur": 18.1
+		},
+		"70958e44acc2": {
+			"dur": 17.47
+		},
+		"97f2e45b7bf8": {
+			"dur": 18.72
+		},
+		"a59e177d7905": {
+			"dur": 18.62
+		},
+		"a5caf372bd89": {
+			"dur": 24.29
+		},
+		"a8d21447b5fa": {
+			"dur": 10.1
+		},
+		"ac00b55530cc": {
+			"dur": 21.31
+		},
+		"b6cb9aa825a7": {
+			"dur": 27.48
+		},
+		"d3c3bf70e888": {
+			"dur": 11.9
+		},
+		"e412eda60343": {
+			"dur": 13.42
+		},
+		"f4e01b802465": {
+			"dur": 18.07
+		}
+	},
+	"sources": {
+		"intro": "b06d9dcc4d30",
+		"pull": "7ea5f072ef88",
+		"l51-prompt": "ed08a4f807dd",
+		"l51-verify": "3b791288e42d",
+		"l52-prompt": "98629d918416",
+		"l52-verify": "5d3541fecbeb",
+		"l53-prompt": "be09c4b29104",
+		"l53-home": "4425d3b547ed",
+		"l53-master": "e6be0248df70",
+		"l53-colors": "1270464bc137",
+		"quiz": "30bb3b64e051",
+		"x54-prompt": "ae1187c7c136",
+		"x54-run": "e5cb0ffc4428",
+		"x54-break": "f2b2887ff684",
+		"x54-undo": "a0e64834d4f2",
+		"end": "3fcc15324549"
+	}
+}

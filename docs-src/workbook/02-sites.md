@@ -4,6 +4,8 @@
 
 **What you'll build:** Clarity's public enterprise website, configured for launch, and an empty site for a future distributor portal. You also give the Marketing Coordinator role its permissions and point the instance at the public site.
 
+▶ **Watch first:** [Level 2: Sites](../walkthroughs/level-2.html) ([日本語](../walkthroughs/level-2.ja.html)), a 6-minute narrated walkthrough of 2.1 to 2.5, their checks and the ⭐ extra.
+
 🔄 **First, get the latest course updates.** The course repository can change during the course, with fixes to prompts, skills and catch-up kits. In VS Code's terminal, at the workspace root:
 ```bash
 git pull --ff-only

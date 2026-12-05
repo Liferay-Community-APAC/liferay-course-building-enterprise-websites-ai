@@ -52,9 +52,22 @@ Base: `/o/search-experiences-rest/v1.0`.
 | Upsert an element | `PUT /sxp-elements/by-external-reference-code/{erc}` (validate it without its ERC: `/sxp-elements/validate` rejects an ERC already in use) |
 
 - **Filter to one CMS structure** with the keyword field `objectDefinitionExternalReferenceCode`, whose indexed value is the structure ERC **lowercased** (e.g. `job_listing_structure`). `entryClassName` carries a random suffix: don't use it.
-- **Embed OOTB elements by value** in `elementInstances`: `{"sxpElement": {elementDefinition, externalReferenceCode, title_i18n, …}, "sxpElementId": …, "type": 0, "uiConfigurationValues": {…}}`. Examples: `FILTER_BY_EXACT_TERMS_MATCH` `{field, values}`; `BOOST_ALL_KEYWORDS_MATCH` `{boost, fields: [{field: "localized_title", locale: "${context.language_id}", boost: 1}], keywords: "Associate", type: "best_fields"}`.
+- **Embed OOTB elements by value** in `elementInstances`: `{"sxpElement": {elementDefinition, externalReferenceCode, title_i18n, …}, "sxpElementId": …, "type": 0, "uiConfigurationValues": {…}}`. Examples: `FILTER_BY_EXACT_TERMS_MATCH` `{"field": {"field": "objectDefinitionExternalReferenceCode", "locale": ""}, "values": [{"label": "job_listing_structure", "value": "job_listing_structure"}]}`; `BOOST_ALL_KEYWORDS_MATCH` `{boost, fields: [{field: "localized_title", locale: "${context.language_id}", boost: 1}], keywords: "Associate", type: "best_fields"}`.
+- **Write `uiConfigurationValues` in the shape of the element's `uiConfiguration` field type, or the Blueprints UI breaks.** The server-side search accepts plain strings, but the Query Builder and Preview rebuild each clause in the browser (`replace_template_variable.js`): a `fieldMapping` must be `{"field": …, "locale": ""}`, a `multiselect` must be `[{"label": …, "value": …}]`, and a `fieldMappingList` must be `[{"field", "locale", "boost"}]`. With `"field": "<name>"` and `"values": ["<v>"]`, the Field box is empty and Preview sends `{"terms": {"undefined": [null]}}`, which matches nothing, while `/search` over REST and the page still work (verified on 2026.q3.10).
 - `configuration.generalConfiguration`: `{"clauseContributorsIncludes": ["*"], "emptySearchEnabled": true, "searchableAssetTypes": []}`; `queryConfiguration.applyIndexerClauses: true`.
 - **Dates in element JSON:** `${time.current_date|date_format=timestamp}` (the option is `date_format`; `dateFormat` is silently ignored). A range filter on a numeric date field: `{"range": {"<field>": {"gt": "${time.current_date|date_format=timestamp}"}}}`.
+
+- **Never copy an element instance with its `configurationEntry`.** A blueprint read back over GET carries each instance's resolved `configurationEntry`, and on a PUT it **wins over** `uiConfigurationValues`: a copied `FILTER_BY_EXACT_TERMS_MATCH` kept filtering on the old value while showing the new one (verified on 2026.q3.10). Drop the key; the server recomputes it. `/o/search-experiences-rest/v1.0/search?query=<q>` with the blueprint as body returns `requestString` (clauses base64 inside `wrapper`) to see what actually ran. `POST /sxp-blueprints/validate` rejects a body whose ERC is already in use, like elements.
+
+### Matching Keywords on an Object Field (Verified on 2026.q3.10)
+
+A Text field whose `indexedLanguageId` is empty is indexed only as `nestedFieldArray` rows (`fieldName`, `value_text`, `value_keyword_lowercase`), and the default indexer clauses don't reach them: `555777` stored in `registrationId` found nothing, with or without a blueprint. The simple fix is to set the field's `indexedLanguageId` (e.g. `en_US`): plain keyword search then matches it (verified on 2026.q3.10 with the same kind of value). Where the field can't change, add a custom element (`"type": 1` on the instance and its `sxpElement`, `uiConfigurationValues: {}`) with a `must` clause, and set `queryConfiguration.applyIndexerClauses: false` so the default keyword query (also a `must`) doesn't cancel it:
+
+```json
+{"nested": {"path": "nestedFieldArray", "query": {"bool": {"must": [{"term": {"nestedFieldArray.fieldName": "registrationId"}}, {"match": {"nestedFieldArray.value_text": {"query": "${keywords}", "operator": "and"}}}]}}}}
+```
+
+Permission filtering still applies with indexer clauses off: a user without VIEW on the entry gets `totalCount: 0`. Call it as `POST /o/search/v1.0/search?search=<q>` with body `{"attributes": {"search.experiences.blueprint.external.reference.code": "<ERC>"}}` (the POST takes no `blueprintExternalReferenceCode` query parameter; the GET does).
 
 ### A Blueprint as a Collection Provider
 

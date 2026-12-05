@@ -4,6 +4,8 @@
 
 **What you'll build:** Clarity's pages show CMS content instead of copies of it. Home, FAQ and the announcement bar read from the Marketing Space, and every article and leadership profile gets its own page.
 
+▶ **Watch first:** [Level 7: Displaying content](../walkthroughs/level-7.html) ([日本語](../walkthroughs/level-7.ja.html)), a 6-minute narrated walkthrough of 7.1 to 7.5, their checks and the ⭐ extras.
+
 🔄 **First, get the latest course updates.** The course repository can change during the course, with fixes to prompts, skills and catch-up kits. In VS Code's terminal, at the workspace root:
 ```bash
 git pull --ff-only
@@ -58,7 +60,7 @@ Deploy, then fetch Home as Guest and list the image URLs it renders.
 ✅ **Verify** (look, don't change anything):
 1. Open **Home** in a private window: the banner shows the eyewear image, and the promotion shows the shelves photo over the gradient.
 2. In the same window, the header and footer show Clarity's logo. Click it: you're on Home.
-3. As the admin, open **Home** in edit mode and select the banner's *Image* fragment → its *image-square* element: *Source Selection* is **Mapping**, pointing at the Marketing file. Leave without publishing.
+3. As the admin, open **Home** in edit mode and select the banner's *Image* fragment → its *image-square* element: the image is the Marketing file. *Source Selection* reads **Direct** when the page references the file itself, the usual result, or **Mapping** if the agent mapped it to the file; either is correct. Leave without publishing.
 
 ![Home as a visitor sees it after 7.1: the teal announcement bar, Clarity's logo, the banner heading with the eyewear image.](screenshots/7-1-home.png)
 

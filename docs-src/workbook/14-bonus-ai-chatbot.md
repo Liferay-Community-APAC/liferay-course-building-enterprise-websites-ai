@@ -4,6 +4,8 @@
 
 **What you'll build:** with **Liferay AI Hub**, a **Clarity Assistant** chatbot on every page of the public site. A visitor asks a question; the chatbot searches the site's content, and an AI writes a short answer from what it found, with its sources. You build it exactly as you would in AI Hub: a search agent, an answer agent, a chatbot that uses both, then Liferay's *Click to Chat* to put it on the site. As in the rest of the course, your agent does the setup from your prompts, and you check each step on AI Hub's screens and in Liferay.
 
+▶ **Watch first:** [Level 14: An AI chatbot (bonus)](../walkthroughs/level-14.html) ([日本語](../walkthroughs/level-14.ja.html)), a 10-minute narrated walkthrough of 14.1 to 14.5, their checks and the ⭐ extras.
+
 🔄 **First, get the latest course updates.** The course repository can change during the course, with fixes to prompts, skills and catch-up kits. In VS Code's terminal, at the workspace root:
 ```bash
 git pull --ff-only
@@ -77,7 +79,7 @@ Then tell the agent it's done.
 
 ✅ **Verify** (look, don't change anything):
 1. In the mock's **Configurations**, *Environment URL* is your Liferay (`http://localhost:8080`). In the **Course Mock** card below it, click **Test Connection**: *Liferay answered a search as Guest: … → 200*.
-2. In a private window, open `http://localhost:8080/o/search/v1.0/search?search=return%20policy`: JSON with Clarity's FAQ entries about returns.
+2. In a private window, open `http://localhost:8080/o/search/v1.0/search?search=return%20policy`: Clarity's FAQ entries about returns come first. Chrome shows the response as XML, because a browser asks for XML first; the mock asks for JSON and gets the same results.
 
 📖 **Why it matters:** two gates protect your content from an API call. The Service Access Policy decides whether the API method can be reached at all; then permissions decide which results come back. This policy opens only the first gate, for one read method: the search still runs as Guest, so it returns only what Guest may view (your public FAQs, products and articles), never a persona's or the admin's content. A public chatbot is only as public as its content's permissions. The real AI Hub is a cloud service: it needs a public HTTPS URL for your Liferay, and signs in with an OAuth client. The mock runs next to your Liferay, so `localhost` works.
 
@@ -235,11 +237,13 @@ Optional, for when you finish early.
 Using the AI Hub mock's API, add an enabled Liferay Search agent "Clarity
 Jobs Search" (ERC CLARITY_JOBS_SEARCH, description "Job openings at
 Clarity.") that searches through the BOOST_ASSOCIATE_JOB_LISTINGS
-blueprint, and assign it to CLARITY_ASSISTANT too. Then ask the chatbot
-"Are you hiring warehouse staff?" and show me the run log.
+blueprint (if no blueprint has that ERC, use the ERC of the "Boost
+Associate Job Listings" blueprint), and assign it to CLARITY_ASSISTANT
+too. Then ask the chatbot "Are you hiring warehouse staff?" and show me
+the run log.
 ```
 
-✅ **Success looks like:** the agent's workflow panel in the console shows `"blueprintExternalReferenceCode": "BOOST_ASSOCIATE_JOB_LISTINGS"`, and **Try It**'s run log for the same question shows two searches, the second with `blueprintExternalReferenceCode`.
+✅ **Success looks like:** the agent's workflow panel in the console shows `"blueprintExternalReferenceCode": "BOOST_ASSOCIATE_JOB_LISTINGS"` (or your blueprint's ERC), and **Try It**'s run log for the same question shows two searches, the second with `blueprintExternalReferenceCode`.
 
 ℹ️ **Note:** blueprints are part of Liferay Enterprise Search, which the DXP Free Tier key doesn't include (*Setup*, S.2). If *Applications* has no *Blueprints*, skip this bonus; if you took 11.2's free-key path, you have no blueprint to search through anyway.
 
@@ -249,7 +253,7 @@ blueprint, and assign it to CLARITY_ASSISTANT too. Then ask the chatbot
 
 ✅ **Success looks like:**
 1. With the mock running, `npx playwright test level-14` runs one test per acceptance criterion, each named by its id, and all pass.
-2. Stop the mock: AC 14.4-1, AC 14.4-2 and AC 14.5-1 fail, and AC 14.2-1 still passes. Start it again: all pass.
+2. Stop the mock: AC 14.4-1, AC 14.4-2 and AC 14.5-1 fail, and AC 14.2-1 still passes. If you've already built 14.9, its five tests fail too: its chat goes through the mock. Start it again: all pass.
 
 ### ⭐ 14.8 — Bonus: the embed snippet instead of Click to Chat
 

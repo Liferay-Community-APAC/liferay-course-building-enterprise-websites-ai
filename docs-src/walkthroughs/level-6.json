@@ -1,0 +1,709 @@
+{
+ "title": "Level 6: Content in Liferay CMS",
+ "intro": "Exercises 6.1 to 6.4, their checks, and the ⭐ 6.5 and 6.6 extras: five CMS Spaces, Clarity's content structures and vocabularies, its real content and files, related images, and Level 6's tests. Every screen and agent answer comes from a real run of the workbook's steps, with Claude Code as the agent.",
+ "workbook": "06-cms",
+ "chapters": [
+  [
+   "Start",
+   "intro"
+  ],
+  [
+   "6.1",
+   "l61-prompt"
+  ],
+  [
+   "6.2",
+   "l62-prompt"
+  ],
+  [
+   "6.3",
+   "l63-prompt"
+  ],
+  [
+   "6.4",
+   "l64-prompt"
+  ],
+  [
+   "Quiz",
+   "quiz"
+  ],
+  [
+   "⭐ 6.5",
+   "x65-prompt"
+  ],
+  [
+   "⭐ 6.6",
+   "x66-prompt"
+  ]
+ ],
+ "scenes": [
+  {
+   "id": "intro",
+   "section": "Level 6",
+   "chip": "Level 6",
+   "title": "Content in Liferay CMS",
+   "say": "Level 6 moves Clarity's content into Liferay CMS. Five Spaces, connected to the public site. The structures that model each kind of content. The vocabularies that categorize it. Then Clarity's real entries and files.",
+   "visual": {
+    "type": "title",
+    "items": [
+     "6.1 · The Spaces and their members",
+     "6.2 · Clarity's content structures",
+     "6.3 · The vocabularies",
+     "6.4 · Clarity's content and files",
+     "⭐ 6.5 · Relate events to their images",
+     "⭐ 6.6 · Check Level 6 with Playwright"
+    ]
+   }
+  },
+  {
+   "id": "pull",
+   "section": "Level 6",
+   "chip": "Level 6",
+   "title": "Get the latest course updates",
+   "say": "First, get the latest course updates. In VS Code's terminal, run git pull. A list of updated files, or already up to date, both mean you're current. Then start a new agent session, so it reads the updated skills.",
+   "cap": "First, get the latest course updates. In VS Code's terminal, run git pull --ff-only. A list of updated files, or Already up to date, both mean you're current. Then start a new agent session, so it reads the updated skills.",
+   "visual": {
+    "type": "term",
+    "bar": "VS Code · Terminal",
+    "prompt": "~/courses/bewl-ai $ ",
+    "lines": [
+     {
+      "cmd": {
+       "code": 1
+      },
+      "out": "Already up to date.",
+      "hit": "Already up to date."
+     }
+    ]
+   },
+   "side": [
+    [
+     "Also fine",
+     "A list of updated files"
+    ],
+    [
+     "Git refuses?",
+     "The workbook has a prompt that asks your agent to pull without losing your work"
+    ]
+   ]
+  },
+  {
+   "id": "l61-prompt",
+   "section": "6.1",
+   "title": "Five Spaces",
+   "say": "Exercise 6.1 creates the five Spaces from the brief, connects each to the public site, and adds their members. The agent lists the Space roles first: the API calls them Asset Library roles, and the UI calls them Space roles. Connecting a Space to the site gives every site member read access.",
+   "visual": {
+    "type": "chat",
+    "prompt": {
+     "prompt": true
+    },
+    "answer": "l61.md",
+    "at": 0.3
+   },
+   "side": [
+    [
+     "Skills",
+     "`manage-cms`, `manage-roles-permissions`"
+    ],
+    [
+     "Read access",
+     "Connected Site Member, for every member of the site"
+    ]
+   ]
+  },
+  {
+   "id": "l61-spaces",
+   "section": "6.1",
+   "chip": "6.1 · Verify",
+   "title": "All Spaces",
+   "say": "In the Global Menu, open CMS. The left panel lists the five Spaces, and All Spaces shows each one with one connection.",
+   "visual": {
+    "type": "shot",
+    "img": [
+     [
+      "cms.webp",
+      0
+     ],
+     [
+      "spaces.webp",
+      0.4
+     ]
+    ],
+    "hl": [
+     0.22,
+     0.36,
+     0.995,
+     0.74
+    ],
+    "hlImg": 1,
+    "at": 0.6,
+    "tag": "Global Menu → CMS → All Spaces"
+   },
+   "side": [
+    "verify:1"
+   ]
+  },
+  {
+   "id": "l61-members",
+   "section": "6.1",
+   "chip": "6.1 · Verify",
+   "title": "Marketing's members and site",
+   "say": "Open the Marketing Space. Its page has the Members and Sites panels: there's no gear icon on this release. View All Members lists Clara Murphy as Space Administrator. The Marketing user group is on the User Groups tab. Sites shows Clarity Public Enterprise Website.",
+   "visual": {
+    "type": "shot",
+    "img": [
+     [
+      "mkt.webp",
+      0
+     ],
+     [
+      "mkt_members.webp",
+      0.3
+     ],
+     [
+      "mkt_ug.webp",
+      0.65
+     ]
+    ],
+    "hl": [
+     0.62,
+     0.2,
+     0.995,
+     0.67
+    ],
+    "hlImg": 2,
+    "at": 0.7,
+    "tag": "CMS → Marketing"
+   },
+   "side": [
+    "verify:2,3"
+   ]
+  },
+  {
+   "id": "l61-christian",
+   "section": "6.1",
+   "chip": "6.1 · Verify",
+   "title": "As Christian",
+   "say": "Impersonate Christian Carter and open CMS. Christian sees all five Spaces, as a member of the public site. HR can be browsed, with no New button. This release also shows two error toasts there, which you can close. In Marketing, Christian has New, through the Marketing group. Don't add anything.",
+   "visual": {
+    "type": "shot",
+    "img": [
+     [
+      "chr_cms.webp",
+      0
+     ],
+     [
+      "chr_hr.webp",
+      0.3
+     ],
+     [
+      "chr_marketing.webp",
+      0.65
+     ]
+    ],
+    "hl": [
+     0.36,
+     0.56,
+     0.47,
+     0.66
+    ],
+    "hlImg": 2,
+    "at": 0.75,
+    "tag": "Impersonating Christian Carter · CMS"
+   },
+   "side": [
+    "verify:4,5,6"
+   ]
+  },
+  {
+   "id": "l62-prompt",
+   "section": "6.2",
+   "title": "Seven structures",
+   "say": "Exercise 6.2 models seven structures, each accepted only in its Space, with members allowed to add and update, and only Space administrators to delete. The agent proves it as Christian: his FAQ is created, and his delete is refused.",
+   "visual": {
+    "type": "chat",
+    "prompt": {
+     "prompt": true
+    },
+    "answer": "l62.md",
+    "at": 0.3
+   },
+   "side": [
+    [
+     "Skills",
+     "`manage-cms`, `manage-objects`"
+    ],
+    [
+     "Christian's delete",
+     "403, as expected"
+    ]
+   ]
+  },
+  {
+   "id": "l62-verify",
+   "section": "6.2",
+   "chip": "6.2 · Verify",
+   "title": "Content Structures",
+   "say": "In CMS, under Admin, open Content Structures: the seven structures are listed, each with its Space. Open Event Information: its six fields, and under Spaces, only Events. Close it without saving.",
+   "visual": {
+    "type": "shot",
+    "img": [
+     [
+      "structs.webp",
+      0
+     ],
+     [
+      "ev_struct.webp",
+      0.5
+     ]
+    ],
+    "hl": [
+     0.15,
+     0.5,
+     0.995,
+     0.88
+    ],
+    "hlImg": 0,
+    "at": 0.1,
+    "tag": "CMS → Admin → Content Structures"
+   },
+   "side": [
+    "verify"
+   ]
+  },
+  {
+   "id": "l63-prompt",
+   "section": "6.3",
+   "title": "Vocabularies",
+   "say": "Exercise 6.3 creates the FAQ and Articles vocabularies in Marketing, and three job vocabularies in HR, as a script that can run again. Guest gets View on them, for facets and cards. The CMS doesn't list a Space's own vocabularies, so the agent gives you the link to each Space's categories screen.",
+   "visual": {
+    "type": "chat",
+    "prompt": {
+     "prompt": true
+    },
+    "answer": "l63.md",
+    "at": 0.3
+   },
+   "side": [
+    [
+     "Skill",
+     "`manage-cms`"
+    ],
+    [
+     "Runs again",
+     "`python3 scripts/cms_vocabularies.py`"
+    ]
+   ]
+  },
+  {
+   "id": "l63-verify",
+   "section": "6.3",
+   "chip": "6.3 · Verify",
+   "title": "Categories",
+   "say": "Open the agent's link for the HR Space's categories: Location has fourteen categories. Then Marketing's, and click FAQ: four categories. Topic, Audience and Stage are global vocabularies that every Space shows.",
+   "cap": "Open the agent's link for the HR Space's categories: Location has 14 categories. Then Marketing's, and click FAQ: four categories. Topic, Audience and Stage are global vocabularies that every Space shows.",
+   "visual": {
+    "type": "shot",
+    "img": [
+     [
+      "hr_loc.webp",
+      0
+     ],
+     [
+      "mkt_faq.webp",
+      0.5
+     ]
+    ],
+    "hl": [
+     0.29,
+     0.6,
+     0.95,
+     0.995
+    ],
+    "hlImg": 1,
+    "at": 0.6,
+    "tag": "Space → Categories"
+   },
+   "side": [
+    "verify"
+   ]
+  },
+  {
+   "id": "l64-prompt",
+   "section": "6.4",
+   "title": "Clarity's content and files",
+   "say": "Exercise 6.4 loads Clarity's real content into the Spaces, with a script that can run again, upserting by external reference code. Each image is uploaded once and linked from its entries. Guest gets View on the entries and files, in each Space's default permissions too, and the agent proves it with no credentials.",
+   "visual": {
+    "type": "chat",
+    "prompt": {
+     "prompt": true
+    },
+    "answer": "l64.md",
+    "at": 0.3
+   },
+   "side": [
+    [
+     "Skill",
+     "`manage-cms`"
+    ],
+    [
+     "Runs again",
+     "`python3 scripts/cms_content.py`"
+    ],
+    [
+     "Second run",
+     "0 created, 0 updated, 95 unchanged"
+    ]
+   ]
+  },
+  {
+   "id": "l64-faq",
+   "section": "6.4",
+   "chip": "6.4 · Verify",
+   "title": "Eight FAQs",
+   "say": "In CMS, open Marketing. Its Content panel lists the folders: FAQ holds eight articles. Open FAQ: the eight FAQs, all Approved. Open What is your return policy? The answer is there, and the Categorization panel, on the right, shows Returns and Exchanges. Close without saving.",
+   "cap": "In CMS, open Marketing. Its Content panel lists the folders: FAQ holds 8 articles. Open FAQ: the eight FAQs, all Approved. Open What is your return policy?: the answer is there, and the Categorization panel, on the right, shows Returns and Exchanges. Close without saving.",
+   "visual": {
+    "type": "shot",
+    "img": [
+     [
+      "mkt64.webp",
+      0
+     ],
+     [
+      "faq_list.webp",
+      0.3
+     ],
+     [
+      "faq_cat.webp",
+      0.6
+     ]
+    ],
+    "hl": [
+     0.75,
+     0.31,
+     0.97,
+     0.43
+    ],
+    "hlImg": 2,
+    "at": 0.75,
+    "tag": "CMS → Marketing → Contents → FAQ"
+   },
+   "side": [
+    "verify:1,2"
+   ]
+  },
+  {
+   "id": "l64-perm",
+   "section": "6.4",
+   "chip": "6.4 · Verify",
+   "title": "Guest can view",
+   "say": "In an FAQ's Actions menu, Permissions opens a submenu: choose Permissions again. Guest has View only. Close without saving.",
+   "visual": {
+    "type": "shot",
+    "img": [
+     [
+      "faq_sub.webp",
+      0
+     ],
+     [
+      "faq_perm.webp",
+      0.4
+     ]
+    ],
+    "hl": [
+     0.03,
+     0.5,
+     0.96,
+     0.58
+    ],
+    "hlImg": 1,
+    "at": 0.6,
+    "tag": "FAQ → Actions → Permissions"
+   },
+   "side": [
+    "verify:3"
+   ]
+  },
+  {
+   "id": "l64-hr",
+   "section": "6.4",
+   "chip": "6.4 · Verify",
+   "title": "Jobs and the event image",
+   "say": "In HR, Contents, Job Listings: ten listings. In Events, Files, Venues Gallery: the event image shows a preview.",
+   "visual": {
+    "type": "shot",
+    "img": [
+     [
+      "hr_jobs.webp",
+      0
+     ],
+     [
+      "ev_gallery.webp",
+      0.5
+     ]
+    ],
+    "hl": [
+     0.52,
+     0.28,
+     0.7,
+     0.995
+    ],
+    "hlImg": 1,
+    "at": 0.7,
+    "tag": "CMS → HR → Job Listings · Events → Venues Gallery"
+   },
+   "side": [
+    "verify:4,5"
+   ]
+  },
+  {
+   "id": "quiz",
+   "section": "🧠 Knowledge check",
+   "chip": "Quiz",
+   "title": "Knowledge check",
+   "say": "That's Level 6. While your last prompt runs, answer the three knowledge check questions on your own. Your instructor then goes over them with the class.",
+   "visual": {
+    "type": "title",
+    "items": [
+     "1 · Christian can browse HR but sees no New button: why?",
+     "2 · Christian's delete of a throwaway FAQ is refused: why?",
+     "3 · What would go wrong without Guest View in the default permissions?"
+    ]
+   },
+   "side": [
+    [
+     "Next",
+     "Level 7: Displaying content"
+    ],
+    [
+     "Optional",
+     "⭐ 6.5 and ⭐ 6.6 in the workbook's Extras"
+    ]
+   ]
+  },
+  {
+   "id": "x65-prompt",
+   "section": "⭐ 6.5",
+   "chip": "⭐ 6.5",
+   "title": "Relate events to their images",
+   "say": "Extra 6.5 asks you to write the prompt yourself. This one adds an Images field to Event Information that points at Event Image and allows several, publishes the structure again, and relates the showcase event to its image. The skill didn't say how, so the agent read the structure builder's code, and then added what it learned to the skill.",
+   "visual": {
+    "type": "chat",
+    "prompt": "Using the manage-cms skill, add a related-content field \"Images\" to the\nEvent Information structure that points at the Event Image structure and\nallows several images, publish the structure again, and relate the showcase\nevent to its image. Read the event back and show me the related image.",
+    "answer": "l65.md",
+    "at": 0.3
+   },
+   "side": [
+    [
+     "Skill",
+     "`manage-cms`, now with related-content fields"
+    ],
+    [
+     "Field",
+     "`images`, many-to-many"
+    ]
+   ]
+  },
+  {
+   "id": "x65-verify",
+   "section": "⭐ 6.5",
+   "chip": "⭐ 6.5 · Verify",
+   "title": "A picker for Event Images",
+   "say": "Edit the showcase event. Its Images field holds See the World with Clarity. Click the field: the picker lists only Event Image files, with a check mark for each one chosen, so you can choose several. Close without saving.",
+   "visual": {
+    "type": "shot",
+    "img": [
+     [
+      "x65_field.webp",
+      0
+     ],
+     [
+      "x65_picker.webp",
+      0.45
+     ]
+    ],
+    "hl": [
+     0.005,
+     0.84,
+     0.965,
+     0.99
+    ],
+    "hlImg": 1,
+    "at": 0.65,
+    "tag": "CMS → Events → Clarity Vision Showcase 2027 → Edit"
+   },
+   "side": [
+    "verify"
+   ]
+  },
+  {
+   "id": "x66-prompt",
+   "section": "⭐ 6.6",
+   "chip": "⭐ 6.6",
+   "title": "Level 6's tests",
+   "say": "Extra 6.6 adds Level 6's tests, with the same prompt as before, pointed at Level 6. On the first run two tests failed, and the agent showed that both were the test's fault: one compared the wrong field, and the shared CSV helper didn't handle quoted commas. After the fixes, all twelve pass.",
+   "visual": {
+    "type": "chat",
+    "prompt": "Using the browser-verify skill as a reference, add tests/e2e/level-6.spec.ts\nto the Playwright suite in tests/e2e/, from the acceptance criteria (🧪)\nin docs-src/workbook/06-cms.md:\n\n- One test per acceptance criterion, titled with its id (\"AC 6.1-1 ..\").\n- Reuse the helpers in tests/e2e/support/; add to them rather than\n  duplicating.\n- Check what Liferay returns, not what the prompts intended. Where a\n  criterion says \"only\", \"no\" or \"not\", assert the absence too.\n- Tests only read.\n\nRun npx playwright test level-6, then the whole suite, and show me the\nresult of each test. If a test fails, tell me whether the test or my\nbuild is wrong before changing either.",
+    "answer": "l66.md",
+    "at": 0.3
+   },
+   "side": [
+    [
+     "Before",
+     "Do ⭐ 1.3 first: it sets up the suite"
+    ]
+   ]
+  },
+  {
+   "id": "x66-run",
+   "section": "⭐ 6.6",
+   "chip": "⭐ 6.6 · Verify",
+   "title": "Twelve tests pass",
+   "say": "In tests slash e2e, run n p x playwright test level-6. Twelve tests, one per acceptance criterion, all pass.",
+   "cap": "In tests/e2e, run npx playwright test level-6. Twelve tests, one per acceptance criterion, all pass.",
+   "visual": {
+    "type": "term",
+    "bar": "VS Code · Terminal",
+    "prompt": "~/courses/bewl-ai/tests/e2e $ ",
+    "lines": [
+     {
+      "cmd": "npx playwright test level-6",
+      "out": "  ✓  AC 6.1-1 the five Spaces exist, each connected to clarity-public\n  ✓  AC 6.1-2 each Space's members and administrator are those of the prompt\n  ✓  AC 6.1-3 as Christian Carter, CMS lists the five Spaces, and HR's View All Content has no New button\n  ✓  AC 6.2-1 the seven structures exist, each accepted only in its Space\n  ✓  AC 6.2-2 Event Information has startDateTime and endDateTime as date and time fields\n  ✓  AC 6.2-3 as Christian Carter, creating an FAQ in Marketing succeeds and deleting it is refused\n  ✓  AC 6.3-1 Marketing has the FAQ vocabulary with its four categories, and Articles with Innovation, Industry and Style\n  ✓  AC 6.3-2 HR has the vocabularies Region, Location (at least 14 categories) and Job Positions\n  ✓  AC 6.4-1 Marketing's FAQ folder has eight FAQs, each with one FAQ category\n  ✓  AC 6.4-2 HR's Job Listings folder has ten job listings, each with a region, a location and a job position\n  ✓  AC 6.4-3 as Guest, one FAQ and one file of the Marketing Space can be read\n  ✓  AC 6.4-4 Events' Venues Gallery has the event image, and its Events folder has the event\n\n  12 passed (34.8s)",
+      "hit": "12 passed"
+     }
+    ]
+   },
+   "side": [
+    "verify:1"
+   ]
+  },
+  {
+   "id": "x66-break",
+   "section": "⭐ 6.6",
+   "chip": "⭐ 6.6 · Verify",
+   "title": "Disconnect HR",
+   "say": "Open the HR Space. There's no settings screen for connected sites on this release: in the Sites panel, open the public site's Actions menu and click Disconnect. Sites now shows zero.",
+   "visual": {
+    "type": "shot",
+    "img": [
+     [
+      "x66_menu.webp",
+      0
+     ],
+     [
+      "x66_none.webp",
+      0.6
+     ]
+    ],
+    "hl": [
+     0.785,
+     0.705,
+     0.975,
+     0.755
+    ],
+    "at": 0.3,
+    "tag": "CMS → HR → Sites",
+    "hlImg": 0
+   },
+   "side": [
+    "verify:2"
+   ]
+  },
+  {
+   "id": "x66-fail",
+   "section": "⭐ 6.6",
+   "chip": "⭐ 6.6 · Verify",
+   "title": "Fail",
+   "say": "Run the tests again. A C 6.1-1 fails, and so does A C 6.1-3: without the connection, Christian no longer sees HR in the CMS.",
+   "cap": "Run the tests again. AC 6.1-1 fails, and so does AC 6.1-3: without the connection, Christian no longer sees HR in the CMS.",
+   "visual": {
+    "type": "term",
+    "bar": "VS Code · Terminal",
+    "prompt": "~/courses/bewl-ai/tests/e2e $ ",
+    "lines": [
+     {
+      "cmd": "npx playwright test level-6",
+      "out": "  2 failed\n    level-6.spec.ts:81:2 › Level 6 › AC 6.1-1 the five Spaces exist, each connected to clarity-public\n    level-6.spec.ts:132:2 › Level 6 › AC 6.1-3 as Christian Carter, CMS lists the five Spaces, and HR's View All Content has no New button\n  10 passed (25.8s)",
+      "hit": "2 failed"
+     }
+    ]
+   },
+   "side": [
+    "verify:2"
+   ]
+  },
+  {
+   "id": "x66-fix",
+   "section": "⭐ 6.6",
+   "chip": "⭐ 6.6 · Verify",
+   "title": "Connect it again",
+   "say": "In HR's Sites panel, click Connect Sites, choose Clarity Public Enterprise Website, and click Connect: Searchable Content, Yes. Run the whole suite: sixty-one tests pass.",
+   "cap": "In HR's Sites panel, click Connect Sites, choose Clarity Public Enterprise Website, and click Connect: Searchable Content: Yes. Run the whole suite: 61 tests pass.",
+   "visual": {
+    "type": "shot",
+    "img": [
+     [
+      "x66_pick.webp",
+      0
+     ],
+     [
+      "x66_connected.webp",
+      0.4
+     ]
+    ],
+    "hl": [
+     0.28,
+     0.37,
+     0.71,
+     0.45
+    ],
+    "hlImg": 1,
+    "at": 0.6,
+    "tag": "CMS → HR → Sites → Connect Sites"
+   },
+   "side": [
+    "verify:2,3"
+   ]
+  },
+  {
+   "id": "x66-all",
+   "section": "⭐ 6.6",
+   "chip": "⭐ 6.6 · Verify",
+   "title": "All pass",
+   "say": "The whole suite passes: sixty-one tests, from setup to Level 6.",
+   "cap": "The whole suite passes: 61 tests, from setup to Level 6.",
+   "visual": {
+    "type": "term",
+    "bar": "VS Code · Terminal",
+    "prompt": "~/courses/bewl-ai/tests/e2e $ ",
+    "lines": [
+     {
+      "cmd": "npx playwright test",
+      "out": "  61 passed (1.1m)",
+      "hit": "61 passed"
+     }
+    ]
+   },
+   "side": [
+    "verify:3"
+   ]
+  },
+  {
+   "id": "end",
+   "section": "⭐ 6.6",
+   "chip": "Level 6",
+   "title": "Next: Displaying content",
+   "say": "That's Level 6. Clarity's content lives in five Spaces, modeled, categorized, and readable by visitors. Next is Level 7, where the public site displays it.",
+   "visual": {
+    "type": "title",
+    "items": [
+     "Five Spaces, connected to clarity-public",
+     "Seven structures, five vocabularies, Clarity's content",
+     "Next · Level 7: Displaying content"
+    ]
+   }
+  }
+ ]
+}

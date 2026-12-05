@@ -1,0 +1,1035 @@
+{
+ "title": "Level 14: An AI chatbot (bonus)",
+ "intro": "Exercises 14.1 to 14.5, their checks, and the ⭐ extras: the AI Hub mock connected to Liferay, a Clarity Assistant chatbot built from two agents and put on every page with Click to Chat, then a blueprint search, Level 14's tests, the embed snippet, and a team assistant that adds tasks to Liferay CMS. Every screen and agent answer comes from a real run of the workbook's steps, with Claude Code as the agent.",
+ "workbook": "14-bonus-ai-chatbot",
+ "chapters": [
+  [
+   "Start",
+   "intro"
+  ],
+  [
+   "14.1",
+   "l141-start"
+  ],
+  [
+   "14.2",
+   "l142-prompt"
+  ],
+  [
+   "14.3",
+   "l143-prompt"
+  ],
+  [
+   "14.4",
+   "l144-prompt"
+  ],
+  [
+   "14.5",
+   "l145-prompt"
+  ],
+  [
+   "Quiz",
+   "quiz"
+  ],
+  [
+   "⭐ 14.6",
+   "x146-prompt"
+  ],
+  [
+   "⭐ 14.7",
+   "x147-prompt"
+  ],
+  [
+   "⭐ 14.8",
+   "x148-prompt"
+  ],
+  [
+   "⭐ 14.9",
+   "x149-prompt1"
+  ]
+ ],
+ "scenes": [
+  {
+   "id": "intro",
+   "section": "Level 14",
+   "chip": "Level 14",
+   "title": "Bonus: an AI chatbot for your website",
+   "say": "Level 14 is a bonus. With Liferay AI Hub, you build a Clarity Assistant chatbot for every page of the public site. A visitor asks a question; the chatbot searches the site's content, and an AI writes a short answer from what it found, with its sources. The course uses a mock of AI Hub that runs on your computer, and answers with the AI agent you already use.",
+   "visual": {
+    "type": "title",
+    "items": [
+     "14.1 · Start the AI Hub mock",
+     "14.2 · Let anonymous visitors search",
+     "14.3 · Build the two agents",
+     "14.4 · Create the chatbot and try it",
+     "14.5 · Put it on every page, with Click to Chat",
+     "⭐ 14.6 to 14.9 · Extras"
+    ]
+   }
+  },
+  {
+   "id": "pull",
+   "section": "Level 14",
+   "chip": "Level 14",
+   "title": "Get the latest course updates",
+   "say": "First, get the latest course updates. In VS Code's terminal, run git pull. A list of updated files, or already up to date, both mean you're current. Then start a new agent session, so it reads the updated skills.",
+   "cap": "First, get the latest course updates. In VS Code's terminal, run git pull --ff-only. A list of updated files, or Already up to date, both mean you're current. Then start a new agent session, so it reads the updated skills.",
+   "visual": {
+    "type": "term",
+    "bar": "VS Code · Terminal",
+    "prompt": "~/courses/bewl-ai $ ",
+    "lines": [
+     {
+      "cmd": {
+       "code": 1
+      },
+      "out": "Already up to date.",
+      "hit": "Already up to date."
+     }
+    ]
+   },
+   "side": [
+    [
+     "Also fine",
+     "A list of updated files"
+    ],
+    [
+     "Git refuses?",
+     "The workbook has a prompt that asks your agent to pull without losing your work"
+    ]
+   ]
+  },
+  {
+   "id": "l141-start",
+   "section": "14.1",
+   "chip": "14.1",
+   "title": "Start the AI Hub mock",
+   "say": "Exercise 14.1 has no prompt: like Liferay, you start and stop the mock yourself, never the agent. In a second terminal, at the workspace root, run node bonus slash ai-hub slash server dot m j s. It prints its address, and which AI agent writes the answers: here, Claude Code.",
+   "cap": "Exercise 14.1 has no prompt: like Liferay, you start and stop the mock yourself, never the agent. In a second terminal, at the workspace root, run node bonus/ai-hub/server.mjs. It prints its address, and which AI agent writes the answers: here, Claude Code.",
+   "visual": {
+    "type": "term",
+    "bar": "VS Code · Terminal 2",
+    "prompt": "~/courses/bewl-ai $ ",
+    "lines": [
+     {
+      "cmd": "node bonus/ai-hub/server.mjs",
+      "out": "AI Hub (course mock) on http://localhost:3010\nAnswers from: Claude Code (claude -p)\nStop it with Ctrl+C.",
+      "hit": "Answers from: Claude Code (claude -p)"
+     }
+    ]
+   },
+   "side": [
+    [
+     "Needs",
+     "Node.js 20 or later"
+    ],
+    [
+     "Another agent",
+     "AI_CLI=codex node bonus/ai-hub/server.mjs"
+    ]
+   ]
+  },
+  {
+   "id": "l141-console",
+   "section": "14.1",
+   "chip": "14.1",
+   "title": "The AI Hub console",
+   "say": "Open localhost 3010 in your browser: the AI Hub console, with Agent Builder, Chatbots and Configurations. Its screens copy AI Hub's. What the mock doesn't have is greyed out, and what only the mock has is marked Course mock. Keep it open.",
+   "visual": {
+    "type": "shot",
+    "img": [
+     [
+      "hub_home.webp",
+      0
+     ]
+    ],
+    "hl": [
+     0,
+     0.1,
+     0.22,
+     0.4
+    ],
+    "at": 0.3,
+    "tag": "http://localhost:3010"
+   },
+   "side": [
+    [
+     "Console",
+     "Agent Builder · Chatbots · Configurations"
+    ],
+    [
+     "Greyed out",
+     "What the mock doesn't have"
+    ]
+   ],
+   "cap": "Open http://localhost:3010 in your browser: the AI Hub console, with Agent Builder, Chatbots and Configurations. Its screens copy AI Hub's. What the mock doesn't have is greyed out, and what only the mock has is marked Course mock. Keep it open."
+  },
+  {
+   "id": "l142-prompt",
+   "section": "14.2",
+   "title": "Connect the mock",
+   "say": "Exercise 14.2 points the mock at your Liferay and runs its connection test. It fails with a 403: Liferay's Service Access Policy keeps the search API closed to Guest. Service Access Policies have no headless API, so the agent explains why with the guest access card, and gives you the steps to allow one method only, getSearchPage.",
+   "visual": {
+    "type": "chat",
+    "prompt": {
+     "prompt": true
+    },
+    "answer": "l142.md",
+    "at": 0.3
+   },
+   "side": [
+    [
+     "Reads",
+     "`rules/guest-access.md`, the mock's README"
+    ],
+    [
+     "First test",
+     "403: the Service Access Policy"
+    ]
+   ]
+  },
+  {
+   "id": "l142-sap",
+   "section": "14.2",
+   "chip": "14.2 · Your steps",
+   "title": "A Service Access Policy for Guest",
+   "say": "Do the steps yourself. In the Control Panel, Security, Service Access Policy, click New. Name it CLARITY_GUEST_SEARCH, turn on Enabled and Default, and give it the title Clarity Guest Search. Add the search result resource's class, and the method getSearchPage. Save: the policy is in the list, enabled and default.",
+   "visual": {
+    "type": "shot",
+    "img": [
+     [
+      "sap_form.webp",
+      0
+     ],
+     [
+      "sap_saved.webp",
+      0.55
+     ]
+    ],
+    "hl": [
+     0,
+     0.76,
+     1,
+     0.83
+    ],
+    "at": 0.6,
+    "tag": "Control Panel → Security → Service Access Policy",
+    "hlImg": 1
+   },
+   "side": [
+    [
+     "Name",
+     "CLARITY_GUEST_SEARCH · Enabled · Default"
+    ],
+    [
+     "Service Class",
+     "…SearchResultResourceImpl"
+    ],
+    [
+     "Method Name",
+     "getSearchPage"
+    ]
+   ]
+  },
+  {
+   "id": "l142-done",
+   "section": "14.2",
+   "title": "It's done",
+   "say": "Then tell the agent it's done. The connection test passes, and a search for return policy as Guest returns Clarity's FAQ entries about returns first.",
+   "visual": {
+    "type": "chat",
+    "prompt": "It's done: I saved the policy CLARITY_GUEST_SEARCH, enabled and default, with SearchResultResourceImpl and getSearchPage.",
+    "answer": "l142b.md",
+    "at": 0.3
+   },
+   "side": [
+    [
+     "Connection test",
+     "200, as Guest"
+    ],
+    [
+     "Top results",
+     "What is your return policy? · Do I have to pay for return shipping?"
+    ]
+   ],
+   "chip": "14.2"
+  },
+  {
+   "id": "l142-conf",
+   "section": "14.2",
+   "chip": "14.2 · Verify",
+   "title": "Configurations",
+   "say": "In the mock's Configurations, Environment URL is your Liferay, localhost 8080. In the Course Mock card below it, click Test Connection: Liferay answered a search as Guest, with a 200.",
+   "visual": {
+    "type": "shot",
+    "img": [
+     [
+      "hub_conf0.webp",
+      0
+     ],
+     [
+      "hub_conf.webp",
+      0.45
+     ]
+    ],
+    "hl": [
+     0.25,
+     0.54,
+     0.97,
+     0.6
+    ],
+    "at": 0.5,
+    "tag": "AI Hub mock → Configurations",
+    "hlImg": 1
+   },
+   "side": [
+    "verify:1"
+   ],
+   "cap": "In the mock's Configurations, Environment URL is your Liferay, http://localhost:8080. In the Course Mock card below it, click Test Connection: Liferay answered a search as Guest, with a 200."
+  },
+  {
+   "id": "l142-json",
+   "section": "14.2",
+   "chip": "14.2 · Verify",
+   "title": "As Guest",
+   "say": "In a private window, open the search URL: Clarity's FAQ entries about returns come first. Chrome shows this response as XML, not JSON, because the browser asks for XML first; the agent and the chatbot get JSON.",
+   "visual": {
+    "type": "shot",
+    "img": [
+     [
+      "search_json.webp",
+      0
+     ]
+    ],
+    "hl": [
+     0,
+     0.08,
+     1,
+     0.27
+    ],
+    "at": 0.3,
+    "tag": "Private window → /o/search/v1.0/search?search=return%20policy"
+   },
+   "side": [
+    "verify:2"
+   ]
+  },
+  {
+   "id": "l143-prompt",
+   "section": "14.3",
+   "title": "Build the two agents",
+   "say": "Exercise 14.3 creates two agents through the mock's API. Clarity Content Search is a Liferay Search agent: it searches your Liferay, with no blueprint. Clarity Answer Builder is an LLM agent: it writes the answer from the gathered information alone.",
+   "visual": {
+    "type": "chat",
+    "prompt": {
+     "prompt": true
+    },
+    "answer": "l143.md",
+    "at": 0.3
+   },
+   "side": [
+    [
+     "Liferay Search agent",
+     "Retrieval: what the chatbot knows"
+    ],
+    [
+     "LLM agent",
+     "Writing: how it speaks"
+    ]
+   ]
+  },
+  {
+   "id": "l143-list",
+   "section": "14.3",
+   "chip": "14.3 · Verify",
+   "title": "In Agent Builder",
+   "say": "Agent Builder lists both agents, Running, one labelled Liferay Search agent and one LLM agent. Open Clarity Content Search, then Edit Workflow: Start, Liferay Search, End, and the panel on the right lists AI Hub's node types.",
+   "visual": {
+    "type": "shot",
+    "img": [
+     [
+      "ab_list.webp",
+      0
+     ],
+     [
+      "wf_search0.webp",
+      0.5
+     ]
+    ],
+    "hl": [
+     0.25,
+     0.52,
+     0.48,
+     1
+    ],
+    "at": 0.6,
+    "tag": "AI Hub mock → Agent Builder → Clarity Content Search",
+    "hlImg": 1
+   },
+   "side": [
+    "verify:1,2"
+   ]
+  },
+  {
+   "id": "l143-nodes",
+   "section": "14.3",
+   "chip": "14.3 · Verify",
+   "title": "The two nodes",
+   "say": "Click the Liferay Search node: its User Message is request in double braces, and its Retrieval-Augmented Generation configuration has the key liferay: your Liferay, no blueprint. Clarity Answer Builder's LLM node passes the original request and the gathered information, the search results.",
+   "visual": {
+    "type": "shot",
+    "img": [
+     [
+      "wf_search_rag.webp",
+      0
+     ],
+     [
+      "wf_answer.webp",
+      0.5
+     ]
+    ],
+    "hl": [
+     0.74,
+     0.6,
+     1,
+     0.77
+    ],
+    "at": 0.6,
+    "tag": "AI Hub mock → Agent Builder → Edit Workflow",
+    "hlImg": 1
+   },
+   "side": [
+    "verify:2,3"
+   ],
+   "cap": "Click the Liferay Search node: its User Message is {{request}}, and its Retrieval-Augmented Generation configuration has \"key\": \"liferay\": your Liferay, no blueprint. Clarity Answer Builder's LLM node passes {{originalRequest}} and {{gatheredInformation}}, the search results."
+  },
+  {
+   "id": "l144-prompt",
+   "section": "14.4",
+   "title": "Create the chatbot",
+   "say": "Exercise 14.4 creates the Clarity Assistant chatbot with both agents, and asks it the return policy through its chat endpoint, as a site would. The answer says thirty days from delivery, for unused items, with its sources and its run log.",
+   "visual": {
+    "type": "chat",
+    "prompt": {
+     "prompt": true
+    },
+    "answer": "l144.md",
+    "at": 0.3
+   },
+   "side": [
+    [
+     "Chatbot",
+     "CLARITY_ASSISTANT · both agents"
+    ],
+    [
+     "Asked",
+     "As a site: Origin http://localhost:8080"
+    ]
+   ]
+  },
+  {
+   "id": "l144-try",
+   "section": "14.4",
+   "chip": "14.4 · Verify",
+   "title": "Try It",
+   "say": "In Chatbots, open Clarity Assistant: Enable Chatbot is on, and both agents are chips under Assigned Agents. In Try It, ask What is your return policy? The answer says thirty days from delivery, Sources lists What is your return policy?, and the Run Log shows the search as Guest, then the answer, and how long each took.",
+   "visual": {
+    "type": "shot",
+    "img": [
+     [
+      "cb_top.webp",
+      0
+     ],
+     [
+      "cb_try1.webp",
+      0.45
+     ]
+    ],
+    "hl": [
+     0.06,
+     0.4,
+     0.94,
+     0.72
+    ],
+    "at": 0.5,
+    "tag": "AI Hub mock → Chatbots → Clarity Assistant",
+    "hlImg": 1
+   },
+   "side": [
+    "verify:1,2"
+   ]
+  },
+  {
+   "id": "l144-warranty",
+   "section": "14.4",
+   "chip": "14.4 · Verify",
+   "title": "When the site doesn't say",
+   "say": "Ask how many years of warranty the frames have. Clarity's content doesn't say, so the answer says it has no warranty information, and doesn't make a number up.",
+   "visual": {
+    "type": "shot",
+    "img": [
+     [
+      "cb_try2.webp",
+      0
+     ]
+    ],
+    "hl": [
+     0.06,
+     0.48,
+     0.94,
+     0.72
+    ],
+    "at": 0.3,
+    "tag": "AI Hub mock → Chatbots → Clarity Assistant → Try It"
+   },
+   "side": [
+    "verify:3"
+   ]
+  },
+  {
+   "id": "l145-prompt",
+   "section": "14.5",
+   "title": "Click to Chat, in code",
+   "say": "Exercise 14.5 puts the chatbot on every page with Liferay's Click to Chat and its AI Hub provider, all in code: two instance configuration files, and the site's Click to Chat in the site initializer. The agent deploys, opens Home as Guest, clicks the bubble, and shows its first message.",
+   "visual": {
+    "type": "chat",
+    "prompt": {
+     "prompt": true
+    },
+    "answer": "l145.md",
+    "at": 0.3
+   },
+   "side": [
+    [
+     "Skills",
+     "`manage-sites`, `browser-verify`"
+    ],
+    [
+     "In code",
+     "OSGi configs · site-settings.json"
+    ]
+   ]
+  },
+  {
+   "id": "l145-settings",
+   "section": "14.5",
+   "chip": "14.5 · Verify",
+   "title": "Click to Chat in Site Settings",
+   "say": "As the admin, on the Clarity site, open Site Settings, Click to Chat: enabled, the AI Hub provider, CLARITY_ASSISTANT as the account ID, and guest users allowed, all from site settings dot json.",
+   "visual": {
+    "type": "shot",
+    "img": [
+     [
+      "ctc_settings.webp",
+      0
+     ]
+    ],
+    "hl": [
+     0.31,
+     0.27,
+     0.93,
+     0.73
+    ],
+    "at": 0.3,
+    "tag": "Site Menu → Configuration → Site Settings → Click to Chat"
+   },
+   "side": [
+    "verify:1"
+   ],
+   "cap": "As the admin, on the Clarity site, open Site Settings, Click to Chat: enabled, the AI Hub provider, CLARITY_ASSISTANT as the account ID, and guest users allowed, all from site-settings.json."
+  },
+  {
+   "id": "l145-bubble",
+   "section": "14.5",
+   "chip": "14.5 · Verify",
+   "title": "The bubble, as Guest",
+   "say": "In a private window, open Home: a round chat bubble sits bottom right. Click it: Clarity Assistant and its intro message. Ask whether you have to pay for return shipping: after a few seconds, an answer, yes, unless the item is defective or Clarity made an error, and its sources.",
+   "visual": {
+    "type": "shot",
+    "img": [
+     [
+      "bub_open.webp",
+      0
+     ],
+     [
+      "bub_answer.webp",
+      0.45
+     ]
+    ],
+    "hl": [
+     0.68,
+     0.14,
+     0.99,
+     0.78
+    ],
+    "at": 0.5,
+    "tag": "Home, as Guest",
+    "hlImg": 1
+   },
+   "side": [
+    "verify:2,3"
+   ]
+  },
+  {
+   "id": "l145-faq",
+   "section": "14.5",
+   "chip": "14.5 · Verify",
+   "title": "On every page",
+   "say": "Open another page, such as FAQ: the bubble is there too.",
+   "visual": {
+    "type": "shot",
+    "img": [
+     [
+      "bub_faq.webp",
+      0
+     ]
+    ],
+    "hl": [
+     0.92,
+     0.88,
+     0.99,
+     0.99
+    ],
+    "at": 0.3,
+    "tag": "FAQ, as Guest"
+   },
+   "side": [
+    "verify:4"
+   ]
+  },
+  {
+   "id": "quiz",
+   "section": "🧠 Knowledge check",
+   "chip": "Quiz",
+   "title": "Knowledge check",
+   "say": "That's the core of Level 14. Answer the three knowledge check questions on your own. The answers are at the end of the mock's README.",
+   "visual": {
+    "type": "title",
+    "items": [
+     "1 · Why does the chatbot never find admin content?",
+     "2 · What keeps it from inventing facts?",
+     "3 · Remove the policy: what does a visitor see?"
+    ]
+   },
+   "side": [
+    [
+     "Answers",
+     "End of `bonus/ai-hub/README.md`"
+    ],
+    [
+     "Optional",
+     "⭐ 14.6 to 14.9 in Extras"
+    ]
+   ]
+  },
+  {
+   "id": "x146-prompt",
+   "section": "⭐ 14.6",
+   "title": "Search through a blueprint",
+   "say": "Extra 14.6 adds a Clarity Jobs Search agent that searches through the blueprint from 11.2, and assigns it to the chatbot. The prompt names BOOST_ASSOCIATE_JOB_LISTINGS, but the blueprint the agent made in 11.2 is CLARITY_BOOST_ASSOCIATE_JOB_LISTINGS. Liferay silently ignores an unknown name, so the agent checked both, and used the one that boosts.",
+   "visual": {
+    "type": "chat",
+    "prompt": {
+     "prompt": true
+    },
+    "answer": "l146.md",
+    "at": 0.3
+   },
+   "side": [
+    [
+     "If your blueprint has another ERC",
+     "Use the one Liferay has: an unknown ERC is ignored, without an error"
+    ],
+    [
+     "Without Enterprise Search",
+     "Skip this bonus"
+    ]
+   ],
+   "chip": "⭐ 14.6"
+  },
+  {
+   "id": "x146-verify",
+   "section": "⭐ 14.6",
+   "chip": "⭐ 14.6 · Verify",
+   "title": "Two searches",
+   "say": "The agent's workflow panel shows the blueprint's external reference code. In Try It, ask Are you hiring warehouse staff? The run log shows two searches, the second through the blueprint, and the answer lists both warehouse roles.",
+   "visual": {
+    "type": "shot",
+    "img": [
+     [
+      "jobs_rag.webp",
+      0
+     ],
+     [
+      "jobs_log.webp",
+      0.5
+     ]
+    ],
+    "hl": [
+     0.07,
+     0.7,
+     0.93,
+     0.77
+    ],
+    "at": 0.55,
+    "tag": "AI Hub mock → Clarity Jobs Search · Clarity Assistant → Try It",
+    "hlImg": 1
+   },
+   "side": [
+    [
+     "Workflow panel",
+     "blueprintExternalReferenceCode"
+    ],
+    [
+     "Run log",
+     "Two searches, the second with the blueprint"
+    ]
+   ]
+  },
+  {
+   "id": "x147-prompt",
+   "section": "⭐ 14.7",
+   "title": "Level 14's tests",
+   "say": "Extra 14.7 adds Level 14's tests, from 1.3's prompt pointed at this level's criteria, with a 2-minute timeout for the chat. The agent writes nine tests, including the five criteria of extra 14.9, and all pass, with the whole suite: 122 tests. It checks stopping the mock on an unused port instead of stopping yours.",
+   "visual": {
+    "type": "chat",
+    "prompt": "Using the browser-verify skill as a reference, add tests/e2e/level-14.spec.ts\nto the Playwright suite in tests/e2e/, from the acceptance criteria (🧪)\nin docs-src/workbook/14-bonus-ai-chatbot.md:\n\n- One test per acceptance criterion, titled with its id (\"AC 14.2-1 ..\").\n- Reuse the helpers in tests/e2e/support/; add to them rather than\n  duplicating.\n- Check what Liferay and the AI Hub mock return, not what the prompts\n  intended. Where a criterion says \"only\", \"no\" or \"not\", assert the\n  absence too.\n- AC 14.4-2 waits for the agent's answer: give it a 2-minute timeout.\n- Tests only read, except where a criterion says the check deletes\n  what it creates.\n\nRun npx playwright test level-14, then the whole suite, and show me the\nresult of each test. If a test fails, tell me whether the test or my\nbuild is wrong before changing either.",
+    "answer": "l147.md",
+    "at": 0.3
+   },
+   "side": [
+    [
+     "Before",
+     "Do ⭐ 1.3 first: it sets up the suite"
+    ]
+   ],
+   "chip": "⭐ 14.7"
+  },
+  {
+   "id": "x147-run",
+   "section": "⭐ 14.7",
+   "chip": "⭐ 14.7 · Verify",
+   "title": "Nine tests pass",
+   "say": "In tests slash e2e, with the mock running, run n p x playwright test level-14. Nine tests, one per acceptance criterion, all pass.",
+   "cap": "In tests/e2e, with the mock running, run npx playwright test level-14. Nine tests, one per acceptance criterion, all pass.",
+   "visual": {
+    "type": "term",
+    "bar": "VS Code · Terminal",
+    "prompt": "~/courses/bewl-ai/tests/e2e $ ",
+    "lines": [
+     {
+      "cmd": "npx playwright test level-14",
+      "out": "  ✓  AC 14.2-1 as Guest, the headless search answers 200 and finds \"What is your return policy?\"\n  ✓  AC 14.4-1 the mock's CLARITY_ASSISTANT is enabled, with an enabled Liferay Search agent and an enabled LLM agent\n  ✓  AC 14.4-2 the chat answers \"What is your return policy?\" with 30 days, and the FAQ among its sources\n  ✓  AC 14.5-1 as Guest, Home and FAQ load Click to Chat's AI Hub script for CLARITY_ASSISTANT, and the bubble shows the intro message\n  ✓  AC 14.9-1 TEAM_TASK_STRUCTURE accepts only space-team-tasks, has title, assignee, dueDate and details, and Guest can't list its tasks\n  ✓  AC 14.9-2 CLARITY_TEAM_ASSISTANT has an enabled HTTP Request agent POSTing to /o/c/teamtasks/scopes/space-team-tasks and an enabled LLM agent; the client signs in with c_teamtask.everything\n  ✓  AC 14.9-3 \"Remind Christian to update the returns FAQ by Friday\" creates one task for Christian Carter, due the coming Friday (then deletes it)\n  ✓  AC 14.9-4 \"What's the weather like?\" creates nothing, and the answer says how to ask for a task\n  ✓  AC 14.9-5 from a web page (Origin http://localhost:8080), CLARITY_TEAM_ASSISTANT's chat answers 403\n\n  9 passed (20.5s)",
+      "hit": "9 passed"
+     }
+    ]
+   },
+   "side": [
+    "verify:1"
+   ]
+  },
+  {
+   "id": "x147-stop",
+   "section": "⭐ 14.7",
+   "chip": "⭐ 14.7 · Verify",
+   "title": "Stop the mock",
+   "say": "In the mock's terminal, press Control C, and run the tests again. A C 14.4-1, 14.4-2 and 14.5-1 fail, and 14.2-1 still passes: Liferay's search doesn't need the mock. With 14.9 built, its five tests fail too, because they ask the mock first. Start the mock again, and all nine pass.",
+   "cap": "In the mock's terminal, press Ctrl+C, and run the tests again. AC 14.4-1, 14.4-2 and 14.5-1 fail, and 14.2-1 still passes: Liferay's search doesn't need the mock. With 14.9 built, its five tests fail too, because they ask the mock first. Start the mock again, and all nine pass.",
+   "visual": {
+    "type": "term",
+    "bar": "VS Code · Terminal",
+    "prompt": "~/courses/bewl-ai/tests/e2e $ ",
+    "lines": [
+     {
+      "cmd": "npx playwright test level-14",
+      "out": "  ✓  AC 14.2-1 as Guest, the headless search answers 200 and finds \"What is your return policy?\"\n  ✘  AC 14.4-1 the mock's CLARITY_ASSISTANT is enabled, with an enabled Liferay Search agent and an enabled LLM agent\n  ✘  AC 14.4-2 the chat answers \"What is your return policy?\" with 30 days, and the FAQ among its sources\n  ✘  AC 14.5-1 as Guest, Home and FAQ load Click to Chat's AI Hub script for CLARITY_ASSISTANT, and the bubble shows the intro message\n  ✘  AC 14.9-1 TEAM_TASK_STRUCTURE accepts only space-team-tasks, has title, assignee, dueDate and details, and Guest can't list its tasks\n  ✘  AC 14.9-2 CLARITY_TEAM_ASSISTANT has an enabled HTTP Request agent POSTing to /o/c/teamtasks/scopes/space-team-tasks and an enabled LLM agent; the client signs in with c_teamtask.everything\n  ✘  AC 14.9-3 \"Remind Christian to update the returns FAQ by Friday\" creates one task for Christian Carter, due the coming Friday (then deletes it)\n  ✘  AC 14.9-4 \"What's the weather like?\" creates nothing, and the answer says how to ask for a task\n  ✘  AC 14.9-5 from a web page (Origin http://localhost:8080), CLARITY_TEAM_ASSISTANT's chat answers 403\n\n    Error: The AI Hub mock doesn't answer at http://localhost:3010\n    (start it with node bonus/ai-hub/server.mjs)\n\n  8 failed\n  1 passed (3.6s)",
+      "hit": "8 failed"
+     },
+     {
+      "cmd": "npx playwright test level-14",
+      "out": "  9 passed (20.5s)",
+      "hit": "9 passed"
+     }
+    ]
+   },
+   "side": [
+    "verify:2"
+   ]
+  },
+  {
+   "id": "x148-prompt",
+   "section": "⭐ 14.8",
+   "title": "The embed snippet",
+   "say": "Extra 14.8 puts the same bubble on the site from a fragment instead: a Clarity Chat fragment holding the Chatbot Code that the mock shows on the chatbot's page, at the end of both master pages. In the page editor it shows a small label instead.",
+   "visual": {
+    "type": "chat",
+    "prompt": {
+     "prompt": true
+    },
+    "answer": "l148.md",
+    "at": 0.3
+   },
+   "side": [
+    [
+     "Skills",
+     "`scaffold-fragment`, `theme-and-design`"
+    ],
+    [
+     "Configuration",
+     "chatbotERC · aiHubURL"
+    ]
+   ],
+   "chip": "⭐ 14.8"
+  },
+  {
+   "id": "x148-verify",
+   "section": "⭐ 14.8",
+   "chip": "⭐ 14.8 · Verify",
+   "title": "Click to Chat off",
+   "say": "Turn Click to Chat off in Clarity's Site Settings: the bubble still shows on every page, now from the fragment. With both on, a page still shows one bubble, because the fragment's script checks for the one already there.",
+   "visual": {
+    "type": "shot",
+    "img": [
+     [
+      "ctc_off.webp",
+      0
+     ],
+     [
+      "emb_off.webp",
+      0.5
+     ]
+    ],
+    "hl": [
+     0.92,
+     0.87,
+     0.99,
+     0.98
+    ],
+    "at": 0.55,
+    "tag": "Site Settings → Click to Chat, then Home as Guest",
+    "hlImg": 1
+   },
+   "side": [
+    [
+     "Click to Chat off",
+     "The bubble stays, from the fragment"
+    ],
+    [
+     "Both on",
+     "Still one bubble per page"
+    ]
+   ]
+  },
+  {
+   "id": "x149-prompt1",
+   "section": "⭐ 14.9",
+   "title": "A Team Tasks Space",
+   "say": "Extra 14.9 builds a team assistant that writes to Liferay. Prompt 1, in Liferay: a Team Tasks Space with its Team Task structure, and an OAuth client extension whose only scope is c_teamtask.everything. The agent proves it with a token, creates a test task, checks that Guest can't list the tasks, and deletes the test task twice, so it leaves the Recycle Bin too.",
+   "visual": {
+    "type": "chat",
+    "prompt": {
+     "code": 1
+    },
+    "answer": "l149a.md",
+    "at": 0.3
+   },
+   "side": [
+    [
+     "Skills",
+     "`manage-cms`, `manage-roles-permissions`, `scaffold-client-extension`, `setup-oauth`"
+    ],
+    [
+     "Identity",
+     "An OAuth client allowed Team Task entries only"
+    ]
+   ],
+   "chip": "⭐ 14.9"
+  },
+  {
+   "id": "x149-prompt2",
+   "section": "⭐ 14.9",
+   "title": "The team assistant",
+   "say": "Prompt 2, in the mock: it saves the OAuth client as the mock's Liferay connection without printing the secret, and builds an HTTP Request agent that posts a task, an LLM agent that reports it, and the Clarity Team Assistant chatbot. Asked to remind Christian to update the returns FAQ by Friday, it adds the task for Christian Carter, due Friday.",
+   "visual": {
+    "type": "chat",
+    "prompt": {
+     "code": 2
+    },
+    "answer": "l149b.md",
+    "at": 0.3
+   },
+   "side": [
+    [
+     "HTTP Request agent",
+     "POST /o/c/teamtasks/scopes/space-team-tasks"
+    ],
+    [
+     "Only in the console",
+     "Never on the public site"
+    ]
+   ],
+   "chip": "⭐ 14.9"
+  },
+  {
+   "id": "x149-agent",
+   "section": "⭐ 14.9",
+   "chip": "⭐ 14.9 · Verify",
+   "title": "An HTTP Request agent",
+   "say": "In Agent Builder, Clarity Task Creator is an HTTP Request agent. Its workflow is Start, HTTP Request, End, and the node's Request shows the POST, the path, and the body with its variables.",
+   "visual": {
+    "type": "shot",
+    "img": [
+     [
+      "tt_agents.webp",
+      0
+     ],
+     [
+      "tt_req.webp",
+      0.45
+     ]
+    ],
+    "hl": [
+     0.74,
+     0.51,
+     0.99,
+     0.81
+    ],
+    "at": 0.5,
+    "tag": "AI Hub mock → Agent Builder → Clarity Task Creator",
+    "hlImg": 1
+   },
+   "side": [
+    "verify:1"
+   ]
+  },
+  {
+   "id": "x149-signin",
+   "section": "⭐ 14.9",
+   "chip": "⭐ 14.9 · Verify",
+   "title": "Liferay Connection",
+   "say": "In Configurations, Liferay Connection: the Client ID is filled in, and Test Sign-In lists the scope c_teamtask.everything.",
+   "visual": {
+    "type": "shot",
+    "img": [
+     [
+      "tt_signin.webp",
+      0
+     ]
+    ],
+    "hl": [
+     0.25,
+     0.81,
+     0.97,
+     0.87
+    ],
+    "at": 0.3,
+    "tag": "AI Hub mock → Configurations → Liferay Connection"
+   },
+   "side": [
+    "verify:2"
+   ]
+  },
+  {
+   "id": "x149-try",
+   "section": "⭐ 14.9",
+   "chip": "⭐ 14.9 · Verify",
+   "title": "Remind Christian",
+   "say": "In Try It on the chatbot, ask it to remind Christian to update the returns FAQ by Friday: the answer confirms the task, Created in Liferay lists it, and the run log shows the body and the POST, with a 200.",
+   "visual": {
+    "type": "shot",
+    "img": [
+     [
+      "tt_try1.webp",
+      0
+     ]
+    ],
+    "hl": [
+     0.06,
+     0.46,
+     0.97,
+     0.62
+    ],
+    "at": 0.3,
+    "tag": "AI Hub mock → Chatbots → Clarity Team Assistant → Try It"
+   },
+   "side": [
+    "verify:3"
+   ]
+  },
+  {
+   "id": "x149-cms",
+   "section": "⭐ 14.9",
+   "chip": "⭐ 14.9 · Verify",
+   "title": "In Liferay CMS",
+   "say": "Sign in as Clara Murphy, and open CMS, then Team Tasks: the task is there, for Christian Carter, due this Friday.",
+   "visual": {
+    "type": "shot",
+    "img": [
+     [
+      "cms_spaces.webp",
+      0
+     ],
+     [
+      "tt_task.webp",
+      0.45
+     ]
+    ],
+    "hl": [
+     0,
+     0.45,
+     0.97,
+     0.93
+    ],
+    "at": 0.5,
+    "tag": "Global Menu → CMS → Team Tasks, as Clara Murphy",
+    "hlImg": 1
+   },
+   "side": [
+    "verify:4"
+   ]
+  },
+  {
+   "id": "x149-weather",
+   "section": "⭐ 14.9",
+   "chip": "⭐ 14.9 · Verify",
+   "title": "Not a task",
+   "say": "Ask what the weather's like: nothing is created, and the answer explains how to ask for a task.",
+   "visual": {
+    "type": "shot",
+    "img": [
+     [
+      "tt_try2.webp",
+      0
+     ]
+    ],
+    "hl": [
+     0.06,
+     0.56,
+     0.94,
+     0.66
+    ],
+    "at": 0.3,
+    "tag": "AI Hub mock → Chatbots → Clarity Team Assistant → Try It"
+   },
+   "side": [
+    "verify:5"
+   ]
+  },
+  {
+   "id": "end",
+   "section": "⭐ 14.9",
+   "chip": "Level 14",
+   "title": "The end of the course",
+   "say": "That's Level 14, and the course. The Clarity Assistant answers visitors from the site's public content on every page, and a team assistant adds tasks to Liferay CMS. With the real AI Hub, only the Service URL and the credentials change. Thanks for following along.",
+   "visual": {
+    "type": "title",
+    "items": [
+     "A chatbot grounded in your content",
+     "On every page, with Click to Chat",
+     "A team assistant that writes to CMS",
+     "Next · the real Liferay AI Hub"
+    ]
+   }
+  }
+ ]
+}

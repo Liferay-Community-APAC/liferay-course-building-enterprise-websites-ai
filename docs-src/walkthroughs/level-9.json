@@ -1,0 +1,572 @@
+{
+ "title": "Level 9: Headless APIs",
+ "intro": "Exercises 9.1 to 9.3, their checks, and the ⭐ extra: the API Explorer, importing the legacy blog post and articles, products and office locations in batch, then Level 9's tests. Every screen and agent answer comes from a real run of the workbook's steps, with Claude Code as the agent.",
+ "workbook": "09-headless",
+ "chapters": [
+  [
+   "Start",
+   "intro"
+  ],
+  [
+   "9.1",
+   "l91-explorer"
+  ],
+  [
+   "9.2",
+   "l92-prompt"
+  ],
+  [
+   "9.3",
+   "l93-prompt"
+  ],
+  [
+   "Quiz",
+   "quiz"
+  ],
+  [
+   "⭐ 9.4",
+   "x94-prompt"
+  ]
+ ],
+ "scenes": [
+  {
+   "id": "intro",
+   "section": "Level 9",
+   "chip": "Level 9",
+   "title": "Headless APIs",
+   "say": "Level 9 is about the headless APIs your agent has been calling all along. You run one yourself in the API Explorer, then the agent imports Clarity's legacy blog post, articles, products and office locations, with batch requests where it can.",
+   "visual": {
+    "type": "title",
+    "items": [
+     "9.1 · Explore the API your agent uses",
+     "9.2 · Import the legacy blog post and articles",
+     "9.3 · Import legacy products and office locations",
+     "⭐ 9.4 · Level 9's Playwright check"
+    ]
+   }
+  },
+  {
+   "id": "pull",
+   "section": "Level 9",
+   "chip": "Level 9",
+   "title": "Get the latest course updates",
+   "say": "First, get the latest course updates. In VS Code's terminal, run git pull. A list of updated files, or already up to date, both mean you're current. Then start a new agent session, so it reads the updated skills.",
+   "cap": "First, get the latest course updates. In VS Code's terminal, run git pull --ff-only. A list of updated files, or Already up to date, both mean you're current. Then start a new agent session, so it reads the updated skills.",
+   "visual": {
+    "type": "term",
+    "bar": "VS Code · Terminal",
+    "prompt": "~/courses/bewl-ai $ ",
+    "lines": [
+     {
+      "cmd": {
+       "code": 1
+      },
+      "out": "Already up to date.",
+      "hit": "Already up to date."
+     }
+    ]
+   },
+   "side": [
+    [
+     "Also fine",
+     "A list of updated files"
+    ],
+    [
+     "Git refuses?",
+     "The workbook has a prompt that asks your agent to pull without losing your work"
+    ]
+   ]
+  },
+  {
+   "id": "l91-explorer",
+   "section": "9.1",
+   "title": "Run an endpoint yourself",
+   "say": "Signed in as the Clarity Admin, open slash o slash api. In REST Applications, choose headless-admin-user v1.0, then open GET my-user-account.",
+   "cap": "Signed in as the Clarity Admin, open /o/api. In REST Applications, choose headless-admin-user/v1.0, then open GET /my-user-account.",
+   "visual": {
+    "type": "shot",
+    "img": [
+     [
+      "api_menu.webp",
+      0
+     ],
+     [
+      "api_op.webp",
+      0.45
+     ]
+    ],
+    "hl": [
+     0.02,
+     0.04,
+     0.48,
+     0.14
+    ],
+    "hlImg": 1,
+    "at": 0.7,
+    "tag": "localhost:8080/o/api"
+   },
+   "side": [
+    [
+     "Before the prompt",
+     "Open `/o/api` signed in as the Clarity Admin"
+    ]
+   ]
+  },
+  {
+   "id": "l91-execute",
+   "section": "9.1",
+   "chip": "9.1 · Verify",
+   "title": "Your own user",
+   "say": "Click Try it out, then Execute. The answer is two hundred, with your own user: the same call your agent made in Setup.",
+   "cap": "Click Try it out, then Execute. The answer is 200, with your own user: the same call your agent made in Setup.",
+   "visual": {
+    "type": "shot",
+    "img": [
+     [
+      "api_resp.webp",
+      0
+     ]
+    ],
+    "hl": [
+     0.53,
+     0.62,
+     0.98,
+     0.84
+    ],
+    "at": 0.3,
+    "tag": "headless-admin-user/v1.0 · GET /my-user-account"
+   },
+   "side": [
+    "verify:1"
+   ]
+  },
+  {
+   "id": "l91-prompt",
+   "section": "9.1",
+   "title": "The agent finds the batch endpoints",
+   "say": "In part 2 the agent finds four endpoints without calling them. A CMS structure has no batch endpoint of its own, so Article entries go through the batch engine's import task, with the structure's delegate name and the Space as scope. Products and categories have their own batch operations.",
+   "visual": {
+    "type": "chat",
+    "prompt": {
+     "prompt": true
+    },
+    "answer": "l91.md",
+    "at": 0.3
+   },
+   "side": [
+    [
+     "Blog entry",
+     "`POST /o/cms/blogs/scopes/{scopeKey}`"
+    ],
+    [
+     "Articles",
+     "`headless-batch-engine` import task, `C_Article`"
+    ],
+    [
+     "Products",
+     "`POST /products/batch`"
+    ],
+    [
+     "Categories",
+     "`…/taxonomy-categories/batch`"
+    ]
+   ]
+  },
+  {
+   "id": "l91-batch",
+   "section": "9.1",
+   "chip": "9.1 · Verify",
+   "title": "Check them in the Explorer",
+   "say": "Find each operation in the API Explorer, under the REST application the agent named, and read its request body. This is the batch engine's import task, with its class name and task item delegate name.",
+   "visual": {
+    "type": "shot",
+    "img": [
+     [
+      "api_batch.webp",
+      0
+     ]
+    ],
+    "hl": [
+     0.02,
+     0.01,
+     0.96,
+     0.07
+    ],
+    "at": 0.3,
+    "tag": "headless-batch-engine/v1.0 · POST /import-task/{className}"
+   },
+   "side": [
+    [
+     "Check",
+     "In the API Explorer, find each of the four operations the agent named, under the REST application it named."
+    ],
+    [
+     "Check",
+     "Read each one's request body schema: the fields match what the agent told you."
+    ]
+   ]
+  },
+  {
+   "id": "l92-prompt",
+   "section": "9.2",
+   "title": "Import the blog post and articles",
+   "say": "Exercise 9.2 imports the legacy blog post as an entry of the built-in Blog structure, and the three legacy articles in one batch request. It polls the import task until it completes: three of three processed. It also adds a Blog Posts collection on the Blog page and a Blog Post display page. Guest needed one more permission to see the cover image, and the agent's script now grants it.",
+   "visual": {
+    "type": "chat",
+    "prompt": {
+     "prompt": true
+    },
+    "answer": "l92.md",
+    "at": 0.3
+   },
+   "side": [
+    [
+     "Skills",
+     "`manage-cms`, `manage-pages`"
+    ],
+    [
+     "Batch",
+     "Task 101 · COMPLETED · 3 of 3"
+    ],
+    [
+     "Guest",
+     "Also needs `DOWNLOAD_COVER_IMAGE`"
+    ]
+   ]
+  },
+  {
+   "id": "l92-space",
+   "section": "9.2",
+   "chip": "9.2 · Verify",
+   "title": "The Marketing Space",
+   "say": "In the CMS, open the Marketing Space. Blog holds one entry, and Articles holds six now. In Blog, open Things I Find Interesting in Eyewear: its cover image is glasses-book.",
+   "visual": {
+    "type": "shot",
+    "img": [
+     [
+      "sp.webp",
+      0
+     ],
+     [
+      "sp_blog.webp",
+      0.35
+     ],
+     [
+      "sp_entry2.webp",
+      0.65
+     ]
+    ],
+    "hl": [
+     0.0,
+     0.78,
+     0.33,
+     0.88
+    ],
+    "hlImg": 2,
+    "at": 0.85,
+    "tag": "Global Menu → CMS → Marketing"
+   },
+   "side": [
+    "verify:1,2"
+   ]
+  },
+  {
+   "id": "l92-blog",
+   "section": "9.2",
+   "chip": "9.2 · Verify",
+   "title": "On the Blog page",
+   "say": "Open Blog in a private window: the post is a card, with its cover image and the Fashion category. Click it: its display page shows the title, the subtitle and the image.",
+   "visual": {
+    "type": "shot",
+    "img": [
+     [
+      "g_blog.webp",
+      0
+     ],
+     [
+      "g_post.webp",
+      0.5
+     ]
+    ],
+    "hl": [
+     0.0,
+     0.22,
+     0.7,
+     0.36
+    ],
+    "hlImg": 1,
+    "at": 0.7,
+    "tag": "A private window · /web/clarity/blog"
+   },
+   "side": [
+    "verify:3"
+   ]
+  },
+  {
+   "id": "l92-task",
+   "section": "9.2",
+   "chip": "9.2 · Verify",
+   "title": "The import task",
+   "say": "In the API Explorer, under headless-batch-engine, run GET on import task 101. Its execute status is COMPLETED, with three items processed and none failed.",
+   "visual": {
+    "type": "shot",
+    "img": [
+     [
+      "api_task.webp",
+      0
+     ]
+    ],
+    "hl": [
+     0.13,
+     0.31,
+     0.96,
+     0.68
+    ],
+    "at": 0.3,
+    "tag": "headless-batch-engine/v1.0 · GET /import-task/101"
+   },
+   "side": [
+    "verify:4"
+   ]
+  },
+  {
+   "id": "l93-prompt",
+   "section": "9.3",
+   "title": "Import products and locations",
+   "say": "Exercise 9.3 imports eight legacy products in one batch, and twelve office locations in another. Both tasks complete with nothing failed. The agent loads the legacy data as written, but flags what looks wrong in it: two products share a SKU, and contacts and lenses are filed under Eyeglasses.",
+   "visual": {
+    "type": "chat",
+    "prompt": {
+     "prompt": true
+    },
+    "answer": "l93.md",
+    "at": 0.3
+   },
+   "side": [
+    [
+     "Skills",
+     "`commerce-catalogs`, `manage-cms`"
+    ],
+    [
+     "Products",
+     "Task 102 · 8 of 8"
+    ],
+    [
+     "Locations",
+     "Task 103 · 12 of 12"
+    ]
+   ]
+  },
+  {
+   "id": "l93-products",
+   "section": "9.3",
+   "chip": "9.3 · Verify",
+   "title": "Eleven products",
+   "say": "Under Commerce, Products lists eleven products: your three and the eight legacy ones. In a private window, the Eyeglasses category page now lists products.",
+   "visual": {
+    "type": "shot",
+    "img": [
+     [
+      "products11.webp",
+      0
+     ],
+     [
+      "g_eye.webp",
+      0.5
+     ]
+    ],
+    "hl": [
+     0.26,
+     0.7,
+     0.99,
+     0.99
+    ],
+    "hlImg": 1,
+    "at": 0.75,
+    "tag": "Commerce → Products · /web/clarity/g/eyeglasses"
+   },
+   "side": [
+    "verify:1,2"
+   ]
+  },
+  {
+   "id": "l93-locations",
+   "section": "9.3",
+   "chip": "9.3 · Verify",
+   "title": "26 locations",
+   "say": "In the HR Space's categories screen, Location has 26 categories. Open the job listing Retail Associate, and its Categorization panel: Morocco, Casablanca is among its locations.",
+   "visual": {
+    "type": "shot",
+    "img": [
+     [
+      "hr_loc.webp",
+      0
+     ],
+     [
+      "job.webp",
+      0.45
+     ]
+    ],
+    "hl": [
+     0.76,
+     0.5,
+     0.9,
+     0.55
+    ],
+    "hlImg": 1,
+    "at": 0.75,
+    "tag": "HR Space → Categories · Retail Associate → Categorization"
+   },
+   "side": [
+    "verify:3,4"
+   ]
+  },
+  {
+   "id": "quiz",
+   "section": "🧠 Knowledge check",
+   "chip": "Quiz",
+   "title": "Knowledge check",
+   "say": "That's Level 9. While your last prompt runs, answer the three knowledge check questions on your own. Your instructor then goes over them with the class.",
+   "visual": {
+    "type": "title",
+    "items": [
+     "1 · What does a batch request's immediate response prove?",
+     "2 · How did three articles go in one request with no Article batch endpoint?",
+     "3 · Why a Blog structure entry, not a Blogs post?"
+    ]
+   },
+   "side": [
+    [
+     "Next",
+     "Level 10: Workflow and publishing"
+    ],
+    [
+     "Optional",
+     "⭐ 9.4 in the workbook's Extras"
+    ]
+   ]
+  },
+  {
+   "id": "x94-prompt",
+   "section": "⭐ 9.4",
+   "chip": "⭐ 9.4",
+   "title": "Level 9's tests",
+   "say": "Extra 9.4 adds Level 9's tests. All seven pass, but two older tests now fail. Level 6's expected one location per job listing, and Retail Associate has two now. Level 7's sorted three articles created in the same second in the wrong order. The agent explains why both tests are wrong, asks, fixes them, and the whole suite passes.",
+   "visual": {
+    "type": "chat",
+    "prompt": "Using the browser-verify skill as a reference, add tests/e2e/level-9.spec.ts\nto the Playwright suite in tests/e2e/, from the acceptance criteria (🧪)\nin docs-src/workbook/09-headless.md:\n\n- One test per acceptance criterion, titled with its id (\"AC 9.1-1 ..\").\n- Reuse the helpers in tests/e2e/support/; add to them rather than\n  duplicating.\n- Check what Liferay returns, not what the prompts intended. Where a\n  criterion says \"only\", \"no\" or \"not\", assert the absence too.\n- Tests only read.\n\nRun npx playwright test level-9, then the whole suite, and show me the\nresult of each test. If a test fails, tell me whether the test or my\nbuild is wrong before changing either.",
+    "answer": "l94.md",
+    "at": 0.3
+   },
+   "side": [
+    [
+     "Before",
+     "Do ⭐ 1.3 first: it sets up the suite"
+    ]
+   ]
+  },
+  {
+   "id": "x94-run",
+   "section": "⭐ 9.4",
+   "chip": "⭐ 9.4 · Verify",
+   "title": "Seven tests pass",
+   "say": "In tests slash e2e, run n p x playwright test level-9. Seven tests, one per acceptance criterion, all pass.",
+   "cap": "In tests/e2e, run npx playwright test level-9. Seven tests, one per acceptance criterion, all pass.",
+   "visual": {
+    "type": "term",
+    "bar": "VS Code · Terminal",
+    "prompt": "~/courses/bewl-ai/tests/e2e $ ",
+    "lines": [
+     {
+      "cmd": "npx playwright test level-9",
+      "out": "  ✓  AC 9.1-1 as the admin, the API Explorer lists headless-admin-user/v1.0 and headless-batch-engine/v1.0\n  ✓  AC 9.2-1 Marketing's Blog folder has the post, with a cover image and a Blog Topics category\n  ✓  AC 9.2-2 Marketing's Articles folder has at least six articles\n  ✓  AC 9.2-3 as Guest, Blog shows the post as a card, and its link opens the Blog Post display page\n  ✓  AC 9.3-1 Clarity Eyewear has at least 11 products, including the eight legacy ones\n  ✓  AC 9.3-2 as Guest, the Eyeglasses category page lists at least one product\n  ✓  AC 9.3-3 Location has at least 26 categories, and Retail Associate has Morocco, Casablanca\n\n  7 passed (20.8s)",
+      "hit": "7 passed"
+     },
+     {
+      "cmd": "npx playwright test",
+      "out": "  86 passed",
+      "hit": "86 passed"
+     }
+    ]
+   },
+   "side": [
+    "verify:1,3"
+   ]
+  },
+  {
+   "id": "x94-break",
+   "section": "⭐ 9.4",
+   "chip": "⭐ 9.4 · Verify",
+   "title": "Remove a location",
+   "say": "Open Retail Associate in the HR Space, open its Categorization panel, remove Morocco, Casablanca, and publish.",
+   "visual": {
+    "type": "shot",
+    "img": [
+     [
+      "x94_rm.webp",
+      0
+     ]
+    ],
+    "hl": [
+     0.75,
+     0.42,
+     0.97,
+     0.53
+    ],
+    "at": 0.3,
+    "tag": "HR → Job Listings → Retail Associate → Categorization"
+   },
+   "side": [
+    "verify:2"
+   ]
+  },
+  {
+   "id": "x94-fail",
+   "section": "⭐ 9.4",
+   "chip": "⭐ 9.4 · Verify",
+   "title": "Fail, then pass",
+   "say": "Run the tests: A C 9.3-3 fails. Then add the location back. On our instance the panel's search found no categories, so we asked the agent to add it back, as it did in 9.3. Run the tests again: all seven pass.",
+   "cap": "Run the tests: AC 9.3-3 fails. Then add the location back. On our instance the panel's search found no categories, so we asked the agent to add it back, as it did in 9.3. Run the tests again: all seven pass.",
+   "visual": {
+    "type": "term",
+    "bar": "VS Code · Terminal",
+    "prompt": "~/courses/bewl-ai/tests/e2e $ ",
+    "lines": [
+     {
+      "cmd": "npx playwright test level-9",
+      "out": "  ✓  AC 9.1-1 as the admin, the API Explorer lists headless-admin-user/v1.0 and headless-batch-engine/v1.0\n  ✓  AC 9.2-1 Marketing's Blog folder has the post, with a cover image and a Blog Topics category\n  ✓  AC 9.2-2 Marketing's Articles folder has at least six articles\n  ✓  AC 9.2-3 as Guest, Blog shows the post as a card, and its link opens the Blog Post display page\n  ✓  AC 9.3-1 Clarity Eyewear has at least 11 products, including the eight legacy ones\n  ✓  AC 9.3-2 as Guest, the Eyeglasses category page lists at least one product\n  ✘  AC 9.3-3 Location has at least 26 categories, and Retail Associate has Morocco, Casablanca\n\n  1 failed\n  6 passed (20.8s)",
+      "hit": "1 failed"
+     },
+     {
+      "cmd": "npx playwright test level-9",
+      "out": "  7 passed (21.6s)",
+      "hit": "7 passed"
+     }
+    ]
+   },
+   "side": [
+    "verify:2",
+    [
+     "Add Category finds nothing?",
+     "Ask your agent to add the category back"
+    ]
+   ]
+  },
+  {
+   "id": "end",
+   "section": "⭐ 9.4",
+   "chip": "Level 9",
+   "title": "Next: Workflow and publishing",
+   "say": "That's Level 9. You ran an endpoint yourself, and the agent imported Clarity's legacy blog post, articles, products and locations through the headless APIs. Next is Level 10, workflow and publishing.",
+   "visual": {
+    "type": "title",
+    "items": [
+     "The API Explorer",
+     "A blog post and articles, imported",
+     "Products and locations, in batch",
+     "Next · Level 10: Workflow and publishing"
+    ]
+   }
+  }
+ ]
+}

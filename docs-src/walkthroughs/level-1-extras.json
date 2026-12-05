@@ -1,0 +1,303 @@
+{
+	"title": "Level 1 extras: a group manager and Playwright tests",
+	"intro": "The optional ⭐ 1.2 and ⭐ 1.3 of Level 1: Clara Murphy as the manager of the Marketing user group, then a Playwright suite that checks Setup and Level 1. Every screen and agent answer comes from a real run of the workbook's steps, with Claude Code as the agent.",
+	"workbook": "01-users-permissions",
+	"chapters": [
+		[
+			"Start",
+			"intro"
+		],
+		[
+			"⭐ 1.2",
+			"x12-prompt"
+		],
+		[
+			"Verify",
+			"x12-list"
+		],
+		[
+			"⭐ 1.3",
+			"x13-prompt"
+		],
+		[
+			"Verify",
+			"x13-run"
+		]
+	],
+	"scenes": [
+		{
+			"id": "intro",
+			"section": "⭐ Extras",
+			"chip": "Level 1 · Extras",
+			"title": "A group manager, and tests",
+			"say": "Two optional extras for Level 1. In 1.2, Clara Murphy becomes the manager of the Marketing user group, with no administrator role. In 1.3, a Playwright test suite checks everything you built in Setup and Level 1, and you prove it catches a mistake.",
+			"visual": {
+				"type": "title",
+				"items": [
+					"⭐ 1.2 · Write your own prompt for a narrow role",
+					"One grant by hand in the Control Panel",
+					"Check it as Clara",
+					"⭐ 1.3 · A Playwright test per acceptance criterion",
+					"Break the build, see the test fail"
+				]
+			}
+		},
+		{
+			"id": "x12-prompt",
+			"section": "⭐ 1.2",
+			"chip": "⭐ 1.2",
+			"title": "Write the prompt yourself",
+			"say": "For 1.2 you write the prompt yourself. Here's one way: name the skill, say what Clara must be able to do, and what she must not get. Ask for only what that needs, and for the result as Liferay returns it. The agent creates the role and gives it to Clara, then reports that one grant didn't stick.",
+			"visual": {
+				"type": "chat",
+				"prompt": "Using the manage-roles-permissions skill, let Clara Murphy manage the\nMarketing user group: she can see its members and add new ones in the\nControl Panel, without the Administrator or Site Administrator role, and\nwithout access to any other user group. Grant only what that needs, make it\nidempotent, and report the role and permissions as Liferay returns them.",
+				"answer": "l12a.md",
+				"at": 0.35
+			},
+			"side": [
+				[
+					"Skill",
+					"`manage-roles-permissions`"
+				],
+				[
+					"Your prompt",
+					"Any wording works, as long as it says what she may do, and what she may not"
+				]
+			]
+		},
+		{
+			"id": "x12-manual",
+			"section": "⭐ 1.2",
+			"chip": "⭐ 1.2",
+			"title": "One grant by hand",
+			"say": "Liferay's headless API can't store a permission on one user group. So the agent tells you to do it by hand. As the admin, open User Groups, then the actions menu on Marketing, then Permissions. For Marketing Group Manager, tick View, View Members and Assign Members, and save.",
+			"visual": {
+				"type": "shot",
+				"img": [
+					[
+						"ug_actions.webp",
+						0
+					],
+					[
+						"perm_ticked.webp",
+						0.45
+					]
+				],
+				"hl": [
+					0.035,
+					0.51,
+					0.965,
+					0.585
+				],
+				"hlImg": 1,
+				"at": 0.75,
+				"tag": "Control Panel → User Groups → Marketing → Permissions"
+			},
+			"side": [
+				[
+					"Why by hand",
+					"A grant on one user group has no headless endpoint: the PUT answers 200 and stores nothing"
+				]
+			]
+		},
+		{
+			"id": "x12-gap",
+			"section": "⭐ 1.2",
+			"chip": "⭐ 1.2",
+			"title": "A trade-off to decide",
+			"say": "Testing as Clara, the agent finds a gap. She can add members to Marketing, but she can't see any user but herself, so the picker would be empty. Liferay has no permission for, users in groups I manage. The agent sets out the options, and leaves the choice to you.",
+			"visual": {
+				"type": "chat",
+				"prompt": "Using the manage-roles-permissions skill, let Clara Murphy manage the\nMarketing user group: she can see its members and add new ones in the\nControl Panel, without the Administrator or Site Administrator role, and\nwithout access to any other user group. Grant only what that needs, make it\nidempotent, and report the role and permissions as Liferay returns them.",
+				"answer": "l12b.md",
+				"at": 0.55
+			},
+			"side": [
+				[
+					"Your call",
+					"The run here chose option 1, viewing users company-wide"
+				]
+			]
+		},
+		{
+			"id": "x12-done",
+			"section": "⭐ 1.2",
+			"chip": "⭐ 1.2",
+			"title": "What Liferay returns",
+			"say": "With View on users added, the agent tests again as Clara. She sees Marketing only. She lists its members and adds one. On the I T group, she is refused. Note the trade-off: she can now look up any user.",
+			"visual": {
+				"type": "chat",
+				"prompt": "Using the manage-roles-permissions skill, let Clara Murphy manage the\nMarketing user group: she can see its members and add new ones in the\nControl Panel, without the Administrator or Site Administrator role, and\nwithout access to any other user group. Grant only what that needs, make it\nidempotent, and report the role and permissions as Liferay returns them.",
+				"answer": "l12c.md",
+				"at": 0.5
+			},
+			"cap": "With View on users added, the agent tests again as Clara. She sees Marketing only. She lists its members and adds one. On the IT group, she is refused. Note the trade-off: she can now look up any user."
+		},
+		{
+			"id": "x12-list",
+			"section": "⭐ 1.2",
+			"chip": "⭐ 1.2 · Verify",
+			"title": "Clara sees Marketing only",
+			"say": "Now check in the browser, signed in as Clara. In User Groups she sees only Marketing, and its actions menu offers just Assign Members. No other user group shows at all, so none offers Assign Members.",
+			"visual": {
+				"type": "shot",
+				"img": [
+					[
+						"clara_list2.webp",
+						0
+					],
+					[
+						"clara_actions.webp",
+						0.5
+					]
+				],
+				"hl": [
+					0.76,
+					0.38,
+					0.95,
+					0.455
+				],
+				"hlImg": 1,
+				"at": 0.7,
+				"tag": "Signed in as Clara · Control Panel → User Groups"
+			},
+			"side": [
+				"verify:2"
+			]
+		},
+		{
+			"id": "x12-add",
+			"section": "⭐ 1.2",
+			"chip": "⭐ 1.2 · Verify",
+			"title": "Clara adds a member",
+			"say": "Open Marketing, and add a member. The picker lists the users. Tick Harper Roberts and click Add. Harper is now a member, next to Christian and Clara.",
+			"visual": {
+				"type": "shot",
+				"img": [
+					[
+						"clara_picker2.webp",
+						0
+					],
+					[
+						"clara_added.webp",
+						0.5
+					]
+				],
+				"hl": [
+					0.26,
+					0.335,
+					0.99,
+					0.575
+				],
+				"hlImg": 1,
+				"at": 0.7,
+				"tag": "Signed in as Clara · User Groups → Marketing"
+			},
+			"side": [
+				"verify:1",
+				[
+					"Afterwards",
+					"Remove Harper again, so Marketing is back to Christian and Clara"
+				]
+			]
+		},
+		{
+			"id": "x13-prompt",
+			"section": "⭐ 1.3",
+			"chip": "⭐ 1.3",
+			"title": "A test per acceptance criterion",
+			"say": "Extra 1.3 turns the acceptance criteria into a Playwright test suite, in tests slash e2e. First check that Node 20 or later is installed. The prompt asks for one test per criterion, named by its id, reading what Liferay returns, with no password in the code.",
+			"cap": "Extra 1.3 turns the acceptance criteria into a Playwright test suite, in tests/e2e. First check that Node.js 20 or later is installed. The prompt asks for one test per criterion, named by its id, reading what Liferay returns, with no password in the code.",
+			"visual": {
+				"type": "chat",
+				"prompt": {
+					"prompt": true
+				},
+				"answer": "l13.md",
+				"at": 0.3
+			},
+			"side": [
+				[
+					"Skill",
+					"`browser-verify`"
+				],
+				[
+					"Before",
+					"`node --version`: 20 or later"
+				]
+			]
+		},
+		{
+			"id": "x13-run",
+			"section": "⭐ 1.3",
+			"chip": "⭐ 1.3 · Verify",
+			"title": "Twelve tests pass",
+			"say": "In tests slash e2e, run n p x playwright test. Twelve tests run, one per acceptance criterion of Setup and Level 1, each named by its id. All twelve pass.",
+			"cap": "In tests/e2e, run npx playwright test. Twelve tests run, one per acceptance criterion of Setup and Level 1, each named by its id. All twelve pass.",
+			"visual": {
+				"type": "term",
+				"bar": "VS Code · Terminal",
+				"prompt": "~/courses/bewl-ai/tests/e2e $ ",
+				"lines": [
+					{
+						"cmd": "npx playwright test",
+						"out": "Running 12 tests using 2 workers\n\n  ✓  AC S.1-1 solution-context.md and solution-index.yaml exist (12ms)\n  ✓  AC S.1-2 solution-index.yaml lists requirements R1 to R13 (73ms)\n  ✓  AC S.2-1 as Guest, / answers with a Liferay page (845ms)\n  ✓  AC S.2-2 as the admin, signing in through /c/portal/login succeeds (2.0s)\n  ✓  AC S.3-1 configs/local/admin.properties exists and git ignores it (7ms)\n  ✓  AC S.3-2 as the admin, my-user-account returns the admin (331ms)\n  ✓  AC S.4-1 a JSON-RPC initialize on /o/mcp answers with a serverInfo (344ms)\n  ✓  AC S.4-2 the agent's MCP configuration file exists and git ignores it (8ms)\n  ✓  AC 1.1-1 the five user groups in user-groups.csv exist (551ms)\n  ✓  AC 1.1-2 the roles in roles.csv exist, each as the type its row says (734ms)\n  ✓  AC 1.1-3 the seven personas exist as PERSONA-<SCREENNAME> (1.2s)\n  ✓  AC 1.1-4 as Christian Carter, signing in lands in the portal (1.3s)\n\n  12 passed (5.3s)",
+						"hit": "12 passed"
+					}
+				]
+			},
+			"side": [
+				"verify:1"
+			]
+		},
+		{
+			"id": "x13-break",
+			"section": "⭐ 1.3",
+			"chip": "⭐ 1.3 · Verify",
+			"title": "Does it catch a mistake?",
+			"say": "Now prove the suite catches a mistake. In the Control Panel, remove Christian Carter from Marketing, and run the tests again. A C 1.1-3 fails, and names what's wrong: Christian is not in Marketing. The other eleven pass. Add him back, and all twelve pass. Last, check that no file in tests slash e2e holds the admin password.",
+			"cap": "Now prove the suite catches a mistake. In the Control Panel, remove Christian Carter from Marketing, and run the tests again. AC 1.1-3 fails, and names what's wrong: Christian is not in Marketing. The other eleven pass. Add him back, and all twelve pass. Last, check that no file in tests/e2e holds the admin password.",
+			"visual": {
+				"type": "term",
+				"bar": "VS Code · Terminal",
+				"prompt": "~/courses/bewl-ai/tests/e2e $ ",
+				"lines": [
+					{
+						"cmd": "npx playwright test",
+						"out": "Running 12 tests using 2 workers\n  …\n  ✘  AC 1.1-3 the seven personas exist as PERSONA-<SCREENNAME> (1.7s)\n  …\n\n  1) AC 1.1-3 … › PERSONA-CHRISTIANCARTER\n\n    Error: member of user group \"Marketing\"\n    Expected value: \"Marketing\"\n    Received array: []\n\n  1 failed\n  11 passed (5.6s)",
+						"hit": "1 failed"
+					},
+					{
+						"cmd": "npx playwright test",
+						"out": "Running 12 tests using 2 workers\n  …\n  12 passed (5.2s)",
+						"hit": "12 passed"
+					}
+				]
+			},
+			"side": [
+				"verify:2,3"
+			]
+		},
+		{
+			"id": "end",
+			"section": "⭐ 1.3",
+			"chip": "Level 1 · Extras",
+			"title": "Keep the suite growing",
+			"say": "That's the Level 1 extras. At the end of every later level, you add that level's tests to the suite, so one command checks everything you've built. Next is Level 2, Sites.",
+			"visual": {
+				"type": "title",
+				"items": [
+					"⭐ 1.2 · A narrow role needs a grant by hand, and a trade-off",
+					"⭐ 1.3 · One test per acceptance criterion",
+					"A failure names the criterion that broke"
+				]
+			},
+			"side": [
+				[
+					"Next",
+					"Level 2: Sites"
+				]
+			]
+		}
+	]
+}

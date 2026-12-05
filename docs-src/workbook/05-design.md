@@ -4,6 +4,8 @@
 
 **What you'll build:** Clarity's brand on every page: first a quick style book check, then Clarity's own Theme CSS and favicon client extensions, bound to the master pages, and the site logo.
 
+▶ **Watch first:** [Level 5: Design](../walkthroughs/level-5.html) ([日本語](../walkthroughs/level-5.ja.html)), a 4-minute narrated walkthrough of 5.1 to 5.3, their checks and the ⭐ extra.
+
 🔄 **First, get the latest course updates.** The course repository can change during the course, with fixes to prompts, skills and catch-up kits. In VS Code's terminal, at the workspace root:
 ```bash
 git pull --ff-only
@@ -79,7 +81,7 @@ registered and the CSS URL answers 200.
 ```
 
 ✅ **Verify** (look, don't change anything):
-1. *Global Menu* → *Applications* → *Client Extensions*: **Clarity Theme CSS** and **Clarity Favicon** are listed and *Ready*.
+1. *Global Menu* → *Applications* → *Client Extensions*: **Clarity Theme CSS** and **Clarity Favicon** are listed and *Approved*.
 
 ![Applications → Client Extensions listing Clarity Theme CSS and Clarity Favicon.](screenshots/5-2-client-extensions.png)
 

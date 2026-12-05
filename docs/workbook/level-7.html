@@ -318,6 +318,7 @@ em { color: inherit; }
 <h1 id="level-7-displaying-content-mapping-display-pages-and-collections">Level 7 — Displaying content: mapping, display pages and collections</h1>
 <p class="wb wb-meta">⏱ <strong>About 90 minutes</strong>, with the talk and the knowledge check · <strong>Builds on:</strong> Levels 3, 4 and 6</p>
 <p><strong>What you'll build:</strong> Clarity's pages show CMS content instead of copies of it. Home, FAQ and the announcement bar read from the Marketing Space, and every article and leadership profile gets its own page.</p>
+<p>▶ <strong>Watch first:</strong> <a href="../walkthroughs/level-7.html">Level 7: Displaying content</a> (<a href="../walkthroughs/level-7.ja.html">日本語</a>), a 6-minute narrated walkthrough of 7.1 to 7.5, their checks and the ⭐ extras.</p>
 <p>🔄 <strong>First, get the latest course updates.</strong> The course repository can change during the course, with fixes to prompts, skills and catch-up kits. In VS Code's terminal, at the workspace root:</p>
 <div class="copy-frame copy-frame-code"><button aria-label="Copy to clipboard" class="copy-btn" type="button"><svg class="icon-copy" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="16"><rect height="13" rx="2" width="13" x="9" y="9"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg><svg class="icon-check" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="16"><polyline points="20 6 9 17 4 12"></polyline></svg></button><pre><code class="language-bash">git pull --ff-only
 </code></pre></div>
@@ -366,7 +367,7 @@ Deploy, then fetch Home as Guest and list the image URLs it renders.
 <ol class="wb-list wb-verify">
 <li>Open <strong>Home</strong> in a private window: the banner shows the eyewear image, and the promotion shows the shelves photo over the gradient.</li>
 <li>In the same window, the header and footer show Clarity's logo. Click it: you're on Home.</li>
-<li>As the admin, open <strong>Home</strong> in edit mode and select the banner's <em>Image</em> fragment → its <em>image-square</em> element: <em>Source Selection</em> is <strong>Mapping</strong>, pointing at the Marketing file. Leave without publishing.</li>
+<li>As the admin, open <strong>Home</strong> in edit mode and select the banner's <em>Image</em> fragment → its <em>image-square</em> element: the image is the Marketing file. <em>Source Selection</em> reads <strong>Direct</strong> when the page references the file itself, the usual result, or <strong>Mapping</strong> if the agent mapped it to the file; either is correct. Leave without publishing.</li>
 </ol>
 <p><img alt="Home as a visitor sees it after 7.1: the teal announcement bar, Clarity's logo, the banner heading with the eyewear image." src="../screenshots/7-1-home.png"/></p>
 <p class="wb wb-ac-label">🧪 <strong>Acceptance criteria</strong> (what the level's Playwright check tests, in ⭐ Extras):</p>

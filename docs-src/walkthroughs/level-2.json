@@ -1,0 +1,662 @@
+{
+	"title": "Level 2: Sites",
+	"intro": "Exercises 2.1 to 2.5, their checks, and the ⭐ 2.6 extra: Clarity's two sites, their members and settings, the Marketing Coordinator role, and the instance's home page. Every screen and agent answer comes from a real run of the workbook's steps, with Claude Code as the agent.",
+	"workbook": "02-sites",
+	"chapters": [
+		[
+			"Start",
+			"intro"
+		],
+		[
+			"2.1",
+			"l21-prompt"
+		],
+		[
+			"2.2",
+			"l22-prompt"
+		],
+		[
+			"2.3",
+			"l23-prompt"
+		],
+		[
+			"2.4",
+			"l24-before"
+		],
+		[
+			"2.5",
+			"l25-prompt"
+		],
+		[
+			"Quiz",
+			"quiz"
+		],
+		[
+			"⭐ 2.6",
+			"x26-prompt"
+		]
+	],
+	"scenes": [
+		{
+			"id": "intro",
+			"section": "Level 2",
+			"chip": "Level 2",
+			"title": "Sites",
+			"say": "Level 2 builds Clarity's public enterprise website, ready for launch, and an empty site for a future distributor portal. You also give the Marketing Coordinator role its permissions, and point the whole instance at the public site.",
+			"visual": {
+				"type": "title",
+				"items": [
+					"2.1 · Create the two sites",
+					"2.2 · Add members and site roles",
+					"2.3 · Configure the public site",
+					"2.4 · Permissions for Marketing Coordinator",
+					"2.5 · Point the instance at the public site",
+					"⭐ 2.6 · Check Level 2 with Playwright"
+				]
+			}
+		},
+		{
+			"id": "pull",
+			"section": "Level 2",
+			"chip": "Level 2",
+			"title": "Get the latest course updates",
+			"say": "First, get the latest course updates. In VS Code's terminal, run git pull. A list of updated files, or already up to date, both mean you're current. Then start a new agent session, so it reads the updated skills.",
+			"cap": "First, get the latest course updates. In VS Code's terminal, run git pull --ff-only. A list of updated files, or Already up to date, both mean you're current. Then start a new agent session, so it reads the updated skills.",
+			"visual": {
+				"type": "term",
+				"bar": "VS Code · Terminal",
+				"prompt": "~/courses/bewl-ai $ ",
+				"lines": [
+					{
+						"cmd": {
+							"code": 1
+						},
+						"out": "Already up to date.",
+						"hit": "Already up to date."
+					}
+				]
+			},
+			"side": [
+				[
+					"Also fine",
+					"A list of updated files"
+				],
+				[
+					"Git refuses?",
+					"The workbook has a prompt that asks your agent to pull without losing your work"
+				]
+			]
+		},
+		{
+			"id": "l21-prompt",
+			"section": "2.1",
+			"title": "Two blank sites",
+			"say": "Exercise 2.1. The agent creates two blank sites, with no template: Clarity Public Enterprise Website, and Clarity Distributor Portal. Each gets a stable external reference code, so every later prompt can address it. The agent reads both back, and adds them to the solution index.",
+			"visual": {
+				"type": "chat",
+				"prompt": {
+					"prompt": true
+				},
+				"answer": "l21.md",
+				"at": 0.35
+			},
+			"side": [
+				[
+					"Skill",
+					"`manage-sites`"
+				],
+				[
+					"Addresses",
+					"`clarity-public` and `clarity-distributor-portal`"
+				]
+			]
+		},
+		{
+			"id": "l21-verify",
+			"section": "2.1",
+			"chip": "2.1 · Verify",
+			"title": "Both sites, no pages yet",
+			"say": "Check in the Control Panel, under Sites: both sites are listed. In the public site, Pages says No Pages yet. Pages come in Level 3.",
+			"visual": {
+				"type": "shot",
+				"img": [
+					[
+						"sites.webp",
+						0
+					],
+					[
+						"pages.webp",
+						0.5
+					]
+				],
+				"hl": [
+					0.01,
+					0.335,
+					0.99,
+					0.49
+				],
+				"at": 0.2,
+				"tag": "Control Panel → Sites"
+			},
+			"side": [
+				"verify"
+			]
+		},
+		{
+			"id": "l22-prompt",
+			"section": "2.2",
+			"title": "Members and site roles",
+			"say": "Exercise 2.2 makes five personas members of the public site. Walter Douglas is its Site Administrator. Christian and Harper are Site Content Contributors. Ian and Clara are members with no extra role. The agent reads it all back as a table.",
+			"visual": {
+				"type": "chat",
+				"prompt": {
+					"prompt": true
+				},
+				"answer": "l22.md",
+				"at": 0.25
+			},
+			"side": [
+				[
+					"Skills",
+					"`manage-sites`, `manage-roles-permissions`"
+				]
+			]
+		},
+		{
+			"id": "l22-groups",
+			"section": "2.2",
+			"title": "A whole user group?",
+			"say": "The prompt also asks how to add a whole user group as a site member. Liferay's headless API can't do that on this release, so the agent gives you the screen instead. Knowing when the UI is the right tool is part of working with an agent.",
+			"visual": {
+				"type": "chat",
+				"prompt": {
+					"prompt": true
+				},
+				"answer": "l22.md",
+				"at": 0.85
+			},
+			"side": [
+				[
+					"The screen",
+					"*Site Menu* → *People* → *Memberships* → *User Groups* → *Add*"
+				]
+			]
+		},
+		{
+			"id": "l22-verify",
+			"section": "2.2",
+			"chip": "2.2 · Verify",
+			"title": "The site's members",
+			"say": "In the public site, open People, then Memberships. The five personas are listed, and you, the site's creator. In the list view, the Roles column shows each one's site role: Christian Carter is a Site Content Contributor.",
+			"visual": {
+				"type": "shot",
+				"img": [
+					[
+						"members_list.webp",
+						0
+					]
+				],
+				"hl": [
+					0.01,
+					0.585,
+					0.99,
+					0.655
+				],
+				"at": 0.45,
+				"tag": "Site Menu → People → Memberships"
+			},
+			"side": [
+				"verify:1",
+				[
+					"Also",
+					"The Roles column shows the site roles; the ⋮ menu offers *Assign Roles*"
+				]
+			]
+		},
+		{
+			"id": "l23-prompt",
+			"section": "2.3",
+			"title": "Configure the public site",
+			"say": "Exercise 2.3 configures the public site from the brief: its description, open membership, English and Spanish only, the accessibility menu, and a virtual host. The agent uses the headless API where it can, and a site scoped configuration for the accessibility menu. The first four settings go in a script, to re-apply after later deploys.",
+			"visual": {
+				"type": "chat",
+				"prompt": {
+					"prompt": true
+				},
+				"answer": "l23.md",
+				"at": 0.3
+			},
+			"side": [
+				[
+					"Skill",
+					"`manage-sites`"
+				],
+				[
+					"Re-runnable",
+					"`scripts/site_settings.py`"
+				]
+			]
+		},
+		{
+			"id": "l23-vhost",
+			"section": "2.3",
+			"title": "The virtual host, by hand",
+			"say": "The virtual host has no supported API, so you set it yourself. In Site Settings, open Site Configuration, then Site URL. Under Pages, type w w w dot clarity vision solutions dot com, and save. The friendly URL stays slash clarity.",
+			"cap": "The virtual host has no supported API, so you set it yourself. In Site Settings, open Site Configuration, then Site URL. Under Pages, type www.clarityvisionsolutions.com, and save. The friendly URL stays /clarity.",
+			"visual": {
+				"type": "shot",
+				"img": [
+					[
+						"su_filled.webp",
+						0
+					],
+					[
+						"su_saved.webp",
+						0.55
+					]
+				],
+				"hl": [
+					0.34,
+					0.715,
+					0.62,
+					0.8
+				],
+				"hlImg": 1,
+				"at": 0.7,
+				"tag": "Site Settings → Site Configuration → Site URL"
+			},
+			"side": [
+				"verify:2"
+			]
+		},
+		{
+			"id": "l23-details",
+			"section": "2.3",
+			"chip": "2.3 · Verify",
+			"title": "Description and membership",
+			"say": "Now check. In Site Configuration, Details shows the description from the brief, and the Membership Type is Open.",
+			"visual": {
+				"type": "shot",
+				"img": [
+					[
+						"sc_membership.webp",
+						0
+					]
+				],
+				"hl": [
+					0.325,
+					0.255,
+					0.92,
+					0.77
+				],
+				"at": 0.3,
+				"tag": "Site Settings → Site Configuration → Details"
+			},
+			"side": [
+				"verify:1"
+			]
+		},
+		{
+			"id": "l23-loc",
+			"section": "2.3",
+			"chip": "2.3 · Verify",
+			"title": "Two languages",
+			"say": "In Localization, the site defines its own languages. Only English, United States, and Spanish, Spain, are in use.",
+			"cap": "In Localization, the site defines its own languages. Only English (United States) and Spanish (Spain) are in use.",
+			"visual": {
+				"type": "shot",
+				"img": [
+					[
+						"loc.webp",
+						0
+					]
+				],
+				"hl": [
+					0.645,
+					0.56,
+					0.92,
+					0.76
+				],
+				"at": 0.35,
+				"tag": "Site Settings → Localization"
+			},
+			"side": [
+				"verify:3"
+			]
+		},
+		{
+			"id": "l23-a11y",
+			"section": "2.3",
+			"chip": "2.3 · Verify",
+			"title": "The accessibility menu",
+			"say": "In Accessibility, the menu is enabled. It reads only, because the agent set it with a configuration file. In the distributor portal, the same screen shows it off, as the prompt asked.",
+			"visual": {
+				"type": "shot",
+				"img": [
+					[
+						"a11y.webp",
+						0
+					],
+					[
+						"a11y_dist.webp",
+						0.55
+					]
+				],
+				"hl": [
+					0.28,
+					0.35,
+					0.99,
+					0.5
+				],
+				"hlImg": 0,
+				"at": 0.25,
+				"tag": "Site Settings → Accessibility"
+			},
+			"side": [
+				"verify:4",
+				[
+					"Distributor Portal",
+					"Not saved, so the default: off"
+				]
+			]
+		},
+		{
+			"id": "l24-before",
+			"section": "2.4",
+			"title": "Christian, before",
+			"say": "Exercise 2.4 gives the Marketing Coordinator role what it needs to curate the site: Collections and Categories. Before the prompt, look at the site as Christian Carter, who holds that role. He has no Site Builder or Categorization tools. The site has no pages yet, so he sees its not-found page.",
+			"visual": {
+				"type": "shot",
+				"img": [
+					[
+						"chr_site.webp",
+						0
+					]
+				],
+				"tag": "As Christian Carter · /web/clarity"
+			},
+			"side": [
+				[
+					"Workbook",
+					"Impersonate Christian from *Users and Organizations*, then open the public site"
+				]
+			]
+		},
+		{
+			"id": "l24-prompt",
+			"section": "2.4",
+			"title": "Only what the role needs",
+			"say": "The agent reads the role's current permissions first: it has none. It lists each resource and action it will add, and why. No delete, no permissions action, no other role. Then it reads the role back, and shows the difference.",
+			"visual": {
+				"type": "chat",
+				"prompt": {
+					"prompt": true
+				},
+				"answer": "l24.md",
+				"at": 0.3
+			},
+			"side": [
+				[
+					"Skill",
+					"`manage-roles-permissions`"
+				],
+				[
+					"Scope",
+					"Regular role, company scope: every site its holder works in"
+				]
+			]
+		},
+		{
+			"id": "l24-summary",
+			"section": "2.4",
+			"chip": "2.4 · Verify",
+			"title": "The role's permissions",
+			"say": "In Roles, open Marketing Coordinator, then Define Permissions. The Summary lists the category and collection permissions the agent named, in all sites and asset libraries, and nothing else.",
+			"visual": {
+				"type": "shot",
+				"img": [
+					[
+						"role_summary.webp",
+						0
+					]
+				],
+				"hl": [
+					0.325,
+					0.41,
+					0.92,
+					0.99
+				],
+				"at": 0.35,
+				"tag": "Roles → Marketing Coordinator → Define Permissions"
+			},
+			"side": [
+				"verify:1"
+			]
+		},
+		{
+			"id": "l24-christian",
+			"section": "2.4",
+			"chip": "2.4 · Verify",
+			"title": "Christian, after",
+			"say": "Back as Christian, Collections now opens, with a New button. Categories opens too, and the plus adds a new vocabulary. Don't save anything.",
+			"visual": {
+				"type": "shot",
+				"img": [
+					[
+						"chr_collections.webp",
+						0
+					],
+					[
+						"chr_categories.webp",
+						0.5
+					]
+				],
+				"hl": [
+					0.18,
+					0.15,
+					0.24,
+					0.225
+				],
+				"hlImg": 1,
+				"at": 0.7,
+				"tag": "As Christian Carter · Site administration"
+			},
+			"side": [
+				"verify:2"
+			]
+		},
+		{
+			"id": "l25-prompt",
+			"section": "2.5",
+			"title": "Point the instance at the site",
+			"say": "Exercise 2.5 asks for the instance's Home URL, default landing page and default logout page, all slash web slash clarity. The agent finds no supported API or configuration for them, so it doesn't restart anything. It gives you the screen.",
+			"cap": "Exercise 2.5 asks for the instance's Home URL, default landing page and default logout page, all /web/clarity. The agent finds no supported API or configuration for them, so it doesn't restart anything. It gives you the screen.",
+			"visual": {
+				"type": "chat",
+				"prompt": {
+					"prompt": true
+				},
+				"answer": "l25.md",
+				"at": 0.6
+			},
+			"side": [
+				[
+					"Skill",
+					"`manage-sites`"
+				]
+			]
+		},
+		{
+			"id": "l25-ui",
+			"section": "2.5",
+			"chip": "2.5 · Verify",
+			"title": "Three fields, by hand",
+			"say": "In Instance Settings, open Instance Configuration, then General. Under Navigation, set the three fields to slash web slash clarity, and save.",
+			"cap": "In Instance Settings, open Instance Configuration, then General. Under Navigation, set the three fields to /web/clarity, and save.",
+			"visual": {
+				"type": "shot",
+				"img": [
+					[
+						"inst_saved.webp",
+						0
+					]
+				],
+				"hl": [
+					0.32,
+					0.2,
+					0.925,
+					0.47
+				],
+				"at": 0.3,
+				"tag": "Instance Settings → Platform → Instance Configuration → General"
+			},
+			"side": [
+				"verify:1"
+			]
+		},
+		{
+			"id": "l25-guest",
+			"section": "2.5",
+			"chip": "2.5 · Verify",
+			"title": "Slash opens Clarity",
+			"say": "Open the root of the instance in a private window. The address stays slash. The Clarity site has no pages until Level 3, so for now it answers with its not-found page. Sign in as Christian, and you land on slash web slash clarity.",
+			"cap": "Open http://localhost:8080/ in a private window. The address stays /. The Clarity site has no pages until Level 3, so for now it answers with its not-found page. Sign in as Christian, and you land on /web/clarity.",
+			"visual": {
+				"type": "shot",
+				"img": [
+					[
+						"guest_root.webp",
+						0
+					],
+					[
+						"chr_landed.webp",
+						0.6
+					]
+				],
+				"tag": "A private window · http://localhost:8080/"
+			},
+			"side": [
+				"verify:2",
+				[
+					"Until Level 3",
+					"An empty site answers 404, so `/` shows the not-found page"
+				]
+			]
+		},
+		{
+			"id": "quiz",
+			"section": "🧠 Knowledge check",
+			"chip": "Quiz",
+			"title": "Knowledge check",
+			"say": "That's Level 2. While your last prompt runs, answer the three knowledge check questions on your own. Your instructor then goes over them with the class.",
+			"visual": {
+				"type": "title",
+				"items": [
+					"1 · Christian holds the regular role Marketing Coordinator: in which sites can he manage collections?",
+					"2 · The public site's membership type is Open: what does that allow?",
+					"3 · Why does the course re-run scripts/site_settings.py later?"
+				]
+			},
+			"side": [
+				[
+					"Next",
+					"Level 3: Pages and navigation"
+				],
+				[
+					"Optional",
+					"⭐ 2.6 in the workbook's Extras, if you finish early"
+				]
+			]
+		},
+		{
+			"id": "x26-prompt",
+			"section": "⭐ 2.6",
+			"chip": "⭐ 2.6",
+			"title": "Level 2's tests",
+			"say": "Extra 2.6 adds Level 2's tests to the Playwright suite from 1.3. You write the prompt: start from 1.3's, and point it at this level's acceptance criteria. Eleven tests pass. One fails, and the agent explains why, before changing anything.",
+			"visual": {
+				"type": "chat",
+				"prompt": "Using the browser-verify skill as a reference, add tests/e2e/level-2.spec.ts\nto the Playwright suite in tests/e2e/, from the acceptance criteria (🧪)\nin docs-src/workbook/02-sites.md:\n\n- One test per acceptance criterion, titled with its id (\"AC 2.1-1 ..\").\n- Reuse the helpers in tests/e2e/support/ for the admin API client and\n  persona sign-in; add to them rather than duplicating.\n- Check what Liferay returns, not what the prompts intended. Where a\n  criterion says \"only\", \"no\" or \"not\", assert the absence too.\n- Tests only read.\n\nRun npx playwright test level-2, then the whole suite, and show me the\nresult of each test. If a test fails, tell me whether the test or my\nbuild is wrong before changing either.",
+				"answer": "l26.md",
+				"at": 0.25
+			},
+			"side": [
+				[
+					"Before",
+					"Do ⭐ 1.3 first: it sets up the suite"
+				]
+			]
+		},
+		{
+			"id": "x26-run",
+			"section": "⭐ 2.6",
+			"chip": "⭐ 2.6 · Verify",
+			"title": "One test per criterion",
+			"say": "In tests slash e2e, run n p x playwright test level-2. One test per acceptance criterion, each named by its id. A C 2.5-1 fails: the site has no pages yet, so slash answers 404. It passes once Level 3 adds a home page.",
+			"cap": "In tests/e2e, run npx playwright test level-2. One test per acceptance criterion, each named by its id. AC 2.5-1 fails: the site has no pages yet, so / answers 404. It passes once Level 3 adds a home page.",
+			"visual": {
+				"type": "term",
+				"bar": "VS Code · Terminal",
+				"prompt": "~/courses/bewl-ai/tests/e2e $ ",
+				"lines": [
+					{
+						"cmd": "npx playwright test level-2",
+						"out": "Running 12 tests using 2 workers\n\n  ✓  AC 2.1-1 clarity-public is named Clarity Public Enterprise Website, /clarity\n  ✓  AC 2.1-2 clarity-distributor-portal is named Clarity Distributor Portal\n  ✓  AC 2.2-1 the members of clarity-public are the five personas and the admin\n  ✓  AC 2.2-2 Walter is Site Administrator, Christian and Harper Site Content Contributors\n  ✓  AC 2.3-1 clarity-public has the membership type Open and the description\n  ✓  AC 2.3-2 languages are exactly English (United States) and Spanish (Spain)\n  ✓  AC 2.3-3 public pages have the virtual host www.clarityvisionsolutions.com\n  ✓  AC 2.3-4 accessibility menu on in clarity-public, not in the distributor portal\n  ✓  AC 2.4-1 Marketing Coordinator has the permissions, no PERMISSIONS or DELETE\n  ✓  AC 2.4-2 as Christian, Collections has New, Categories has Add New Vocabulary\n  ✘  AC 2.5-1 as Guest, / shows the Clarity public site\n  ✓  AC 2.5-2 as Christian, signing in ends on /web/clarity\n\n  1 failed\n  11 passed (10.5s)",
+						"hit": "11 passed"
+					}
+				]
+			},
+			"side": [
+				"verify:1",
+				[
+					"Until Level 3",
+					"AC 2.5-1, and Setup's AC S.2-1, need a home page"
+				]
+			]
+		},
+		{
+			"id": "x26-break",
+			"section": "⭐ 2.6",
+			"chip": "⭐ 2.6 · Verify",
+			"title": "Does it catch a mistake?",
+			"say": "Now set the site's Membership Type to Restricted, and run the tests again. A C 2.3-1 fails, expecting open, and receiving restricted. Set it back to Open, and it passes again.",
+			"cap": "Now set the site's Membership Type to Restricted, and run the tests again. AC 2.3-1 fails, expecting open, and receiving restricted. Set it back to Open, and it passes again.",
+			"visual": {
+				"type": "term",
+				"bar": "VS Code · Terminal",
+				"prompt": "~/courses/bewl-ai/tests/e2e $ ",
+				"lines": [
+					{
+						"cmd": "npx playwright test level-2",
+						"out": "Running 12 tests using 2 workers\n  …\n  ✘  AC 2.3-1 clarity-public has the membership type Open and the description\n    Expected: \"open\"\n    Received: \"restricted\"\n  ✘  AC 2.5-1 as Guest, / shows the Clarity public site\n  …\n  2 failed\n  10 passed",
+						"hit": "Received: \"restricted\""
+					},
+					{
+						"cmd": "npx playwright test level-2",
+						"out": "Running 12 tests using 2 workers\n  …\n  ✘  AC 2.5-1 as Guest, / shows the Clarity public site\n  1 failed\n  11 passed (10.5s)",
+						"hit": "11 passed"
+					}
+				]
+			},
+			"side": [
+				"verify:2,3"
+			]
+		},
+		{
+			"id": "end",
+			"section": "⭐ 2.6",
+			"chip": "Level 2",
+			"title": "Next: pages",
+			"say": "That's Level 2. Clarity has its two sites, its team, and its settings. Next is Level 3, Pages and navigation, where the public site gets its first pages.",
+			"visual": {
+				"type": "title",
+				"items": [
+					"Two sites, addressed by external reference code",
+					"Members and site roles",
+					"Settings in a re-runnable script",
+					"Next · Level 3: Pages and navigation"
+				]
+			}
+		}
+	]
+}

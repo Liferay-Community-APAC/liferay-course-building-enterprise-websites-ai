@@ -1,0 +1,688 @@
+{
+ "title": "Level 10: Workflow and publishing",
+ "intro": "Exercises 10.1 to 10.3, their checks, and the ⭐ extras: an approval workflow for Marketing's articles, Christian submitting and Clara approving, the announcement bar through review, a scheduled announcement, then Level 10's tests. Every screen and agent answer comes from a real run of the workbook's steps, with Claude Code as the agent.",
+ "workbook": "10-workflow",
+ "chapters": [
+  [
+   "Start",
+   "intro"
+  ],
+  [
+   "10.1",
+   "l101-prompt"
+  ],
+  [
+   "10.2",
+   "l102-prompt"
+  ],
+  [
+   "10.3",
+   "l103-prompt"
+  ],
+  [
+   "Quiz",
+   "quiz"
+  ],
+  [
+   "⭐ Bonus",
+   "xb-prompt"
+  ],
+  [
+   "⭐ 10.4",
+   "x104-prompt"
+  ]
+ ],
+ "scenes": [
+  {
+   "id": "intro",
+   "section": "Level 10",
+   "chip": "Level 10",
+   "title": "Workflow and publishing",
+   "say": "Level 10 puts a review step between submitted and published. Marketing's articles and announcements now need a Content Manager's approval, and the agent acts as the personas: Christian submits, Clara approves.",
+   "visual": {
+    "type": "title",
+    "items": [
+     "10.1 · Approval workflow for Marketing articles",
+     "10.2 · Christian submits, Clara approves",
+     "10.3 · A site-wide change through workflow",
+     "⭐ Bonus and 10.4 · A scheduled announcement, and Playwright"
+    ]
+   }
+  },
+  {
+   "id": "pull",
+   "section": "Level 10",
+   "chip": "Level 10",
+   "title": "Get the latest course updates",
+   "say": "First, get the latest course updates. In VS Code's terminal, run git pull. A list of updated files, or already up to date, both mean you're current. Then start a new agent session, so it reads the updated skills.",
+   "cap": "First, get the latest course updates. In VS Code's terminal, run git pull --ff-only. A list of updated files, or Already up to date, both mean you're current. Then start a new agent session, so it reads the updated skills.",
+   "visual": {
+    "type": "term",
+    "bar": "VS Code · Terminal",
+    "prompt": "~/courses/bewl-ai $ ",
+    "lines": [
+     {
+      "cmd": {
+       "code": 1
+      },
+      "out": "Already up to date.",
+      "hit": "Already up to date."
+     }
+    ]
+   },
+   "side": [
+    [
+     "Also fine",
+     "A list of updated files"
+    ],
+    [
+     "Git refuses?",
+     "The workbook has a prompt that asks your agent to pull without losing your work"
+    ]
+   ]
+  },
+  {
+   "id": "l101-prompt",
+   "section": "10.1",
+   "title": "Approval workflow for articles",
+   "say": "Exercise 10.1 links Article to an approval workflow in the Marketing Space. Single Approver's reviewers don't include Content Manager, so the agent publishes a copy, Clarity Article Approval, rather than editing the original. It notes that the other reviewer roles it kept can still approve.",
+   "visual": {
+    "type": "chat",
+    "prompt": {
+     "prompt": true
+    },
+    "answer": "l101.md",
+    "at": 0.3
+   },
+   "side": [
+    [
+     "Skills",
+     "`manage-object-logic`, `manage-cms`"
+    ],
+    [
+     "Workflow",
+     "Clarity Article Approval, a copy of Single Approver"
+    ]
+   ]
+  },
+  {
+   "id": "l101-link",
+   "section": "10.1",
+   "chip": "10.1 · Verify",
+   "title": "Article's workflow",
+   "say": "The link is on the structure: in the CMS, open Content Structures, then Article, then its Workflow tab. Under Workflow per Space, Marketing uses Clarity Article Approval.",
+   "visual": {
+    "type": "shot",
+    "img": [
+     [
+      "cs_article.webp",
+      0
+     ]
+    ],
+    "hl": [
+     0.41,
+     0.73,
+     0.94,
+     0.82
+    ],
+    "at": 0.3,
+    "tag": "CMS → Content Structures → Article → Workflow"
+   },
+   "side": [
+    "verify:1"
+   ]
+  },
+  {
+   "id": "l101-pb",
+   "section": "10.1",
+   "chip": "10.1 · Verify",
+   "title": "Content Manager reviews",
+   "say": "In the Global Menu, Applications, Process Builder lists the copy next to Single Approver. Open it and select the review task: its assignments include the regular role Content Manager. Close without saving.",
+   "visual": {
+    "type": "shot",
+    "img": [
+     [
+      "pb.webp",
+      0
+     ],
+     [
+      "pb_cm.webp",
+      0.45
+     ]
+    ],
+    "hl": [
+     0.78,
+     0.55,
+     0.99,
+     0.78
+    ],
+    "hlImg": 1,
+    "at": 0.75,
+    "tag": "Global Menu → Applications → Process Builder"
+   },
+   "side": [
+    "verify:2"
+   ]
+  },
+  {
+   "id": "l102-prompt",
+   "section": "10.2",
+   "title": "Christian submits",
+   "say": "Exercise 10.2 tests the workflow end to end, with the agent acting as the personas. In Part 1 it signs in as Christian Carter and creates the Clarity x Almanac Optics article. Liferay sends it straight into review: its status comes back pending, and the review task goes to six roles, Content Manager among them.",
+   "visual": {
+    "type": "chat",
+    "prompt": {
+     "prompt": true
+    },
+    "answer": "l102a.md",
+    "at": 0.3
+   },
+   "side": [
+    [
+     "Acts as",
+     "Christian Carter, with the training password"
+    ],
+    [
+     "Status",
+     "Pending, waiting for review"
+    ]
+   ]
+  },
+  {
+   "id": "l102-queue",
+   "section": "10.2",
+   "chip": "10.2 · Verify",
+   "title": "In Clara's queue",
+   "say": "Sign in as Clara Murphy in a private window. From the user menu, open My Workflow Tasks, then Assigned to My Roles: the review task for Clarity x Almanac Optics, pending, by Christian Carter. Don't act on it.",
+   "visual": {
+    "type": "shot",
+    "img": [
+     [
+      "tasks_roles.webp",
+      0
+     ]
+    ],
+    "hl": [
+     0.02,
+     0.36,
+     0.98,
+     0.49
+    ],
+    "at": 0.3,
+    "tag": "Clara · My Workflow Tasks → Assigned to My Roles"
+   },
+   "side": [
+    "verify"
+   ]
+  },
+  {
+   "id": "l102-approve",
+   "section": "10.2",
+   "title": "Clara approves",
+   "say": "In Part 2 the agent signs in as Clara, assigns the task to her and approves it with the comment Approved for the summer campaign. The instance ends in approved, and the entry's status is Approved.",
+   "visual": {
+    "type": "chat",
+    "prompt": {
+     "code": 2
+    },
+    "answer": "l102b.md",
+    "at": 0.3
+   },
+   "side": [
+    [
+     "Acts as",
+     "Clara Murphy"
+    ],
+    [
+     "Comment",
+     "Approved for the summer campaign."
+    ]
+   ]
+  },
+  {
+   "id": "l102-done",
+   "section": "10.2",
+   "chip": "10.2 · Verify",
+   "title": "Approved, with the comment",
+   "say": "As Clara, open My Workflow Tasks, then Assigned to Me, with the Filter set to Completed: the task is there. Open it: the activities show Clara completed the review, with her comment.",
+   "visual": {
+    "type": "shot",
+    "img": [
+     [
+      "tasks_done.webp",
+      0
+     ],
+     [
+      "task_detail2.webp",
+      0.4
+     ]
+    ],
+    "hl": [
+     0.07,
+     0.72,
+     0.62,
+     0.8
+    ],
+    "hlImg": 1,
+    "at": 0.7,
+    "tag": "Clara · My Workflow Tasks → Filter: Completed"
+   },
+   "side": [
+    "verify:1"
+   ]
+  },
+  {
+   "id": "l102-list",
+   "section": "10.2",
+   "chip": "10.2 · Verify",
+   "title": "Approved and published",
+   "say": "In the CMS, Marketing's Articles folder shows the article Approved. The Author column now shows Clara, who approved it. The API still reports Christian as the creator, which is what the acceptance criterion checks.",
+   "visual": {
+    "type": "shot",
+    "img": [
+     [
+      "mk_approved.webp",
+      0
+     ]
+    ],
+    "hl": [
+     0.22,
+     0.37,
+     1,
+     0.46
+    ],
+    "at": 0.3,
+    "tag": "CMS → Marketing → Articles"
+   },
+   "side": [
+    [
+     "Check 2",
+     "The article is Approved, and it's published"
+    ],
+    [
+     "Author column",
+     "Shows the approver; the creator is still Christian"
+    ]
+   ]
+  },
+  {
+   "id": "l103-prompt",
+   "section": "10.3",
+   "title": "Workflow on announcements",
+   "say": "Exercise 10.3 puts the site-wide announcement bar under the same review. Part 1 links Clarity Article Approval to the Announcement structure in the Marketing Space, and reads back both links.",
+   "visual": {
+    "type": "chat",
+    "prompt": {
+     "prompt": true
+    },
+    "answer": "l1031.md",
+    "at": 0.3
+   },
+   "side": [
+    [
+     "Skills",
+     "`manage-object-logic`, `manage-cms`"
+    ]
+   ]
+  },
+  {
+   "id": "l103-link",
+   "section": "10.3",
+   "chip": "10.3 · Verify",
+   "title": "Announcement's workflow",
+   "say": "As in 10.1, the link is on the structure. Content Structures, Announcement, Workflow tab: under Workflow per Space, Marketing uses Clarity Article Approval, the same as Article.",
+   "visual": {
+    "type": "shot",
+    "img": [
+     [
+      "cs_ann.webp",
+      0
+     ]
+    ],
+    "hl": [
+     0.41,
+     0.74,
+     0.94,
+     0.82
+    ],
+    "at": 0.3,
+    "tag": "CMS → Content Structures → Announcement → Workflow"
+   },
+   "side": [
+    [
+     "Check",
+     "Announcement uses the same workflow as Article"
+    ],
+    [
+     "Where",
+     "Content Structures → Announcement → Workflow"
+    ]
+   ]
+  },
+  {
+   "id": "l103-submit",
+   "section": "10.3",
+   "title": "Christian prepares it",
+   "say": "In Part 2, as Christian, the agent creates the Spring Campaign announcement and submits it. It's pending, and Home as Guest still shows the old announcement.",
+   "visual": {
+    "type": "chat",
+    "prompt": {
+     "code": 2
+    },
+    "answer": "l1032.md",
+    "at": 0.3
+   },
+   "side": [
+    [
+     "Acts as",
+     "Christian Carter"
+    ],
+    [
+     "Status",
+     "Pending"
+    ]
+   ]
+  },
+  {
+   "id": "l103-pending",
+   "section": "10.3",
+   "chip": "10.3 · Verify",
+   "title": "Nothing reaches visitors",
+   "say": "Open Home in a private window: the bar still says See Clarity's latest eyewear innovations. As Clara, Assigned to My Roles lists Spring Campaign.",
+   "visual": {
+    "type": "shot",
+    "img": [
+     [
+      "pending_home.webp",
+      0
+     ],
+     [
+      "ann_roles.webp",
+      0.5
+     ]
+    ],
+    "hl": [
+     0,
+     0,
+     1,
+     0.075
+    ],
+    "at": 0.3,
+    "tag": "Home as Guest, then Clara's tasks"
+   },
+   "side": [
+    [
+     "Check 1",
+     "As Guest, the bar still shows the old announcement"
+    ],
+    [
+     "Check 2",
+     "Clara's Assigned to My Roles lists Spring Campaign"
+    ]
+   ]
+  },
+  {
+   "id": "l103-publish",
+   "section": "10.3",
+   "title": "Clara publishes it",
+   "say": "In Part 3, as Clara, the agent approves the task with the comment Go live, then fetches Home and FAQ as Guest. Both show the new announcement.",
+   "visual": {
+    "type": "chat",
+    "prompt": {
+     "code": 3
+    },
+    "answer": "l1033.md",
+    "at": 0.3
+   },
+   "side": [
+    [
+     "Acts as",
+     "Clara Murphy"
+    ],
+    [
+     "Comment",
+     "Go live."
+    ]
+   ]
+  },
+  {
+   "id": "l103-live",
+   "section": "10.3",
+   "chip": "10.3 · Verify",
+   "title": "Live everywhere at once",
+   "say": "Open Home in a private window: the bar reads Spring into Style with Clarity, new frames have arrived, with a Shop the collection link. FAQ shows the same bar, as does every page on the Primary Master Page.",
+   "cap": "Open Home in a private window: the bar reads “Spring into Style with Clarity: new frames have arrived!” with a Shop the collection link. FAQ shows the same bar, as does every page on the Primary Master Page.",
+   "visual": {
+    "type": "shot",
+    "img": [
+     [
+      "after_home.webp",
+      0
+     ],
+     [
+      "after_faq.webp",
+      0.5
+     ]
+    ],
+    "hl": [
+     0,
+     0,
+     1,
+     0.075
+    ],
+    "at": 0.3,
+    "tag": "Home, then FAQ, as Guest"
+   },
+   "side": [
+    [
+     "Check 1",
+     "Home: Spring into Style… with Shop the collection"
+    ],
+    [
+     "Check 2",
+     "FAQ: the same bar"
+    ]
+   ]
+  },
+  {
+   "id": "quiz",
+   "section": "🧠 Knowledge check",
+   "chip": "Quiz",
+   "title": "Knowledge check",
+   "say": "That's Level 10. While your last prompt runs, answer the three knowledge check questions on your own. Your instructor then goes over them with the class.",
+   "visual": {
+    "type": "title",
+    "items": [
+     "1 · Why does the agent sign in as Christian?",
+     "2 · Why a copy of Single Approver?",
+     "3 · What does the bar show while a review is pending?"
+    ]
+   },
+   "side": [
+    [
+     "Next",
+     "Level 11: Search"
+    ],
+    [
+     "Optional",
+     "⭐ Bonus and ⭐ 10.4 in the workbook's Extras"
+    ]
+   ]
+  },
+  {
+   "id": "xb-prompt",
+   "section": "⭐ Bonus",
+   "chip": "⭐ Bonus",
+   "title": "Schedule an announcement",
+   "say": "The bonus schedules the next announcement. You write the prompt: this one creates Summer Preview as Christian, with a display date a week away, and approves it as Clara. After approval it's Scheduled, not Approved, and the bar keeps the Spring Campaign text.",
+   "visual": {
+    "type": "chat",
+    "prompt": "Use the manage-cms and manage-object-logic skills.\nAuthenticating as Christian Carter (training password \"learn\"), create an\nAnnouncement in the Marketing Space's \"Announcements\" folder: title\n\"Summer Preview\", message \"Summer frames are coming soon to Clarity.\",\nlink text \"Take a look\", link URL /web/clarity/products, with a display\ndate one week from today, and submit it for workflow. Then, as Clara\nMurphy (password \"learn\"), approve its review task with the comment\n\"Scheduled for next week.\" Show me the entry's status and display date,\nand fetch Home as Guest to show the announcement bar's text.",
+    "answer": "lxb.md",
+    "at": 0.3
+   },
+   "side": [
+    [
+     "Prompt",
+     "Yours to write; this is ours"
+    ],
+    [
+     "Status",
+     "Scheduled until the display date"
+    ]
+   ]
+  },
+  {
+   "id": "xb-check",
+   "section": "⭐ Bonus",
+   "chip": "⭐ Bonus · Check",
+   "title": "Scheduled, not live",
+   "say": "Marketing's Announcements folder shows Summer Preview as Scheduled, next to the approved Spring Campaign. Home still shows Spring Campaign until the display date.",
+   "visual": {
+    "type": "shot",
+    "img": [
+     [
+      "ann_list.webp",
+      0
+     ]
+    ],
+    "hl": [
+     0.22,
+     0.37,
+     1,
+     0.455
+    ],
+    "at": 0.3,
+    "tag": "CMS → Marketing → Announcements"
+   },
+   "side": [
+    [
+     "Success 1",
+     "Created with a future display date, through the same approval"
+    ],
+    [
+     "Success 2",
+     "The bar keeps its current text until then"
+    ]
+   ]
+  },
+  {
+   "id": "x104-prompt",
+   "section": "⭐ 10.4",
+   "chip": "⭐ 10.4",
+   "title": "Level 10's tests",
+   "say": "Extra 10.4 adds Level 10's tests. All six pass, and so does the whole suite. To find the completed review task, the test reads every user's tasks, so it doesn't assume Clara did it.",
+   "visual": {
+    "type": "chat",
+    "prompt": "Using the browser-verify skill as a reference, add tests/e2e/level-10.spec.ts\nto the Playwright suite in tests/e2e/, from the acceptance criteria (🧪)\nin docs-src/workbook/10-workflow.md:\n\n- One test per acceptance criterion, titled with its id (\"AC 10.1-1 ..\").\n- Reuse the helpers in tests/e2e/support/; add to them rather than\n  duplicating.\n- Check what Liferay returns, not what the prompts intended. Where a\n  criterion says \"only\", \"no\" or \"not\", assert the absence too.\n- Tests only read.\n\nRun npx playwright test level-10, then the whole suite, and show me the\nresult of each test. If a test fails, tell me whether the test or my\nbuild is wrong before changing either.",
+    "answer": "l104.md",
+    "at": 0.3
+   },
+   "side": [
+    [
+     "Before",
+     "Do ⭐ 1.3 first: it sets up the suite"
+    ]
+   ]
+  },
+  {
+   "id": "x104-run",
+   "section": "⭐ 10.4",
+   "chip": "⭐ 10.4 · Verify",
+   "title": "Six tests pass",
+   "say": "In tests slash e2e, run n p x playwright test level-10. Six tests, one per acceptance criterion, all pass, and the whole suite passes.",
+   "cap": "In tests/e2e, run npx playwright test level-10. Six tests, one per acceptance criterion, all pass, and the whole suite passes.",
+   "visual": {
+    "type": "term",
+    "bar": "VS Code · Terminal",
+    "prompt": "~/courses/bewl-ai/tests/e2e $ ",
+    "lines": [
+     {
+      "cmd": "npx playwright test level-10",
+      "out": "  ✓  AC 10.1-1 in the Marketing Space, Article is linked to a workflow whose review task is assigned to Content Manager\n  ✓  AC 10.2-1 the article Clarity x Almanac Optics is approved, and its creator is Christian Carter\n  ✓  AC 10.2-2 its workflow's review task was completed by Clara Murphy, with the comment \"Approved for the summer campaign.\"\n  ✓  AC 10.3-1 in the Marketing Space, Announcement is linked to the same workflow as Article\n  ✓  AC 10.3-2 the announcement Spring Campaign is approved, and its creator is Christian Carter\n  ✓  AC 10.3-3 as Guest, Home and FAQ show \"Spring into Style with Clarity: new frames have arrived!\" with a Shop the collection link to Products\n\n  6 passed (16.2s)",
+      "hit": "6 passed"
+     },
+     {
+      "cmd": "npx playwright test",
+      "out": "  92 passed (2.0m)",
+      "hit": "92 passed"
+     }
+    ]
+   },
+   "side": [
+    "verify:1,3"
+   ]
+  },
+  {
+   "id": "x104-break",
+   "section": "⭐ 10.4",
+   "chip": "⭐ 10.4 · Verify",
+   "title": "Remove the workflow",
+   "say": "Set Announcement to no workflow, on the structure's Workflow tab: set Marketing to Default, No Workflow, and publish.",
+   "visual": {
+    "type": "shot",
+    "img": [
+     [
+      "x104_none.webp",
+      0
+     ]
+    ],
+    "hl": [
+     0.68,
+     0.74,
+     0.94,
+     0.82
+    ],
+    "at": 0.3,
+    "tag": "Content Structures → Announcement → Workflow"
+   },
+   "side": [
+    "verify:2"
+   ]
+  },
+  {
+   "id": "x104-fail",
+   "section": "⭐ 10.4",
+   "chip": "⭐ 10.4 · Verify",
+   "title": "Fail, then pass",
+   "say": "Run the tests: A C 10.3-1 fails, with one workflow linked to Announcement expected and none found. Link it to Clarity Article Approval again, publish, and run them again: all six pass.",
+   "cap": "Run the tests: AC 10.3-1 fails, with one workflow linked to Announcement expected and none found. Link it to Clarity Article Approval again, publish, and run them again: all six pass.",
+   "visual": {
+    "type": "term",
+    "bar": "VS Code · Terminal",
+    "prompt": "~/courses/bewl-ai/tests/e2e $ ",
+    "lines": [
+     {
+      "cmd": "npx playwright test level-10",
+      "out": "  ✓  AC 10.1-1 in the Marketing Space, Article is linked to a workflow whose review task is assigned to Content Manager\n  ✓  AC 10.2-1 the article Clarity x Almanac Optics is approved, and its creator is Christian Carter\n  ✓  AC 10.2-2 its workflow's review task was completed by Clara Murphy, with the comment \"Approved for the summer campaign.\"\n  ✘  AC 10.3-1 in the Marketing Space, Announcement is linked to the same workflow as Article\n  ✓  AC 10.3-2 the announcement Spring Campaign is approved, and its creator is Christian Carter\n  ✓  AC 10.3-3 as Guest, Home and FAQ show \"Spring into Style with Clarity: new frames have arrived!\" with a Shop the collection link to Products\n\n  1 failed\n  5 passed (17.2s)",
+      "hit": "1 failed"
+     },
+     {
+      "cmd": "npx playwright test level-10",
+      "out": "  6 passed (16.2s)",
+      "hit": "6 passed"
+     }
+    ]
+   },
+   "side": [
+    "verify:2"
+   ]
+  },
+  {
+   "id": "end",
+   "section": "⭐ 10.4",
+   "chip": "Level 10",
+   "title": "Next: Search",
+   "say": "That's Level 10. Marketing's articles and announcements now go through review, and the agent tested it end to end as Christian and Clara. Next is Level 11, search.",
+   "visual": {
+    "type": "title",
+    "items": [
+     "Clarity Article Approval, reviewed by Content Manager",
+     "Christian submits, Clara approves",
+     "The announcement bar, through review",
+     "Next · Level 11: Search"
+    ]
+   }
+  }
+ ]
+}

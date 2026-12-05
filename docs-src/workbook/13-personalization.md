@@ -4,6 +4,8 @@
 
 **What you'll build:** a reusable **Clarity Audience Container** fragment, and a Home page that welcomes signed-in distributors back instead of asking them to become distributors. It tailors the page by **who the visitor is**, using only non-deprecated features.
 
+▶ **Watch first:** [Level 13: Personalization](../walkthroughs/level-13.html) ([日本語](../walkthroughs/level-13.ja.html)), a 4-minute narrated walkthrough of 13.1 and 13.2, their checks and the ⭐ extra.
+
 🔄 **First, get the latest course updates.** The course repository can change during the course, with fixes to prompts, skills and catch-up kits. In VS Code's terminal, at the workspace root:
 ```bash
 git pull --ff-only
@@ -135,4 +137,4 @@ Optional, for when you finish early. The next level doesn't depend on them.
 ✅ **Success looks like:**
 1. In `tests/e2e`, `npx playwright test level-13` runs one test per acceptance criterion of Level 13, each named by its id, and all pass.
 2. Add Christian Carter to the Distributors user group, and run the tests again: **AC 13.2-3** fails. To undo it, remove Christian again, and run them again: all pass.
-3. `npx playwright test` still passes for every level you've added.
+3. `npx playwright test` still passes for every level you've added. If your AC 4.1-1 test expects exactly five fragments in Clarity Components, it now fails: 13.1 added a sixth. The test is wrong, not the build: AC 4.1-1 asks for those five to be listed, so ask your agent to check that they're there rather than count them.
