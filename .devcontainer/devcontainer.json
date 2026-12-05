@@ -1,0 +1,59 @@
+// The course in GitHub Codespaces: JDK 21, Blade, Python, Node, Docker and Chrome in a cloud
+// machine, so nothing has to be installed or allowed on the learner's computer.
+// Liferay runs with Option A (docker compose up -d), inside the codespace.
+// See the workbook's Setup, "Option C: GitHub Codespaces".
+{
+	"name": "BEWL with AI",
+	// The plain Debian image: the devcontainers Java image carries a Yarn apt source whose key
+	// has expired, which makes the Docker feature's apt-get fail.
+	"image": "mcr.microsoft.com/devcontainers/base:bookworm",
+	"features": {
+		"ghcr.io/devcontainers/features/java:1": {
+			"version": "21",
+			"jdkDistro": "tem"
+		},
+		"ghcr.io/devcontainers/features/python:1": {
+			"version": "os-provided"
+		},
+		"ghcr.io/devcontainers/features/docker-in-docker:2": {},
+		"ghcr.io/devcontainers/features/node:1": {
+			"version": "lts"
+		},
+		"ghcr.io/anthropics/devcontainer-features/claude-code:1": {},
+		// For gh codespace ssh (the instructor checking a learner's codespace, for example).
+		"ghcr.io/devcontainers/features/sshd:1": {}
+	},
+	// Liferay needs about 6 GB and PostgreSQL some more: 4 cores and 16 GB at least.
+	"hostRequirements": {
+		"cpus": 4,
+		"memory": "16gb",
+		"storage": "32gb"
+	},
+	"forwardPorts": [8080],
+	"portsAttributes": {
+		"8080": {
+			"label": "Liferay",
+			"onAutoForward": "notify"
+		}
+	},
+	// Codespaces offers to set these from the learner's Codespaces secrets.
+	"secrets": {
+		"LIFERAY_ACTIVATION_KEY": {
+			"description": "The whole content of your DXP activation key file (.xml). It's written to configs/local/deploy/, which git ignores."
+		}
+	},
+	"remoteEnv": {
+		"PATH": "${containerEnv:HOME}/jpm/bin:${containerEnv:PATH}"
+	},
+	"postCreateCommand": "bash .devcontainer/post-create.sh",
+	"postStartCommand": "bash .devcontainer/post-start.sh",
+	"customizations": {
+		"vscode": {
+			"extensions": [
+				"anthropic.claude-code",
+				"GitHub.copilot-chat",
+				"openai.chatgpt"
+			]
+		}
+	}
+}

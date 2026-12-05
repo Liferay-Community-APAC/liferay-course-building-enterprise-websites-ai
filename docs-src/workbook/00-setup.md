@@ -22,6 +22,8 @@
 
 **Skills:** none, you do this yourself
 
+💡 **Can't install or run Docker, Java or Blade on your computer, or does it have less than 16 GB of memory?** Run the course in **GitHub Codespaces** instead, a cloud machine with everything installed: follow [*Running the course in GitHub Codespaces*](#running-the-course-in-github-codespaces) at the end of this chapter instead of steps 1 to 5, then come back for step 6.
+
 📋 **Before the prompt:**
 1. **Pick a short folder for your courses.** Use a path with no spaces, outside any folder synced by OneDrive, iCloud Drive or Dropbox: sync tools lock the files the build writes. We use `~/courses` on macOS and Linux, and `C:\courses` on Windows.
 2. **Open a terminal**: the *Terminal* app on macOS or Linux, *PowerShell* on Windows. Create the folder and go into it.
@@ -393,3 +395,39 @@ sites already exist in the instance.
 2. *Global Menu* → *Control Panel* → *Sites*: the only sites are Liferay's defaults. The Clarity sites don't exist yet.
 
 ℹ️ **Note:** from here on, start a new agent session when you move to an exercise that doesn't build directly on the previous one, as the workbook's *Working rules* describe. To start one in VS Code: *Claude Code:* type `/clear` in its chat; *OpenAI Codex:* click **New chat** (+) at the top of the Codex panel; *GitHub Copilot:* click **New Chat** (+) at the top of the Chat view, and check it's still in *Agent* mode.
+
+### Running the course in GitHub Codespaces
+
+🎯 **Goal:** the course in a cloud machine, with JDK 21, Blade, Python, Node, Docker, Chrome and the agents' extensions already installed, so nothing needs installing or allowing on your computer.
+
+**Skills:** none, you do this yourself
+
+**What you need:**
+- A **GitHub account** (a free one is fine), and either a browser or VS Code with the **GitHub Codespaces** extension.
+- A network that reaches `github.com`, `*.github.dev` and `*.app.github.dev`. Your computer only shows the screen: downloads, builds and Liferay all run in GitHub's cloud.
+- **Usage:**
+  - The codespace has 4 cores and 16 GB. A free personal account includes 120 core-hours a month, about 30 hours on this machine, which covers the two days.
+  - The codespace stops after 30 minutes without activity. Stop it yourself at the end of each day: on [github.com/codespaces](https://github.com/codespaces), open its **⋯** menu and choose **Stop codespace**.
+
+📋 **Steps:**
+1. **Save your activation key as a Codespaces secret** (optional, but it saves a step):
+   1. Open [github.com/settings/codespaces](https://github.com/settings/codespaces) and click **New secret**.
+   2. Name it `LIFERAY_ACTIVATION_KEY`.
+   3. Open your key file (`.xml`) in a text editor and paste its whole content as the value.
+   4. Under *Repository access*, choose `Liferay-Community-APAC/liferay-course-building-enterprise-websites-ai`.
+
+   The codespace writes it to `configs/local/deploy/`, which git ignores. Without the secret, drag the key file onto that folder in the Explorer later, as S.2 describes.
+2. **Create the codespace:** open [codespaces.new/Liferay-Community-APAC/liferay-course-building-enterprise-websites-ai](https://codespaces.new/Liferay-Community-APAC/liferay-course-building-enterprise-websites-ai?quickstart=1) and click **Create codespace**. The machine type is set to 4 cores and 16 GB for you.
+
+   The first creation takes about 10 minutes: it installs Blade and Chrome and downloads Liferay (a few GB). Later starts take a minute.
+3. **Open it in VS Code on your computer** if you can: in the codespace, open the menu (☰, top left) and choose **Open in VS Code Desktop**. VS Code then forwards Liferay to `http://localhost:8080` on your computer, exactly as the workbook writes it, which also suits the free key, issued for `localhost`.
+
+   **In the browser only?** That works too. Liferay is then at the address in the **Ports** tab (next to *Terminal*), on the **Liferay (8080)** row: `https://<your-codespace>-8080.app.github.dev`. Wherever the workbook says `http://localhost:8080` for your browser, use that address instead. Your agent keeps using `localhost:8080` inside the codespace.
+4. **Continue with S.0's step 6.** Two differences:
+   - Your workspace root is `/workspaces/liferay-course-building-enterprise-websites-ai`, not `bewl-ai`.
+   - The Claude Code, Codex and GitHub Copilot Chat extensions are already installed. Sign in to yours.
+5. **In S.2, use Option A** and skip its step 1, the memory check: start Liferay with `docker compose up -d`. The first start takes about 4 minutes.
+
+⚠️ **Keep the codespace until the course ends.** Your work lives in it: deleting the codespace deletes your workspace and your Liferay. Stopping it, or GitHub stopping it when you're away, keeps both. After a restart, run `docker compose up -d` again if `docker compose ps` doesn't show Liferay running.
+
+📖 **Why it matters:** the codespace runs the same `docker-compose.yml` and workspace as everyone else, so every exercise, script and prompt works unchanged. Only where the computer is differs. The setup lives in `.devcontainer/` if you're curious.

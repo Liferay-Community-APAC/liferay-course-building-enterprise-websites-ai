@@ -310,7 +310,7 @@ em { color: inherit; }
   <nav class="sidebar" aria-label="Table of contents">
     <details class="wb-levels"><summary><span class="wb-levels-title">Workbook</span> <span class="wb-pos">Setup</span></summary><a href="index.html">Start here</a><p class="day">Day 1</p><a href="setup.html" class="current">Setup</a><a href="level-1.html">1 · Users and permissions</a><a href="level-2.html">2 · Sites</a><a href="level-3.html">3 · Pages, master pages and navigation</a><a href="level-4.html">4 · Fragments and page compositions</a><a href="level-5.html">5 · Design</a><a href="level-6.html">6 · Content in Liferay CMS</a><p class="day">Day 2</p><a href="level-7.html">7 · Displaying content</a><a href="level-8.html">8 · Commerce</a><a href="level-9.html">9 · Headless APIs</a><a href="level-10.html">10 · Workflow and publishing</a><a href="level-11.html">11 · Search</a><a href="level-12.html">12 · Objects</a><a href="level-13.html">13 · Personalization</a><p class="day">Bonus</p><a href="level-14.html">14 · Liferay AI Hub</a></details>
     <input class="toc-filter" type="search" placeholder="Filter this guide&hellip;" aria-label="Filter table of contents">
-    <div class="toc"><ul><li class="toc-level-2"><a href="#s0-get-the-course-repository-and-open-it-in-vs-code">S.0 — Get the course repository and open it in VS Code</a></li><li class="toc-level-2"><a href="#s1-seed-the-context-files">S.1 — Seed the context files</a></li><li class="toc-level-2"><a href="#s2-start-postgresql-and-liferay-dxp">S.2 — Start PostgreSQL and Liferay DXP</a><ul><li class="toc-level-3"><a href="#first-for-both-options-your-activation-key">First, for both options: your activation key</a></li><li class="toc-level-3"><a href="#option-a-docker">Option A: Docker</a></li><li class="toc-level-3"><a href="#option-b-without-docker">Option B: without Docker</a></li><li class="toc-level-3"><a href="#verify-for-both-options">Verify, for both options</a></li></ul></li><li class="toc-level-2"><a href="#s3-save-the-admin-credentials-for-the-agent">S.3 — Save the admin credentials for the agent</a></li><li class="toc-level-2"><a href="#s4-turn-on-liferays-mcp-server">S.4 — Turn on Liferay&#x27;s MCP server</a></li><li class="toc-level-2"><a href="#s5-read-the-terrain">S.5 — Read the terrain</a></li></ul></div>
+    <div class="toc"><ul><li class="toc-level-2"><a href="#s0-get-the-course-repository-and-open-it-in-vs-code">S.0 — Get the course repository and open it in VS Code</a></li><li class="toc-level-2"><a href="#s1-seed-the-context-files">S.1 — Seed the context files</a></li><li class="toc-level-2"><a href="#s2-start-postgresql-and-liferay-dxp">S.2 — Start PostgreSQL and Liferay DXP</a><ul><li class="toc-level-3"><a href="#first-for-both-options-your-activation-key">First, for both options: your activation key</a></li><li class="toc-level-3"><a href="#option-a-docker">Option A: Docker</a></li><li class="toc-level-3"><a href="#option-b-without-docker">Option B: without Docker</a></li><li class="toc-level-3"><a href="#verify-for-both-options">Verify, for both options</a></li></ul></li><li class="toc-level-2"><a href="#s3-save-the-admin-credentials-for-the-agent">S.3 — Save the admin credentials for the agent</a></li><li class="toc-level-2"><a href="#s4-turn-on-liferays-mcp-server">S.4 — Turn on Liferay&#x27;s MCP server</a></li><li class="toc-level-2"><a href="#s5-read-the-terrain">S.5 — Read the terrain</a></li><li class="toc-level-2"><a href="#running-the-course-in-github-codespaces">Running the course in GitHub Codespaces</a></li></ul></div>
   </nav>
   <div class="content-wrap">
     <main class="doc-content">
@@ -332,6 +332,7 @@ em { color: inherit; }
 <h2 id="s0-get-the-course-repository-and-open-it-in-vs-code">S.0 — Get the course repository and open it in VS Code<a aria-hidden="true" class="heading-anchor" href="#s0-get-the-course-repository-and-open-it-in-vs-code" tabindex="-1">#</a></h2>
 <p class="wb wb-goal">🎯 <strong>Goal:</strong> the course repository on your computer, open as a folder in VS Code, with a terminal and your agent's chat ready, and your agent reading the course's instructions.</p>
 <p class="wb wb-tags"><strong>Skills:</strong> none, you do this yourself</p>
+<p class="wb wb-say">💡 <strong>Can't install or run Docker, Java or Blade on your computer, or does it have less than 16 GB of memory?</strong> Run the course in <strong>GitHub Codespaces</strong> instead, a cloud machine with everything installed: follow <a href="#running-the-course-in-github-codespaces"><em>Running the course in GitHub Codespaces</em></a> at the end of this chapter instead of steps 1 to 5, then come back for step 6.</p>
 <p class="wb wb-do-label">📋 <strong>Before the prompt:</strong></p>
 <ol class="wb-list wb-do">
 <li><strong>Pick a short folder for your courses.</strong> Use a path with no spaces, outside any folder synced by OneDrive, iCloud Drive or Dropbox: sync tools lock the files the build writes. We use <code>~/courses</code> on macOS and Linux, and <code>C:\courses</code> on Windows.</li>
@@ -715,6 +716,50 @@ sites already exist in the instance.
 <li><em>Global Menu</em> → <em>Control Panel</em> → <em>Sites</em>: the only sites are Liferay's defaults. The Clarity sites don't exist yet.</li>
 </ol>
 <p class="wb wb-note">ℹ️ <strong>Note:</strong> from here on, start a new agent session when you move to an exercise that doesn't build directly on the previous one, as the workbook's <em>Working rules</em> describe. To start one in VS Code: <em>Claude Code:</em> type <code>/clear</code> in its chat; <em>OpenAI Codex:</em> click <strong>New chat</strong> (+) at the top of the Codex panel; <em>GitHub Copilot:</em> click <strong>New Chat</strong> (+) at the top of the Chat view, and check it's still in <em>Agent</em> mode.</p>
+<h2 id="running-the-course-in-github-codespaces">Running the course in GitHub Codespaces<a aria-hidden="true" class="heading-anchor" href="#running-the-course-in-github-codespaces" tabindex="-1">#</a></h2>
+<p class="wb wb-goal">🎯 <strong>Goal:</strong> the course in a cloud machine, with JDK 21, Blade, Python, Node, Docker, Chrome and the agents' extensions already installed, so nothing needs installing or allowing on your computer.</p>
+<p class="wb wb-tags"><strong>Skills:</strong> none, you do this yourself</p>
+<p><strong>What you need:</strong></p>
+<ul>
+<li>A <strong>GitHub account</strong> (a free one is fine), and either a browser or VS Code with the <strong>GitHub Codespaces</strong> extension.</li>
+<li>A network that reaches <code>github.com</code>, <code>*.github.dev</code> and <code>*.app.github.dev</code>. Your computer only shows the screen: downloads, builds and Liferay all run in GitHub's cloud.</li>
+<li><strong>Usage:</strong></li>
+<li>The codespace has 4 cores and 16 GB. A free personal account includes 120 core-hours a month, about 30 hours on this machine, which covers the two days.</li>
+<li>The codespace stops after 30 minutes without activity. Stop it yourself at the end of each day: on <a href="https://github.com/codespaces">github.com/codespaces</a>, open its <strong>⋯</strong> menu and choose <strong>Stop codespace</strong>.</li>
+</ul>
+<p class="wb wb-do-label">📋 <strong>Steps:</strong></p>
+<ol class="wb-list wb-do">
+<li>
+<p><strong>Save your activation key as a Codespaces secret</strong> (optional, but it saves a step):</p>
+<ol>
+<li>Open <a href="https://github.com/settings/codespaces">github.com/settings/codespaces</a> and click <strong>New secret</strong>.</li>
+<li>Name it <code>LIFERAY_ACTIVATION_KEY</code>.</li>
+<li>Open your key file (<code>.xml</code>) in a text editor and paste its whole content as the value.</li>
+<li>Under <em>Repository access</em>, choose <code>Liferay-Community-APAC/liferay-course-building-enterprise-websites-ai</code>.</li>
+</ol>
+<p>The codespace writes it to <code>configs/local/deploy/</code>, which git ignores. Without the secret, drag the key file onto that folder in the Explorer later, as S.2 describes.</p>
+</li>
+<li>
+<p><strong>Create the codespace:</strong> open <a href="https://codespaces.new/Liferay-Community-APAC/liferay-course-building-enterprise-websites-ai?quickstart=1">codespaces.new/Liferay-Community-APAC/liferay-course-building-enterprise-websites-ai</a> and click <strong>Create codespace</strong>. The machine type is set to 4 cores and 16 GB for you.</p>
+<p>The first creation takes about 10 minutes: it installs Blade and Chrome and downloads Liferay (a few GB). Later starts take a minute.</p>
+</li>
+<li>
+<p><strong>Open it in VS Code on your computer</strong> if you can: in the codespace, open the menu (☰, top left) and choose <strong>Open in VS Code Desktop</strong>. VS Code then forwards Liferay to <code>http://localhost:8080</code> on your computer, exactly as the workbook writes it, which also suits the free key, issued for <code>localhost</code>.</p>
+<p><strong>In the browser only?</strong> That works too. Liferay is then at the address in the <strong>Ports</strong> tab (next to <em>Terminal</em>), on the <strong>Liferay (8080)</strong> row: <code>https://&lt;your-codespace&gt;-8080.app.github.dev</code>. Wherever the workbook says <code>http://localhost:8080</code> for your browser, use that address instead. Your agent keeps using <code>localhost:8080</code> inside the codespace.</p>
+</li>
+<li>
+<p><strong>Continue with S.0's step 6.</strong> Two differences:</p>
+<ul>
+<li>Your workspace root is <code>/workspaces/liferay-course-building-enterprise-websites-ai</code>, not <code>bewl-ai</code>.</li>
+<li>The Claude Code, Codex and GitHub Copilot Chat extensions are already installed. Sign in to yours.</li>
+</ul>
+</li>
+<li>
+<p><strong>In S.2, use Option A</strong> and skip its step 1, the memory check: start Liferay with <code>docker compose up -d</code>. The first start takes about 4 minutes.</p>
+</li>
+</ol>
+<p class="adm-block adm-warning">⚠️ <strong>Keep the codespace until the course ends.</strong> Your work lives in it: deleting the codespace deletes your workspace and your Liferay. Stopping it, or GitHub stopping it when you're away, keeps both. After a restart, run <code>docker compose up -d</code> again if <code>docker compose ps</code> doesn't show Liferay running.</p>
+<p class="wb wb-why">📖 <strong>Why it matters:</strong> the codespace runs the same <code>docker-compose.yml</code> and workspace as everyone else, so every exercise, script and prompt works unchanged. Only where the computer is differs. The setup lives in <code>.devcontainer/</code> if you're curious.</p>
 <nav class="wb-pager" aria-label="Workbook pages"><a class="prev" href="index.html"><span>← Back to</span>Start here</a><a class="next" href="level-1.html"><span>Next →</span>Level 1 — Users and permissions</a></nav>
     </main>
   </div>
