@@ -25,7 +25,7 @@ Then start a new agent session (the workbook's *Working rules* say how for your 
 - **User group:** a set of users, here one per Clarity department (for example *Marketing*).
 - **Regular role:** a role that applies everywhere in the instance.
 - **Site role:** a role that applies only inside the sites where it's assigned.
-- **External reference code (ERC):** an ID you choose (here `PERSONA-<SCREENNAME>`) that lets a prompt find the same item again, so it can run twice safely.
+- **External reference code (ERC):** an ID you choose (here `PERSONA-` and the screen name in capitals, such as `PERSONA-CHRISTIANCARTER`) that lets a prompt find the same item again, so it can run twice safely.
 - **Impersonate:** an admin action that opens Liferay as another user, so you see exactly what they see.
 
 ℹ️ **Note:** the roles get their permissions once the site exists, in Level 2.
@@ -45,8 +45,9 @@ context-source:
 2. Create the roles in data/roles.csv: "regular" rows as regular roles,
    "site" rows as site roles, each with its description.
 3. Create the users in data/personas.csv, with an external reference code
-   of the form PERSONA-<SCREENNAME>, the screen name, email, first and last
-   name and job title from the file. Give each of them the password "learn"
+   of the form PERSONA-<SCREENNAME>, with the screen name in capitals
+   (PERSONA-CHRISTIANCARTER), the screen name, email, first and last name
+   and job title from the file. Give each of them the password "learn"
    (the course's shared training password) and make sure none of them is
    asked to change it at first sign-in. Upload the portrait where the file
    lists one.
@@ -75,7 +76,7 @@ groups and roles as Liferay returns them, not as you intended them.
 
 - **AC 1.1-1** · *API, as the admin:* the five user groups in `context-source/data/user-groups.csv` exist.
 - **AC 1.1-2** · *API, as the admin:* the roles in `context-source/data/roles.csv` exist, each as the type its row says (regular or site).
-- **AC 1.1-3** · *API, as the admin:* the seven personas exist with the external reference codes `PERSONA-<SCREENNAME>`, active, each with the job title, user group and regular role in `personas.csv`.
+- **AC 1.1-3** · *API, as the admin:* the seven personas exist with the external reference codes `PERSONA-<SCREENNAME>` (the screen name in capitals), active, each with the job title, user group and regular role in `personas.csv`.
 - **AC 1.1-4** · *Browser, as Christian Carter:* signing in with `learn` lands in the portal, not on a password change screen.
 
 📖 **Why it matters:** in the Control Panel you can also assign a role to a **user group**, so every member gets it. Liferay's headless API assigns roles to users only, so the agent assigns them one by one here. You can see both kinds of assignee in *Global Menu* → *Control Panel* → *Roles* → a role → *Assignees*.
@@ -93,7 +94,7 @@ groups and roles as Liferay returns them, not as you intended them.
 - **C.** Liferay's headless API assigns roles to users only, not to user groups.
 - **D.** The prompt told the agent not to use user groups for anything.
 
-**Question 2.** Each persona gets an external reference code like `PERSONA-CCARTER`. You run the 1.1 prompt a second time. What does the ERC make possible?
+**Question 2.** Each persona gets an external reference code like `PERSONA-CHRISTIANCARTER`. You run the 1.1 prompt a second time. What does the ERC make possible?
 
 - **A.** The agent updates the same user instead of adding a duplicate.
 - **B.** Personas sign in with it instead of an email, which is faster.
@@ -163,6 +164,6 @@ me whether the test or my build is wrong before changing either.
 ✅ **Success looks like:**
 1. In `tests/e2e`, `npx playwright test` runs one test per acceptance criterion of Setup and Level 1, each named by its id, and all pass.
 2. In the Control Panel, remove Christian Carter from the **Marketing** user group, and run the tests again: **AC 1.1-3** fails, and the others pass. Add Christian back: all pass.
-3. No file under `tests/e2e` contains the admin password.
+3. The tests read the admin's credentials from `configs/local/admin.properties` only: no file under `tests/e2e` holds a copy of them. Look for where the admin signs in, not for the word: the admin's password and the personas' are the same in this course (`learn`), so a plain search for it also finds the persona sign-ins.
 
 📖 **Why it matters:** the ✅ Verify steps are you checking once, by eye. A test suite checks the same criteria again in a minute, after every deploy and on every environment, and its failures name the criterion that broke. Writing it from acceptance criteria, rather than from what the agent built, is what makes it catch the agent's mistakes.
