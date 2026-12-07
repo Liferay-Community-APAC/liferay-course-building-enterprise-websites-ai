@@ -34,7 +34,7 @@
 
 **Ask next:** When would you rather assign the role to the user group in the UI? (When people join and leave the team often: membership then carries the role.)
 
-**Question 2.** Each persona gets an external reference code like `PERSONA-CCARTER`. You run the 1.1 prompt a second time. What does the ERC make possible?
+**Question 2.** Each persona gets an external reference code like `PERSONA-CHRISTIANCARTER`. You run the 1.1 prompt a second time. What does the ERC make possible?
 
 ✔ **Answer: A.** The agent updates the same user instead of adding a duplicate. An ERC is an ID you choose, so a prompt can find the same item again. The agent upserts by ERC: it updates the user that already has that code instead of adding a second one. That's what makes every prompt in the course safe to run twice.
 
