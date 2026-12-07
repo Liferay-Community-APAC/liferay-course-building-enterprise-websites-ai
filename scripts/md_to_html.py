@@ -45,7 +45,7 @@ except ImportError as exc:  # pragma: no cover - environment guard
 # Checked in this order — first match wins.
 WARN_MARKERS = ("watch-point", "watch out", "do not")
 TEST_MARKERS = ("what this tests", "expected answer", "how to test")
-INFO_MARKERS = ("prerequisite", "scope note", "forward-link", "note")
+INFO_MARKERS = ("prerequisite", "scope note", "forward-link", "note", "注")
 
 
 # --------------------------------------------------------------------------
@@ -422,11 +422,11 @@ def style_workbook_blocks(soup: BeautifulSoup) -> None:
         if not text:
             continue
         css = next((c for icon, c in BLOCK_ICONS.items() if text.startswith(icon)), None)
-        if css is None and re.match(r"^(Requirement|Skills):", text):
+        if css is None and re.match(r"^(Requirement|Skills|要件|スキル):", text):
             css = "wb-tags"
-        if css is None and re.match(r"^Question \d+\.", text):
+        if css is None and re.match(r"^(Question|問題) \d+\.", text):
             css = "wb-quiz-q"
-        if css is None and text.startswith("Ask next:"):
+        if css is None and text.startswith(("Ask next:", "次に聞く:")):
             css = "wb-ask"
         if css is None:
             continue
@@ -450,7 +450,7 @@ def apply_callouts(soup: BeautifulSoup) -> None:
 # --------------------------------------------------------------------------
 
 PAGE_TEMPLATE = """<!doctype html>
-<html lang="en">
+<html lang="{lang}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -464,15 +464,16 @@ PAGE_TEMPLATE = """<!doctype html>
 </head>
 <body>
 <header class="topbar">
-  <button class="menu-toggle" type="button" aria-label="Toggle table of contents">&#9776;</button>
+  <button class="menu-toggle" type="button" aria-label="{ui[menu]}">&#9776;</button>
   <a class="logo" href="{home}"><span class="dot"></span>BEWL with AI</a>
   <div class="doc-title">{title}</div>
   <div class="spacer"></div>
+{switch}
 </header>
 <div class="layout">
-  <nav class="sidebar" aria-label="Table of contents">
+  <nav class="sidebar" aria-label="{ui[toc]}">
     {sidebar_nav}
-    <input class="toc-filter" type="search" placeholder="Filter this guide&hellip;" aria-label="Filter table of contents">
+    <input class="toc-filter" type="search" placeholder="{ui[filter]}" aria-label="{ui[filter_label]}">
     <div class="toc">{toc}</div>
   </nav>
   <div class="content-wrap">
@@ -483,7 +484,7 @@ PAGE_TEMPLATE = """<!doctype html>
     </main>
   </div>
 </div>
-<button class="back-to-top" type="button" aria-label="Back to top">&#8593;</button>
+<button class="back-to-top" type="button" aria-label="{ui[top]}">&#8593;</button>
 <script>
 {js}
 </script>
@@ -547,6 +548,14 @@ body {
   text-overflow: ellipsis; max-width: 55vw;
 }
 .topbar .spacer { flex: 1; }
+.topbar .lang-switch { font-size: .85rem; border: 1px solid var(--lf-neutral-2); border-radius: 999px; padding: .1rem .7rem; color: var(--lf-neutral-8); text-decoration: none; white-space: nowrap; }
+.topbar .lang-switch:hover { background: var(--lf-hover-bg); color: var(--lf-neutral-10); }
+html:lang(ja) body { font-family: "Source Sans 3", "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic UI", "Yu Gothic", Meiryo, "Noto Sans JP", system-ui, sans-serif; line-break: strict; }
+html:lang(ja) .wb-levels .wb-levels-title, html:lang(ja) .wb-levels .day { text-transform: none; letter-spacing: 0; }
+/* An embedded walkthrough player (docs/walkthroughs/<name>.ja.html?embed) */
+.doc-content figure.wb-video { margin: 0 0 1.25rem; }
+.doc-content figure.wb-video iframe { display: block; width: 100%; aspect-ratio: 16 / 10.4; border: 0; border-radius: 12px; background: #10151c; }
+.doc-content figure.wb-video figcaption { font-size: .85rem; color: var(--lf-neutral-6); margin-top: .35rem; }
 .menu-toggle {
   display: none; background: transparent; border: 1px solid var(--lf-neutral-2);
   color: var(--lf-neutral-10); border-radius: 6px; padding: .3rem .55rem; font-size: 1rem; cursor: pointer;
@@ -941,8 +950,34 @@ JS = """
 """
 
 
-def build_page(md_text: str, home: str = "../", sidebar_nav: str = "", before: str = "", after: str = "") -> str:
+# The page's own words, per language (the workbook pages are English or Japanese).
+UI = {
+    "en": {"filter": "Filter this guide&hellip;", "filter_label": "Filter table of contents", "menu": "Toggle table of contents",
+           "top": "Back to top", "toc": "Table of contents", "copy": "Copy to clipboard",
+           "newer": "A newer version of this page is available.", "reload": "Reload", "dismiss": "Dismiss"},
+    "ja": {"filter": "このページを絞り込む&hellip;", "filter_label": "目次を絞り込む", "menu": "目次の表示を切り替える",
+           "top": "ページの先頭へ", "toc": "目次", "copy": "クリップボードにコピー",
+           "newer": "このページの新しいバージョンがあります。", "reload": "再読み込み", "dismiss": "閉じる"},
+}
+
+
+def set_heading_ids(soup: BeautifulSoup, ids: list[str]) -> None:
+    """Give the page's h1-h4 headings these ids, in order (a translation takes
+    its original's anchors, so links and walkthroughs land on the same step)."""
+    for heading, heading_id in zip(soup.find_all(["h1", "h2", "h3", "h4"]), ids):
+        heading["id"] = heading_id
+
+
+def heading_ids(md_text: str) -> list[str]:
+    soup, _ = convert_markdown(md_text)
+    return [h.get("id", "") for h in soup.find_all(["h1", "h2", "h3", "h4"])]
+
+
+def build_page(md_text: str, home: str = "../", sidebar_nav: str = "", before: str = "", after: str = "",
+               lang: str = "en", switch: str = "", ids: list[str] | None = None) -> str:
     soup, title = convert_markdown(md_text)
+    if ids:
+        set_heading_ids(soup, ids)
 
     toc_tree = build_toc_tree(soup)
     toc_html = render_toc(toc_tree)
@@ -954,7 +989,10 @@ def build_page(md_text: str, home: str = "../", sidebar_nav: str = "", before: s
     style_workbook_blocks(soup)
     wrap_copyable_blocks(soup)
 
-    content_html = str(soup)
+    ui = UI[lang]
+    content_html = str(soup).replace('aria-label="Copy to clipboard"', f'aria-label="{ui["copy"]}"')
+    js = (JS.replace("A newer version of this page is available.", ui["newer"])
+          .replace("'Reload'", repr(ui["reload"])).replace("'Dismiss'", repr(ui["dismiss"])))
 
     return PAGE_TEMPLATE.format(
         title=html.escape(title),
@@ -965,7 +1003,10 @@ def build_page(md_text: str, home: str = "../", sidebar_nav: str = "", before: s
         before=before,
         after=after,
         css=CSS,
-        js=JS,
+        js=js,
+        lang=lang,
+        ui=ui,
+        switch=switch,
     )
 
 

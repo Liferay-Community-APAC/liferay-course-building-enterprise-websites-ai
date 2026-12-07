@@ -1,0 +1,663 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>レベル 9 — ヘッドレス API: レガシーデータのインポート</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@400;600&family=Source+Sans+3:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+
+:root {
+  /* Design tokens pulled from learn.liferay.com's own stylesheet
+     (https://liferaylearnglobalcss-exte5a2learn-extprd.lfr.cloud/global.css)
+     — the CSS custom-property fallback values there, e.g.
+     var(--color-brand-primary, #0b5fff), are learn.liferay.com's real
+     palette, not an approximation of it. */
+  --lf-brand: #0b5fff;
+  --lf-brand-hover: #0053f0;
+  --lf-brand-active: #004ad7;
+
+  --lf-neutral-0: #ffffff;
+  --lf-neutral-1: #f7f7f8;
+  --lf-neutral-2: #e2e2e4;
+  --lf-neutral-4: #b1b2b9;
+  --lf-neutral-6: #82828c;
+  --lf-neutral-8: #54555f;
+  --lf-neutral-9: #33343d;
+  --lf-neutral-10: #282934;
+
+  --lf-active-bg: #e6edfb;
+  --lf-hover-bg: #edf3fe;
+
+  --lf-warning-bg: #f7eae0;   --lf-warning-text: #944000;
+  --lf-success-bg: #e9f5e8;   --lf-success-text: #3b892f;
+  --lf-info-bg: #e6ebf5;      --lf-info-text: #25488a;
+
+  --lf-font-sans: 'Source Sans 3', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+  --lf-font-mono: 'Source Code Pro', Consolas, Menlo, "Liberation Mono", monospace;
+  --lf-radius: 0.5rem;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  font-family: var(--lf-font-sans);
+  color: var(--lf-neutral-8);
+  background: var(--lf-neutral-0);
+  line-height: 1.6;
+}
+
+/* Top bar */
+.topbar {
+  position: fixed; top: 0; left: 0; right: 0; height: 60px;
+  background: var(--lf-neutral-0); color: var(--lf-neutral-10);
+  display: flex; align-items: center; gap: .75rem; padding: 0 1rem;
+  z-index: 50; border-bottom: 1px solid var(--lf-neutral-2);
+}
+.topbar .logo { font-weight: 700; font-size: 1.05rem; display: flex; align-items: center; gap: .45rem; letter-spacing: .01em; color: var(--lf-neutral-10); }
+.topbar .logo .dot { width: .55rem; height: .55rem; border-radius: 50%; background: var(--lf-brand); }
+.topbar .doc-title {
+  color: var(--lf-neutral-6); font-size: .85rem; border-left: 1px solid var(--lf-neutral-2);
+  padding-left: .75rem; margin-left: .1rem; white-space: nowrap; overflow: hidden;
+  text-overflow: ellipsis; max-width: 55vw;
+}
+.topbar .spacer { flex: 1; }
+.topbar .lang-switch { font-size: .85rem; border: 1px solid var(--lf-neutral-2); border-radius: 999px; padding: .1rem .7rem; color: var(--lf-neutral-8); text-decoration: none; white-space: nowrap; }
+.topbar .lang-switch:hover { background: var(--lf-hover-bg); color: var(--lf-neutral-10); }
+html:lang(ja) body { font-family: "Source Sans 3", "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic UI", "Yu Gothic", Meiryo, "Noto Sans JP", system-ui, sans-serif; line-break: strict; }
+html:lang(ja) .wb-levels .wb-levels-title, html:lang(ja) .wb-levels .day { text-transform: none; letter-spacing: 0; }
+/* An embedded walkthrough player (docs/walkthroughs/<name>.ja.html?embed) */
+.doc-content figure.wb-video { margin: 0 0 1.25rem; }
+.doc-content figure.wb-video iframe { display: block; width: 100%; aspect-ratio: 16 / 10.4; border: 0; border-radius: 12px; background: #10151c; }
+.doc-content figure.wb-video figcaption { font-size: .85rem; color: var(--lf-neutral-6); margin-top: .35rem; }
+.menu-toggle {
+  display: none; background: transparent; border: 1px solid var(--lf-neutral-2);
+  color: var(--lf-neutral-10); border-radius: 6px; padding: .3rem .55rem; font-size: 1rem; cursor: pointer;
+}
+
+/* Layout */
+.layout { display: flex; padding-top: 60px; min-height: 100vh; }
+.sidebar {
+  position: fixed; top: 60px; bottom: 0; left: 0; width: 300px;
+  overflow-y: auto; background: var(--lf-neutral-1); border-right: 1px solid var(--lf-neutral-2);
+  padding: 1rem .85rem 2.5rem; z-index: 40;
+}
+.toc-filter {
+  width: 100%; padding: .5rem .65rem; border: 1px solid var(--lf-neutral-2);
+  border-radius: 6px; font-size: .85rem; margin-bottom: .85rem; background: var(--lf-neutral-0);
+  font-family: inherit; color: var(--lf-neutral-10);
+}
+.toc ul { list-style: none; margin: 0; padding-left: 1rem; }
+.toc > div > ul, .toc > ul { padding-left: 0; }
+.toc a {
+  display: block; padding: .32rem .55rem .32rem .65rem; color: var(--lf-neutral-8);
+  text-decoration: none; font-size: .86rem; line-height: 1.35; border-left: 2px solid transparent;
+}
+.toc li.toc-level-2 > a { font-weight: 700; color: var(--lf-neutral-10); font-size: .9rem; margin-top: .4rem; }
+.toc li.toc-level-3 > a { font-weight: 500; }
+.toc li.toc-level-4 > a { font-size: .8rem; color: var(--lf-neutral-6); }
+.toc a:hover { color: var(--lf-neutral-10); background: var(--lf-hover-bg); }
+.toc a.active { background: var(--lf-active-bg); border-left-color: var(--lf-brand); color: var(--lf-brand-active); font-weight: 700; }
+
+.content-wrap { margin-left: 300px; flex: 1; min-width: 0; display: flex; justify-content: center; padding: 2.5rem 2rem 7rem; }
+.doc-content { max-width: 840px; width: 100%; min-width: 0; }
+
+/* Headings — learn.liferay.com's article headings are plain, undecorated:
+   no colored rule under h1, just weight and the neutral-10 ink. */
+.doc-content h1 { font-size: 2rem; line-height: 1.25; margin: 0 0 1rem; color: var(--lf-neutral-10); font-weight: 700; }
+.doc-content h1 + p { font-size: 1.1rem; color: var(--lf-neutral-6); margin-top: 0; }
+.doc-content h2 {
+  font-size: 1.5rem; margin: 2.75rem 0 1rem; padding-top: .75rem;
+  border-top: 1px solid var(--lf-neutral-2); color: var(--lf-neutral-10); font-weight: 700; scroll-margin-top: 78px;
+}
+.doc-content h2:first-of-type { border-top: 0; margin-top: 1.75rem; }
+.doc-content h3 { font-size: 1.2rem; margin: 2rem 0 .75rem; color: var(--lf-neutral-10); font-weight: 600; scroll-margin-top: 78px; }
+.doc-content h4 { font-size: 1rem; margin: 1.5rem 0 .6rem; color: var(--lf-neutral-10); font-weight: 600; scroll-margin-top: 78px; }
+/* Workbook blocks */
+.doc-content p.wb { margin: 1rem 0 .5rem; }
+.doc-content p.wb-meta { display: inline-block; background: var(--lf-neutral-1); border: 1px solid var(--lf-neutral-2); border-radius: 999px; padding: .2rem .8rem; font-size: .9rem; color: var(--lf-neutral-8); margin: 0 0 1rem; }
+.doc-content p.wb-goal { font-size: 1.05rem; color: var(--lf-neutral-10); margin-top: .25rem; }
+.doc-content p.wb-tags { font-size: .85rem; color: var(--lf-neutral-6); margin-top: -.25rem; }
+.doc-content p.wb-say { background: #fff8e6; border-left: 4px solid #d79839; padding: .6rem .9rem; border-radius: 0 var(--lf-radius) var(--lf-radius) 0; }
+.doc-content p.wb-why { background: var(--lf-info-bg); color: var(--lf-info-text); padding: .65rem .95rem; border-radius: var(--lf-radius); margin-top: 1.25rem; }
+.doc-content p.wb-note { background: var(--lf-info-bg); color: var(--lf-info-text); padding: .65rem .95rem; border-radius: var(--lf-radius); }
+.doc-content p.wb-verify-label { margin-top: 1.5rem; }
+.doc-content ol.wb-verify { background: var(--lf-success-bg); border-radius: var(--lf-radius); padding: .75rem 1rem .75rem 2.4rem; margin-top: .25rem; }
+.doc-content ol.wb-verify li { margin: .35rem 0; }
+.doc-content ol.wb-do, .doc-content ul.wb-do { background: var(--lf-neutral-1); border-radius: var(--lf-radius); padding: .75rem 1rem .75rem 2.4rem; margin-top: .25rem; }
+.doc-content h2 + p.wb-meta { margin-top: -.25rem; }
+/* Acceptance criteria: what the Playwright bonus tests */
+.doc-content p.wb-ac-label { margin-top: 1.25rem; font-size: .95rem; }
+.doc-content ul.wb-ac { border-left: 3px solid var(--lf-neutral-3, #cdced9); padding: .25rem .5rem .25rem 1.9rem; margin-top: .25rem; font-size: .92rem; color: var(--lf-neutral-8); }
+.doc-content ul.wb-ac li { margin: .3rem 0; }
+/* Knowledge checks: questions in the learners' workbook, answers in the demo workbook */
+.doc-content p.wb-quiz-q { margin-top: 1.5rem; font-weight: 500; }
+.doc-content ul.wb-quiz { list-style: none; padding: 0; margin: .4rem 0 1rem; display: grid; gap: .35rem; }
+.doc-content ul.wb-quiz li { border: 1px solid var(--lf-neutral-2); border-radius: var(--lf-radius); padding: .45rem .8rem; margin: 0; }
+.doc-content p.wb-answer { background: var(--lf-success-bg); padding: .6rem .9rem; border-radius: var(--lf-radius); }
+.doc-content ul.wb-quiz-why { color: var(--lf-neutral-8); font-size: .95rem; }
+.doc-content p.wb-ask { border-left: 4px solid var(--lf-neutral-3, #cdced9); padding: .2rem .9rem; color: var(--lf-neutral-8); }
+
+/* Workbook navigation */
+.wb-levels { padding: 0 .25rem .75rem; margin-bottom: .75rem; border-bottom: 1px solid var(--lf-neutral-2); }
+.wb-levels summary { cursor: pointer; list-style: none; display: flex; justify-content: space-between; align-items: center; padding: .35rem .5rem; border: 1px solid var(--lf-neutral-2); border-radius: var(--lf-radius); margin-bottom: .4rem; }
+.wb-levels summary::-webkit-details-marker { display: none; }
+.wb-levels summary::after { content: "▾"; color: var(--lf-neutral-6); }
+.wb-levels[open] summary::after { content: "▴"; }
+.wb-levels .wb-levels-title { font-size: .72rem; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; color: var(--lf-neutral-6); }
+.wb-levels .wb-pos { font-size: .85rem; font-weight: 700; color: var(--lf-brand-active); margin-left: auto; margin-right: .4rem; }
+.wb-levels a { display: block; padding: .2rem .5rem; border-radius: 4px; font-size: .86rem; color: var(--lf-neutral-8); text-decoration: none; }
+.wb-levels a:hover { background: var(--lf-hover-bg); color: var(--lf-neutral-10); }
+.wb-levels a.current { background: var(--lf-active-bg); color: var(--lf-brand-active); font-weight: 700; }
+.wb-levels .day { font-size: .72rem; font-weight: 700; color: var(--lf-neutral-6); margin: .5rem .5rem .1rem; text-transform: uppercase; letter-spacing: .05em; }
+.wb-crumb { font-size: .85rem; color: var(--lf-neutral-6); margin-bottom: .5rem; }
+.wb-crumb a { color: var(--lf-neutral-6); }
+.wb-pager { display: flex; justify-content: space-between; gap: 1rem; margin-top: 3.5rem; padding-top: 1.25rem; border-top: 1px solid var(--lf-neutral-2); }
+.wb-pager a { display: block; flex: 1; max-width: 48%; border: 1px solid var(--lf-neutral-2); border-radius: var(--lf-radius); padding: .7rem 1rem; text-decoration: none; color: var(--lf-neutral-10); }
+.wb-pager a:hover { border-color: var(--lf-brand); }
+.wb-pager a span { display: block; font-size: .78rem; color: var(--lf-neutral-6); text-transform: uppercase; letter-spacing: .05em; }
+.wb-pager a.next { text-align: right; margin-left: auto; }
+.heading-anchor { margin-left: .45rem; opacity: 0; text-decoration: none; color: var(--lf-brand); font-weight: 400; font-size: .8em; }
+h2:hover .heading-anchor, h3:hover .heading-anchor, h4:hover .heading-anchor { opacity: 1; }
+
+/* Body text — learn.liferay.com renders article paragraphs in neutral-8,
+   reserving neutral-10 for headings and emphasis. */
+.doc-content p { margin: .85rem 0; color: var(--lf-neutral-8); }
+.doc-content strong { color: var(--lf-neutral-10); font-weight: 600; }
+.doc-content ul, .doc-content ol { padding-left: 1.4rem; }
+.doc-content li { margin: .3rem 0; color: var(--lf-neutral-8); }
+.doc-content hr { border: 0; border-top: 1px solid var(--lf-neutral-2); margin: 2.75rem 0; }
+.doc-content a { color: var(--lf-brand); }
+.doc-content a:hover { color: var(--lf-brand-active); text-decoration: underline; }
+.doc-content code {
+  font-family: var(--lf-font-mono); background: var(--lf-neutral-2); color: var(--lf-neutral-10);
+  padding: .125rem .4rem; border-radius: 4px; font-size: .88em;
+}
+em { color: inherit; }
+.doc-content img {
+  max-width: 100%; height: auto; display: block; margin: 1.1rem 0;
+  border: 1px solid var(--lf-neutral-2); border-radius: 8px; box-shadow: 0 1px 3px rgba(0,0,0,.08);
+}
+
+/* Admonitions — learn.liferay.com's own "adm-*" callout vocabulary
+   (adm-warning / adm-note / adm-important), same background/text pairs. */
+.doc-content p.adm-block { padding: .75rem 1rem; border-radius: var(--lf-radius); margin: 1.1rem 0; }
+.doc-content p.adm-warning { background: var(--lf-warning-bg); color: var(--lf-warning-text); }
+.doc-content p.adm-note { background: var(--lf-success-bg); color: var(--lf-success-text); }
+.doc-content p.adm-important { background: var(--lf-info-bg); color: var(--lf-info-text); }
+.doc-content p.adm-block strong:first-child { color: inherit; }
+
+/* Blockquotes — learn.liferay.com's lightweight quoted style: a thin blue
+   rule and no filled background, used both for a short quoted prompt and
+   for a documentation aside that mixes prose with nested code examples. */
+.doc-content blockquote {
+  border-left: 2px solid var(--lf-brand); color: var(--lf-neutral-8);
+  font-size: 1.125rem; font-weight: 300; line-height: 1.5;
+  margin: 1.5rem 0; padding-left: 1.5rem;
+}
+.doc-content blockquote p { margin: .6rem 0; }
+.doc-content blockquote code { background: var(--lf-neutral-2); }
+.doc-content blockquote.aside { font-size: 1rem; font-weight: 400; }
+.doc-content blockquote.aside h3 { font-size: 1.1rem; margin-top: 0; }
+.doc-content blockquote.aside .copy-frame-code { margin: 1rem 0; }
+
+/* Prompt / copy frames: a dark "code" frame for fenced code (matching
+   learn.liferay.com's own pre[class*="language-"] surface) and a light
+   "quote" frame that leaves the blockquote's own thin-rule style intact. */
+.copy-frame { position: relative; margin: 1rem 0 1.6rem; }
+.copy-frame-code { border-radius: var(--lf-radius); overflow: hidden; background: var(--lf-neutral-9); }
+.copy-frame-code pre {
+  margin: 0; padding: 1em 3.4rem 1em 1.25rem; color: var(--lf-neutral-0);
+  background: transparent; border: 0; font-family: var(--lf-font-mono);
+  font-size: .9rem; line-height: 1.6; white-space: pre-wrap; word-break: break-word;
+}
+.copy-frame-code pre code { background: transparent; color: inherit; padding: 0; border-radius: 0; }
+.copy-frame-quote blockquote { margin: 0; padding-right: 3.2rem; }
+
+.copy-btn {
+  position: absolute; top: .6rem; right: .6rem; z-index: 2;
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 28px; height: 28px; padding: 0; border: 0; border-radius: 6px; background: transparent;
+  cursor: pointer; transition: background .15s ease, color .15s ease;
+}
+.copy-btn .icon-check { display: none; }
+.copy-btn.copied .icon-copy { display: none; }
+.copy-btn.copied .icon-check { display: inline; }
+.copy-frame-code .copy-btn { color: rgba(255,255,255,.75); }
+.copy-frame-code .copy-btn:hover { background: rgba(255,255,255,.12); color: var(--lf-neutral-0); }
+.copy-frame-quote .copy-btn { top: .4rem; color: var(--lf-neutral-6); }
+.copy-frame-quote .copy-btn:hover { background: var(--lf-hover-bg); color: var(--lf-brand-active); }
+.copy-btn.copied { color: var(--lf-success-text) !important; }
+
+/* Tables */
+.table-wrap { overflow-x: auto; margin: 1.4rem 0; border: 1px solid var(--lf-neutral-2); border-radius: var(--lf-radius); }
+.doc-content table { border-collapse: collapse; width: 100%; font-size: .88rem; }
+.doc-content th, .doc-content td { padding: .55rem .75rem; border-bottom: 1px solid var(--lf-neutral-2); text-align: left; vertical-align: top; color: var(--lf-neutral-8); }
+.doc-content thead th { background: var(--lf-neutral-1); color: var(--lf-neutral-10); font-weight: 600; position: sticky; top: 0; }
+.doc-content tbody tr:nth-child(even) { background: var(--lf-neutral-1); }
+
+/* Schedule tables: values that must not break stay on one line */
+.doc-content table.schedule tbody tr:nth-child(even) { background: none; }
+.doc-content table.schedule td:first-child { white-space: nowrap; font-variant-numeric: tabular-nums; font-weight: 600; color: var(--lf-neutral-10); }
+.doc-content table.schedule td:nth-child(3),
+.doc-content table.schedule td:nth-child(4),
+.doc-content table.schedule td:nth-child(5),
+.doc-content table.schedule th { white-space: nowrap; }
+.doc-content table.schedule td:nth-child(6) a { white-space: nowrap; }
+.doc-content table.schedule td:nth-child(2) { min-width: 11rem; }
+.doc-content table.schedule tr.row-break td { background: var(--lf-neutral-1); color: var(--lf-neutral-6); font-size: .82rem; padding-top: .35rem; padding-bottom: .35rem; }
+.doc-content table.schedule tr.row-break td:first-child { font-weight: 400; color: var(--lf-neutral-6); }
+.doc-content table.schedule tr.row-break td:nth-child(2) { font-style: italic; }
+
+/* Who each column is for */
+.doc-content table.schedule thead tr.audience-row th { position: static; font-size: .72rem; text-transform: uppercase; letter-spacing: .06em; padding: .3rem .75rem; border-bottom: 0; background: var(--lf-neutral-0); }
+.doc-content table.schedule th.aud-learners { background: #e6f6f3; color: #0f6b5c; border-top: 3px solid #1d8c8c; }
+.doc-content table.schedule th.aud-instructor { background: #eef0fb; color: #3b3e9e; border-top: 3px solid #5b5fd6; }
+.doc-content table.schedule .col-learners { background: rgba(29, 140, 140, .06); }
+.doc-content table.schedule .col-instructor { background: rgba(91, 95, 214, .06); }
+.doc-content table.schedule thead th.col-learners { background: #e6f6f3; }
+.doc-content table.schedule thead th.col-instructor { background: #eef0fb; }
+.doc-content table.schedule tr.row-break td { background: var(--lf-neutral-1); }
+
+/* Phone: each schedule row becomes a card */
+@media (max-width: 640px) {
+  .doc-content table.schedule thead { display: none; }
+  .doc-content table.schedule td.col-learners:not(:empty)::before { content: "Learners · " attr(data-label) ": " !important; }
+  .doc-content table.schedule td.col-instructor:not(:empty)::before { content: "Instructor · " attr(data-label) ": " !important; }
+  .doc-content table.schedule, .doc-content table.schedule tbody, .doc-content table.schedule tr { display: block; width: 100%; }
+  .doc-content table.schedule tr { border-bottom: 1px solid var(--lf-neutral-2); padding: .6rem .75rem; }
+  .doc-content table.schedule td { display: none; border: 0; padding: .1rem 0; white-space: normal; min-width: 0; }
+  .doc-content table.schedule td:nth-child(1), .doc-content table.schedule td:nth-child(2) { display: block; }
+  .doc-content table.schedule td:nth-child(n+3) { display: inline-block; margin-right: 1rem; font-size: .82rem; }
+  .doc-content table.schedule td:nth-child(n+3):not(:empty)::before { content: attr(data-label) ": "; color: var(--lf-neutral-6); }
+  .doc-content table.schedule tr.row-break { padding: .35rem .75rem; background: var(--lf-neutral-1); }
+  .doc-content table.schedule tr.row-break td { display: inline; background: none; padding: 0 .5rem 0 0; }
+}
+
+/* Back to top */
+.back-to-top {
+  position: fixed; right: 1.5rem; bottom: 1.5rem; width: 44px; height: 44px; border-radius: 50%;
+  background: var(--lf-brand); color: #fff; border: 0; display: flex; align-items: center;
+  justify-content: center; cursor: pointer; box-shadow: 0 2px 10px rgba(11,95,255,.35);
+  opacity: 0; pointer-events: none; transition: opacity .2s ease, transform .2s ease, background .15s ease; z-index: 45; font-size: 1.1rem;
+}
+.back-to-top:hover { background: var(--lf-brand-active); transform: translateY(-2px); }
+.back-to-top.visible { opacity: 1; pointer-events: auto; }
+
+/* Responsive */
+@media (max-width: 900px) {
+  .menu-toggle { display: inline-flex; align-items: center; justify-content: center; }
+  .sidebar { transform: translateX(-100%); transition: transform .2s ease; box-shadow: 2px 0 14px rgba(0,0,0,.12); }
+  body.sidebar-open .sidebar { transform: translateX(0); }
+  .content-wrap { margin-left: 0; padding: 2rem 1.15rem 5rem; }
+  body.sidebar-open::after {
+    content: ""; position: fixed; inset: 60px 0 0 0; background: rgba(40,41,52,.35); z-index: 39;
+  }
+}
+
+@media print {
+  .topbar, .sidebar, .copy-btn, .menu-toggle, .back-to-top { display: none !important; }
+  .content-wrap { margin-left: 0; padding: 0; }
+  .copy-frame-code { border: 1px solid #999; }
+  .copy-frame-code pre { color: #111; }
+  :root { --lf-neutral-9: #f4f4f4; }
+}
+
+</style>
+</head>
+<body>
+<header class="topbar">
+  <button class="menu-toggle" type="button" aria-label="目次の表示を切り替える">&#9776;</button>
+  <a class="logo" href="../../"><span class="dot"></span>BEWL with AI</a>
+  <div class="doc-title">レベル 9 — ヘッドレス API: レガシーデータのインポート</div>
+  <div class="spacer"></div>
+<a class="lang-switch" href="../level-9.html" lang="en" hreflang="en" onclick="this.href=this.href.split('#')[0]+location.hash">English</a>
+</header>
+<div class="layout">
+  <nav class="sidebar" aria-label="目次">
+    <details class="wb-levels"><summary><span class="wb-levels-title">ワークブック</span> <span class="wb-pos">レベル 9 / 13</span></summary><a href="index.html">はじめに</a><p class="day">1日目</p><a href="setup.html">セットアップ</a><a href="level-1.html">1 · ユーザーと権限</a><a href="level-2.html">2 · サイト</a><a href="level-3.html">3 · ページ、マスターページ、ナビゲーション</a><a href="level-4.html">4 · フラグメントとページコンポジション</a><a href="level-5.html">5 · デザイン</a><a href="level-6.html">6 · Liferay CMS のコンテンツ</a><p class="day">2日目</p><a href="level-7.html">7 · コンテンツの表示</a><a href="level-8.html">8 · Commerce</a><a href="level-9.html" class="current">9 · ヘッドレス API</a><a href="level-10.html">10 · ワークフローと公開</a><a href="level-11.html">11 · 検索</a><a href="level-12.html">12 · オブジェクト</a><a href="level-13.html">13 · パーソナライゼーション</a><p class="day">ボーナス</p><a href="level-14.html">14 · Liferay AI Hub</a></details>
+    <input class="toc-filter" type="search" placeholder="このページを絞り込む&hellip;" aria-label="目次を絞り込む">
+    <div class="toc"><ul><li class="toc-level-2"><a href="#91-explore-the-api-your-agent-uses">9.1 — エージェントが使う API を探索する</a><ul><li class="toc-level-3"><a href="#part-1-you-run-an-endpoint">パート 1 — 自分でエンドポイントを実行する</a></li><li class="toc-level-3"><a href="#part-2-the-agent-finds-the-batch-endpoints">パート 2 — エージェントがバッチエンドポイントを見つける</a></li></ul></li><li class="toc-level-2"><a href="#92-import-the-legacy-blog-post-and-articles">9.2 — レガシーのブログ記事と記事をインポートする</a></li><li class="toc-level-2"><a href="#93-import-legacy-products-and-office-locations">9.3 — レガシーの商品とオフィスの所在地をインポートする</a></li><li class="toc-level-2"><a href="#knowledge-check">🧠 ナレッジチェック</a></li><li class="toc-level-2"><a href="#extras">⭐ エクストラ</a></li><li class="toc-level-2"><a href="#94-bonus-check-level-9-with-playwright">⭐ 9.4 — ボーナス: Playwright でレベル 9 を確認する</a></li></ul></div>
+  </nav>
+  <div class="content-wrap">
+    <main class="doc-content">
+<p class="wb-crumb"><a href="index.html">ワークブック</a> › 2日目</p>
+<h1 id="level-9-headless-apis-importing-legacy-data">レベル 9 — ヘッドレス API: レガシーデータのインポート</h1>
+<p class="wb wb-meta">⏱ <strong>約 55 分</strong>（講義とナレッジチェックを含む）· <strong>前提:</strong> レベル 6、7、8</p>
+<p><strong>作るもの:</strong> 旧ポータルから移す Clarity のレガシーのブログ記事、記事、商品、オフィスの所在地です。エージェントが使っているのと同じ API を通して移します。その API を自分でも見てみます。</p>
+<figure class="wb-video"><iframe allow="fullscreen; autoplay" allowfullscreen="" loading="lazy" src="../../walkthroughs/level-9.ja.html?embed" title="レベル 9: Headless API"></iframe><figcaption>▶ レベル 9: Headless API · <a href="../../walkthroughs/level-9.ja.html">ウォークスルーのページで開く</a></figcaption></figure>
+<p>▶ <strong>まず見る:</strong> 9.1 から 9.3 とその確認、そして ⭐ エクストラを紹介する、ナレーション付きの 5 分のウォークスルーです。</p>
+<p>🔄 <strong>まず、コースの最新の更新を取得します。</strong> コースのリポジトリーは、コース中にプロンプト、スキル、キャッチアップキットの修正で変わることがあります。VS Code のターミナルで、ワークスペースのルートで次を実行します。</p>
+<div class="copy-frame copy-frame-code"><button aria-label="クリップボードにコピー" class="copy-btn" type="button"><svg class="icon-copy" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="16"><rect height="13" rx="2" width="13" x="9" y="9"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg><svg class="icon-check" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="16"><polyline points="20 6 9 17 4 12"></polyline></svg></button><pre><code class="language-bash">git pull --ff-only
+</code></pre></div>
+<p><code>Already up to date.</code> と出ても、更新されたファイルの一覧が出ても、最新の状態です。代わりに git が拒否した場合（自分の変更が邪魔をしている、または fast-forward できない場合）は、エージェントに次のように頼みます。</p>
+<div class="copy-frame copy-frame-code"><button aria-label="クリップボードにコピー" class="copy-btn" type="button"><svg class="icon-copy" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="16"><rect height="13" rx="2" width="13" x="9" y="9"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg><svg class="icon-check" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="16"><polyline points="20 6 9 17 4 12"></polyline></svg></button><pre><code>Get the latest course updates from origin main without losing my work. If
+my uncommitted changes are in the way, stash them, pull, and reapply them.
+If my branch has commits of its own, merge origin main. Show me which
+files changed. If there's a conflict, stop and tell me instead of
+resolving it.
+</code></pre></div>
+<p>そのあと、新しいエージェントのセッションを始めます（方法はワークブックの <em>Working rules</em> にエージェントごとに書いてあります）。これで、エージェントが更新されたスキルを読みます。</p>
+<p><strong>用語</strong></p>
+<ul>
+<li><strong>ヘッドレス API:</strong> サイト、ページ、コンテンツ、ユーザー、コマースなどを扱う Liferay の REST（と GraphQL）のエンドポイントです。これまでエージェントが行ったことは、すべてこれを通っています。</li>
+<li><strong>API Explorer:</strong> <code>http://localhost:8080/o/api</code> のページです。すべてのヘッドレスエンドポイントの説明があり、ブラウザーで実行できます。</li>
+<li><strong>バッチエンドポイント:</strong> JSON 配列をまるごと 1 回のリクエストで受け取り、非同期のタスクとして処理するエンドポイントです。</li>
+<li><strong>インポートタスク:</strong> バッチリクエストが作る非同期のタスクです。ステータスが <em>COMPLETED</em> になるまでポーリングします。</li>
+<li><strong>Blog ストラクチャー:</strong> ブログ記事のための Liferay CMS の組み込みストラクチャーで、Blogs アプリケーション（このリリースではメンテナンスモード）に代わるものです。そのエントリは、自分で作ったストラクチャーと同じようにスペースに置かれます。</li>
+</ul>
+<h2 id="91-explore-the-api-your-agent-uses">9.1 — エージェントが使う API を探索する<a aria-hidden="true" class="heading-anchor" href="#91-explore-the-api-your-agent-uses" tabindex="-1">#</a></h2>
+<p class="wb wb-goal">🎯 <strong>目標:</strong> API Explorer でエンドポイントを自分で見つけ、読み、実行できるようになります。</p>
+<h3 id="part-1-you-run-an-endpoint">パート 1 — 自分でエンドポイントを実行する<a aria-hidden="true" class="heading-anchor" href="#part-1-you-run-an-endpoint" tabindex="-1">#</a></h3>
+<p class="wb wb-do-label">📋 <strong>プロンプトの前に:</strong></p>
+<ol class="wb-list wb-do">
+<li>Clarity Admin としてサインインしたまま、<code>http://localhost:8080/o/api</code> を開きます。</li>
+<li><em>REST Applications</em> メニューで <strong>headless-admin-user/v1.0</strong> を選び、<strong>GET /my-user-account</strong> を見つけて <em>Execute</em> をクリックします。</li>
+</ol>
+<p class="wb wb-verify-label">✅ <strong>確認</strong>（見るだけで、何も変更しません）:</p>
+<ol class="wb-list wb-verify">
+<li>応答はあなた自身のユーザーです。セットアップでエージェントが行ったのと同じ呼び出しです。</li>
+</ol>
+<p><img alt="/o/api の API Explorer。エージェントが呼び出した API、Headless Admin User が表示されています。" src="../../screenshots/9-1-api-explorer.png"/></p>
+<h3 id="part-2-the-agent-finds-the-batch-endpoints">パート 2 — エージェントがバッチエンドポイントを見つける<a aria-hidden="true" class="heading-anchor" href="#part-2-the-agent-finds-the-batch-endpoints" tabindex="-1">#</a></h3>
+<p class="wb wb-prompt-label">💬 <strong>プロンプト:</strong></p>
+<div class="copy-frame copy-frame-code"><button aria-label="クリップボードにコピー" class="copy-btn" type="button"><svg class="icon-copy" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="16"><rect height="13" rx="2" width="13" x="9" y="9"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg><svg class="icon-check" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="16"><polyline points="20 6 9 17 4 12"></polyline></svg></button><pre><code>Using the liferay MCP server's discovery tools (or the OpenAPI spec at
+/o/&lt;module&gt;/openapi.json if MCP isn't available), find the endpoints you'd
+use to: (1) create an entry of Liferay CMS's built-in Blog structure, with
+a cover image and a category, in the Marketing Space, (2) create Article entries in the Marketing Space in one
+batch request, (3) create products in one batch request, (4) add
+categories to a vocabulary in one batch request. For each, give me the
+REST application, method and path, the request body's key fields, and how
+I'd find the operation in the API Explorer. Don't call any of them yet.
+</code></pre></div>
+<p class="wb wb-verify-label">✅ <strong>確認</strong>（見るだけで、何も変更しません）:</p>
+<ol class="wb-list wb-verify">
+<li>API Explorer で、エージェントが挙げた 4 つの操作を、エージェントが挙げた REST アプリケーションの下でそれぞれ見つけます。</li>
+<li>それぞれのリクエストボディのスキーマを読みます。フィールドがエージェントの説明と一致しています。</li>
+</ol>
+<p class="wb wb-ac-label">🧪 <strong>受け入れ基準</strong>（⭐ エクストラにある、このレベルの Playwright チェックがテストする内容）:</p>
+<ul class="wb-list wb-ac">
+<li><strong>AC 9.1-1</strong> · <em>ブラウザー（管理者として）:</em> <code>/o/api</code> の API Explorer に、REST アプリケーション <code>headless-admin-user/v1.0</code> と <code>headless-batch-engine/v1.0</code> が表示されます。</li>
+</ul>
+<h2 id="92-import-the-legacy-blog-post-and-articles">9.2 — レガシーのブログ記事と記事をインポートする<a aria-hidden="true" class="heading-anchor" href="#92-import-the-legacy-blog-post-and-articles" tabindex="-1">#</a></h2>
+<p class="wb wb-goal">🎯 <strong>目標:</strong> レガシーのブログ記事が Marketing スペースの <strong>Blog</strong> エントリになり、Blog ページに表示されます。また、3 つのレガシー記事が API を通して Marketing スペースにインポートされます。</p>
+<p class="wb wb-tags"><strong>要件:</strong> R9 · <strong>スキル:</strong> <code>manage-cms</code>、<code>manage-pages</code></p>
+<p class="wb wb-prompt-label">💬 <strong>プロンプト:</strong></p>
+<div class="copy-frame copy-frame-code"><button aria-label="クリップボードにコピー" class="copy-btn" type="button"><svg class="icon-copy" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="16"><rect height="13" rx="2" width="13" x="9" y="9"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg><svg class="icon-check" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="16"><polyline points="20 6 9 17 4 12"></polyline></svg></button><pre><code>Use the manage-cms and manage-pages skills.
+Import Clarity's legacy content from context-source/legacy-import/:
+
+1. legacy-blog-post.json as an entry of the built-in CMS Blog structure
+   in the Marketing Space, folder "Blog": upload its image as a file in
+   the Space (Files folder "Blog Images") and use it as the cover image;
+   categorize it with a "Blog Topics" vocabulary in the Marketing Space
+   (Innovation, Industry, Style, Fashion; create it if it doesn't exist,
+   limited to the Blog structure, Guest VIEW). The entry and its image are
+   viewable by Guest.
+2. legacy-articles.json as Article entries in the Marketing Space's
+   "Articles" folder, in ONE batch request, categorized with the Articles
+   vocabulary, linking the image file already in the Space.
+3. In client-extensions/clarity-site: a dynamic collection "Blog Posts"
+   (Blog entries of the Marketing Space, newest first), a Collection Display
+   of it on the Blog page rendered with Clarity Cards (cover image,
+   category, title, subtitle as the summary, link to the entry), and a display page template "Blog
+   Post" for the Blog structure, on the Primary Master Page, marked
+   default. Deploy.
+
+For the batch, show me the request you send and poll the import task until
+it completes; report its status and processed count. Then list what was
+created, and fetch the Blog page and the post's display page as Guest.
+</code></pre></div>
+<p class="wb wb-verify-label">✅ <strong>確認</strong>（見るだけで、何も変更しません）:</p>
+<ol class="wb-list wb-verify">
+<li><em>Global Menu</em> → <em>CMS</em> → <strong>Marketing</strong> → <em>Contents</em> → <em>Blog</em>: <strong>Things I Find Interesting in Eyewear</strong> がカバー画像付きであります。</li>
+<li>同じスペースの <em>Articles</em>: 記事が 6 件になっています。</li>
+<li>プライベートウィンドウで <strong>Blog</strong> を開きます。記事がカードとして表示されます。クリックすると、表示ページにタイトル、画像、本文が表示されます。</li>
+<li><code>http://localhost:8080/o/api</code> で、エージェントが報告したバッチタスクに <strong>GET</strong> を実行します（<em>headless-batch-engine</em> → <code>/import-task/{importTaskId}</code>）。<code>executeStatus</code> が <strong>COMPLETED</strong> です。</li>
+</ol>
+<p><img alt="訪問者から見た Blog ページ。レガシーの記事が、カバー画像と Fashion カテゴリー付きの Clarity Card として表示されています。" src="../../screenshots/9-2-blog.png"/></p>
+<p class="wb wb-ac-label">🧪 <strong>受け入れ基準</strong>（⭐ エクストラにある、このレベルの Playwright チェックがテストする内容）:</p>
+<ul class="wb-list wb-ac">
+<li><strong>AC 9.2-1</strong> · <em>API（管理者として）:</em> Marketing スペースの <em>Blog</em> フォルダーに、カバー画像と Blog Topics のカテゴリーが付いた <em>Things I Find Interesting in Eyewear</em> があります。</li>
+<li><strong>AC 9.2-2</strong> · <em>API（管理者として）:</em> Marketing スペースの <em>Articles</em> フォルダーに、記事が 6 件以上あります。</li>
+<li><strong>AC 9.2-3</strong> · <em>ブラウザー（Guest として）:</em> Blog に記事がカードとして表示され、そのリンクから、記事のタイトルと画像を表示する Blog Post 表示ページが開きます。</li>
+</ul>
+<p class="wb wb-why">📖 <strong>なぜ重要か:</strong> CMS のストラクチャーには専用のバッチエンドポイントがありません。エージェントは、ストラクチャーのデリゲート名（<code>C_Article</code>）とスペースをスコープにして、汎用のバッチエンジンを使いました。</p>
+<h2 id="93-import-legacy-products-and-office-locations">9.3 — レガシーの商品とオフィスの所在地をインポートする<a aria-hidden="true" class="heading-anchor" href="#93-import-legacy-products-and-office-locations" tabindex="-1">#</a></h2>
+<p class="wb wb-goal">🎯 <strong>目標:</strong> 8 つのレガシー商品がカタログに入り、12 の新しいオフィスの所在地が HR スペースの <strong>Location</strong> ボキャブラリーに入ります。どちらもバッチリクエストで行います。</p>
+<p class="wb wb-tags"><strong>要件:</strong> R9 · <strong>スキル:</strong> <code>commerce-catalogs</code>、<code>manage-cms</code></p>
+<p class="wb wb-prompt-label">💬 <strong>プロンプト:</strong></p>
+<div class="copy-frame copy-frame-code"><button aria-label="クリップボードにコピー" class="copy-btn" type="button"><svg class="icon-copy" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="16"><rect height="13" rx="2" width="13" x="9" y="9"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg><svg class="icon-check" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="16"><polyline points="20 6 9 17 4 12"></polyline></svg></button><pre><code>Use the commerce-catalogs and manage-cms skills.
+From context-source/legacy-import/:
+
+1. legacy-products.json: create the products in the Clarity Eyewear catalog
+   in ONE batch request (headless-commerce-admin-catalog), with their ERCs,
+   category (Clarity Products vocabulary), SKU and price, specifications,
+   and the image of the matching category from the Marketing Space's files.
+2. legacy-locations.json: add the locations to the HR Space's "Location"
+   vocabulary in ONE batch request.
+
+For each batch, show the request, poll the task until it completes and
+report status and counts. Then assign the new location "Morocco,
+Casablanca" to the job listing "Retail Associate" as an example.
+</code></pre></div>
+<p class="wb wb-verify-label">✅ <strong>確認</strong>（見るだけで、何も変更しません）:</p>
+<ol class="wb-list wb-verify">
+<li><em>Global Menu</em> → <em>Commerce</em> → <em>Products</em>: 商品が 11 件あります（自分の 3 件と、レガシーの 8 件）。</li>
+<li><strong>Eyeglasses</strong> のカテゴリーページに商品が表示されるようになっています。</li>
+<li>HR スペースのカテゴリー画面（6.3 のリンク。必要ならエージェントにもう一度聞きます）→ <strong>Location</strong>: カテゴリーが 26 件あります。</li>
+<li>求人 <strong>Retail Associate</strong> を開きます。カテゴリーに <em>Morocco, Casablanca</em> が含まれています。</li>
+</ol>
+<p><img alt="インポート後の Commerce → Products。レガシーの商品が自分の商品と並んで表示され、すべて Clarity Eyewear カタログに入っています。" src="../../screenshots/9-3-products.png"/></p>
+<p class="wb wb-ac-label">🧪 <strong>受け入れ基準</strong>（⭐ エクストラにある、このレベルの Playwright チェックがテストする内容）:</p>
+<ul class="wb-list wb-ac">
+<li><strong>AC 9.3-1</strong> · <em>API（管理者として）:</em> Clarity Eyewear に、<code>legacy-products.json</code> の 8 件を含めて 11 件以上の商品があります。</li>
+<li><strong>AC 9.3-2</strong> · <em>ブラウザー（Guest として）:</em> Eyeglasses のカテゴリーページに、商品が 1 件以上表示されます。</li>
+<li><strong>AC 9.3-3</strong> · <em>API（管理者として）:</em> HR スペースの Location ボキャブラリーにカテゴリーが 26 件以上あり、求人 <em>Retail Associate</em> に <em>Morocco, Casablanca</em> が付いています。</li>
+</ul>
+<h2 id="knowledge-check">🧠 ナレッジチェック<a aria-hidden="true" class="heading-anchor" href="#knowledge-check" tabindex="-1">#</a></h2>
+<p class="wb wb-meta">⏱ <strong>約 3 分、各自で</strong>、最後のプロンプトの実行中に解きます。各問題で答えを 1 つ選びます。そのあと、講師がクラス全体で答えを解説します。</p>
+<p class="wb wb-quiz-q"><strong>問題 1.</strong> エージェントがバッチリクエストを送ると、すぐに応答が返ります。この応答から何がわかりますか?</p>
+<ul class="wb-list wb-quiz">
+<li><strong>A.</strong> すべての項目がエラーなくインポートされたこと。</li>
+<li><strong>B.</strong> データが検証を通ったこと（まだ保存はされていない）。</li>
+<li><strong>C.</strong> インポートを実行するタスクが作られたことだけ。</li>
+<li><strong>D.</strong> 何もわからない。バッチリクエストは空の応答を返す。</li>
+</ul>
+<p class="wb wb-quiz-q"><strong>問題 2.</strong> CMS の <strong>Article</strong> ストラクチャーには専用のバッチエンドポイントがありません。エージェントはどうやって 3 つの記事を 1 回のリクエストでインポートしましたか?</p>
+<ul class="wb-list wb-quiz">
+<li><strong>A.</strong> スペースをスコープにした、汎用のバッチエンジンを通して。</li>
+<li><strong>B.</strong> できなかったので、代わりに 3 回リクエストを送った。</li>
+<li><strong>C.</strong> どんなコンテンツも受け付ける Blogs のバッチエンドポイントを通して。</li>
+<li><strong>D.</strong> サイトイニシャライザーに追加してデプロイして。</li>
+</ul>
+<p class="wb wb-quiz-q"><strong>問題 3.</strong> Clarity のレガシーのブログ記事は、Blogs アプリケーションの記事ではなく、CMS の組み込み <strong>Blog</strong> ストラクチャーのエントリになります。なぜですか?</p>
+<ul class="wb-list wb-quiz">
+<li><strong>A.</strong> Blogs アプリケーションはカバー画像を保存できないから。</li>
+<li><strong>B.</strong> Blog ストラクチャーのエントリのほうが Blog ページで速く読み込まれるから。</li>
+<li><strong>C.</strong> Blogs の記事は公開サイトに表示できないから。</li>
+<li><strong>D.</strong> このリリースでは Blogs がメンテナンスモードだから。</li>
+</ul>
+<h2 id="extras">⭐ エクストラ<a aria-hidden="true" class="heading-anchor" href="#extras" tabindex="-1">#</a></h2>
+<p>早く終わった人向けの任意の演習です。次のレベルはこれに依存しません。</p>
+<h2 id="94-bonus-check-level-9-with-playwright">⭐ 9.4 — ボーナス: Playwright でレベル 9 を確認する<a aria-hidden="true" class="heading-anchor" href="#94-bonus-check-level-9-with-playwright" tabindex="-1">#</a></h2>
+<p class="wb wb-goal">🎯 <strong>目標:</strong> レベル 9 の受け入れ基準（🧪）ごとに 1 つのテストを持つ <code>tests/e2e/level-9.spec.ts</code> を、1.3 の Playwright スイートに追加します。プロンプトは自分で書きます。1.3 のプロンプトから始めて、このレベルの基準を指すように変えます。</p>
+<p class="wb wb-do-label">📋 <strong>プロンプトの前に:</strong></p>
+<ol class="wb-list wb-do">
+<li>1.3 を飛ばした場合は、先にそれを行います。スイートとサインイン用のヘルパーを用意する演習です。</li>
+</ol>
+<p class="wb wb-verify-label">✅ <strong>成功の目安:</strong></p>
+<ol class="wb-list wb-verify">
+<li><code>tests/e2e</code> で <code>npx playwright test level-9</code> を実行すると、レベル 9 の受け入れ基準ごとに、その id の名前を付けた 1 つのテストが実行され、すべて成功します。</li>
+<li>求人 <em>Retail Associate</em> からカテゴリー <em>Morocco, Casablanca</em> を外して、もう一度テストを実行します。<strong>AC 9.3-3</strong> が失敗します。元に戻すには、カテゴリーを付け直して、もう一度実行します。すべて成功します。</li>
+<li><code>npx playwright test</code> が、追加したすべてのレベルで引き続き成功します。</li>
+</ol>
+<nav class="wb-pager" aria-label="ワークブックのページ"><a class="prev" href="level-8.html"><span>← 前へ</span>レベル 8 — Commerce: カタログ、商品、商品ページ</a><a class="next" href="level-10.html"><span>次へ →</span>レベル 10 — ワークフローと公開</a></nav>
+    </main>
+  </div>
+</div>
+<button class="back-to-top" type="button" aria-label="ページの先頭へ">&#8593;</button>
+<script>
+
+(function () {
+  // Copy-to-clipboard for every prompt frame.
+  document.addEventListener("click", function (event) {
+    var btn = event.target.closest(".copy-btn");
+    if (!btn) return;
+    var frame = btn.closest(".copy-frame");
+    var target = frame.querySelector("pre, blockquote");
+    var text = target ? target.innerText : "";
+
+    function feedback() {
+      btn.classList.add("copied");
+      setTimeout(function () {
+        btn.classList.remove("copied");
+      }, 1500);
+    }
+
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(feedback).catch(function () {
+        fallbackCopy(text, feedback);
+      });
+    } else {
+      fallbackCopy(text, feedback);
+    }
+  });
+
+  function fallbackCopy(text, done) {
+    var textarea = document.createElement("textarea");
+    textarea.value = text;
+    textarea.style.position = "fixed";
+    textarea.style.opacity = "0";
+    document.body.appendChild(textarea);
+    textarea.select();
+    try { document.execCommand("copy"); } catch (err) { /* no-op */ }
+    document.body.removeChild(textarea);
+    done();
+  }
+
+  // Mobile sidebar toggle.
+  var menuToggle = document.querySelector(".menu-toggle");
+  if (menuToggle) {
+    menuToggle.addEventListener("click", function () {
+      document.body.classList.toggle("sidebar-open");
+    });
+  }
+  document.querySelectorAll(".toc a").forEach(function (link) {
+    link.addEventListener("click", function () {
+      document.body.classList.remove("sidebar-open");
+    });
+  });
+
+  // Table-of-contents filter (recursively keeps a branch visible if any
+  // descendant entry matches).
+  var filterInput = document.querySelector(".toc-filter");
+  if (filterInput) {
+    filterInput.addEventListener("input", function () {
+      var query = filterInput.value.trim().toLowerCase();
+      document.querySelectorAll(".toc > ul > li").forEach(function (li) {
+        filterItem(li, query);
+      });
+    });
+  }
+
+  function filterItem(li, query) {
+    var link = li.querySelector(":scope > a");
+    var text = link ? link.textContent.toLowerCase() : "";
+    var childList = li.querySelector(":scope > ul");
+    var childMatch = false;
+    if (childList) {
+      childList.querySelectorAll(":scope > li").forEach(function (childLi) {
+        if (filterItem(childLi, query)) childMatch = true;
+      });
+    }
+    var selfMatch = !query || text.indexOf(query) !== -1;
+    var show = selfMatch || childMatch;
+    li.style.display = show ? "" : "none";
+    return show;
+  }
+
+  // Scroll-spy: highlight the current section in the sidebar.
+  var headings = document.querySelectorAll(".doc-content h2[id], .doc-content h3[id], .doc-content h4[id]");
+  var linkMap = {};
+  document.querySelectorAll(".toc a").forEach(function (a) {
+    linkMap[a.getAttribute("href").slice(1)] = a;
+  });
+
+  if ("IntersectionObserver" in window && headings.length) {
+    var observer = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        var link = linkMap[entry.target.id];
+        if (!link || !entry.isIntersecting) return;
+        document.querySelectorAll(".toc a.active").forEach(function (a) { a.classList.remove("active"); });
+        link.classList.add("active");
+      });
+    }, { rootMargin: "0px 0px -72% 0px", threshold: 0 });
+    headings.forEach(function (h) { observer.observe(h); });
+  }
+
+  // Back-to-top button.
+  var backToTop = document.querySelector(".back-to-top");
+  if (backToTop) {
+    window.addEventListener("scroll", function () {
+      backToTop.classList.toggle("visible", window.scrollY > 600);
+    }, { passive: true });
+    backToTop.addEventListener("click", function () {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+  }
+})();
+
+// New-version check: the course pages change during the course. Every minute, and when the
+// tab comes back into view, ask the server for this page's version (its ETag or Last-Modified).
+// When it differs from the one the page loaded with, offer a reload that keeps the scroll position.
+(function () {
+  if (!/^https?:$/.test(location.protocol)) return;
+  var KEY = 'bewl-update-scroll:' + location.pathname;
+  try {
+    var y = sessionStorage.getItem(KEY);
+    if (y !== null) { sessionStorage.removeItem(KEY); window.addEventListener('load', function () { window.scrollTo(0, +y); }); }
+  } catch (e) {}
+  var loaded = null, shown = false;
+  function version(r) { return r.headers.get('ETag') || r.headers.get('Last-Modified'); }
+  function check() {
+    if (shown || document.hidden) return;
+    fetch(location.pathname, {method: 'HEAD', cache: 'no-store'}).then(function (r) {
+      var v = r.ok && version(r);
+      if (!v) return;
+      if (loaded === null) loaded = v;
+      else if (v !== loaded) show();
+    }).catch(function () {});
+  }
+  function show() {
+    shown = true;
+    var bar = document.createElement('div');
+    bar.setAttribute('role', 'status');
+    bar.style.cssText = 'position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:1000;display:flex;gap:12px;align-items:center;' +
+      'max-width:calc(100% - 32px);padding:10px 12px 10px 16px;border-radius:8px;background:#25488a;color:#fff;font:15px/1.4 system-ui,sans-serif;box-shadow:0 4px 16px rgba(0,0,0,.25)';
+    bar.innerHTML = '<span>このページの新しいバージョンがあります。</span>';
+    var reload = document.createElement('button');
+    reload.type = 'button';
+    reload.textContent = '再読み込み';
+    reload.style.cssText = 'border:0;border-radius:6px;padding:6px 14px;background:#fff;color:#25488a;font:600 15px system-ui,sans-serif;cursor:pointer';
+    reload.onclick = function () { try { sessionStorage.setItem(KEY, String(window.scrollY)); } catch (e) {} location.reload(); };
+    var close = document.createElement('button');
+    close.type = 'button';
+    close.setAttribute('aria-label', '閉じる');
+    close.textContent = '×';
+    close.style.cssText = 'border:0;background:none;color:#fff;font-size:20px;cursor:pointer;padding:0 4px';
+    close.onclick = function () { bar.remove(); };
+    bar.appendChild(reload);
+    bar.appendChild(close);
+    document.body.appendChild(bar);
+  }
+  check();
+  setInterval(check, 60000);
+  document.addEventListener('visibilitychange', check);
+})();
+
+</script>
+<script>window.addEventListener('message',function(e){var d=e.data;if(!d||d.type!=='wt-height')return;document.querySelectorAll('figure.wb-video iframe').forEach(function(f){if(f.contentWindow===e.source){f.style.aspectRatio='auto';f.style.height=d.height+'px';}});});</script>
+</body>
+</html>

@@ -1,0 +1,941 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>セットアップ — ワークスペース、Liferay DXP、MCP サーバー</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@400;600&family=Source+Sans+3:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+
+:root {
+  /* Design tokens pulled from learn.liferay.com's own stylesheet
+     (https://liferaylearnglobalcss-exte5a2learn-extprd.lfr.cloud/global.css)
+     — the CSS custom-property fallback values there, e.g.
+     var(--color-brand-primary, #0b5fff), are learn.liferay.com's real
+     palette, not an approximation of it. */
+  --lf-brand: #0b5fff;
+  --lf-brand-hover: #0053f0;
+  --lf-brand-active: #004ad7;
+
+  --lf-neutral-0: #ffffff;
+  --lf-neutral-1: #f7f7f8;
+  --lf-neutral-2: #e2e2e4;
+  --lf-neutral-4: #b1b2b9;
+  --lf-neutral-6: #82828c;
+  --lf-neutral-8: #54555f;
+  --lf-neutral-9: #33343d;
+  --lf-neutral-10: #282934;
+
+  --lf-active-bg: #e6edfb;
+  --lf-hover-bg: #edf3fe;
+
+  --lf-warning-bg: #f7eae0;   --lf-warning-text: #944000;
+  --lf-success-bg: #e9f5e8;   --lf-success-text: #3b892f;
+  --lf-info-bg: #e6ebf5;      --lf-info-text: #25488a;
+
+  --lf-font-sans: 'Source Sans 3', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+  --lf-font-mono: 'Source Code Pro', Consolas, Menlo, "Liberation Mono", monospace;
+  --lf-radius: 0.5rem;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  font-family: var(--lf-font-sans);
+  color: var(--lf-neutral-8);
+  background: var(--lf-neutral-0);
+  line-height: 1.6;
+}
+
+/* Top bar */
+.topbar {
+  position: fixed; top: 0; left: 0; right: 0; height: 60px;
+  background: var(--lf-neutral-0); color: var(--lf-neutral-10);
+  display: flex; align-items: center; gap: .75rem; padding: 0 1rem;
+  z-index: 50; border-bottom: 1px solid var(--lf-neutral-2);
+}
+.topbar .logo { font-weight: 700; font-size: 1.05rem; display: flex; align-items: center; gap: .45rem; letter-spacing: .01em; color: var(--lf-neutral-10); }
+.topbar .logo .dot { width: .55rem; height: .55rem; border-radius: 50%; background: var(--lf-brand); }
+.topbar .doc-title {
+  color: var(--lf-neutral-6); font-size: .85rem; border-left: 1px solid var(--lf-neutral-2);
+  padding-left: .75rem; margin-left: .1rem; white-space: nowrap; overflow: hidden;
+  text-overflow: ellipsis; max-width: 55vw;
+}
+.topbar .spacer { flex: 1; }
+.topbar .lang-switch { font-size: .85rem; border: 1px solid var(--lf-neutral-2); border-radius: 999px; padding: .1rem .7rem; color: var(--lf-neutral-8); text-decoration: none; white-space: nowrap; }
+.topbar .lang-switch:hover { background: var(--lf-hover-bg); color: var(--lf-neutral-10); }
+html:lang(ja) body { font-family: "Source Sans 3", "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic UI", "Yu Gothic", Meiryo, "Noto Sans JP", system-ui, sans-serif; line-break: strict; }
+html:lang(ja) .wb-levels .wb-levels-title, html:lang(ja) .wb-levels .day { text-transform: none; letter-spacing: 0; }
+/* An embedded walkthrough player (docs/walkthroughs/<name>.ja.html?embed) */
+.doc-content figure.wb-video { margin: 0 0 1.25rem; }
+.doc-content figure.wb-video iframe { display: block; width: 100%; aspect-ratio: 16 / 10.4; border: 0; border-radius: 12px; background: #10151c; }
+.doc-content figure.wb-video figcaption { font-size: .85rem; color: var(--lf-neutral-6); margin-top: .35rem; }
+.menu-toggle {
+  display: none; background: transparent; border: 1px solid var(--lf-neutral-2);
+  color: var(--lf-neutral-10); border-radius: 6px; padding: .3rem .55rem; font-size: 1rem; cursor: pointer;
+}
+
+/* Layout */
+.layout { display: flex; padding-top: 60px; min-height: 100vh; }
+.sidebar {
+  position: fixed; top: 60px; bottom: 0; left: 0; width: 300px;
+  overflow-y: auto; background: var(--lf-neutral-1); border-right: 1px solid var(--lf-neutral-2);
+  padding: 1rem .85rem 2.5rem; z-index: 40;
+}
+.toc-filter {
+  width: 100%; padding: .5rem .65rem; border: 1px solid var(--lf-neutral-2);
+  border-radius: 6px; font-size: .85rem; margin-bottom: .85rem; background: var(--lf-neutral-0);
+  font-family: inherit; color: var(--lf-neutral-10);
+}
+.toc ul { list-style: none; margin: 0; padding-left: 1rem; }
+.toc > div > ul, .toc > ul { padding-left: 0; }
+.toc a {
+  display: block; padding: .32rem .55rem .32rem .65rem; color: var(--lf-neutral-8);
+  text-decoration: none; font-size: .86rem; line-height: 1.35; border-left: 2px solid transparent;
+}
+.toc li.toc-level-2 > a { font-weight: 700; color: var(--lf-neutral-10); font-size: .9rem; margin-top: .4rem; }
+.toc li.toc-level-3 > a { font-weight: 500; }
+.toc li.toc-level-4 > a { font-size: .8rem; color: var(--lf-neutral-6); }
+.toc a:hover { color: var(--lf-neutral-10); background: var(--lf-hover-bg); }
+.toc a.active { background: var(--lf-active-bg); border-left-color: var(--lf-brand); color: var(--lf-brand-active); font-weight: 700; }
+
+.content-wrap { margin-left: 300px; flex: 1; min-width: 0; display: flex; justify-content: center; padding: 2.5rem 2rem 7rem; }
+.doc-content { max-width: 840px; width: 100%; min-width: 0; }
+
+/* Headings — learn.liferay.com's article headings are plain, undecorated:
+   no colored rule under h1, just weight and the neutral-10 ink. */
+.doc-content h1 { font-size: 2rem; line-height: 1.25; margin: 0 0 1rem; color: var(--lf-neutral-10); font-weight: 700; }
+.doc-content h1 + p { font-size: 1.1rem; color: var(--lf-neutral-6); margin-top: 0; }
+.doc-content h2 {
+  font-size: 1.5rem; margin: 2.75rem 0 1rem; padding-top: .75rem;
+  border-top: 1px solid var(--lf-neutral-2); color: var(--lf-neutral-10); font-weight: 700; scroll-margin-top: 78px;
+}
+.doc-content h2:first-of-type { border-top: 0; margin-top: 1.75rem; }
+.doc-content h3 { font-size: 1.2rem; margin: 2rem 0 .75rem; color: var(--lf-neutral-10); font-weight: 600; scroll-margin-top: 78px; }
+.doc-content h4 { font-size: 1rem; margin: 1.5rem 0 .6rem; color: var(--lf-neutral-10); font-weight: 600; scroll-margin-top: 78px; }
+/* Workbook blocks */
+.doc-content p.wb { margin: 1rem 0 .5rem; }
+.doc-content p.wb-meta { display: inline-block; background: var(--lf-neutral-1); border: 1px solid var(--lf-neutral-2); border-radius: 999px; padding: .2rem .8rem; font-size: .9rem; color: var(--lf-neutral-8); margin: 0 0 1rem; }
+.doc-content p.wb-goal { font-size: 1.05rem; color: var(--lf-neutral-10); margin-top: .25rem; }
+.doc-content p.wb-tags { font-size: .85rem; color: var(--lf-neutral-6); margin-top: -.25rem; }
+.doc-content p.wb-say { background: #fff8e6; border-left: 4px solid #d79839; padding: .6rem .9rem; border-radius: 0 var(--lf-radius) var(--lf-radius) 0; }
+.doc-content p.wb-why { background: var(--lf-info-bg); color: var(--lf-info-text); padding: .65rem .95rem; border-radius: var(--lf-radius); margin-top: 1.25rem; }
+.doc-content p.wb-note { background: var(--lf-info-bg); color: var(--lf-info-text); padding: .65rem .95rem; border-radius: var(--lf-radius); }
+.doc-content p.wb-verify-label { margin-top: 1.5rem; }
+.doc-content ol.wb-verify { background: var(--lf-success-bg); border-radius: var(--lf-radius); padding: .75rem 1rem .75rem 2.4rem; margin-top: .25rem; }
+.doc-content ol.wb-verify li { margin: .35rem 0; }
+.doc-content ol.wb-do, .doc-content ul.wb-do { background: var(--lf-neutral-1); border-radius: var(--lf-radius); padding: .75rem 1rem .75rem 2.4rem; margin-top: .25rem; }
+.doc-content h2 + p.wb-meta { margin-top: -.25rem; }
+/* Acceptance criteria: what the Playwright bonus tests */
+.doc-content p.wb-ac-label { margin-top: 1.25rem; font-size: .95rem; }
+.doc-content ul.wb-ac { border-left: 3px solid var(--lf-neutral-3, #cdced9); padding: .25rem .5rem .25rem 1.9rem; margin-top: .25rem; font-size: .92rem; color: var(--lf-neutral-8); }
+.doc-content ul.wb-ac li { margin: .3rem 0; }
+/* Knowledge checks: questions in the learners' workbook, answers in the demo workbook */
+.doc-content p.wb-quiz-q { margin-top: 1.5rem; font-weight: 500; }
+.doc-content ul.wb-quiz { list-style: none; padding: 0; margin: .4rem 0 1rem; display: grid; gap: .35rem; }
+.doc-content ul.wb-quiz li { border: 1px solid var(--lf-neutral-2); border-radius: var(--lf-radius); padding: .45rem .8rem; margin: 0; }
+.doc-content p.wb-answer { background: var(--lf-success-bg); padding: .6rem .9rem; border-radius: var(--lf-radius); }
+.doc-content ul.wb-quiz-why { color: var(--lf-neutral-8); font-size: .95rem; }
+.doc-content p.wb-ask { border-left: 4px solid var(--lf-neutral-3, #cdced9); padding: .2rem .9rem; color: var(--lf-neutral-8); }
+
+/* Workbook navigation */
+.wb-levels { padding: 0 .25rem .75rem; margin-bottom: .75rem; border-bottom: 1px solid var(--lf-neutral-2); }
+.wb-levels summary { cursor: pointer; list-style: none; display: flex; justify-content: space-between; align-items: center; padding: .35rem .5rem; border: 1px solid var(--lf-neutral-2); border-radius: var(--lf-radius); margin-bottom: .4rem; }
+.wb-levels summary::-webkit-details-marker { display: none; }
+.wb-levels summary::after { content: "▾"; color: var(--lf-neutral-6); }
+.wb-levels[open] summary::after { content: "▴"; }
+.wb-levels .wb-levels-title { font-size: .72rem; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; color: var(--lf-neutral-6); }
+.wb-levels .wb-pos { font-size: .85rem; font-weight: 700; color: var(--lf-brand-active); margin-left: auto; margin-right: .4rem; }
+.wb-levels a { display: block; padding: .2rem .5rem; border-radius: 4px; font-size: .86rem; color: var(--lf-neutral-8); text-decoration: none; }
+.wb-levels a:hover { background: var(--lf-hover-bg); color: var(--lf-neutral-10); }
+.wb-levels a.current { background: var(--lf-active-bg); color: var(--lf-brand-active); font-weight: 700; }
+.wb-levels .day { font-size: .72rem; font-weight: 700; color: var(--lf-neutral-6); margin: .5rem .5rem .1rem; text-transform: uppercase; letter-spacing: .05em; }
+.wb-crumb { font-size: .85rem; color: var(--lf-neutral-6); margin-bottom: .5rem; }
+.wb-crumb a { color: var(--lf-neutral-6); }
+.wb-pager { display: flex; justify-content: space-between; gap: 1rem; margin-top: 3.5rem; padding-top: 1.25rem; border-top: 1px solid var(--lf-neutral-2); }
+.wb-pager a { display: block; flex: 1; max-width: 48%; border: 1px solid var(--lf-neutral-2); border-radius: var(--lf-radius); padding: .7rem 1rem; text-decoration: none; color: var(--lf-neutral-10); }
+.wb-pager a:hover { border-color: var(--lf-brand); }
+.wb-pager a span { display: block; font-size: .78rem; color: var(--lf-neutral-6); text-transform: uppercase; letter-spacing: .05em; }
+.wb-pager a.next { text-align: right; margin-left: auto; }
+.heading-anchor { margin-left: .45rem; opacity: 0; text-decoration: none; color: var(--lf-brand); font-weight: 400; font-size: .8em; }
+h2:hover .heading-anchor, h3:hover .heading-anchor, h4:hover .heading-anchor { opacity: 1; }
+
+/* Body text — learn.liferay.com renders article paragraphs in neutral-8,
+   reserving neutral-10 for headings and emphasis. */
+.doc-content p { margin: .85rem 0; color: var(--lf-neutral-8); }
+.doc-content strong { color: var(--lf-neutral-10); font-weight: 600; }
+.doc-content ul, .doc-content ol { padding-left: 1.4rem; }
+.doc-content li { margin: .3rem 0; color: var(--lf-neutral-8); }
+.doc-content hr { border: 0; border-top: 1px solid var(--lf-neutral-2); margin: 2.75rem 0; }
+.doc-content a { color: var(--lf-brand); }
+.doc-content a:hover { color: var(--lf-brand-active); text-decoration: underline; }
+.doc-content code {
+  font-family: var(--lf-font-mono); background: var(--lf-neutral-2); color: var(--lf-neutral-10);
+  padding: .125rem .4rem; border-radius: 4px; font-size: .88em;
+}
+em { color: inherit; }
+.doc-content img {
+  max-width: 100%; height: auto; display: block; margin: 1.1rem 0;
+  border: 1px solid var(--lf-neutral-2); border-radius: 8px; box-shadow: 0 1px 3px rgba(0,0,0,.08);
+}
+
+/* Admonitions — learn.liferay.com's own "adm-*" callout vocabulary
+   (adm-warning / adm-note / adm-important), same background/text pairs. */
+.doc-content p.adm-block { padding: .75rem 1rem; border-radius: var(--lf-radius); margin: 1.1rem 0; }
+.doc-content p.adm-warning { background: var(--lf-warning-bg); color: var(--lf-warning-text); }
+.doc-content p.adm-note { background: var(--lf-success-bg); color: var(--lf-success-text); }
+.doc-content p.adm-important { background: var(--lf-info-bg); color: var(--lf-info-text); }
+.doc-content p.adm-block strong:first-child { color: inherit; }
+
+/* Blockquotes — learn.liferay.com's lightweight quoted style: a thin blue
+   rule and no filled background, used both for a short quoted prompt and
+   for a documentation aside that mixes prose with nested code examples. */
+.doc-content blockquote {
+  border-left: 2px solid var(--lf-brand); color: var(--lf-neutral-8);
+  font-size: 1.125rem; font-weight: 300; line-height: 1.5;
+  margin: 1.5rem 0; padding-left: 1.5rem;
+}
+.doc-content blockquote p { margin: .6rem 0; }
+.doc-content blockquote code { background: var(--lf-neutral-2); }
+.doc-content blockquote.aside { font-size: 1rem; font-weight: 400; }
+.doc-content blockquote.aside h3 { font-size: 1.1rem; margin-top: 0; }
+.doc-content blockquote.aside .copy-frame-code { margin: 1rem 0; }
+
+/* Prompt / copy frames: a dark "code" frame for fenced code (matching
+   learn.liferay.com's own pre[class*="language-"] surface) and a light
+   "quote" frame that leaves the blockquote's own thin-rule style intact. */
+.copy-frame { position: relative; margin: 1rem 0 1.6rem; }
+.copy-frame-code { border-radius: var(--lf-radius); overflow: hidden; background: var(--lf-neutral-9); }
+.copy-frame-code pre {
+  margin: 0; padding: 1em 3.4rem 1em 1.25rem; color: var(--lf-neutral-0);
+  background: transparent; border: 0; font-family: var(--lf-font-mono);
+  font-size: .9rem; line-height: 1.6; white-space: pre-wrap; word-break: break-word;
+}
+.copy-frame-code pre code { background: transparent; color: inherit; padding: 0; border-radius: 0; }
+.copy-frame-quote blockquote { margin: 0; padding-right: 3.2rem; }
+
+.copy-btn {
+  position: absolute; top: .6rem; right: .6rem; z-index: 2;
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 28px; height: 28px; padding: 0; border: 0; border-radius: 6px; background: transparent;
+  cursor: pointer; transition: background .15s ease, color .15s ease;
+}
+.copy-btn .icon-check { display: none; }
+.copy-btn.copied .icon-copy { display: none; }
+.copy-btn.copied .icon-check { display: inline; }
+.copy-frame-code .copy-btn { color: rgba(255,255,255,.75); }
+.copy-frame-code .copy-btn:hover { background: rgba(255,255,255,.12); color: var(--lf-neutral-0); }
+.copy-frame-quote .copy-btn { top: .4rem; color: var(--lf-neutral-6); }
+.copy-frame-quote .copy-btn:hover { background: var(--lf-hover-bg); color: var(--lf-brand-active); }
+.copy-btn.copied { color: var(--lf-success-text) !important; }
+
+/* Tables */
+.table-wrap { overflow-x: auto; margin: 1.4rem 0; border: 1px solid var(--lf-neutral-2); border-radius: var(--lf-radius); }
+.doc-content table { border-collapse: collapse; width: 100%; font-size: .88rem; }
+.doc-content th, .doc-content td { padding: .55rem .75rem; border-bottom: 1px solid var(--lf-neutral-2); text-align: left; vertical-align: top; color: var(--lf-neutral-8); }
+.doc-content thead th { background: var(--lf-neutral-1); color: var(--lf-neutral-10); font-weight: 600; position: sticky; top: 0; }
+.doc-content tbody tr:nth-child(even) { background: var(--lf-neutral-1); }
+
+/* Schedule tables: values that must not break stay on one line */
+.doc-content table.schedule tbody tr:nth-child(even) { background: none; }
+.doc-content table.schedule td:first-child { white-space: nowrap; font-variant-numeric: tabular-nums; font-weight: 600; color: var(--lf-neutral-10); }
+.doc-content table.schedule td:nth-child(3),
+.doc-content table.schedule td:nth-child(4),
+.doc-content table.schedule td:nth-child(5),
+.doc-content table.schedule th { white-space: nowrap; }
+.doc-content table.schedule td:nth-child(6) a { white-space: nowrap; }
+.doc-content table.schedule td:nth-child(2) { min-width: 11rem; }
+.doc-content table.schedule tr.row-break td { background: var(--lf-neutral-1); color: var(--lf-neutral-6); font-size: .82rem; padding-top: .35rem; padding-bottom: .35rem; }
+.doc-content table.schedule tr.row-break td:first-child { font-weight: 400; color: var(--lf-neutral-6); }
+.doc-content table.schedule tr.row-break td:nth-child(2) { font-style: italic; }
+
+/* Who each column is for */
+.doc-content table.schedule thead tr.audience-row th { position: static; font-size: .72rem; text-transform: uppercase; letter-spacing: .06em; padding: .3rem .75rem; border-bottom: 0; background: var(--lf-neutral-0); }
+.doc-content table.schedule th.aud-learners { background: #e6f6f3; color: #0f6b5c; border-top: 3px solid #1d8c8c; }
+.doc-content table.schedule th.aud-instructor { background: #eef0fb; color: #3b3e9e; border-top: 3px solid #5b5fd6; }
+.doc-content table.schedule .col-learners { background: rgba(29, 140, 140, .06); }
+.doc-content table.schedule .col-instructor { background: rgba(91, 95, 214, .06); }
+.doc-content table.schedule thead th.col-learners { background: #e6f6f3; }
+.doc-content table.schedule thead th.col-instructor { background: #eef0fb; }
+.doc-content table.schedule tr.row-break td { background: var(--lf-neutral-1); }
+
+/* Phone: each schedule row becomes a card */
+@media (max-width: 640px) {
+  .doc-content table.schedule thead { display: none; }
+  .doc-content table.schedule td.col-learners:not(:empty)::before { content: "Learners · " attr(data-label) ": " !important; }
+  .doc-content table.schedule td.col-instructor:not(:empty)::before { content: "Instructor · " attr(data-label) ": " !important; }
+  .doc-content table.schedule, .doc-content table.schedule tbody, .doc-content table.schedule tr { display: block; width: 100%; }
+  .doc-content table.schedule tr { border-bottom: 1px solid var(--lf-neutral-2); padding: .6rem .75rem; }
+  .doc-content table.schedule td { display: none; border: 0; padding: .1rem 0; white-space: normal; min-width: 0; }
+  .doc-content table.schedule td:nth-child(1), .doc-content table.schedule td:nth-child(2) { display: block; }
+  .doc-content table.schedule td:nth-child(n+3) { display: inline-block; margin-right: 1rem; font-size: .82rem; }
+  .doc-content table.schedule td:nth-child(n+3):not(:empty)::before { content: attr(data-label) ": "; color: var(--lf-neutral-6); }
+  .doc-content table.schedule tr.row-break { padding: .35rem .75rem; background: var(--lf-neutral-1); }
+  .doc-content table.schedule tr.row-break td { display: inline; background: none; padding: 0 .5rem 0 0; }
+}
+
+/* Back to top */
+.back-to-top {
+  position: fixed; right: 1.5rem; bottom: 1.5rem; width: 44px; height: 44px; border-radius: 50%;
+  background: var(--lf-brand); color: #fff; border: 0; display: flex; align-items: center;
+  justify-content: center; cursor: pointer; box-shadow: 0 2px 10px rgba(11,95,255,.35);
+  opacity: 0; pointer-events: none; transition: opacity .2s ease, transform .2s ease, background .15s ease; z-index: 45; font-size: 1.1rem;
+}
+.back-to-top:hover { background: var(--lf-brand-active); transform: translateY(-2px); }
+.back-to-top.visible { opacity: 1; pointer-events: auto; }
+
+/* Responsive */
+@media (max-width: 900px) {
+  .menu-toggle { display: inline-flex; align-items: center; justify-content: center; }
+  .sidebar { transform: translateX(-100%); transition: transform .2s ease; box-shadow: 2px 0 14px rgba(0,0,0,.12); }
+  body.sidebar-open .sidebar { transform: translateX(0); }
+  .content-wrap { margin-left: 0; padding: 2rem 1.15rem 5rem; }
+  body.sidebar-open::after {
+    content: ""; position: fixed; inset: 60px 0 0 0; background: rgba(40,41,52,.35); z-index: 39;
+  }
+}
+
+@media print {
+  .topbar, .sidebar, .copy-btn, .menu-toggle, .back-to-top { display: none !important; }
+  .content-wrap { margin-left: 0; padding: 0; }
+  .copy-frame-code { border: 1px solid #999; }
+  .copy-frame-code pre { color: #111; }
+  :root { --lf-neutral-9: #f4f4f4; }
+}
+
+</style>
+</head>
+<body>
+<header class="topbar">
+  <button class="menu-toggle" type="button" aria-label="目次の表示を切り替える">&#9776;</button>
+  <a class="logo" href="../../"><span class="dot"></span>BEWL with AI</a>
+  <div class="doc-title">セットアップ — ワークスペース、Liferay DXP、MCP サーバー</div>
+  <div class="spacer"></div>
+<a class="lang-switch" href="../setup.html" lang="en" hreflang="en" onclick="this.href=this.href.split('#')[0]+location.hash">English</a>
+</header>
+<div class="layout">
+  <nav class="sidebar" aria-label="目次">
+    <details class="wb-levels"><summary><span class="wb-levels-title">ワークブック</span> <span class="wb-pos">セットアップ</span></summary><a href="index.html">はじめに</a><p class="day">1日目</p><a href="setup.html" class="current">セットアップ</a><a href="level-1.html">1 · ユーザーと権限</a><a href="level-2.html">2 · サイト</a><a href="level-3.html">3 · ページ、マスターページ、ナビゲーション</a><a href="level-4.html">4 · フラグメントとページコンポジション</a><a href="level-5.html">5 · デザイン</a><a href="level-6.html">6 · Liferay CMS のコンテンツ</a><p class="day">2日目</p><a href="level-7.html">7 · コンテンツの表示</a><a href="level-8.html">8 · Commerce</a><a href="level-9.html">9 · ヘッドレス API</a><a href="level-10.html">10 · ワークフローと公開</a><a href="level-11.html">11 · 検索</a><a href="level-12.html">12 · オブジェクト</a><a href="level-13.html">13 · パーソナライゼーション</a><p class="day">ボーナス</p><a href="level-14.html">14 · Liferay AI Hub</a></details>
+    <input class="toc-filter" type="search" placeholder="このページを絞り込む&hellip;" aria-label="目次を絞り込む">
+    <div class="toc"><ul><li class="toc-level-2"><a href="#s0-get-the-course-repository-and-open-it-in-vs-code">S.0 — コースリポジトリを取得して VS Code で開く</a></li><li class="toc-level-2"><a href="#s1-seed-the-context-files">S.1 — コンテキストファイルを用意する</a></li><li class="toc-level-2"><a href="#s2-start-postgresql-and-liferay-dxp">S.2 — PostgreSQL と Liferay DXP を起動する</a><ul><li class="toc-level-3"><a href="#first-for-both-options-your-activation-key">まず、両方の Option に共通: アクティベーションキー</a></li><li class="toc-level-3"><a href="#option-a-docker">Option A: Docker</a></li><li class="toc-level-3"><a href="#option-b-without-docker">Option B: Docker なし</a></li><li class="toc-level-3"><a href="#verify-for-both-options">確認（両方の Option 共通）</a></li></ul></li><li class="toc-level-2"><a href="#s3-save-the-admin-credentials-for-the-agent">S.3 — エージェント用に管理者の認証情報を保存する</a></li><li class="toc-level-2"><a href="#s4-turn-on-liferays-mcp-server">S.4 — Liferay の MCP サーバーを有効にする</a></li><li class="toc-level-2"><a href="#s5-read-the-terrain">S.5 — 環境を読み取る</a></li><li class="toc-level-2"><a href="#running-the-course-in-github-codespaces">GitHub Codespaces でコースを実行する</a></li></ul></div>
+  </nav>
+  <div class="content-wrap">
+    <main class="doc-content">
+<p class="wb-crumb"><a href="index.html">ワークブック</a> › 1日目</p>
+<h1 id="setup-your-workspace-liferay-dxp-and-the-mcp-server">セットアップ — ワークスペース、Liferay DXP、MCP サーバー</h1>
+<p class="wb wb-meta">⏱ <strong>約 60 分</strong>（講義を含む）· <strong>前提:</strong> 事前準備</p>
+<p><strong>作るもの:</strong> VS Code で開いたコースリポジトリ、PostgreSQL 上で動く Liferay DXP、Liferay の MCP サーバーにつながった AI エージェント、そしてこのあとのすべてのセッションが読む 2 つのコンテキストファイル。初日の朝に一度だけ行います。</p>
+<figure class="wb-video"><iframe allow="fullscreen; autoplay" allowfullscreen="" loading="lazy" src="../../walkthroughs/setup-option-a.ja.html?embed" title="セットアップ: Option A（Docker）"></iframe><figcaption>▶ セットアップ: Option A（Docker） · <a href="../../walkthroughs/setup-option-a.ja.html">ウォークスルーのページで開く</a></figcaption></figure>
+<p>▶ <strong>まず見る:</strong> S.0 から S.5 を Option A（Docker）で紹介する、ナレーション付きの 4 分のウォークスルーです。</p>
+<p><strong>用語</strong></p>
+<ul>
+<li><strong>ワークスペースのルート:</strong> VS Code で開く <code>bewl-ai</code> フォルダー。ターミナルはここで開き、手順に別の指示がない限り、すべてのコマンドはここで実行します。</li>
+<li><strong>コンテキストファイル:</strong> <code>solution-context.md</code>（Clarity が何を作っているか）と <code>solution-index.yaml</code>（何が完了し、何が残っているか）。新しいエージェントセッションは、これらからプロジェクトの状況を読み取ります。</li>
+<li><strong>要件 R1 から R13:</strong> Clarity の要件です。<code>context-source/clarity-brief.md</code> のセクション 8 にあります。</li>
+<li><strong>Option A または B:</strong> PostgreSQL と Liferay DXP の動かし方（S.2）。<strong>Option A</strong> は Docker で、両方を <code>docker-compose.yml</code> からコンテナとして動かします。<strong>Option B</strong> は Docker を使わず、PostgreSQL をコンピューターにインストールし、Liferay を <code>bundles/</code> の Tomcat バンドルとして動かします。どちらでも問題なく、どちらの場合も Liferay の起動と停止は自分で行います。</li>
+<li><strong>Blade:</strong> Liferay のコマンドラインツール。エージェントはこれでクライアントエクステンションをビルドしてデプロイします。</li>
+<li><strong>MCP サーバー:</strong> <code>/o/mcp</code> にある Liferay の Model Context Protocol サーバー。エージェントは、<code>curl</code> コマンドを手書きする代わりに、Liferay の API をツールとして呼び出せます。</li>
+</ul>
+<p class="wb wb-note">ℹ️ <strong>注:</strong> 始める前に、<a href="https://liferay-community-apac.github.io/resources/bewl-ai-prerequisites/">事前準備</a>を終えておいてください。Git、JDK 21、Blade（クライアントエクステンションをビルドします）、VS Code と AI エージェントのインストールとサインイン、そして Liferay の動かし方に応じて必要なものです。Option A なら、8 GB のメモリで動く Docker と、取得済みの Liferay DXP と PostgreSQL のイメージ。Option B なら、インストール済みの PostgreSQL 16 と、ダウンロード済みの Liferay DXP バンドルです。DXP のアクティベーションキーのファイルも手元に用意します。<a href="https://one.liferay.com/p/liferay-dxp-free-tier">Liferay DXP Free Tier</a> の無料キーか、one.liferay.com で発行された開発者キーです。このコースでは、無料キーに制限が 1 つあります。Search Blueprints がありません（S.2 を参照）。</p>
+<h2 id="s0-get-the-course-repository-and-open-it-in-vs-code">S.0 — コースリポジトリを取得して VS Code で開く<a aria-hidden="true" class="heading-anchor" href="#s0-get-the-course-repository-and-open-it-in-vs-code" tabindex="-1">#</a></h2>
+<p class="wb wb-goal">🎯 <strong>目標:</strong> コースリポジトリがコンピューター上にあり、VS Code でフォルダーとして開かれ、ターミナルとエージェントのチャットが使える状態で、エージェントがコースの指示を読んでいること。</p>
+<p class="wb wb-tags"><strong>スキル:</strong> なし。自分で行います</p>
+<p class="wb wb-say">💡 <strong>お使いのコンピューターで Docker、Java、Blade をインストールまたは実行できない、あるいはメモリが 16 GB 未満ですか？</strong> 代わりに <strong>GitHub Codespaces</strong> でコースを実行します。すべてがインストール済みのクラウドマシンです。手順 1 から 5 の代わりに、この章の最後にある <a href="#running-the-course-in-github-codespaces"><em>GitHub Codespaces でコースを実行する</em></a> に従い、そのあと手順 6 に戻ります。</p>
+<p class="wb wb-do-label">📋 <strong>プロンプトの前に:</strong></p>
+<ol class="wb-list wb-do">
+<li><strong>コース用の短いフォルダーを選びます。</strong> スペースを含まず、OneDrive、iCloud Drive、Dropbox で同期されるフォルダーの外にあるパスを使います。同期ツールは、ビルドが書き込むファイルをロックします。macOS と Linux では <code>~/courses</code>、Windows では <code>C:\courses</code> を使います。</li>
+<li>
+<p><strong>ターミナルを開きます</strong>。macOS や Linux では <em>Terminal</em> アプリ、Windows では <em>PowerShell</em> です。フォルダーを作成し、その中に移動します。</p>
+<p>macOS と Linux:</p>
+<div class="copy-frame copy-frame-code"><button aria-label="クリップボードにコピー" class="copy-btn" type="button"><svg class="icon-copy" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="16"><rect height="13" rx="2" width="13" x="9" y="9"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg><svg class="icon-check" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="16"><polyline points="20 6 9 17 4 12"></polyline></svg></button><pre><code>mkdir -p ~/courses
+cd ~/courses
+</code></pre></div>
+<p>Windows（PowerShell）:</p>
+<div class="copy-frame copy-frame-code"><button aria-label="クリップボードにコピー" class="copy-btn" type="button"><svg class="icon-copy" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="16"><rect height="13" rx="2" width="13" x="9" y="9"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg><svg class="icon-check" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="16"><polyline points="20 6 9 17 4 12"></polyline></svg></button><pre><code>New-Item -ItemType Directory -Force C:\courses
+Set-Location C:\courses
+git config --global core.longpaths true
+</code></pre></div>
+<p>最後の行で、Windows の Git が Liferay ワークスペースの長いパスを扱えるようになります。</p>
+</li>
+<li>
+<p><strong>リポジトリを <code>bewl-ai</code> という名前のフォルダーにクローンします。</strong> GitHub のアカウントは不要です。</p>
+<div class="copy-frame copy-frame-code"><button aria-label="クリップボードにコピー" class="copy-btn" type="button"><svg class="icon-copy" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="16"><rect height="13" rx="2" width="13" x="9" y="9"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg><svg class="icon-check" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="16"><polyline points="20 6 9 17 4 12"></polyline></svg></button><pre><code>git clone https://github.com/Liferay-Community-APAC/liferay-course-building-enterprise-websites-ai.git bewl-ai
+</code></pre></div>
+<p>1 分ほどかかり、<code>Resolving deltas: 100%</code>（または <code>done</code>）で終わります。</p>
+</li>
+<li>
+<p><strong>VS Code でフォルダーを開きます。</strong> VS Code を起動し、<em>File</em> → <em>Open Folder…</em>（macOS では <em>File</em> → <em>Open…</em>）を選び、<code>courses/bewl-ai</code> を選択して <em>Open</em>（Windows では <em>Select Folder</em>）をクリックします。中のファイルではなく、<strong>フォルダー</strong>を開きます。そうすることで、エージェントがコースの指示とスキルを見つけられます。</p>
+<p>VS Code の <code>code</code> コマンドをインストールしている場合は、<code>cd bewl-ai</code> のあと <code>code .</code> でも同じことができます。</p>
+</li>
+<li>
+<p><strong>フォルダーを信頼します。</strong> VS Code が <em>Do you trust the authors of the files in this folder?</em>（このフォルダーのファイルの作成者を信頼しますか？）と聞くので、<strong>Yes, I trust the authors</strong> をクリックします。Restricted Mode では、エージェントとターミナルがフォルダー内で動作できません。</p>
+</li>
+<li><strong>中を見てみます。</strong> <em>Explorer</em>（左のバーの一番上のアイコン）に、<code>.agents</code>、<code>.claude</code>、<code>catch-up</code>、<code>client-extensions</code>、<code>configs</code>、<code>context-source</code>、<code>docs</code>、<code>AGENTS.md</code>、<code>docker-compose.yml</code>、<code>gradle.properties</code> があります。<code>client-extensions</code> は空です。エージェントがここにサイトを構築します。</li>
+<li>
+<p><strong>VS Code のターミナルを開きます</strong>。<em>Terminal</em> → <em>New Terminal</em> です。フォルダーのルートで開きます。ワークブックではここを<strong>ワークスペースのルート</strong>と呼びます。次を実行します。</p>
+<div class="copy-frame copy-frame-code"><button aria-label="クリップボードにコピー" class="copy-btn" type="button"><svg class="icon-copy" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="16"><rect height="13" rx="2" width="13" x="9" y="9"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg><svg class="icon-check" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="16"><polyline points="20 6 9 17 4 12"></polyline></svg></button><pre><code>git status
+</code></pre></div>
+<p><code>On branch main</code> と <code>nothing to commit, working tree clean</code> と表示されます。これ以降、手順に別の指示がない限り、すべてのコマンドをこのターミナルで実行します。</p>
+</li>
+<li>
+<p><strong>エージェントのチャットを開きます</strong>。事前準備の確認のときと同じです。</p>
+<ul>
+<li><em>Claude Code:</em> Claude アイコンをクリックするか、コマンドパレット（<em>View</em> → <em>Command Palette…</em>）から <em>Claude Code: Open</em> を実行します。</li>
+<li><em>OpenAI Codex:</em> 左のバーの Codex アイコンをクリックします。</li>
+<li><em>GitHub Copilot:</em> Chat ビュー（<em>View</em> → <em>Chat</em>）を開き、モードを <strong>Agent</strong> に切り替え、<em>Auto</em> ではなく最新の <strong>Claude Sonnet</strong>（または最新の GPT）モデルを選びます。無料の Copilot プランでは、ほかのモデルはアップグレードが必要で、選択肢は <em>Auto</em>（<em>Copilot Fusion</em> と表示）だけです。そのままで構いません。セットアップはそれで動きます。残りはワークブックの <em>GitHub Copilot を速くする</em> にあります。</li>
+</ul>
+<p>求められたらサインインします。</p>
+</li>
+<li>
+<p>下のプロンプトを送ります。エージェントがファイルの読み取りやコマンドの実行の許可を求めたら、何をしようとしているかを読んでから許可します。既定では、エージェントはファイルを変更したりコマンドを実行したりする前に確認を求めます。このコースではその設定のままにしてください。</p>
+</li>
+</ol>
+<p class="wb wb-prompt-label">💬 <strong>プロンプト:</strong></p>
+<div class="copy-frame copy-frame-code"><button aria-label="クリップボードにコピー" class="copy-btn" type="button"><svg class="icon-copy" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="16"><rect height="13" rx="2" width="13" x="9" y="9"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg><svg class="icon-check" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="16"><polyline points="20 6 9 17 4 12"></polyline></svg></button><pre><code>Read this workspace's instructions (.claude/CLAUDE.md, or AGENTS.md if
+that's the file you read) and answer in four short lines, without changing
+anything: what this workspace is for, the Liferay DXP version named in
+gradle.properties, the folder your skills come from, and the absolute path
+of the workspace root.
+</code></pre></div>
+<p class="wb wb-verify-label">✅ <strong>確認</strong>（見るだけで、何も変更しません）:</p>
+<ol class="wb-list wb-verify">
+<li>エージェントの回答: Clarity Vision Solutions の Liferay Workspace、<code>dxp-2026.q3.10</code>、そして <code>.claude/skills</code>（Claude Code）または <code>.agents/skills</code>（ほかのエージェント）が挙がっている。</li>
+<li>回答にあるワークスペースのルート: 開いた <code>bewl-ai</code> フォルダーである。</li>
+<li>VS Code のステータスバー（左下）: ブランチ <strong>main</strong> が表示されている。</li>
+</ol>
+<p class="adm-block adm-warning">⚠️ <strong>一致しない場合:</strong></p>
+<ul>
+<li>エージェントがこれらのファイルを見つけられないと言う: VS Code でフォルダーではなくファイルが開かれているか、別のフォルダーが開かれています。手順 4 をやり直します。</li>
+<li>この時点でエージェントが Liferay の起動や何かのインストールを申し出る: 断ります。それは S.2 で自分で行います。</li>
+</ul>
+<h2 id="s1-seed-the-context-files">S.1 — コンテキストファイルを用意する<a aria-hidden="true" class="heading-anchor" href="#s1-seed-the-context-files" tabindex="-1">#</a></h2>
+<p class="wb wb-goal">🎯 <strong>目標:</strong> 新しいエージェントセッションがプロジェクトの状況を読み取れる、ワークスペースのルートにある 2 つのファイル。<code>solution-context.md</code>（Clarity が何を作っているか）と <code>solution-index.yaml</code>（何が完了し、何が残っているか）です。</p>
+<p class="wb wb-tags"><strong>スキル:</strong> なし。プロンプトだけで完結します</p>
+<p class="wb wb-prompt-label">💬 <strong>プロンプト:</strong></p>
+<div class="copy-frame copy-frame-code"><button aria-label="クリップボードにコピー" class="copy-btn" type="button"><svg class="icon-copy" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="16"><rect height="13" rx="2" width="13" x="9" y="9"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg><svg class="icon-check" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="16"><polyline points="20 6 9 17 4 12"></polyline></svg></button><pre><code>We're building Clarity Vision Solutions' public enterprise website on Liferay
+DXP during a two-day course. Seed two files at the workspace root:
+solution-context.md and solution-index.yaml.
+
+First confirm that context-source/clarity-brief.md and context-source/README.md
+exist. Stop and tell me if either is missing; don't invent content.
+
+solution-context.md: read the brief and write a short summary (one page, not
+a copy): who Clarity is, the site's five goals, the personas with their
+responsibilities, the two sites, and where the content lives (CMS Spaces).
+Cite context-source files by path instead of copying them.
+
+solution-index.yaml: a top-level "requirements" list with one entry per
+requirement R1-R13 in section 8 of the brief, each with: id, title, level
+(the number in the brief's "Built in" column), status: todo, and an empty
+artifacts list.
+
+Don't create or change anything else. Read both files back to me.
+</code></pre></div>
+<p class="wb wb-verify-label">✅ <strong>確認</strong>（見るだけで、何も変更しません）:</p>
+<ol class="wb-list wb-verify">
+<li>VS Code の <code>solution-context.md</code>: 1、2 画面に収まり、ペルソナが挙がっている。</li>
+<li>VS Code の <code>solution-index.yaml</code>: 13 個のエントリがあり、すべて <code>status: todo</code>。</li>
+</ol>
+<p class="wb wb-ac-label">🧪 <strong>受け入れ基準</strong>（レベル 1 の Playwright ボーナス、1.3 がこれらをテストします）:</p>
+<ul class="wb-list wb-ac">
+<li><strong>AC S.1-1</strong> · <em>ファイル:</em> <code>solution-context.md</code> と <code>solution-index.yaml</code> がワークスペースのルートにある。</li>
+<li><strong>AC S.1-2</strong> · <em>ファイル:</em> <code>solution-index.yaml</code> に 13 個のエントリ（R1 から R13）を持つ <code>requirements</code> リストがあり、それぞれに <code>id</code>、<code>title</code>、<code>level</code>、<code>status</code> がある。</li>
+</ul>
+<p class="adm-block adm-warning">⚠️ <strong>一致しない場合:</strong> <code>solution-context.md</code> が 1、2 画面よりずっと長い場合は、エージェントに短くするよう頼みます。新しいセッションは毎回これを読むので、長いファイルはコースの残りのすべてのプロンプトでトークンを消費します。</p>
+<h2 id="s2-start-postgresql-and-liferay-dxp">S.2 — PostgreSQL と Liferay DXP を起動する<a aria-hidden="true" class="heading-anchor" href="#s2-start-postgresql-and-liferay-dxp" tabindex="-1">#</a></h2>
+<p class="wb wb-goal">🎯 <strong>目標:</strong> PostgreSQL と Liferay DXP 2026.Q3.10 がコンピューター上で動き、Liferay が <code>http://localhost:8080</code> にあること。</p>
+<p class="wb wb-tags"><strong>スキル:</strong> なし。自分で行います</p>
+<p>動かし方は 2 つあります。<strong>どちらでも問題ありません。</strong> お使いのコンピューターに合うほうを選びます。同じ Liferay が、同じ <code>configs/local/portal-ext.properties</code> と同じ <code>bundles/</code> フォルダーを読むので、このあとのすべての演習、スクリプト、プロンプトはどちらでも同じように動きます。どちらを使っているかは、エージェントが自分で確認します（S.5）。</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th></th>
+<th>Option A: Docker</th>
+<th>Option B: Docker なし</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>PostgreSQL</td>
+<td>コンテナ</td>
+<td>コンピューターにインストール</td>
+</tr>
+<tr>
+<td>Liferay</td>
+<td>コンテナ</td>
+<td>Blade が <code>bundles/</code> に展開する Tomcat バンドル</td>
+</tr>
+<tr>
+<td>起動と停止</td>
+<td><code>docker compose up -d</code> / <code>docker compose stop</code></td>
+<td><code>blade server start --tail</code> / <code>blade server stop</code></td>
+</tr>
+<tr>
+<td>必要なもの</td>
+<td>Docker と、そこに割り当てる 8 GB のメモリ</td>
+<td>PostgreSQL 16 と Liferay DXP バンドル（事前準備でダウンロード済み）</td>
+</tr>
+<tr>
+<td>選ぶ場面</td>
+<td>Docker がある、またはインストールできる</td>
+<td>Docker を使えない、または使いたくない（管理されたノート PC など）、あるいは Docker が Liferay に十分なメモリを割り当てられない</td>
+</tr>
+</tbody>
+</table></div>
+<p class="adm-block adm-warning">⚠️ <strong>始める前に:</strong> Liferay の起動と停止は、エージェントではなくあなたが行います。<code>docker compose up</code>、<code>stop</code>、<code>restart</code>、<code>down</code>、<code>blade server start</code>、<code>stop</code> をエージェントに実行させないでください。Liferay を再起動するとエージェントの MCP 接続が切れ、エージェントのセッション内で起動したサーバーは、そのセッションが終わると停止します。</p>
+<h3 id="first-for-both-options-your-activation-key">まず、両方の Option に共通: アクティベーションキー<a aria-hidden="true" class="heading-anchor" href="#first-for-both-options-your-activation-key" tabindex="-1">#</a></h3>
+<p class="wb wb-do-label">📋 <strong>アクティベーションキーのファイルを <code>configs/local/deploy/</code> にコピーします</strong>。ダウンロードフォルダーから、VS Code の Explorer のそのフォルダーへドラッグします。無料キー（<code>Liferay Free Activation Key.xml</code>）か、one.liferay.com からダウンロードした開発者キーです。どちらの入手方法も<a href="https://liferay-community-apac.github.io/resources/bewl-ai-prerequisites/#bw-key">事前準備</a>にあります。このフォルダーの <code>.xml</code> ファイルはすべて git で無視されるので、コンピューターの外に出ることはありません。無料キーは <code>localhost</code> 用に発行されているので、ワークブックのとおり <code>http://localhost:8080</code> で Liferay を開きます。</p>
+<p class="adm-block adm-warning">⚠️ <strong>無料キーの制限:</strong> DXP Free Tier には <strong>Liferay Enterprise Search</strong>（Search Blueprints、検索エレメント、Blueprints Options ウィジェット、セマンティック検索、Learning to Rank）も、検索チューニングの Result Rankings と Synonym Sets も含まれません。これは Liferay の Free Tier のライセンス方針で、不具合ではありません。また、無料キーに追加することもできません。Liferay Enterprise Search には DXP Enterprise Subscription が必要です（開発者キーには含まれます）。このコースで影響を受けるのは、レベル 11 と 1 つのボーナスだけです。</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>演習</th>
+<th>無料キーの場合</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>11.2 Associate の求人を上位に表示</td>
+<td><strong>無料キーの手順</strong>を使います。ブループリントの代わりに 2 つの Custom Filter ウィジェットを使います。Open Positions で同じ結果になります。</td>
+</tr>
+<tr>
+<td>11.3 今後のイベント</td>
+<td><strong>無料キーの手順</strong>を使います。ブループリントの代わりに、有効期限とコレクションを使います。Events ページは同じです。過去のイベントは、検索時に日付で絞り込むのではなく、明示的に期限切れにします。</td>
+</tr>
+<tr>
+<td>⭐ 14.6 ブループリントによる検索</td>
+<td>飛ばします。</td>
+</tr>
+<tr>
+<td>それ以外</td>
+<td>書かれたとおりに動きます。</td>
+</tr>
+</tbody>
+</table></div>
+<p>Liferay が起動したらキーを確認するには、<em>Global Menu</em> → <em>Applications</em> を開きます。<strong>Blueprints</strong> がなければ、そのキーには含まれていません。開発者キーなら、すべて書かれたとおりに動きます。</p>
+<h3 id="option-a-docker">Option A: Docker<a aria-hidden="true" class="heading-anchor" href="#option-a-docker" tabindex="-1">#</a></h3>
+<p class="wb wb-do-label">📋 <strong>手順</strong>（この演習にプロンプトはありません）:</p>
+<ol class="wb-list wb-do">
+<li>
+<p><strong>Docker に 8 GB 以上のメモリがあることを確認します。</strong> Liferay とその検索エンジンには約 6 GB 必要で、PostgreSQL にも少し必要です。事前準備で設定済みですが、確認します。</p>
+<div class="copy-frame copy-frame-code"><button aria-label="クリップボードにコピー" class="copy-btn" type="button"><svg class="icon-copy" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="16"><rect height="13" rx="2" width="13" x="9" y="9"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg><svg class="icon-check" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="16"><polyline points="20 6 9 17 4 12"></polyline></svg></button><pre><code>docker info --format "{{.MemTotal}}"
+</code></pre></div>
+<p>約 8 GB 以上（<code>8307101696</code> のような数値）なら問題ありません。少ない場合は、事前準備でインストールした Docker に合わせて修正します。</p>
+<p><strong>macOS で Colima:</strong> Colima を 8 GB で再起動します。</p>
+<div class="copy-frame copy-frame-code"><button aria-label="クリップボードにコピー" class="copy-btn" type="button"><svg class="icon-copy" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="16"><rect height="13" rx="2" width="13" x="9" y="9"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg><svg class="icon-check" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="16"><polyline points="20 6 9 17 4 12"></polyline></svg></button><pre><code>colima stop
+colima start --cpu 4 --memory 8 --vm-type vz --mount-type virtiofs
+</code></pre></div>
+<p><strong>macOS で Docker Desktop:</strong> <em>Settings</em>（歯車アイコン）→ <em>Resources</em> → <em>Advanced</em> で <strong>Memory</strong> を 8 GB 以上に設定し、<strong>Apply &amp; restart</strong> をクリックします。</p>
+<p><strong>Windows（Rancher Desktop または Docker Desktop）:</strong> どちらもコンテナを WSL 2 で動かし、その WSL 2 が上限を決めます。PowerShell で、ユーザーフォルダーの <code>.wslconfig</code> に上限を書き込み、WSL を再起動します。</p>
+<div class="copy-frame copy-frame-code"><button aria-label="クリップボードにコピー" class="copy-btn" type="button"><svg class="icon-copy" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="16"><rect height="13" rx="2" width="13" x="9" y="9"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg><svg class="icon-check" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="16"><polyline points="20 6 9 17 4 12"></polyline></svg></button><pre><code>Set-Content -Path "$env:USERPROFILE\.wslconfig" -Value "[wsl2]`nmemory=8GB"
+wsl --shutdown
+</code></pre></div>
+<p>すでに <code>.wslconfig</code> がある場合は、代わりに VS Code で開き、<code>[wsl2]</code> の下に <code>memory=8GB</code> を設定します。そのあと Rancher Desktop または Docker Desktop を終了して、もう一度起動します。</p>
+<p><strong>Linux（Docker Engine）:</strong> Docker はコンピューターのメモリを直接使うので、コンピューターのメモリが 8 GB 未満の場合にだけ失敗します。自分のユーザーが <code>sudo</code> なしで <code>docker</code> を実行できること（<code>docker ps</code> が動くこと）を確認します。できない場合は、<code>sudo usermod -aG docker $USER</code> を実行し、ログアウトしてログインし直します。</p>
+</li>
+<li>
+<p><strong>PostgreSQL と Liferay を起動します。</strong> Docker が動いていることを確認し（Colima: <code>colima start</code>、Rancher Desktop または Docker Desktop: アプリが開いている）、VS Code のターミナルで、ワークスペースのルートで実行します。</p>
+<div class="copy-frame copy-frame-code"><button aria-label="クリップボードにコピー" class="copy-btn" type="button"><svg class="icon-copy" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="16"><rect height="13" rx="2" width="13" x="9" y="9"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg><svg class="icon-check" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="16"><polyline points="20 6 9 17 4 12"></polyline></svg></button><pre><code>docker compose up -d
+</code></pre></div>
+<p>3 つのコンテナが作成されます。<code>clarity-postgres</code>、<code>clarity-liferay-init</code>（<code>bundles/</code> フォルダーを準備してから終了します）、<code>clarity-liferay</code> です。コースの前にイメージを取得していない場合は、初回の実行でダウンロードされます（数 GB）。</p>
+</li>
+<li>
+<p><strong>Liferay の起動を見守ります:</strong></p>
+<div class="copy-frame copy-frame-code"><button aria-label="クリップボードにコピー" class="copy-btn" type="button"><svg class="icon-copy" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="16"><rect height="13" rx="2" width="13" x="9" y="9"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg><svg class="icon-check" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="16"><polyline points="20 6 9 17 4 12"></polyline></svg></button><pre><code>docker compose logs -f liferay
+</code></pre></div>
+<p>初回の起動ではデータベースを作成するため、数分かかります。<code>Server startup in [...] milliseconds</code> が出るのを待ってから <code>Ctrl+C</code> を押します。止まるのはログの追跡で、Liferay は止まりません。</p>
+</li>
+</ol>
+<p>そのあと、下の <em>確認</em> に進みます。Liferay と PostgreSQL は <code>docker compose stop</code> で停止し、<code>docker compose up -d</code> で再び起動します。停止しても、コンピューターを再起動しても、データは Docker のボリュームに残ります。データが削除されるのは <code>docker compose down -v</code> を実行したときだけです。</p>
+<h3 id="option-b-without-docker">Option B: Docker なし<a aria-hidden="true" class="heading-anchor" href="#option-b-without-docker" tabindex="-1">#</a></h3>
+<p class="wb wb-do-label">📋 <strong>手順:</strong></p>
+<ol class="wb-list wb-do">
+<li>
+<p><strong>コンピューターで PostgreSQL 16 を動かします</strong>。ユーザー <code>liferay</code>（パスワード <code>liferay</code>）とデータベース <code>lportal</code> を、ポート 5432 で用意します。これは <code>configs/local/portal-ext.properties</code> がすでに想定している設定なので、ワークスペースは何も変わりません。お使いのシステムを選びます。</p>
+<p><strong>macOS（Homebrew）:</strong></p>
+<div class="copy-frame copy-frame-code"><button aria-label="クリップボードにコピー" class="copy-btn" type="button"><svg class="icon-copy" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="16"><rect height="13" rx="2" width="13" x="9" y="9"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg><svg class="icon-check" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="16"><polyline points="20 6 9 17 4 12"></polyline></svg></button><pre><code>brew install postgresql@16
+brew services start postgresql@16
+"$(brew --prefix postgresql@16)/bin/psql" -d postgres -c "CREATE ROLE liferay LOGIN PASSWORD 'liferay';" -c "CREATE DATABASE lportal OWNER liferay;"
+</code></pre></div>
+<p>Homebrew がありませんか？ <a href="https://postgresapp.com/">Postgres.app</a> でも動きます。<em>Applications</em> に入れて開き、PostgreSQL 16 のサーバーを作成して起動し、最後のコマンドを <code>/Applications/Postgres.app/Contents/Versions/16/bin/psql</code> で実行します。</p>
+<p><strong>Windows、管理者権限なし</strong>（zip を使い、インストーラーは使いません）: <a href="https://www.enterprisedb.com/download-postgresql-binaries">EDB のバイナリのページ</a>から Windows x86-64 用の <strong>PostgreSQL 16</strong> の zip をダウンロードし、<code>C:\courses</code> に展開します。<code>C:\courses\pgsql</code> ができます。そのあと PowerShell で実行します。</p>
+<div class="copy-frame copy-frame-code"><button aria-label="クリップボードにコピー" class="copy-btn" type="button"><svg class="icon-copy" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="16"><rect height="13" rx="2" width="13" x="9" y="9"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg><svg class="icon-check" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="16"><polyline points="20 6 9 17 4 12"></polyline></svg></button><pre><code>C:\courses\pgsql\bin\initdb.exe -D C:\courses\pgsql-data -U postgres -A trust -E UTF8 --no-locale
+C:\courses\pgsql\bin\pg_ctl.exe -D C:\courses\pgsql-data -l C:\courses\pgsql-data\server.log start
+C:\courses\pgsql\bin\psql.exe -U postgres -d postgres -c "CREATE ROLE liferay LOGIN PASSWORD 'liferay';" -c "CREATE DATABASE lportal OWNER liferay;"
+</code></pre></div>
+<p>この PostgreSQL は、あなたのコンピューターだけ（<code>localhost</code>）で待ち受け、Windows と一緒には起動しません。コンピューターを再起動するたびに、Liferay より先に <code>pg_ctl.exe … start</code> の行をもう一度実行します。管理者権限がある場合は、EDB の PostgreSQL 16 インストーラーでも構いません。<code>postgres</code> ユーザーに覚えておけるパスワードを付け、その <code>bin</code> フォルダーから、そのパスワードで <code>psql.exe</code> の行を実行します。</p>
+<p><strong>Linux（Ubuntu または Debian）:</strong></p>
+<div class="copy-frame copy-frame-code"><button aria-label="クリップボードにコピー" class="copy-btn" type="button"><svg class="icon-copy" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="16"><rect height="13" rx="2" width="13" x="9" y="9"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg><svg class="icon-check" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="16"><polyline points="20 6 9 17 4 12"></polyline></svg></button><pre><code>sudo apt install postgresql
+sudo -u postgres psql -c "CREATE ROLE liferay LOGIN PASSWORD 'liferay';" -c "CREATE DATABASE lportal OWNER liferay;"
+</code></pre></div>
+<p><code>apt</code> はディストリビューションの PostgreSQL をインストールしますが、16 より古いことがあります（Ubuntu 22.04 は 14）。<code>psql --version</code> で確認し、古い場合は代わりに <a href="https://www.postgresql.org/download/linux/ubuntu/">PostgreSQL 公式の apt リポジトリ</a>から <code>postgresql-16</code> をインストールします。</p>
+<p><code>psql</code> の各行は <code>CREATE ROLE</code> と <code>CREATE DATABASE</code> と応答します。<em>already exists</em> と表示された場合は、以前に作成済みです。そのまま続けます。</p>
+</li>
+<li>
+<p><strong>バンドルを展開します</strong>。ワークスペースのルートで実行します（アクティベーションキーをコピーしたあとに行います）。</p>
+<div class="copy-frame copy-frame-code"><button aria-label="クリップボードにコピー" class="copy-btn" type="button"><svg class="icon-copy" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="16"><rect height="13" rx="2" width="13" x="9" y="9"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg><svg class="icon-check" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="16"><polyline points="20 6 9 17 4 12"></polyline></svg></button><pre><code>blade server init
+</code></pre></div>
+<p>DXP 2026.Q3.10 を <code>bundles/</code> に展開し、<code>configs/common</code> と <code>configs/local</code>（<code>portal-ext.properties</code>、アクティベーションキー、OSGi の設定）をそこにコピーします。事前準備で <code>~/.liferay/bundles</code> にダウンロードしたバンドルを使います。ない場合は、先にダウンロードします（1 GB 以上）。</p>
+</li>
+<li>
+<p><strong>初回の起動前に一度だけ、バンドルのサンプルデータを削除します。</strong> ダウンロードしたバンドルには、サンプルのデータベースと検索インデックスが含まれています。残したままだと、Liferay は Clarity の管理者ではなく Liferay のサンプル管理者で起動し、エージェントの API 呼び出しがすべて拒否されます。macOS と Linux では:</p>
+<div class="copy-frame copy-frame-code"><button aria-label="クリップボードにコピー" class="copy-btn" type="button"><svg class="icon-copy" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="16"><rect height="13" rx="2" width="13" x="9" y="9"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg><svg class="icon-check" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="16"><polyline points="20 6 9 17 4 12"></polyline></svg></button><pre><code>rm -rf bundles/data bundles/osgi/state
+</code></pre></div>
+<p>Windows（PowerShell）では:</p>
+<div class="copy-frame copy-frame-code"><button aria-label="クリップボードにコピー" class="copy-btn" type="button"><svg class="icon-copy" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="16"><rect height="13" rx="2" width="13" x="9" y="9"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg><svg class="icon-check" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="16"><polyline points="20 6 9 17 4 12"></polyline></svg></button><pre><code>Remove-Item -Recurse -Force bundles\data, bundles\osgi\state
+</code></pre></div>
+<p>Liferay を一度起動したあとは、絶対に行わないでください。Liferay のファイル（と、下の Hypersonic の場合はそのデータベース）が削除されます。</p>
+</li>
+<li>
+<p><strong>Liferay を起動します:</strong></p>
+<div class="copy-frame copy-frame-code"><button aria-label="クリップボードにコピー" class="copy-btn" type="button"><svg class="icon-copy" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="16"><rect height="13" rx="2" width="13" x="9" y="9"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg><svg class="icon-check" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="16"><polyline points="20 6 9 17 4 12"></polyline></svg></button><pre><code>blade server start --tail
+</code></pre></div>
+<p>初回の起動ではデータベースを作成するため、数分かかります。<code>Server startup in [...] milliseconds</code> が出るのを待ってから <code>Ctrl+C</code> を押します。止まるのはログの追跡で、Liferay は止まりません。</p>
+</li>
+</ol>
+<p><strong>お使いのコンピューターで Blade や Gradle がブロックされている場合は</strong>、手順 2 と 4 を手作業で行います。手順 2 の代わりに、バンドルをダウンロードして展開し、ワークスペースの設定をそこにコピーします。macOS と Linux では:</p>
+<div class="copy-frame copy-frame-code"><button aria-label="クリップボードにコピー" class="copy-btn" type="button"><svg class="icon-copy" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="16"><rect height="13" rx="2" width="13" x="9" y="9"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg><svg class="icon-check" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="16"><polyline points="20 6 9 17 4 12"></polyline></svg></button><pre><code class="language-bash">curl -fLO https://releases-cdn.liferay.com/dxp/2026.q3.10/liferay-dxp-tomcat-2026.q3.10-1793707249.tar.gz
+mkdir -p bundles
+tar -xzf liferay-dxp-tomcat-2026.q3.10-1793707249.tar.gz -C bundles --strip-components 1
+cp -R configs/common/. configs/local/. bundles/
+</code></pre></div>
+<p>Windows（PowerShell）では:</p>
+<div class="copy-frame copy-frame-code"><button aria-label="クリップボードにコピー" class="copy-btn" type="button"><svg class="icon-copy" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="16"><rect height="13" rx="2" width="13" x="9" y="9"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg><svg class="icon-check" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="16"><polyline points="20 6 9 17 4 12"></polyline></svg></button><pre><code class="language-powershell">curl.exe -fLO https://releases-cdn.liferay.com/dxp/2026.q3.10/liferay-dxp-tomcat-2026.q3.10-1793707249.zip
+New-Item -ItemType Directory -Force bundles
+tar -xf liferay-dxp-tomcat-2026.q3.10-1793707249.zip -C bundles --strip-components 1
+robocopy configs\common bundles /E
+robocopy configs\local bundles /E
+</code></pre></div>
+<p>ダウンロードもブロックされている場合は、講師からファイルを受け取り（USB メモリなどで）、そのファイルがある場所から残りを実行します。そのあと手順 3 を行い、手順 4 の代わりに <code>bundles/tomcat/bin/catalina.sh run</code>（Windows: <code>bundles\tomcat\bin\catalina.bat run</code>）で Liferay を起動します。そのターミナルは開いたままにします。そこで <code>Ctrl+C</code> を押すと Liferay が停止します。デプロイにも Gradle は不要です。エージェントは <code>scripts/build_cx.py</code> を使います（ワークブックの <em>作業のルール</em>）。</p>
+<p>そのあと、下の <em>確認</em> に進みます。Liferay は <code>blade server stop</code> で停止し、<code>blade server start --tail</code> で再び起動します。PostgreSQL が動いていなければ、先に起動します（Windows で zip を使った場合は、コンピューターを再起動するたびに）。</p>
+<h5 id="option-b-postgresql-hypersonic">Option B の最後の手段: PostgreSQL の代わりに Hypersonic</h5>
+<p>PostgreSQL も動かせない場合、Liferay は元の BEWL コースと同じく、バンドルに組み込まれた小さなデータベースである <strong>Hypersonic</strong> を使えます。Liferay は試用以外での使用を推奨しておらず、このリリースでは、コースの一部で 2 つの問題が知られています。<strong>CMS のストラクチャーの削除が止まることがある</strong>（レベル 6）ことと、<strong>同じトリガーに 2 つの通知アクションがあると Liferay がデッドロックすることがある</strong>（レベル 12）ことです。どちらも再起動が必要です（<code>blade server stop</code> のあと <code>blade server start --tail</code>）。できれば PostgreSQL を使ってください。</p>
+<p>Option B の手順 2 と 3 のあと、手順 4 の前に、Hypersonic の設定をバンドルにコピーします。macOS と Linux では:</p>
+<div class="copy-frame copy-frame-code"><button aria-label="クリップボードにコピー" class="copy-btn" type="button"><svg class="icon-copy" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="16"><rect height="13" rx="2" width="13" x="9" y="9"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg><svg class="icon-check" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="16"><polyline points="20 6 9 17 4 12"></polyline></svg></button><pre><code class="language-bash">cp configs/hypersonic/portal-setup-wizard.properties bundles/
+</code></pre></div>
+<p>Windows（PowerShell）では:</p>
+<div class="copy-frame copy-frame-code"><button aria-label="クリップボードにコピー" class="copy-btn" type="button"><svg class="icon-copy" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="16"><rect height="13" rx="2" width="13" x="9" y="9"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg><svg class="icon-check" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="16"><polyline points="20 6 9 17 4 12"></polyline></svg></button><pre><code class="language-powershell">Copy-Item configs\hypersonic\portal-setup-wizard.properties bundles\
+</code></pre></div>
+<p>そのあと Liferay を起動します（Option B の手順 4）。<em>Portal Properties</em> の <code>jdbc.default.url</code> が <code>jdbc:hsqldb:</code> で始まるようになります。データベースは <code>bundles/data/hypersonic</code> にあります。<code>blade server init</code> をもう一度実行すると、コピーしたファイルが上書きされます。その場合は、Liferay を起動する前にもう一度コピーします。</p>
+<h3 id="verify-for-both-options">確認（両方の Option 共通）<a aria-hidden="true" class="heading-anchor" href="#verify-for-both-options" tabindex="-1">#</a></h3>
+<p class="wb wb-verify-label">✅ <strong>確認</strong>（見るだけで、何も変更しません）:</p>
+<ol class="wb-list wb-verify">
+<li><strong>Option A のみ:</strong> ターミナルで <code>docker compose ps</code> を実行します。<code>clarity-postgres</code> と <code>clarity-liferay</code> が <code>running (healthy)</code> になっている。Liferay は応答するまで <code>health: starting</code> と表示されます。</li>
+<li><code>http://localhost:8080</code> を開く: Liferay のホームページが表示される。</li>
+<li><code>admin@clarityvisionsolutions.com</code>、パスワード <code>learn</code> でサインインします。初回のサインインでは、Liferay Enterprise Search に関する <em>Terms of Use</em>（利用規約）のお知らせが表示されます。ページの読み込みが終わってから、内容を読み、<strong>Done</strong> で閉じます。閉じるまでは、すべての管理画面がこれに覆われ、管理画面を読む Playwright ボーナスのテストが失敗します。</li>
+<li><em>Global Menu</em> → <em>Control Panel</em> → <em>Server Administration</em> → <em>Properties</em> → <em>Portal Properties</em>: <code>jdbc.default.url</code> に <code>postgresql</code> が含まれている（Hypersonic の場合は <code>jdbc:hsqldb:</code>）。</li>
+</ol>
+<p class="wb wb-ac-label">🧪 <strong>受け入れ基準</strong>（レベル 1 の Playwright ボーナス、1.3 がこれらをテストします）:</p>
+<ul class="wb-list wb-ac">
+<li><strong>AC S.2-1</strong> · <em>ブラウザー（Guest として）:</em> <code>http://localhost:8080/</code> がエラーではなく Liferay のページで応答する。</li>
+<li><strong>AC S.2-2</strong> · <em>ブラウザー（管理者として）:</em> <code>configs/local/admin.properties</code> の認証情報で <code>/c/portal/login</code> からサインインすると成功する。</li>
+</ul>
+<p class="adm-block adm-warning">⚠️ <strong>一致しない場合:</strong></p>
+<ul>
+<li><strong>ポート 8080 または 5432 がすでに使用されている:</strong> 先に、もう一方のプログラムを停止します。Option A と B を同時に動かさないでください。どちらもポート 8080 を使い、どちらの PostgreSQL も 5432 を使います。</li>
+<li><strong>Option A: Liferay が再起動を繰り返す、または終了コード 137 で停止する:</strong> Docker のメモリが足りません。Option A の手順 1 をやり直します。</li>
+<li><strong>Option A、Linux のみ:</strong> Liferay のコンテナはユーザー ID 1000 で動き、ログファイルをそのユーザーだけが読める形で書き込みます。<code>id -u</code> が <code>1000</code> を出力しない場合（ほとんどの Linux では最初のユーザーは 1000 です）、エージェントは <code>bundles/logs</code> を読めません。Option B を使ってください。それでも PostgreSQL を Docker で動かしたい場合は、Option B の手順 1 を飛ばし、代わりに <code>docker compose up -d postgres</code> を実行します。</li>
+<li><strong>Option B: ログに <code>localhost:5432</code> への <code>Connection refused</code> が出る:</strong> PostgreSQL が動いていません。起動してから（Windows: <code>pg_ctl.exe … start</code> の行、macOS: <code>brew services start postgresql@16</code>）、<code>blade server stop</code> と <code>blade server start --tail</code> を実行します。</li>
+<li><strong>Option B: <code>password authentication failed for user "liferay"</code>:</strong> <code>liferay</code> ユーザーのパスワードが違います。Option B の手順 1 と同じように、<code>psql</code> で <code>ALTER ROLE liferay PASSWORD 'liferay';</code> を実行します。</li>
+<li><strong>Option B: すべての API 呼び出しが 403 を返す、または Clarity の管理者としてサインインできない:</strong> Option B の手順 3 の前に、Liferay が一度起動していました。Liferay を停止し、<code>lportal</code> データベースを削除して作り直し（<code>DROP DATABASE lportal;</code> のあと <code>CREATE DATABASE</code> の行）、手順 3 を行ってから起動します。</li>
+</ul>
+<p class="wb wb-why">📖 <strong>なぜ重要か:</strong> どちらの Option でも、同じ Liferay が手に入ります。Option A では、Liferay のコンテナがワークスペースの <code>bundles/</code> の下にあるいくつかのフォルダーを共有します（初回の起動時に作成されます）。Option B では、Tomcat バンドルそのものが <code>bundles/</code> に<em>あります</em>。どちらの場合も、エージェントはクライアントエクステンションを <code>bundles/osgi/client-extensions</code> にデプロイし、<code>bundles/logs</code> のログを読むので、両方で同じように動きます。違うのは Liferay の起動と停止の方法だけです。</p>
+<h2 id="s3-save-the-admin-credentials-for-the-agent">S.3 — エージェント用に管理者の認証情報を保存する<a aria-hidden="true" class="heading-anchor" href="#s3-save-the-admin-credentials-for-the-agent" tabindex="-1">#</a></h2>
+<p class="wb wb-goal">🎯 <strong>目標:</strong> どのエージェントセッションも自分で見つけられる認証情報ファイル。これで、チャットにパスワードを入力する必要がなくなります。</p>
+<p class="wb wb-tags"><strong>スキル:</strong> なし</p>
+<p class="wb wb-do-label">📋 <strong>プロンプトの前に:</strong></p>
+<ol class="wb-list wb-do">
+<li>VS Code で <code>configs/local/admin.properties</code> を自分で作成し（Explorer で <code>configs/local</code> を右クリック → <em>New File…</em>、<code>admin.properties</code> と入力して Enter を押します）、次の 2 行を書いて保存します（<em>File</em> → <em>Save</em>）。<div class="copy-frame copy-frame-code"><button aria-label="クリップボードにコピー" class="copy-btn" type="button"><svg class="icon-copy" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="16"><rect height="13" rx="2" width="13" x="9" y="9"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg><svg class="icon-check" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="16"><polyline points="20 6 9 17 4 12"></polyline></svg></button><pre><code>ADMIN_EMAIL=admin@clarityvisionsolutions.com
+ADMIN_PASSWORD=learn
+</code></pre></div>
+</li>
+</ol>
+<p class="wb wb-prompt-label">💬 <strong>プロンプト:</strong></p>
+<div class="copy-frame copy-frame-code"><button aria-label="クリップボードにコピー" class="copy-btn" type="button"><svg class="icon-copy" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="16"><rect height="13" rx="2" width="13" x="9" y="9"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg><svg class="icon-check" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="16"><polyline points="20 6 9 17 4 12"></polyline></svg></button><pre><code>Confirm configs/local/admin.properties exists and is listed in .gitignore.
+Read the admin email and password from it, never printing the password, and
+check they work: call GET /o/headless-admin-user/v1.0/my-user-account with
+Basic auth on Liferay's HTTP port (CLAUDE.md says how to find it). Show me the name and emailAddress from the
+response.
+</code></pre></div>
+<p class="wb wb-verify-label">✅ <strong>確認</strong>（見るだけで、何も変更しません）:</p>
+<ol class="wb-list wb-verify">
+<li>エージェントの回答: <em>Clarity Admin</em> と <code>admin@clarityvisionsolutions.com</code> が表示されている。</li>
+<li>エージェントのメッセージ: どれにもパスワードが含まれていない。</li>
+</ol>
+<p class="wb wb-ac-label">🧪 <strong>受け入れ基準</strong>（レベル 1 の Playwright ボーナス、1.3 がこれらをテストします）:</p>
+<ul class="wb-list wb-ac">
+<li><strong>AC S.3-1</strong> · <em>ファイル:</em> <code>configs/local/admin.properties</code> があり、git に無視されている（<code>git check-ignore</code> が一致する）。</li>
+<li><strong>AC S.3-2</strong> · <em>API（管理者として）:</em> <code>my-user-account</code> がメールアドレス <code>admin@clarityvisionsolutions.com</code> を返す。</li>
+</ul>
+<h2 id="s4-turn-on-liferays-mcp-server">S.4 — Liferay の MCP サーバーを有効にする<a aria-hidden="true" class="heading-anchor" href="#s4-turn-on-liferays-mcp-server" tabindex="-1">#</a></h2>
+<p class="wb wb-goal">🎯 <strong>目標:</strong> エージェントが <code>http://localhost:8080/o/mcp</code> にある Liferay の MCP サーバーにつながり、<code>curl</code> コマンドを手書きする代わりに、Liferay の API をツールとして呼び出せること。</p>
+<p class="wb wb-tags"><strong>スキル:</strong> <code>mcp-server</code></p>
+<p class="wb wb-prompt-label">💬 <strong>プロンプト:</strong></p>
+<div class="copy-frame copy-frame-code"><button aria-label="クリップボードにコピー" class="copy-btn" type="button"><svg class="icon-copy" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="16"><rect height="13" rx="2" width="13" x="9" y="9"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg><svg class="icon-check" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="16"><polyline points="20 6 9 17 4 12"></polyline></svg></button><pre><code>Using the mcp-server skill, turn on and connect me to the Liferay MCP server
+of this workspace's running DXP.
+
+1. Enable the MCP Server instance setting with its OSGi configuration file,
+   in both bundles/osgi/configs (applies live) and configs/local/osgi/configs
+   (copied in again at every Liferay start). Don't restart Liferay.
+2. Probe it: send a JSON-RPC initialize request to /o/mcp on Liferay's port,
+   with Basic auth from configs/local/admin.properties. Show me the
+   serverInfo it returns.
+3. Register it as an HTTP (Streamable HTTP, not SSE) MCP server named
+   "liferay" in the configuration file of the agent I'm using right now:
+   .mcp.json for Claude Code, .vscode/mcp.json for GitHub Copilot,
+   .codex/config.toml for Codex. Authenticate with a Basic Authorization
+   header built from configs/local/admin.properties.
+4. Add that configuration file to .gitignore: it contains a credential.
+5. Tell me exactly how to restart my session so the server loads.
+</code></pre></div>
+<p class="wb wb-do-label">📋 <strong>プロンプトの後に:</strong></p>
+<ol class="wb-list wb-do">
+<li><strong>エージェントのセッションを再起動します</strong>（チャットを閉じて開き直すか、VS Code のウィンドウを再読み込みします）。エージェントが MCP の設定を読むのは、セッションの開始時だけです。</li>
+<li>エージェントに求められたら、プロジェクトの <code>liferay</code> サーバーを承認します（Claude Code は <code>.mcp.json</code> のサーバーについて確認を求めます）。</li>
+</ol>
+<p class="wb wb-verify-label">✅ <strong>確認</strong>（見るだけで、何も変更しません）:</p>
+<ol class="wb-list wb-verify">
+<li><em>Global Menu</em> → <em>Control Panel</em> → <em>Instance Settings</em> → <em>Platform</em> → <em>MCP Server</em>: <strong>Enabled</strong> にチェックが入っている。変更はしません。</li>
+<li>エージェントの MCP サーバーの一覧（Claude Code: <code>/mcp</code> と入力、Copilot: コマンドパレットで <em>MCP: List Servers</em>、Codex: MCP の設定）: <code>liferay</code> が接続済みとして表示されている。Copilot は初回の使用時にサーバーを起動するので、<em>Stopped</em> と表示されることがあります。その場合は選択して <strong>Start Server</strong> をクリックします。</li>
+<li>エージェントに <em>"Using the liferay MCP server, list the tool sets it offers"</em> と聞く: 記憶からではなく、サーバーから回答する。</li>
+</ol>
+<p><img alt="Instance Settings → MCP Server。Enabled にチェックが入っています。設定が保存されていないというお知らせは想定どおりです。エージェントはこのフォームではなく、設定ファイルで有効にしたためです。" src="../../screenshots/s-4-mcp-server.png"/></p>
+<p class="wb wb-ac-label">🧪 <strong>受け入れ基準</strong>（レベル 1 の Playwright ボーナス、1.3 がこれらをテストします）:</p>
+<ul class="wb-list wb-ac">
+<li><strong>AC S.4-1</strong> · <em>API（管理者として）:</em> <code>/o/mcp</code> への JSON-RPC の <code>initialize</code> リクエストが <code>serverInfo</code> を返す。</li>
+<li><strong>AC S.4-2</strong> · <em>ファイル:</em> エージェントの MCP 設定ファイル（<code>.mcp.json</code>、<code>.vscode/mcp.json</code>、または <code>.codex/config.toml</code>）があり、git に無視されている。</li>
+</ul>
+<p class="adm-block adm-warning">⚠️ <strong>一致しない場合:</strong> サーバーが接続済みと表示されているのにツールが 1 つもない場合は、セッションの開始後に Liferay が再起動されています。再接続するか、セッションを再起動します。</p>
+<p class="wb wb-why">📖 <strong>なぜ重要か:</strong> Liferay DXP 2026.Q3 の MCP サーバーは、すべてのヘッドレス API（サイト、ページ、CMS、オブジェクト、コマース、ユーザーなど）をツールとして公開します。エージェントは実行時にそれらを見つけ、認証したユーザーの権限で呼び出します。2026.Q3 では、スイッチが 2 つあります。ワークスペースが <code>configs/local/portal-ext.properties</code> ですでに有効にしているフィーチャーフラグ <code>LPD-63311</code> と、<em>MCP Server</em> のインスタンス設定です。この設定は通常の OSGi の設定なので、エージェントは設定ファイルを使って、再起動なしにその場で有効にできます。</p>
+<h2 id="s5-read-the-terrain">S.5 — 環境を読み取る<a aria-hidden="true" class="heading-anchor" href="#s5-read-the-terrain" tabindex="-1">#</a></h2>
+<p class="wb wb-goal">🎯 <strong>目標:</strong> 何かを構築する前に、このあとのすべてのプロンプトが頼る事実をエージェントが確認すること。</p>
+<p class="wb wb-tags"><strong>スキル:</strong> なし</p>
+<p class="wb wb-prompt-label">💬 <strong>プロンプト:</strong></p>
+<div class="copy-frame copy-frame-code"><button aria-label="クリップボードにコピー" class="copy-btn" type="button"><svg class="icon-copy" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="16"><rect height="13" rx="2" width="13" x="9" y="9"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg><svg class="icon-check" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="16"><polyline points="20 6 9 17 4 12"></polyline></svg></button><pre><code>Read .claude/CLAUDE.md (or .agents/ if that's what you use) and tell me,
+without changing anything: the workspace root, the DXP version from
+gradle.properties, the database Liferay is using, whether Liferay runs in Docker or as a
+Tomcat bundle and on which port, how you
+authenticate, whether the liferay MCP server is available to you, and which
+sites already exist in the instance.
+</code></pre></div>
+<p class="wb wb-verify-label">✅ <strong>確認</strong>（見るだけで、何も変更しません）:</p>
+<ol class="wb-list wb-verify">
+<li>VS Code の <code>gradle.properties</code> と <code>configs/local/portal-ext.properties</code>: エージェントの報告と一致している。</li>
+<li><em>Global Menu</em> → <em>Control Panel</em> → <em>Sites</em>: Liferay の既定のサイトしかない。Clarity のサイトはまだない。</li>
+</ol>
+<p class="wb wb-note">ℹ️ <strong>注:</strong> これ以降は、直前の演習をそのまま引き継がない演習に移るときに、ワークブックの <em>作業のルール</em> にあるとおり、新しいエージェントセッションを始めます。VS Code で新しいセッションを始めるには、<em>Claude Code:</em> チャットで <code>/clear</code> と入力します。<em>OpenAI Codex:</em> Codex パネル上部の <strong>New chat</strong>（+）をクリックします。<em>GitHub Copilot:</em> Chat ビュー上部の <strong>New Chat</strong>（+）をクリックし、<em>Agent</em> モードのままであることを確認します。</p>
+<h2 id="running-the-course-in-github-codespaces">GitHub Codespaces でコースを実行する<a aria-hidden="true" class="heading-anchor" href="#running-the-course-in-github-codespaces" tabindex="-1">#</a></h2>
+<p class="wb wb-goal">🎯 <strong>目標:</strong> JDK 21、Blade、Python、Node、Docker、Chrome、エージェントの拡張機能がすでにインストールされたクラウドマシンでコースを実行し、自分のコンピューターに何もインストールしたり許可したりしなくて済むこと。</p>
+<p class="wb wb-tags"><strong>スキル:</strong> なし。自分で行います</p>
+<p><strong>必要なもの:</strong></p>
+<ul>
+<li><strong>GitHub アカウント</strong>（無料のもので構いません）と、ブラウザーか、<strong>GitHub Codespaces</strong> 拡張機能を入れた VS Code。</li>
+<li><code>github.com</code>、<code>*.github.dev</code>、<code>*.app.github.dev</code> に届くネットワーク。あなたのコンピューターは画面を表示するだけで、ダウンロード、ビルド、Liferay はすべて GitHub のクラウドで動きます。</li>
+<li><strong>使用量:</strong></li>
+<li>Codespace は 4 コアと 16 GB です。無料の個人アカウントには月 120 コア時間が含まれ、このマシンで約 30 時間になります。2 日間には十分です。</li>
+<li>Codespace は、操作がないまま 30 分たつと停止します。各日の終わりには自分で停止します。<a href="https://github.com/codespaces">github.com/codespaces</a> で、その Codespace の <strong>⋯</strong> メニューを開き、<strong>Stop codespace</strong> を選びます。</li>
+</ul>
+<p class="wb wb-do-label">📋 <strong>手順:</strong></p>
+<ol class="wb-list wb-do">
+<li>
+<p><strong>アクティベーションキーを Codespaces のシークレットとして保存します</strong>（任意ですが、手順が 1 つ省けます）。</p>
+<ol>
+<li><a href="https://github.com/settings/codespaces">github.com/settings/codespaces</a> を開き、<strong>New secret</strong> をクリックします。</li>
+<li>名前を <code>LIFERAY_ACTIVATION_KEY</code> にします。</li>
+<li>キーファイル（<code>.xml</code>）をテキストエディターで開き、内容全体を値として貼り付けます。</li>
+<li><em>Repository access</em> で <code>Liferay-Community-APAC/liferay-course-building-enterprise-websites-ai</code> を選びます。</li>
+</ol>
+<p>Codespace はこれを <code>configs/local/deploy/</code> に書き込みます。このフォルダーは git に無視されます。シークレットがない場合は、S.2 にあるとおり、あとでキーファイルを Explorer のそのフォルダーにドラッグします。</p>
+</li>
+<li>
+<p><strong>Codespace を作成します:</strong> <a href="https://codespaces.new/Liferay-Community-APAC/liferay-course-building-enterprise-websites-ai?quickstart=1">codespaces.new/Liferay-Community-APAC/liferay-course-building-enterprise-websites-ai</a> を開き、<strong>Create codespace</strong> をクリックします。マシンタイプは 4 コアと 16 GB に設定済みです。</p>
+<p>初回の作成には約 10 分かかります。Blade と Chrome をインストールし、Liferay をダウンロードします（数 GB）。2 回目以降の起動は 1 分ほどです。</p>
+</li>
+<li>
+<p><strong>できれば、自分のコンピューターの VS Code で開きます</strong>。Codespace で、メニュー（左上の ☰）を開き、<strong>Open in VS Code Desktop</strong> を選びます。すると VS Code が、Liferay をあなたのコンピューターの <code>http://localhost:8080</code> に転送します。ワークブックに書かれているとおりで、<code>localhost</code> 用に発行された無料キーにも合います。</p>
+<p><strong>ブラウザーだけを使いますか？</strong> それでも動きます。その場合、Liferay は <strong>Ports</strong> タブ（<em>Terminal</em> の隣）の <strong>Liferay (8080)</strong> の行にあるアドレス、<code>https://&lt;your-codespace&gt;-8080.app.github.dev</code> にあります。ワークブックでブラウザー用に <code>http://localhost:8080</code> と書かれている箇所では、代わりにこのアドレスを使います。エージェントは Codespace の中で引き続き <code>localhost:8080</code> を使います。</p>
+</li>
+<li>
+<p><strong>S.0 の手順 6 から続けます。</strong> 違いは 3 つです。</p>
+<ul>
+<li>ワークスペースのルートは <code>bewl-ai</code> ではなく <code>/workspaces/liferay-course-building-enterprise-websites-ai</code> です。</li>
+<li>Claude Code、Codex、GitHub Copilot Chat の拡張機能はインストール済みです。自分のものにサインインします。</li>
+<li>ブラウザーでは、VS Code が確認なしにフォルダーを <strong>Restricted Mode</strong> で開くことがあります（ステータスバーの左に <em>Restricted Mode</em> と表示）。それをクリックし、S.0 の手順 5 と同じように <strong>Trust</strong> をクリックします。</li>
+</ul>
+</li>
+<li>
+<p><strong>S.2 では Option A を使い</strong>、その手順 1 のメモリの確認は飛ばします。<code>docker compose up -d</code> で Liferay を起動します。初回の起動には約 4 分かかります。</p>
+</li>
+</ol>
+<p class="adm-block adm-warning">⚠️ <strong>コースが終わるまで Codespace を残しておきます。</strong> 作業はその中にあります。Codespace を削除すると、ワークスペースと Liferay も削除されます。停止した場合や、離席中に GitHub が停止した場合は、どちらも残ります。再起動のあと、<code>docker compose ps</code> で Liferay が動いていなければ、もう一度 <code>docker compose up -d</code> を実行します。</p>
+<p class="wb wb-why">📖 <strong>なぜ重要か:</strong> Codespace はほかの全員と同じ <code>docker-compose.yml</code> とワークスペースを動かすので、すべての演習、スクリプト、プロンプトがそのまま動きます。違うのはコンピューターの場所だけです。興味があれば、設定は <code>.devcontainer/</code> にあります。</p>
+<nav class="wb-pager" aria-label="ワークブックのページ"><a class="prev" href="index.html"><span>← 戻る</span>はじめに</a><a class="next" href="level-1.html"><span>次へ →</span>レベル 1 — ユーザーと権限</a></nav>
+    </main>
+  </div>
+</div>
+<button class="back-to-top" type="button" aria-label="ページの先頭へ">&#8593;</button>
+<script>
+
+(function () {
+  // Copy-to-clipboard for every prompt frame.
+  document.addEventListener("click", function (event) {
+    var btn = event.target.closest(".copy-btn");
+    if (!btn) return;
+    var frame = btn.closest(".copy-frame");
+    var target = frame.querySelector("pre, blockquote");
+    var text = target ? target.innerText : "";
+
+    function feedback() {
+      btn.classList.add("copied");
+      setTimeout(function () {
+        btn.classList.remove("copied");
+      }, 1500);
+    }
+
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(feedback).catch(function () {
+        fallbackCopy(text, feedback);
+      });
+    } else {
+      fallbackCopy(text, feedback);
+    }
+  });
+
+  function fallbackCopy(text, done) {
+    var textarea = document.createElement("textarea");
+    textarea.value = text;
+    textarea.style.position = "fixed";
+    textarea.style.opacity = "0";
+    document.body.appendChild(textarea);
+    textarea.select();
+    try { document.execCommand("copy"); } catch (err) { /* no-op */ }
+    document.body.removeChild(textarea);
+    done();
+  }
+
+  // Mobile sidebar toggle.
+  var menuToggle = document.querySelector(".menu-toggle");
+  if (menuToggle) {
+    menuToggle.addEventListener("click", function () {
+      document.body.classList.toggle("sidebar-open");
+    });
+  }
+  document.querySelectorAll(".toc a").forEach(function (link) {
+    link.addEventListener("click", function () {
+      document.body.classList.remove("sidebar-open");
+    });
+  });
+
+  // Table-of-contents filter (recursively keeps a branch visible if any
+  // descendant entry matches).
+  var filterInput = document.querySelector(".toc-filter");
+  if (filterInput) {
+    filterInput.addEventListener("input", function () {
+      var query = filterInput.value.trim().toLowerCase();
+      document.querySelectorAll(".toc > ul > li").forEach(function (li) {
+        filterItem(li, query);
+      });
+    });
+  }
+
+  function filterItem(li, query) {
+    var link = li.querySelector(":scope > a");
+    var text = link ? link.textContent.toLowerCase() : "";
+    var childList = li.querySelector(":scope > ul");
+    var childMatch = false;
+    if (childList) {
+      childList.querySelectorAll(":scope > li").forEach(function (childLi) {
+        if (filterItem(childLi, query)) childMatch = true;
+      });
+    }
+    var selfMatch = !query || text.indexOf(query) !== -1;
+    var show = selfMatch || childMatch;
+    li.style.display = show ? "" : "none";
+    return show;
+  }
+
+  // Scroll-spy: highlight the current section in the sidebar.
+  var headings = document.querySelectorAll(".doc-content h2[id], .doc-content h3[id], .doc-content h4[id]");
+  var linkMap = {};
+  document.querySelectorAll(".toc a").forEach(function (a) {
+    linkMap[a.getAttribute("href").slice(1)] = a;
+  });
+
+  if ("IntersectionObserver" in window && headings.length) {
+    var observer = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        var link = linkMap[entry.target.id];
+        if (!link || !entry.isIntersecting) return;
+        document.querySelectorAll(".toc a.active").forEach(function (a) { a.classList.remove("active"); });
+        link.classList.add("active");
+      });
+    }, { rootMargin: "0px 0px -72% 0px", threshold: 0 });
+    headings.forEach(function (h) { observer.observe(h); });
+  }
+
+  // Back-to-top button.
+  var backToTop = document.querySelector(".back-to-top");
+  if (backToTop) {
+    window.addEventListener("scroll", function () {
+      backToTop.classList.toggle("visible", window.scrollY > 600);
+    }, { passive: true });
+    backToTop.addEventListener("click", function () {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+  }
+})();
+
+// New-version check: the course pages change during the course. Every minute, and when the
+// tab comes back into view, ask the server for this page's version (its ETag or Last-Modified).
+// When it differs from the one the page loaded with, offer a reload that keeps the scroll position.
+(function () {
+  if (!/^https?:$/.test(location.protocol)) return;
+  var KEY = 'bewl-update-scroll:' + location.pathname;
+  try {
+    var y = sessionStorage.getItem(KEY);
+    if (y !== null) { sessionStorage.removeItem(KEY); window.addEventListener('load', function () { window.scrollTo(0, +y); }); }
+  } catch (e) {}
+  var loaded = null, shown = false;
+  function version(r) { return r.headers.get('ETag') || r.headers.get('Last-Modified'); }
+  function check() {
+    if (shown || document.hidden) return;
+    fetch(location.pathname, {method: 'HEAD', cache: 'no-store'}).then(function (r) {
+      var v = r.ok && version(r);
+      if (!v) return;
+      if (loaded === null) loaded = v;
+      else if (v !== loaded) show();
+    }).catch(function () {});
+  }
+  function show() {
+    shown = true;
+    var bar = document.createElement('div');
+    bar.setAttribute('role', 'status');
+    bar.style.cssText = 'position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:1000;display:flex;gap:12px;align-items:center;' +
+      'max-width:calc(100% - 32px);padding:10px 12px 10px 16px;border-radius:8px;background:#25488a;color:#fff;font:15px/1.4 system-ui,sans-serif;box-shadow:0 4px 16px rgba(0,0,0,.25)';
+    bar.innerHTML = '<span>このページの新しいバージョンがあります。</span>';
+    var reload = document.createElement('button');
+    reload.type = 'button';
+    reload.textContent = '再読み込み';
+    reload.style.cssText = 'border:0;border-radius:6px;padding:6px 14px;background:#fff;color:#25488a;font:600 15px system-ui,sans-serif;cursor:pointer';
+    reload.onclick = function () { try { sessionStorage.setItem(KEY, String(window.scrollY)); } catch (e) {} location.reload(); };
+    var close = document.createElement('button');
+    close.type = 'button';
+    close.setAttribute('aria-label', '閉じる');
+    close.textContent = '×';
+    close.style.cssText = 'border:0;background:none;color:#fff;font-size:20px;cursor:pointer;padding:0 4px';
+    close.onclick = function () { bar.remove(); };
+    bar.appendChild(reload);
+    bar.appendChild(close);
+    document.body.appendChild(bar);
+  }
+  check();
+  setInterval(check, 60000);
+  document.addEventListener('visibilitychange', check);
+})();
+
+</script>
+<script>window.addEventListener('message',function(e){var d=e.data;if(!d||d.type!=='wt-height')return;document.querySelectorAll('figure.wb-video iframe').forEach(function(f){if(f.contentWindow===e.source){f.style.aspectRatio='auto';f.style.height=d.height+'px';}});});</script>
+</body>
+</html>

@@ -18,6 +18,14 @@
 	}
 
 	var data = JSON.parse(dataEl.textContent);
+	var embedded = document.documentElement.classList.contains("wt-embed");
+
+	// Embedded, tell the workbook page the player's height, so its frame fits it.
+	if (embedded && "ResizeObserver" in window) {
+		new ResizeObserver(function () {
+			window.parent.postMessage({type: "wt-height", height: Math.ceil(document.body.getBoundingClientRect().height)}, "*");
+		}).observe(document.body);
+	}
 
 	// The player's own words, in the walkthrough's language (data.lang).
 	var STRINGS = {
@@ -201,7 +209,8 @@
 	var ccBtn = button(T.captions, ICONS.cc, function () { setCC(!state.cc); });
 	var wbLink = el("a", "wt-wb");
 
-	wbLink.target = "_blank";
+	// Embedded in a workbook page, the link scrolls that page to the step; on its own page, it opens a tab.
+	wbLink.target = embedded ? "_parent" : "_blank";
 	wbLink.rel = "noopener";
 	wbLink.innerHTML = icon(ICONS.open) + "<span></span>";
 	wbLink.querySelector("span").textContent = T.inWorkbook;
