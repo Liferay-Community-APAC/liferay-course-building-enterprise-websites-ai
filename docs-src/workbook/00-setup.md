@@ -59,7 +59,7 @@
 8. **Open your agent's chat**, as you did for the prerequisites check:
    - *Claude Code:* click the Claude icon, or run *Claude Code: Open* from the Command Palette (*View* → *Command Palette…*).
    - *OpenAI Codex:* click the Codex icon in the left bar.
-   - *GitHub Copilot:* open the Chat view (*View* → *Chat*), switch the mode to **Agent**, and pick the newest **Claude Sonnet** (or newest GPT) model instead of *Auto*. The workbook's *Making GitHub Copilot faster* has the rest.
+   - *GitHub Copilot:* open the Chat view (*View* → *Chat*), switch the mode to **Agent**, and pick the newest **Claude Sonnet** (or newest GPT) model instead of *Auto*. On the free Copilot plan the other models need an upgrade, and the picker offers only *Auto* (shown as *Copilot Fusion*): keep it, Setup works with it. The workbook's *Making GitHub Copilot faster* has the rest.
 
    Sign in if it asks.
 9. Send the prompt below. When your agent asks for permission to read files or run a command, read what it wants to do, then allow it. By default your agent asks before it changes files or runs commands; keep it that way for this course.
@@ -360,7 +360,7 @@ of this workspace's running DXP.
 
 ✅ **Verify** (look, don't change anything):
 1. *Global Menu* → *Control Panel* → *Instance Settings* → *Platform* → *MCP Server*: **Enabled** is checked. Don't change it.
-2. Your agent's MCP server list (Claude Code: type `/mcp`; Copilot: *MCP: List Servers* in the Command Palette; Codex: its MCP settings): `liferay` is listed as connected.
+2. Your agent's MCP server list (Claude Code: type `/mcp`; Copilot: *MCP: List Servers* in the Command Palette; Codex: its MCP settings): `liferay` is listed as connected. Copilot starts it on first use, so it may show *Stopped*: select it, then **Start Server**.
 3. Ask the agent *"Using the liferay MCP server, list the tool sets it offers"*: it answers from the server, not from memory.
 
 ![Instance Settings → MCP Server, with Enabled checked. The notice that the configuration isn't saved is expected: the agent turned it on with a configuration file, not this form.](screenshots/s-4-mcp-server.png)
@@ -426,6 +426,7 @@ sites already exist in the instance.
 4. **Continue with S.0's step 6.** Two differences:
    - Your workspace root is `/workspaces/liferay-course-building-enterprise-websites-ai`, not `bewl-ai`.
    - The Claude Code, Codex and GitHub Copilot Chat extensions are already installed. Sign in to yours.
+   - In the browser, VS Code can open the folder in **Restricted Mode** without asking (*Restricted Mode* at the left of the status bar). Click it, then **Trust**, as in S.0's step 5.
 5. **In S.2, use Option A** and skip its step 1, the memory check: start Liferay with `docker compose up -d`. The first start takes about 4 minutes.
 
 ⚠️ **Keep the codespace until the course ends.** Your work lives in it: deleting the codespace deletes your workspace and your Liferay. Stopping it, or GitHub stopping it when you're away, keeps both. After a restart, run `docker compose up -d` again if `docker compose ps` doesn't show Liferay running.

@@ -374,7 +374,7 @@ git config --global core.longpaths true
 <ul>
 <li><em>Claude Code:</em> click the Claude icon, or run <em>Claude Code: Open</em> from the Command Palette (<em>View</em> → <em>Command Palette…</em>).</li>
 <li><em>OpenAI Codex:</em> click the Codex icon in the left bar.</li>
-<li><em>GitHub Copilot:</em> open the Chat view (<em>View</em> → <em>Chat</em>), switch the mode to <strong>Agent</strong>, and pick the newest <strong>Claude Sonnet</strong> (or newest GPT) model instead of <em>Auto</em>. The workbook's <em>Making GitHub Copilot faster</em> has the rest.</li>
+<li><em>GitHub Copilot:</em> open the Chat view (<em>View</em> → <em>Chat</em>), switch the mode to <strong>Agent</strong>, and pick the newest <strong>Claude Sonnet</strong> (or newest GPT) model instead of <em>Auto</em>. On the free Copilot plan the other models need an upgrade, and the picker offers only <em>Auto</em> (shown as <em>Copilot Fusion</em>): keep it, Setup works with it. The workbook's <em>Making GitHub Copilot faster</em> has the rest.</li>
 </ul>
 <p>Sign in if it asks.</p>
 </li>
@@ -688,7 +688,7 @@ of this workspace's running DXP.
 <p class="wb wb-verify-label">✅ <strong>Verify</strong> (look, don't change anything):</p>
 <ol class="wb-list wb-verify">
 <li><em>Global Menu</em> → <em>Control Panel</em> → <em>Instance Settings</em> → <em>Platform</em> → <em>MCP Server</em>: <strong>Enabled</strong> is checked. Don't change it.</li>
-<li>Your agent's MCP server list (Claude Code: type <code>/mcp</code>; Copilot: <em>MCP: List Servers</em> in the Command Palette; Codex: its MCP settings): <code>liferay</code> is listed as connected.</li>
+<li>Your agent's MCP server list (Claude Code: type <code>/mcp</code>; Copilot: <em>MCP: List Servers</em> in the Command Palette; Codex: its MCP settings): <code>liferay</code> is listed as connected. Copilot starts it on first use, so it may show <em>Stopped</em>: select it, then <strong>Start Server</strong>.</li>
 <li>Ask the agent <em>"Using the liferay MCP server, list the tool sets it offers"</em>: it answers from the server, not from memory.</li>
 </ol>
 <p><img alt="Instance Settings → MCP Server, with Enabled checked. The notice that the configuration isn't saved is expected: the agent turned it on with a configuration file, not this form." src="../screenshots/s-4-mcp-server.png"/></p>
@@ -752,6 +752,7 @@ sites already exist in the instance.
 <ul>
 <li>Your workspace root is <code>/workspaces/liferay-course-building-enterprise-websites-ai</code>, not <code>bewl-ai</code>.</li>
 <li>The Claude Code, Codex and GitHub Copilot Chat extensions are already installed. Sign in to yours.</li>
+<li>In the browser, VS Code can open the folder in <strong>Restricted Mode</strong> without asking (<em>Restricted Mode</em> at the left of the status bar). Click it, then <strong>Trust</strong>, as in S.0's step 5.</li>
 </ul>
 </li>
 <li>
