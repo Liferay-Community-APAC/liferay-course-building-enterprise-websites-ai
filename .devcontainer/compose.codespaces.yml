@@ -1,0 +1,18 @@
+# Added to docker-compose.yml in a codespace: post-create.sh writes COMPOSE_FILE to .env,
+# which docker compose reads in every shell (VS Code's terminal, an agent, gh codespace ssh).
+#
+# In a browser, a codespace serves Liferay at https://<codespace>-8080.app.github.dev,
+# behind GitHub's proxy. These settings make Liferay build its links and redirects from the
+# proxy's X-Forwarded-* headers, so they point at that address, not at localhost:8080.
+# Requests without those headers (VS Code's forwarded localhost:8080, the agent's curl) are
+# unchanged. Liferay trusts a forwarded host only if it's in virtual.hosts.valid.hosts (it
+# falls back to localhost otherwise), so the codespace's own address is added there;
+# post-create.sh writes it to .env as CODESPACE_LIFERAY_HOST.
+
+services:
+  liferay:
+    environment:
+      LIFERAY_WEB_PERIOD_SERVER_PERIOD_FORWARDED_PERIOD_HOST_PERIOD_ENABLED: "true"
+      LIFERAY_WEB_PERIOD_SERVER_PERIOD_FORWARDED_PERIOD_PORT_PERIOD_ENABLED: "true"
+      LIFERAY_WEB_PERIOD_SERVER_PERIOD_FORWARDED_PERIOD_PROTOCOL_PERIOD_ENABLED: "true"
+      LIFERAY_VIRTUAL_PERIOD_HOSTS_PERIOD_VALID_PERIOD_HOSTS: "localhost,127.0.0.1,${CODESPACE_LIFERAY_HOST:-localhost}"
