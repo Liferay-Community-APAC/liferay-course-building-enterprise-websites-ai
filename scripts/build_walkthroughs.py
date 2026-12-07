@@ -71,7 +71,7 @@ UI = {
     "en": {"site": "BEWL with AI", "list": "Walkthroughs", "open": "Open the workbook", "follow": "to follow along.",
            "noscript": "The walkthrough needs JavaScript. The full steps are in the", "workbook": "workbook", "end": ".",
            "transcript": "Transcript"},
-    "ja": {"site": "BEWL with AI", "list": "ウォークスルー", "open": "ワークブック（英語）を開いて", "follow": "一緒に進めましょう。",
+    "ja": {"site": "BEWL with AI", "list": "ウォークスルー", "open": "ワークブックを開いて", "follow": "一緒に進めましょう。",
            "noscript": "ウォークスルーには JavaScript が必要です。すべての手順は", "workbook": "ワークブック", "end": "にあります。",
            "transcript": "トランスクリプト"},
 }
@@ -251,8 +251,15 @@ def build_one(spec_path: Path, books: dict[str, Workbook], lang: str = "en") -> 
     chapters = spec.get("chapters", [])
     if tr.get("chapters"):
         chapters = [[label, ch[1]] for label, ch in zip(tr["chapters"], chapters)]
+    workbook = f"../workbook/{book.page}"
+    # A translated walkthrough links to the workbook in its language, when there is one:
+    # the translated pages keep the English anchors, so only the folder changes.
+    if lang != "en" and (ROOT / "docs" / "workbook" / lang / book.page).exists():
+        workbook = f"../workbook/{lang}/{book.page}"
+        for s in scenes:
+            s["href"] = s["href"].replace("../workbook/", f"../workbook/{lang}/", 1)
     data = {"title": tr.get("title", spec["title"]), "intro": tr.get("intro", spec.get("intro", "")),
-            "workbook": f"../workbook/{book.page}", "lang": lang, "chapters": chapters, "scenes": scenes}
+            "workbook": workbook, "lang": lang, "chapters": chapters, "scenes": scenes}
     return name, data, warnings
 
 
@@ -267,6 +274,7 @@ PAGE = """<!doctype html>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@400;600&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="player.css">
+<script>if (new URLSearchParams(location.search).has("embed") && window.parent !== window) document.documentElement.classList.add("wt-embed");</script>
 </head>
 <body>
 <header class="wt-head"><a href="../">{ui[site]}</a> › <a href="{index}">{ui[list]}</a>{switch}</header>

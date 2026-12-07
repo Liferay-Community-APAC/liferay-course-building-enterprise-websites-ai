@@ -1,0 +1,803 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>レベル 14 — Liferay AI Hub: Web サイトの AI チャットボット（ボーナス）</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@400;600&family=Source+Sans+3:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+
+:root {
+  /* Design tokens pulled from learn.liferay.com's own stylesheet
+     (https://liferaylearnglobalcss-exte5a2learn-extprd.lfr.cloud/global.css)
+     — the CSS custom-property fallback values there, e.g.
+     var(--color-brand-primary, #0b5fff), are learn.liferay.com's real
+     palette, not an approximation of it. */
+  --lf-brand: #0b5fff;
+  --lf-brand-hover: #0053f0;
+  --lf-brand-active: #004ad7;
+
+  --lf-neutral-0: #ffffff;
+  --lf-neutral-1: #f7f7f8;
+  --lf-neutral-2: #e2e2e4;
+  --lf-neutral-4: #b1b2b9;
+  --lf-neutral-6: #82828c;
+  --lf-neutral-8: #54555f;
+  --lf-neutral-9: #33343d;
+  --lf-neutral-10: #282934;
+
+  --lf-active-bg: #e6edfb;
+  --lf-hover-bg: #edf3fe;
+
+  --lf-warning-bg: #f7eae0;   --lf-warning-text: #944000;
+  --lf-success-bg: #e9f5e8;   --lf-success-text: #3b892f;
+  --lf-info-bg: #e6ebf5;      --lf-info-text: #25488a;
+
+  --lf-font-sans: 'Source Sans 3', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+  --lf-font-mono: 'Source Code Pro', Consolas, Menlo, "Liberation Mono", monospace;
+  --lf-radius: 0.5rem;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  font-family: var(--lf-font-sans);
+  color: var(--lf-neutral-8);
+  background: var(--lf-neutral-0);
+  line-height: 1.6;
+}
+
+/* Top bar */
+.topbar {
+  position: fixed; top: 0; left: 0; right: 0; height: 60px;
+  background: var(--lf-neutral-0); color: var(--lf-neutral-10);
+  display: flex; align-items: center; gap: .75rem; padding: 0 1rem;
+  z-index: 50; border-bottom: 1px solid var(--lf-neutral-2);
+}
+.topbar .logo { font-weight: 700; font-size: 1.05rem; display: flex; align-items: center; gap: .45rem; letter-spacing: .01em; color: var(--lf-neutral-10); }
+.topbar .logo .dot { width: .55rem; height: .55rem; border-radius: 50%; background: var(--lf-brand); }
+.topbar .doc-title {
+  color: var(--lf-neutral-6); font-size: .85rem; border-left: 1px solid var(--lf-neutral-2);
+  padding-left: .75rem; margin-left: .1rem; white-space: nowrap; overflow: hidden;
+  text-overflow: ellipsis; max-width: 55vw;
+}
+.topbar .spacer { flex: 1; }
+.topbar .lang-switch { font-size: .85rem; border: 1px solid var(--lf-neutral-2); border-radius: 999px; padding: .1rem .7rem; color: var(--lf-neutral-8); text-decoration: none; white-space: nowrap; }
+.topbar .lang-switch:hover { background: var(--lf-hover-bg); color: var(--lf-neutral-10); }
+html:lang(ja) body { font-family: "Source Sans 3", "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic UI", "Yu Gothic", Meiryo, "Noto Sans JP", system-ui, sans-serif; line-break: strict; }
+html:lang(ja) .wb-levels .wb-levels-title, html:lang(ja) .wb-levels .day { text-transform: none; letter-spacing: 0; }
+/* An embedded walkthrough player (docs/walkthroughs/<name>.ja.html?embed) */
+.doc-content figure.wb-video { margin: 0 0 1.25rem; }
+.doc-content figure.wb-video iframe { display: block; width: 100%; aspect-ratio: 16 / 10.4; border: 0; border-radius: 12px; background: #10151c; }
+.doc-content figure.wb-video figcaption { font-size: .85rem; color: var(--lf-neutral-6); margin-top: .35rem; }
+.menu-toggle {
+  display: none; background: transparent; border: 1px solid var(--lf-neutral-2);
+  color: var(--lf-neutral-10); border-radius: 6px; padding: .3rem .55rem; font-size: 1rem; cursor: pointer;
+}
+
+/* Layout */
+.layout { display: flex; padding-top: 60px; min-height: 100vh; }
+.sidebar {
+  position: fixed; top: 60px; bottom: 0; left: 0; width: 300px;
+  overflow-y: auto; background: var(--lf-neutral-1); border-right: 1px solid var(--lf-neutral-2);
+  padding: 1rem .85rem 2.5rem; z-index: 40;
+}
+.toc-filter {
+  width: 100%; padding: .5rem .65rem; border: 1px solid var(--lf-neutral-2);
+  border-radius: 6px; font-size: .85rem; margin-bottom: .85rem; background: var(--lf-neutral-0);
+  font-family: inherit; color: var(--lf-neutral-10);
+}
+.toc ul { list-style: none; margin: 0; padding-left: 1rem; }
+.toc > div > ul, .toc > ul { padding-left: 0; }
+.toc a {
+  display: block; padding: .32rem .55rem .32rem .65rem; color: var(--lf-neutral-8);
+  text-decoration: none; font-size: .86rem; line-height: 1.35; border-left: 2px solid transparent;
+}
+.toc li.toc-level-2 > a { font-weight: 700; color: var(--lf-neutral-10); font-size: .9rem; margin-top: .4rem; }
+.toc li.toc-level-3 > a { font-weight: 500; }
+.toc li.toc-level-4 > a { font-size: .8rem; color: var(--lf-neutral-6); }
+.toc a:hover { color: var(--lf-neutral-10); background: var(--lf-hover-bg); }
+.toc a.active { background: var(--lf-active-bg); border-left-color: var(--lf-brand); color: var(--lf-brand-active); font-weight: 700; }
+
+.content-wrap { margin-left: 300px; flex: 1; min-width: 0; display: flex; justify-content: center; padding: 2.5rem 2rem 7rem; }
+.doc-content { max-width: 840px; width: 100%; min-width: 0; }
+
+/* Headings — learn.liferay.com's article headings are plain, undecorated:
+   no colored rule under h1, just weight and the neutral-10 ink. */
+.doc-content h1 { font-size: 2rem; line-height: 1.25; margin: 0 0 1rem; color: var(--lf-neutral-10); font-weight: 700; }
+.doc-content h1 + p { font-size: 1.1rem; color: var(--lf-neutral-6); margin-top: 0; }
+.doc-content h2 {
+  font-size: 1.5rem; margin: 2.75rem 0 1rem; padding-top: .75rem;
+  border-top: 1px solid var(--lf-neutral-2); color: var(--lf-neutral-10); font-weight: 700; scroll-margin-top: 78px;
+}
+.doc-content h2:first-of-type { border-top: 0; margin-top: 1.75rem; }
+.doc-content h3 { font-size: 1.2rem; margin: 2rem 0 .75rem; color: var(--lf-neutral-10); font-weight: 600; scroll-margin-top: 78px; }
+.doc-content h4 { font-size: 1rem; margin: 1.5rem 0 .6rem; color: var(--lf-neutral-10); font-weight: 600; scroll-margin-top: 78px; }
+/* Workbook blocks */
+.doc-content p.wb { margin: 1rem 0 .5rem; }
+.doc-content p.wb-meta { display: inline-block; background: var(--lf-neutral-1); border: 1px solid var(--lf-neutral-2); border-radius: 999px; padding: .2rem .8rem; font-size: .9rem; color: var(--lf-neutral-8); margin: 0 0 1rem; }
+.doc-content p.wb-goal { font-size: 1.05rem; color: var(--lf-neutral-10); margin-top: .25rem; }
+.doc-content p.wb-tags { font-size: .85rem; color: var(--lf-neutral-6); margin-top: -.25rem; }
+.doc-content p.wb-say { background: #fff8e6; border-left: 4px solid #d79839; padding: .6rem .9rem; border-radius: 0 var(--lf-radius) var(--lf-radius) 0; }
+.doc-content p.wb-why { background: var(--lf-info-bg); color: var(--lf-info-text); padding: .65rem .95rem; border-radius: var(--lf-radius); margin-top: 1.25rem; }
+.doc-content p.wb-note { background: var(--lf-info-bg); color: var(--lf-info-text); padding: .65rem .95rem; border-radius: var(--lf-radius); }
+.doc-content p.wb-verify-label { margin-top: 1.5rem; }
+.doc-content ol.wb-verify { background: var(--lf-success-bg); border-radius: var(--lf-radius); padding: .75rem 1rem .75rem 2.4rem; margin-top: .25rem; }
+.doc-content ol.wb-verify li { margin: .35rem 0; }
+.doc-content ol.wb-do, .doc-content ul.wb-do { background: var(--lf-neutral-1); border-radius: var(--lf-radius); padding: .75rem 1rem .75rem 2.4rem; margin-top: .25rem; }
+.doc-content h2 + p.wb-meta { margin-top: -.25rem; }
+/* Acceptance criteria: what the Playwright bonus tests */
+.doc-content p.wb-ac-label { margin-top: 1.25rem; font-size: .95rem; }
+.doc-content ul.wb-ac { border-left: 3px solid var(--lf-neutral-3, #cdced9); padding: .25rem .5rem .25rem 1.9rem; margin-top: .25rem; font-size: .92rem; color: var(--lf-neutral-8); }
+.doc-content ul.wb-ac li { margin: .3rem 0; }
+/* Knowledge checks: questions in the learners' workbook, answers in the demo workbook */
+.doc-content p.wb-quiz-q { margin-top: 1.5rem; font-weight: 500; }
+.doc-content ul.wb-quiz { list-style: none; padding: 0; margin: .4rem 0 1rem; display: grid; gap: .35rem; }
+.doc-content ul.wb-quiz li { border: 1px solid var(--lf-neutral-2); border-radius: var(--lf-radius); padding: .45rem .8rem; margin: 0; }
+.doc-content p.wb-answer { background: var(--lf-success-bg); padding: .6rem .9rem; border-radius: var(--lf-radius); }
+.doc-content ul.wb-quiz-why { color: var(--lf-neutral-8); font-size: .95rem; }
+.doc-content p.wb-ask { border-left: 4px solid var(--lf-neutral-3, #cdced9); padding: .2rem .9rem; color: var(--lf-neutral-8); }
+
+/* Workbook navigation */
+.wb-levels { padding: 0 .25rem .75rem; margin-bottom: .75rem; border-bottom: 1px solid var(--lf-neutral-2); }
+.wb-levels summary { cursor: pointer; list-style: none; display: flex; justify-content: space-between; align-items: center; padding: .35rem .5rem; border: 1px solid var(--lf-neutral-2); border-radius: var(--lf-radius); margin-bottom: .4rem; }
+.wb-levels summary::-webkit-details-marker { display: none; }
+.wb-levels summary::after { content: "▾"; color: var(--lf-neutral-6); }
+.wb-levels[open] summary::after { content: "▴"; }
+.wb-levels .wb-levels-title { font-size: .72rem; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; color: var(--lf-neutral-6); }
+.wb-levels .wb-pos { font-size: .85rem; font-weight: 700; color: var(--lf-brand-active); margin-left: auto; margin-right: .4rem; }
+.wb-levels a { display: block; padding: .2rem .5rem; border-radius: 4px; font-size: .86rem; color: var(--lf-neutral-8); text-decoration: none; }
+.wb-levels a:hover { background: var(--lf-hover-bg); color: var(--lf-neutral-10); }
+.wb-levels a.current { background: var(--lf-active-bg); color: var(--lf-brand-active); font-weight: 700; }
+.wb-levels .day { font-size: .72rem; font-weight: 700; color: var(--lf-neutral-6); margin: .5rem .5rem .1rem; text-transform: uppercase; letter-spacing: .05em; }
+.wb-crumb { font-size: .85rem; color: var(--lf-neutral-6); margin-bottom: .5rem; }
+.wb-crumb a { color: var(--lf-neutral-6); }
+.wb-pager { display: flex; justify-content: space-between; gap: 1rem; margin-top: 3.5rem; padding-top: 1.25rem; border-top: 1px solid var(--lf-neutral-2); }
+.wb-pager a { display: block; flex: 1; max-width: 48%; border: 1px solid var(--lf-neutral-2); border-radius: var(--lf-radius); padding: .7rem 1rem; text-decoration: none; color: var(--lf-neutral-10); }
+.wb-pager a:hover { border-color: var(--lf-brand); }
+.wb-pager a span { display: block; font-size: .78rem; color: var(--lf-neutral-6); text-transform: uppercase; letter-spacing: .05em; }
+.wb-pager a.next { text-align: right; margin-left: auto; }
+.heading-anchor { margin-left: .45rem; opacity: 0; text-decoration: none; color: var(--lf-brand); font-weight: 400; font-size: .8em; }
+h2:hover .heading-anchor, h3:hover .heading-anchor, h4:hover .heading-anchor { opacity: 1; }
+
+/* Body text — learn.liferay.com renders article paragraphs in neutral-8,
+   reserving neutral-10 for headings and emphasis. */
+.doc-content p { margin: .85rem 0; color: var(--lf-neutral-8); }
+.doc-content strong { color: var(--lf-neutral-10); font-weight: 600; }
+.doc-content ul, .doc-content ol { padding-left: 1.4rem; }
+.doc-content li { margin: .3rem 0; color: var(--lf-neutral-8); }
+.doc-content hr { border: 0; border-top: 1px solid var(--lf-neutral-2); margin: 2.75rem 0; }
+.doc-content a { color: var(--lf-brand); }
+.doc-content a:hover { color: var(--lf-brand-active); text-decoration: underline; }
+.doc-content code {
+  font-family: var(--lf-font-mono); background: var(--lf-neutral-2); color: var(--lf-neutral-10);
+  padding: .125rem .4rem; border-radius: 4px; font-size: .88em;
+}
+em { color: inherit; }
+.doc-content img {
+  max-width: 100%; height: auto; display: block; margin: 1.1rem 0;
+  border: 1px solid var(--lf-neutral-2); border-radius: 8px; box-shadow: 0 1px 3px rgba(0,0,0,.08);
+}
+
+/* Admonitions — learn.liferay.com's own "adm-*" callout vocabulary
+   (adm-warning / adm-note / adm-important), same background/text pairs. */
+.doc-content p.adm-block { padding: .75rem 1rem; border-radius: var(--lf-radius); margin: 1.1rem 0; }
+.doc-content p.adm-warning { background: var(--lf-warning-bg); color: var(--lf-warning-text); }
+.doc-content p.adm-note { background: var(--lf-success-bg); color: var(--lf-success-text); }
+.doc-content p.adm-important { background: var(--lf-info-bg); color: var(--lf-info-text); }
+.doc-content p.adm-block strong:first-child { color: inherit; }
+
+/* Blockquotes — learn.liferay.com's lightweight quoted style: a thin blue
+   rule and no filled background, used both for a short quoted prompt and
+   for a documentation aside that mixes prose with nested code examples. */
+.doc-content blockquote {
+  border-left: 2px solid var(--lf-brand); color: var(--lf-neutral-8);
+  font-size: 1.125rem; font-weight: 300; line-height: 1.5;
+  margin: 1.5rem 0; padding-left: 1.5rem;
+}
+.doc-content blockquote p { margin: .6rem 0; }
+.doc-content blockquote code { background: var(--lf-neutral-2); }
+.doc-content blockquote.aside { font-size: 1rem; font-weight: 400; }
+.doc-content blockquote.aside h3 { font-size: 1.1rem; margin-top: 0; }
+.doc-content blockquote.aside .copy-frame-code { margin: 1rem 0; }
+
+/* Prompt / copy frames: a dark "code" frame for fenced code (matching
+   learn.liferay.com's own pre[class*="language-"] surface) and a light
+   "quote" frame that leaves the blockquote's own thin-rule style intact. */
+.copy-frame { position: relative; margin: 1rem 0 1.6rem; }
+.copy-frame-code { border-radius: var(--lf-radius); overflow: hidden; background: var(--lf-neutral-9); }
+.copy-frame-code pre {
+  margin: 0; padding: 1em 3.4rem 1em 1.25rem; color: var(--lf-neutral-0);
+  background: transparent; border: 0; font-family: var(--lf-font-mono);
+  font-size: .9rem; line-height: 1.6; white-space: pre-wrap; word-break: break-word;
+}
+.copy-frame-code pre code { background: transparent; color: inherit; padding: 0; border-radius: 0; }
+.copy-frame-quote blockquote { margin: 0; padding-right: 3.2rem; }
+
+.copy-btn {
+  position: absolute; top: .6rem; right: .6rem; z-index: 2;
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 28px; height: 28px; padding: 0; border: 0; border-radius: 6px; background: transparent;
+  cursor: pointer; transition: background .15s ease, color .15s ease;
+}
+.copy-btn .icon-check { display: none; }
+.copy-btn.copied .icon-copy { display: none; }
+.copy-btn.copied .icon-check { display: inline; }
+.copy-frame-code .copy-btn { color: rgba(255,255,255,.75); }
+.copy-frame-code .copy-btn:hover { background: rgba(255,255,255,.12); color: var(--lf-neutral-0); }
+.copy-frame-quote .copy-btn { top: .4rem; color: var(--lf-neutral-6); }
+.copy-frame-quote .copy-btn:hover { background: var(--lf-hover-bg); color: var(--lf-brand-active); }
+.copy-btn.copied { color: var(--lf-success-text) !important; }
+
+/* Tables */
+.table-wrap { overflow-x: auto; margin: 1.4rem 0; border: 1px solid var(--lf-neutral-2); border-radius: var(--lf-radius); }
+.doc-content table { border-collapse: collapse; width: 100%; font-size: .88rem; }
+.doc-content th, .doc-content td { padding: .55rem .75rem; border-bottom: 1px solid var(--lf-neutral-2); text-align: left; vertical-align: top; color: var(--lf-neutral-8); }
+.doc-content thead th { background: var(--lf-neutral-1); color: var(--lf-neutral-10); font-weight: 600; position: sticky; top: 0; }
+.doc-content tbody tr:nth-child(even) { background: var(--lf-neutral-1); }
+
+/* Schedule tables: values that must not break stay on one line */
+.doc-content table.schedule tbody tr:nth-child(even) { background: none; }
+.doc-content table.schedule td:first-child { white-space: nowrap; font-variant-numeric: tabular-nums; font-weight: 600; color: var(--lf-neutral-10); }
+.doc-content table.schedule td:nth-child(3),
+.doc-content table.schedule td:nth-child(4),
+.doc-content table.schedule td:nth-child(5),
+.doc-content table.schedule th { white-space: nowrap; }
+.doc-content table.schedule td:nth-child(6) a { white-space: nowrap; }
+.doc-content table.schedule td:nth-child(2) { min-width: 11rem; }
+.doc-content table.schedule tr.row-break td { background: var(--lf-neutral-1); color: var(--lf-neutral-6); font-size: .82rem; padding-top: .35rem; padding-bottom: .35rem; }
+.doc-content table.schedule tr.row-break td:first-child { font-weight: 400; color: var(--lf-neutral-6); }
+.doc-content table.schedule tr.row-break td:nth-child(2) { font-style: italic; }
+
+/* Who each column is for */
+.doc-content table.schedule thead tr.audience-row th { position: static; font-size: .72rem; text-transform: uppercase; letter-spacing: .06em; padding: .3rem .75rem; border-bottom: 0; background: var(--lf-neutral-0); }
+.doc-content table.schedule th.aud-learners { background: #e6f6f3; color: #0f6b5c; border-top: 3px solid #1d8c8c; }
+.doc-content table.schedule th.aud-instructor { background: #eef0fb; color: #3b3e9e; border-top: 3px solid #5b5fd6; }
+.doc-content table.schedule .col-learners { background: rgba(29, 140, 140, .06); }
+.doc-content table.schedule .col-instructor { background: rgba(91, 95, 214, .06); }
+.doc-content table.schedule thead th.col-learners { background: #e6f6f3; }
+.doc-content table.schedule thead th.col-instructor { background: #eef0fb; }
+.doc-content table.schedule tr.row-break td { background: var(--lf-neutral-1); }
+
+/* Phone: each schedule row becomes a card */
+@media (max-width: 640px) {
+  .doc-content table.schedule thead { display: none; }
+  .doc-content table.schedule td.col-learners:not(:empty)::before { content: "Learners · " attr(data-label) ": " !important; }
+  .doc-content table.schedule td.col-instructor:not(:empty)::before { content: "Instructor · " attr(data-label) ": " !important; }
+  .doc-content table.schedule, .doc-content table.schedule tbody, .doc-content table.schedule tr { display: block; width: 100%; }
+  .doc-content table.schedule tr { border-bottom: 1px solid var(--lf-neutral-2); padding: .6rem .75rem; }
+  .doc-content table.schedule td { display: none; border: 0; padding: .1rem 0; white-space: normal; min-width: 0; }
+  .doc-content table.schedule td:nth-child(1), .doc-content table.schedule td:nth-child(2) { display: block; }
+  .doc-content table.schedule td:nth-child(n+3) { display: inline-block; margin-right: 1rem; font-size: .82rem; }
+  .doc-content table.schedule td:nth-child(n+3):not(:empty)::before { content: attr(data-label) ": "; color: var(--lf-neutral-6); }
+  .doc-content table.schedule tr.row-break { padding: .35rem .75rem; background: var(--lf-neutral-1); }
+  .doc-content table.schedule tr.row-break td { display: inline; background: none; padding: 0 .5rem 0 0; }
+}
+
+/* Back to top */
+.back-to-top {
+  position: fixed; right: 1.5rem; bottom: 1.5rem; width: 44px; height: 44px; border-radius: 50%;
+  background: var(--lf-brand); color: #fff; border: 0; display: flex; align-items: center;
+  justify-content: center; cursor: pointer; box-shadow: 0 2px 10px rgba(11,95,255,.35);
+  opacity: 0; pointer-events: none; transition: opacity .2s ease, transform .2s ease, background .15s ease; z-index: 45; font-size: 1.1rem;
+}
+.back-to-top:hover { background: var(--lf-brand-active); transform: translateY(-2px); }
+.back-to-top.visible { opacity: 1; pointer-events: auto; }
+
+/* Responsive */
+@media (max-width: 900px) {
+  .menu-toggle { display: inline-flex; align-items: center; justify-content: center; }
+  .sidebar { transform: translateX(-100%); transition: transform .2s ease; box-shadow: 2px 0 14px rgba(0,0,0,.12); }
+  body.sidebar-open .sidebar { transform: translateX(0); }
+  .content-wrap { margin-left: 0; padding: 2rem 1.15rem 5rem; }
+  body.sidebar-open::after {
+    content: ""; position: fixed; inset: 60px 0 0 0; background: rgba(40,41,52,.35); z-index: 39;
+  }
+}
+
+@media print {
+  .topbar, .sidebar, .copy-btn, .menu-toggle, .back-to-top { display: none !important; }
+  .content-wrap { margin-left: 0; padding: 0; }
+  .copy-frame-code { border: 1px solid #999; }
+  .copy-frame-code pre { color: #111; }
+  :root { --lf-neutral-9: #f4f4f4; }
+}
+
+</style>
+</head>
+<body>
+<header class="topbar">
+  <button class="menu-toggle" type="button" aria-label="目次の表示を切り替える">&#9776;</button>
+  <a class="logo" href="../../"><span class="dot"></span>BEWL with AI</a>
+  <div class="doc-title">レベル 14 — Liferay AI Hub: Web サイトの AI チャットボット（ボーナス）</div>
+  <div class="spacer"></div>
+<a class="lang-switch" href="../level-14.html" lang="en" hreflang="en" onclick="this.href=this.href.split('#')[0]+location.hash">English</a>
+</header>
+<div class="layout">
+  <nav class="sidebar" aria-label="目次">
+    <details class="wb-levels"><summary><span class="wb-levels-title">ワークブック</span> <span class="wb-pos">ボーナスレベル</span></summary><a href="index.html">はじめに</a><p class="day">1日目</p><a href="setup.html">セットアップ</a><a href="level-1.html">1 · ユーザーと権限</a><a href="level-2.html">2 · サイト</a><a href="level-3.html">3 · ページ、マスターページ、ナビゲーション</a><a href="level-4.html">4 · フラグメントとページコンポジション</a><a href="level-5.html">5 · デザイン</a><a href="level-6.html">6 · Liferay CMS のコンテンツ</a><p class="day">2日目</p><a href="level-7.html">7 · コンテンツの表示</a><a href="level-8.html">8 · Commerce</a><a href="level-9.html">9 · ヘッドレス API</a><a href="level-10.html">10 · ワークフローと公開</a><a href="level-11.html">11 · 検索</a><a href="level-12.html">12 · オブジェクト</a><a href="level-13.html">13 · パーソナライゼーション</a><p class="day">ボーナス</p><a href="level-14.html" class="current">14 · Liferay AI Hub</a></details>
+    <input class="toc-filter" type="search" placeholder="このページを絞り込む&hellip;" aria-label="目次を絞り込む">
+    <div class="toc"><ul><li class="toc-level-2"><a href="#141-start-the-ai-hub-mock">14.1 — AI Hub のモックを起動する</a></li><li class="toc-level-2"><a href="#142-connect-the-mock-and-let-anonymous-visitors-search">14.2 — モックをつなぎ、匿名の訪問者に検索を許可する</a></li><li class="toc-level-2"><a href="#143-build-the-two-agents">14.3 — 2 つのエージェントを作る</a></li><li class="toc-level-2"><a href="#144-create-the-chatbot-and-try-it">14.4 — チャットボットを作って試す</a></li><li class="toc-level-2"><a href="#145-put-the-chatbot-on-every-page-with-click-to-chat">14.5 — Click to Chat で、すべてのページにチャットボットを置く</a></li><li class="toc-level-2"><a href="#knowledge-check">🧠 ナレッジチェック</a></li><li class="toc-level-2"><a href="#extras">⭐ エクストラ</a></li><li class="toc-level-2"><a href="#146-bonus-search-through-a-blueprint">⭐ 14.6 — ボーナス: ブループリントを使って検索する</a></li><li class="toc-level-2"><a href="#147-bonus-check-level-14-with-playwright">⭐ 14.7 — ボーナス: Playwright でレベル 14 を確認する</a></li><li class="toc-level-2"><a href="#148-bonus-the-embed-snippet-instead-of-click-to-chat">⭐ 14.8 — ボーナス: Click to Chat の代わりに埋め込みスニペットを使う</a></li><li class="toc-level-2"><a href="#149-bonus-a-team-assistant-that-adds-tasks-to-liferay-cms">⭐ 14.9 — ボーナス: Liferay CMS にタスクを追加するチームアシスタント</a></li></ul></div>
+  </nav>
+  <div class="content-wrap">
+    <main class="doc-content">
+<p class="wb-crumb"><a href="index.html">ワークブック</a> › ボーナス</p>
+<h1 id="level-14-liferay-ai-hub-an-ai-chatbot-for-your-website-bonus">レベル 14 — Liferay AI Hub: Web サイトの AI チャットボット（ボーナス）</h1>
+<p class="wb wb-meta">⏱ <strong>約 45 分</strong>（各自で、コースの後か、早く終わったときに）· <strong>前提:</strong> レベル 6 と 7（回答の元になるコンテンツ）、そして Clarity サイトとそのマスターページ</p>
+<p><strong>作るもの:</strong> <strong>Liferay AI Hub</strong> で、公開サイトのすべてのページに <strong>Clarity Assistant</strong> チャットボットを置きます。訪問者が質問すると、チャットボットがサイトのコンテンツを検索し、AI が見つけた内容から、出典付きの短い回答を書きます。作り方は AI Hub での作り方そのままです。検索エージェント、回答エージェント、その両方を使うチャットボットを作り、Liferay の <em>Click to Chat</em> でサイトに置きます。コースのほかの部分と同じく、設定はあなたのプロンプトからエージェントが行い、あなたは AI Hub の画面と Liferay で各ステップを確認します。</p>
+<figure class="wb-video"><iframe allow="fullscreen; autoplay" allowfullscreen="" loading="lazy" src="../../walkthroughs/level-14.ja.html?embed" title="レベル 14: AI チャットボット（ボーナス）"></iframe><figcaption>▶ レベル 14: AI チャットボット（ボーナス） · <a href="../../walkthroughs/level-14.ja.html">ウォークスルーのページで開く</a></figcaption></figure>
+<p>▶ <strong>まず見る:</strong> 14.1〜14.5 とその確認、そして ⭐ エクストラを紹介する、ナレーション付きの 10 分のウォークスルーです。</p>
+<p>🔄 <strong>まず、コースの最新の更新を取得します。</strong> コースのリポジトリーは、プロンプト、スキル、キャッチアップキットの修正のため、コース中に変わることがあります。VS Code のターミナルで、ワークスペースのルートで実行します。</p>
+<div class="copy-frame copy-frame-code"><button aria-label="クリップボードにコピー" class="copy-btn" type="button"><svg class="icon-copy" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="16"><rect height="13" rx="2" width="13" x="9" y="9"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg><svg class="icon-check" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="16"><polyline points="20 6 9 17 4 12"></polyline></svg></button><pre><code class="language-bash">git pull --ff-only
+</code></pre></div>
+<p><code>Already up to date.</code> と出ても、更新されたファイルの一覧が出ても、最新の状態です。代わりに git が拒否した場合（自分の変更がじゃまになっている、または fast-forward できない場合）は、エージェントに頼みます。</p>
+<div class="copy-frame copy-frame-code"><button aria-label="クリップボードにコピー" class="copy-btn" type="button"><svg class="icon-copy" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="16"><rect height="13" rx="2" width="13" x="9" y="9"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg><svg class="icon-check" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="16"><polyline points="20 6 9 17 4 12"></polyline></svg></button><pre><code>Get the latest course updates from origin main without losing my work. If
+my uncommitted changes are in the way, stash them, pull, and reapply them.
+If my branch has commits of its own, merge origin main. Show me which
+files changed. If there's a conflict, stop and tell me instead of
+resolving it.
+</code></pre></div>
+<p>そのあと、新しいエージェントのセッションを始めて（方法はワークブックの <em>Working rules</em> に、エージェントごとに書かれています）、更新されたスキルを読ませます。</p>
+<p>🚀 <strong>Liferay AI Hub を使う理由:</strong> AI エージェントとチャットボットのための Liferay のクラウドサービスで、あなたの Liferay と連携するように作られています。</p>
+<ul>
+<li><strong>エージェントを画面上で作る</strong>（<em>Agent Builder</em>）: 各エージェントはノード（LLM、Liferay Search、HTTP リクエスト、AI による判断、分岐）のワークフローで、プロンプトと変数を画面で設定します。</li>
+<li><strong>Liferay 自身のエージェントから始める</strong>: 文章作成、翻訳、カテゴリー分け、タグ付け、SEO のタイトルと説明、画像生成のための、すぐに使えるエージェントがあります。1 つを複製して調整します。</li>
+<li><strong>自社のコンテンツに基づく</strong>: Liferay Search エージェントは、あなたの Liferay から、その権限の範囲内で回答し、データソースでさらに情報を加えられます。</li>
+<li><strong>ガバナンス</strong>: ガードレール、エージェントごとのリスク分類、モデルプロバイダーのコンプライアンス文書、アクティビティログがあります。</li>
+<li><strong>どこでも活用できる</strong>: Click to Chat かチャットボットのコードで、どのサイトにもチャットボットを置けます。また、エージェントは Liferay CMS の AI Assistant の裏でも動きます。モデルは Liferay のクラウドで動くので、ホストするものはありません。</li>
+</ul>
+<p class="wb wb-note">ℹ️ <strong>このコースでは:</strong> AI Hub のアカウントがまだない人も含め、誰でも試せるように、このレベルではあなたのコンピューターで動く AI Hub の <strong>コース用モック</strong> を使います。AI Hub の画面と設定を写したもので、そのチャットボットは AI Hub のモデルの代わりに、<strong>このコースですでに使っている AI エージェント</strong> で回答します。手順は本物の AI Hub でも同じです。</p>
+<p><strong>用語</strong></p>
+<ul>
+<li><strong>Liferay AI Hub:</strong> AI エージェントとチャットボットのための Liferay のクラウドサービスです。<em>Agent Builder</em> でエージェントを作り、それを <em>チャットボット</em> にまとめ、チャットボットをサイトに置きます。このレベルのコース用モックは、その画面を写しています。</li>
+<li><strong>エージェント:</strong> チャットボットが実行する 1 つのステップで、小さなワークフロー（<em>Start → 1 つのノード → End</em>）を持ちます。<strong>Liferay Search エージェント</strong> はあなたの Liferay を検索し、<strong>LLM エージェント</strong> は言語モデルに文章を書かせます。</li>
+<li><strong>RAG（検索拡張生成）:</strong> まず質問に答えられそうなコンテンツを検索し、次に言語モデルにそのコンテンツだけから回答させます。回答が、モデルの記憶ではなくあなたのサイトに基づくようになります。</li>
+<li><strong>Service Access Policy:</strong> 権限を確認する前に、呼び出し元がそもそもどの API メソッドに到達できるかを決める Liferay のルールです。匿名の訪問者は、デフォルトではほとんど何も許可されていません。</li>
+<li><strong>Click to Chat:</strong> AI Hub などのチャットプロバイダーのチャットを、サイトのすべてのページに追加する Liferay の設定です。</li>
+</ul>
+<p class="wb wb-note">ℹ️ <strong>注:</strong> モックは <code>bonus/ai-hub/</code> にあります（インストールは不要です。必要なのは Node.js 20 以降だけで、Playwright のボーナスでも使います）。モックは、あなたのエージェントのコマンドラインを、空のフォルダーで非対話的に実行します。Claude Code ではすべてのツールがオフになるので、チャットボットは文章を書くことしかできません。ほかのエージェントは読み取り専用モードで動きます。回答には 1 つにつき 5〜30 秒かかり、ほかのプロンプトと同じく、エージェントのサブスクリプションを使います。仕組みは <code>bonus/ai-hub/README.md</code> を参照してください。</p>
+<h2 id="141-start-the-ai-hub-mock">14.1 — AI Hub のモックを起動する<a aria-hidden="true" class="heading-anchor" href="#141-start-the-ai-hub-mock" tabindex="-1">#</a></h2>
+<p class="wb wb-goal">🎯 <strong>目標:</strong> AI Hub のモックが <code>http://localhost:3010</code> で動き、そのコンソールがエージェントの隣に開いています。</p>
+<p class="wb wb-tags"><strong>要件:</strong> なし（ボーナス）· <strong>スキル:</strong> なし。自分で行います</p>
+<p class="wb wb-do-label">📋 <strong>手順</strong>（この演習にプロンプトはありません。Liferay と同じく、モックの起動と停止はエージェントではなく、常にあなたが行います）:</p>
+<ol class="wb-list wb-do">
+<li>
+<p>VS Code で <strong>2 つ目のターミナル</strong> を開き（<em>Terminal</em> → <em>New Terminal</em>）、ワークスペースのルートでモックを起動します。</p>
+<div class="copy-frame copy-frame-code"><button aria-label="クリップボードにコピー" class="copy-btn" type="button"><svg class="icon-copy" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="16"><rect height="13" rx="2" width="13" x="9" y="9"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg><svg class="icon-check" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="16"><polyline points="20 6 9 17 4 12"></polyline></svg></button><pre><code>node bonus/ai-hub/server.mjs
+</code></pre></div>
+<p>どの AI エージェントが回答を書くかが表示されます。たとえば <code>Answers from: Claude Code (claude -p)</code> です。モックは <code>claude</code>、<code>codex</code>、<code>copilot</code>、<code>gemini</code> をこの順に探します。選ぶには <code>AI_CLI=codex node bonus/ai-hub/server.mjs</code> で起動します（Windows PowerShell では <code>$env:AI_CLI="codex"; node bonus/ai-hub/server.mjs</code>）。</p>
+</li>
+<li>
+<p>ブラウザーで <code>http://localhost:3010</code> を開きます。<em>Agent Builder</em>、<em>Chatbots</em>、<em>Configurations</em> のある <strong>AI Hub</strong> コンソールです。画面は AI Hub のものを写していて、上部に <strong>Cancel</strong> と <strong>Save</strong> がある全画面のエディターも同じです。モックにないもの（<em>Account Management</em>、エージェントの <em>Data Sources</em> と <em>Guardrails</em>、チャットボットの <em>Avatar</em> と <em>Suggested Questions</em>、ほかの言語）はグレーで表示され、モックだけにあるものには <strong>Course mock</strong> と付いています。開いたままにします。次の演習では、エージェントがコンソールの API で AI Hub を設定し、あなたはこの画面で各ステップを確認します。</p>
+</li>
+</ol>
+<h2 id="142-connect-the-mock-and-let-anonymous-visitors-search">14.2 — モックをつなぎ、匿名の訪問者に検索を許可する<a aria-hidden="true" class="heading-anchor" href="#142-connect-the-mock-and-let-anonymous-visitors-search" tabindex="-1">#</a></h2>
+<p class="wb wb-goal">🎯 <strong>目標:</strong> モックがあなたの Liferay を指し、Guest が Liferay のヘッドレス検索 API を呼べるようにします。これで、チャットボットはどの訪問者にも見えるものを検索でき、それ以上は検索できません。</p>
+<p class="wb wb-tags"><strong>要件:</strong> なし（ボーナス）· <strong>スキル:</strong> 指定なし。エージェントは <code>rules/guest-access.md</code> とモックの README を読みます</p>
+<p class="wb wb-prompt-label">💬 <strong>プロンプト:</strong></p>
+<div class="copy-frame copy-frame-code"><button aria-label="クリップボードにコピー" class="copy-btn" type="button"><svg class="icon-copy" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="16"><rect height="13" rx="2" width="13" x="9" y="9"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg><svg class="icon-check" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="16"><polyline points="20 6 9 17 4 12"></polyline></svg></button><pre><code>The AI Hub mock in bonus/ai-hub runs at http://localhost:3010; its API
+is in bonus/ai-hub/README.md. Point its configuration at my Liferay and
+run its connection test. If Liferay refuses the search as Guest, find
+out why with rules/guest-access.md, and give me the exact UI steps to
+allow only the headless search's getSearchPage method for Guest. When I
+say it's done, run the connection test again, then fetch
+/o/search/v1.0/search?search=return%20policy as Guest and show me the
+titles.
+</code></pre></div>
+<p>最初のテストは <strong>403</strong> で失敗します。Liferay の Service Access Policy が、検索 API を Guest に閉じているからです。Service Access Policy にはヘッドレス API がないので、エージェントが手順を示し、あなたがそれを行います。手順は次のとおりのはずです。</p>
+<ol>
+<li><em>Global Menu</em> → <em>Control Panel</em> → <em>Security</em> → <strong>Service Access Policy</strong> → <strong>New</strong>。</li>
+<li><strong>Name:</strong> <code>CLARITY_GUEST_SEARCH</code>。<strong>Enabled:</strong> オン。<strong>Default:</strong> オン（ポリシーが匿名のリクエストに適用されるのは、デフォルトのポリシーの場合だけです）。<strong>Title:</strong> <code>Clarity Guest Search</code>。</li>
+<li><strong>Service Class:</strong> <code>com.liferay.portal.search.rest.internal.resource.v1_0.SearchResultResourceImpl</code>、<strong>Method Name:</strong> <code>getSearchPage</code>。<strong>Save</strong>。</li>
+</ol>
+<p>そのあと、エージェントに完了したと伝えます。</p>
+<p class="wb wb-verify-label">✅ <strong>確認</strong>（見るだけで、何も変更しません）:</p>
+<ol class="wb-list wb-verify">
+<li>モックの <strong>Configurations</strong> で、<em>Environment URL</em> があなたの Liferay（<code>http://localhost:8080</code>）です。その下の <strong>Course Mock</strong> カードで <strong>Test Connection</strong> をクリックします。<em>Liferay answered a search as Guest: … → 200</em> と表示されます。</li>
+<li>プライベートウィンドウで <code>http://localhost:8080/o/search/v1.0/search?search=return%20policy</code> を開きます。返品についての Clarity の FAQ エントリが最初に来ます。Chrome はこの応答を XML で表示します。ブラウザーはまず XML を求めるからです。モックは JSON を求め、同じ結果を受け取ります。</li>
+</ol>
+<p class="wb wb-why">📖 <strong>なぜ重要か:</strong> API の呼び出しからコンテンツを守るゲートは 2 つあります。Service Access Policy は、API メソッドにそもそも到達できるかを決め、次に権限が、どの結果を返すかを決めます。このポリシーが開くのは 1 つ目のゲートだけで、それも 1 つの読み取りメソッドに対してだけです。検索は引き続き Guest として実行されるので、返るのは Guest が閲覧できるもの（公開の FAQ、商品、記事）だけで、ペルソナや管理者のコンテンツは決して返りません。公開のチャットボットがどこまで公開されるかは、そのコンテンツの権限で決まります。本物の AI Hub はクラウドサービスなので、Liferay の公開 HTTPS URL が必要で、OAuth クライアントでサインインします。モックは Liferay の隣で動くので、<code>localhost</code> で動作します。</p>
+<h2 id="143-build-the-two-agents">14.3 — 2 つのエージェントを作る<a aria-hidden="true" class="heading-anchor" href="#143-build-the-two-agents" tabindex="-1">#</a></h2>
+<p class="wb wb-goal">🎯 <strong>目標:</strong> あなたの Liferay を検索する <strong>Clarity Content Search</strong> エージェントと、回答を書く <strong>Clarity Answer Builder</strong> エージェントです。</p>
+<p class="wb wb-tags"><strong>要件:</strong> なし（ボーナス）· <strong>スキル:</strong> 指定なし。エージェントはモックの README を読みます</p>
+<p class="wb wb-prompt-label">💬 <strong>プロンプト:</strong></p>
+<div class="copy-frame copy-frame-code"><button aria-label="クリップボードにコピー" class="copy-btn" type="button"><svg class="icon-copy" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="16"><rect height="13" rx="2" width="13" x="9" y="9"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg><svg class="icon-check" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="16"><polyline points="20 6 9 17 4 12"></polyline></svg></button><pre><code>Using the AI Hub mock's API (bonus/ai-hub/README.md), create two enabled
+agents, keeping AI Hub's default user messages:
+1. A Liferay Search agent "Clarity Content Search", ERC
+   CLARITY_CONTENT_SEARCH, description "Retrieval worker for Clarity Vision
+   Solutions: products, FAQs, articles and job openings.", prompt "Use only the retrieved
+   content as evidence. Do not invent or infer missing facts.", searching
+   my Liferay with no Search Blueprint.
+2. An LLM agent "Clarity Answer Builder", ERC CLARITY_ANSWER_BUILDER,
+   description "Always runs last: writes the answer from the gathered
+   information.", prompt "You are Clarity Vision Solutions' website
+   assistant. Build a clear, short answer to the original request from the
+   gathered information alone. Never invent facts. If the information
+   doesn't cover the question, say so and suggest contacting Clarity.
+   Offer more details at the end."
+Then show me both agents as the API stored them.
+</code></pre></div>
+<p class="wb wb-verify-label">✅ <strong>確認</strong>（モックのコンソールで。見るだけで、何も変更しません）:</p>
+<ol class="wb-list wb-verify">
+<li><strong>Agent Builder</strong> に 2 つのエージェントが <strong>Running</strong> で並び、1 つには <em>Liferay Search agent</em>、もう 1 つには <em>LLM agent</em> と付いています。</li>
+<li><strong>Clarity Content Search</strong> を開き、<strong>Edit Workflow</strong> を開きます。キャンバスに <strong>Start → Liferay Search → End</strong> があり、右のパネルに AI Hub のノードの種類が並んでいます。<strong>Liferay Search</strong> ノードをクリックします。そのパネルに、プロンプト、<strong>User Message</strong> <code>{{request}}</code>、そして <code>"key": "liferay"</code>（あなたの Liferay、ブループリントなし）を含む <strong>Retrieval-Augmented Generation</strong> の設定があります。<strong>Start</strong> と <strong>End</strong> をクリックします。入ってくる変数と出ていく変数が表示されます。</li>
+<li><strong>Clarity Answer Builder</strong> のワークフローを開きます。<strong>Start → LLM → End</strong> で、その <strong>User Message</strong> は <code>{{originalRequest}}</code> と <code>{{gatheredInformation}}</code>、つまり検索結果を渡しています。</li>
+</ol>
+<p><img alt="モックの Agent Builder にある Clarity Content Search エージェントのワークフロー: 点線のキャンバス上の Start、Liferay Search、End ノードと、右のパネルにある Liferay Search ノードの Prompt、変数、User Message、Retrieval-Augmented Generation の設定。" src="../../screenshots/14-3-search-agent.png"/></p>
+<p class="wb wb-why">📖 <strong>なぜ重要か:</strong> 検索と文章作成を分けることが RAG のパターンです。検索エージェントは <em>チャットボットが何を知っているか</em> を決め、LLM エージェントは <em>どう話すか</em> を決めます。モデルが自分の記憶から答えないようにしているのは、"from the gathered information alone"（集めた情報だけから）と書いたプロンプトです。</p>
+<h2 id="144-create-the-chatbot-and-try-it">14.4 — チャットボットを作って試す<a aria-hidden="true" class="heading-anchor" href="#144-create-the-chatbot-and-try-it" tabindex="-1">#</a></h2>
+<p class="wb wb-goal">🎯 <strong>目標:</strong> 両方のエージェントを使う <strong>Clarity Assistant</strong> チャットボットを作り、コンソールで試します。</p>
+<p class="wb wb-tags"><strong>要件:</strong> なし（ボーナス）· <strong>スキル:</strong> 指定なし。エージェントはモックの README を読みます</p>
+<p class="wb wb-prompt-label">💬 <strong>プロンプト:</strong></p>
+<div class="copy-frame copy-frame-code"><button aria-label="クリップボードにコピー" class="copy-btn" type="button"><svg class="icon-copy" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="16"><rect height="13" rx="2" width="13" x="9" y="9"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg><svg class="icon-check" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="16"><polyline points="20 6 9 17 4 12"></polyline></svg></button><pre><code>Using the AI Hub mock's API, create an enabled chatbot "Clarity
+Assistant", ERC CLARITY_ASSISTANT, with both Clarity agents assigned, the
+placeholder message "Ask about eyewear, orders or careers" and the intro
+message "Hi! I'm the Clarity Assistant. Ask me about our eyewear, orders
+and returns, or careers at Clarity." Then ask it "What is your return
+policy?" through its chat endpoint, as a site would, and show me the
+answer, its sources and its run log.
+</code></pre></div>
+<p class="wb wb-verify-label">✅ <strong>確認</strong>（モックのコンソールで。見るだけで、何も変更しません）:</p>
+<ol class="wb-list wb-verify">
+<li><strong>Chatbots</strong> → <strong>Clarity Assistant</strong>: <strong>Enable Chatbot</strong> がオンで、<strong>Assigned Agents</strong> の下に両方のエージェントがチップで表示されています。</li>
+<li><strong>Try It</strong> で <code>What is your return policy?</code> と尋ね、<strong>Run Log</strong> を読みます。検索リクエスト、その結果、そしてエージェントの回答と、各ステップにかかった時間があります。回答は、未使用の商品なら配達から <strong>30 日</strong> 以内の返品を受け付けると答え、<strong>Sources</strong> に <em>What is your return policy?</em> があります。</li>
+<li><code>How many years of warranty do your frames have?</code> と尋ねます。Clarity のコンテンツには書かれていないので、回答は保証の情報が見つからなかったと答え、数字をでっち上げません。</li>
+</ol>
+<p><img alt="モックのチャットボット画面の Try It: Clarity の 30 日間の返品ポリシーについての回答、その出典、そして Guest としての Liferay の検索（200）と回答のステップを示す実行ログ。" src="../../screenshots/14-4-try-it.png"/></p>
+<p class="adm-block adm-warning">⚠️ <strong>一致しない場合:</strong></p>
+<ul>
+<li><em>No enabled Liferay Search agent assigned:</em> エージェントが有効になっていないか、その ERC がチャットボットのエージェントに含まれていません。コンソールで両方を確認します。</li>
+<li><em>Liferay refused the search as Guest (403):</em> 14.2 をやり直します。ポリシーが <strong>Enabled</strong> と <strong>Default</strong> の両方になっているか確認します。</li>
+<li><em>回答が、文章ではなく結果の一覧になっている:</em> モックがエージェントのコマンドラインを見つけられなかったか、有効な LLM エージェントが割り当てられていません。モックを実行しているターミナルに、どちらかが表示されます。</li>
+<li><em>exited with … または didn't answer within 120 seconds:</em> ターミナルでエージェントを 1 回実行して（たとえば <code>claude -p "hello"</code>）、サインインしているか確認します。</li>
+</ul>
+<h2 id="145-put-the-chatbot-on-every-page-with-click-to-chat">14.5 — Click to Chat で、すべてのページにチャットボットを置く<a aria-hidden="true" class="heading-anchor" href="#145-put-the-chatbot-on-every-page-with-click-to-chat" tabindex="-1">#</a></h2>
+<p class="wb wb-goal">🎯 <strong>目標:</strong> 公開サイトのすべてのページに、Guest を含む誰にでもチャットのバブルを表示します。AI Hub のチャットボットを追加するのと同じ方法、つまり Liferay の <strong>Click to Chat</strong> とその <strong>AI Hub</strong> プロバイダーで、コードで設定します。</p>
+<p class="wb wb-tags"><strong>要件:</strong> なし（ボーナス）· <strong>スキル:</strong> <code>manage-sites</code>、<code>browser-verify</code></p>
+<p class="wb wb-prompt-label">💬 <strong>プロンプト:</strong></p>
+<div class="copy-frame copy-frame-code"><button aria-label="クリップボードにコピー" class="copy-btn" type="button"><svg class="icon-copy" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="16"><rect height="13" rx="2" width="13" x="9" y="9"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg><svg class="icon-check" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="16"><polyline points="20 6 9 17 4 12"></polyline></svg></button><pre><code>Using the manage-sites skill, put the Clarity Assistant on every page of
+the Clarity site with Liferay's Click to Chat and its AI Hub provider,
+pointed at the AI Hub mock, all in code. bonus/ai-hub/README.md ("How
+Liferay loads the chat") has the settings:
+- AI Hub (the mock's Client ID, Client Secret and Service URL
+  http://localhost:3010) and Click to Chat for the instance (enabled, site
+  settings strategy inherit-or-override), as OSGi configuration files in
+  configs/local/osgi/configs and bundles/osgi/configs;
+- Click to Chat for clarity-public in the site initializer's
+  site-settings.json: the AI Hub provider, account ID CLARITY_ASSISTANT,
+  guest users allowed.
+Deploy with scripts/deploy_site.sh, then use the browser-verify skill to
+open Home as Guest, click the chat bubble and show me its first message.
+</code></pre></div>
+<p class="wb wb-verify-label">✅ <strong>確認</strong>（見るだけで、何も変更しません）:</p>
+<ol class="wb-list wb-verify">
+<li>管理者として、Clarity サイトで <em>Site Menu</em> → <em>Configuration</em> → <em>Site Settings</em> → <strong>Click to Chat</strong>: 有効で、<strong>Chat Provider</strong> が <em>AI Hub</em>、<strong>Chat Provider Account ID</strong> が <code>CLARITY_ASSISTANT</code>、<strong>Guest Users Allowed</strong> がオンです。すべて <code>site-settings.json</code> から来ています。</li>
+<li>プライベートウィンドウで（Guest として）Clarity の Home ページを開きます。右下に丸いチャットのバブルがあります。クリックすると、<em>Clarity Assistant</em> とその紹介メッセージが表示されます。</li>
+<li><code>Do I have to pay for return shipping?</code> と尋ねます。数秒後に、回答（はい。ただし商品に欠陥がある場合や Clarity の誤りの場合は除きます）とその出典が表示されます。</li>
+<li><em>FAQ</em> など、別のページを開きます。そこにもバブルがあります。</li>
+</ol>
+<p><img alt="Clarity の Site Settings の Click to Chat: 有効で、AI Hub プロバイダー、アカウント ID は CLARITY_ASSISTANT、ゲストユーザーは許可。" src="../../screenshots/14-5-click-to-chat.png"/></p>
+<p><img alt="Guest として見た Clarity の Home ページで、Clarity Assistant のチャットを開いたところ: 返品の送料についての回答とその出典。" src="../../screenshots/14-5-chat-on-site.png"/></p>
+<p class="wb wb-note">ℹ️ <strong>注:</strong> <em>Instance Settings</em> → <em>Platform</em> → <strong>AI Hub</strong> は、リリースフィーチャーフラグ <strong>AI Hub (LPD-62272)</strong> をオンにしたときだけ表示されます（<em>Instance Settings</em> → <em>Platform</em> → <em>Feature Flags</em> → <em>Release</em>）。設定ファイルはフラグなしでも動作します。その画面で値を見たい場合は、フラグをオンにします。</p>
+<p class="wb wb-ac-label">🧪 <strong>受け入れ基準</strong>（レベルの Playwright チェックがテストする内容。⭐ エクストラにあります）:</p>
+<ul class="wb-list wb-ac">
+<li><strong>AC 14.2-1</strong> · <em>API（Guest として）:</em> <code>GET /o/search/v1.0/search?search=return policy</code> が 200 を返し、その項目に <em>What is your return policy?</em> が含まれます。</li>
+<li><strong>AC 14.4-1</strong> · <em>API（コンソールとして、<code>http://localhost:3010/api/state</code>）:</em> チャットボット <code>CLARITY_ASSISTANT</code> が有効で、割り当てられたエージェントは、有効な Liferay Search エージェントと有効な LLM エージェントです。</li>
+<li><strong>AC 14.4-2</strong> · <em>API（サイトとして、<code>POST http://localhost:3010/api/chatbots/CLARITY_ASSISTANT/chat</code>）:</em> <em>What is your return policy?</em> に、30 日に触れた回答が返り、出典に <em>What is your return policy?</em> が含まれます。</li>
+<li><strong>AC 14.5-1</strong> · <em>ブラウザー（Guest として）:</em> Home と FAQ ページに、<code>http://localhost:3010</code> からの Click to Chat の AI Hub スクリプト（<code>script#aihub-chatbot-widget-script</code>）が <code>chatbot-external-reference-code="CLARITY_ASSISTANT"</code> 付きであり、バブルをクリックすると紹介メッセージが表示されます。</li>
+</ul>
+<p class="adm-block adm-warning">⚠️ <strong>一致しない場合:</strong></p>
+<ul>
+<li><em>バブルがなく、エージェントのブラウザーでの確認ではチャットのスクリプトが見つかった:</em> モックが動いていません。もう一度起動します（14.1）。サイトはモックにリンクしているだけです。</li>
+<li><em>バブルがなく、Site Settings に Click to Chat の値もない:</em> <code>site-settings.json</code> がデプロイされていません。それが <code>client-extensions/clarity-site/site-initializer/</code> にあるか確認し、もう一度デプロイするよう、エージェントに頼みます。</li>
+<li><em>Site Settings に値はあるが、サインインしてもバブルがない:</em> インスタンスのファイルが <code>bundles/osgi/configs</code> にないか、インスタンスの Click to Chat が <em>Inherit or Override</em> になっていません（<em>Instance Settings</em> → <em>Content and Data</em> → <em>Click to Chat</em> を確認します）。</li>
+<li><em>バブルに、チャットが利用できないと表示される:</em> チャットボットが無効になっているか、その ERC が <em>Chat Provider Account ID</em> と違います。</li>
+</ul>
+<p class="wb wb-why">📖 <strong>なぜ重要か:</strong> これらは本物の AI Hub で行うのと同じ設定です。違うのは、<em>Service URL</em> と認証情報がモックではなく、あなたの AI Hub アカウントから来ることだけです。コードにしておけば、サイトのほかの部分と同じく、デプロイのたび、新しい環境のたびに戻ってきます。Click to Chat は、ページにもマスターにも手を入れずに、サイトのすべてのページに 1 つのチャットボットを置きます。サイトはインスタンスの選択を上書きできます。バブルは AI Hub にリンクしているだけなので、モックを止めても、サイトはチャットなしで動き続けます。</p>
+<p>🚀 <strong>次へ: 本物の Liferay AI Hub。</strong> このレベルのすべては、AI Hub 自身の設定です。同じエージェント、同じチャットボット、同じ Click to Chat の設定で、モックの代わりに AI Hub の <em>Service URL</em> と認証情報を使います。本物の AI Hub では、Liferay のすぐに使えるエージェント、ガードレール、データソース、マネージドモデル、そして Liferay CMS の AI Assistant も使えます。あなたの Liferay で使うには、Liferay のアカウントチームにご相談ください。</p>
+<h2 id="knowledge-check">🧠 ナレッジチェック<a aria-hidden="true" class="heading-anchor" href="#knowledge-check" tabindex="-1">#</a></h2>
+<p class="wb wb-meta">⏱ <strong>約 3 分、各自で。</strong> 各問題に答えを 1 つ選びます。答えは <code>bonus/ai-hub/README.md</code> の最後にあります。</p>
+<p class="wb wb-quiz-q"><strong>問題 1.</strong> 管理者としてサインインしていても、チャットボットの検索は Guest が見られないものを何も見つけません。なぜですか。</p>
+<ul class="wb-list wb-quiz">
+<li><strong>A.</strong> 検索 API は管理者のコンテンツを決して返さないから。</li>
+<li><strong>B.</strong> モックは Guest として検索するので、権限によって結果が Guest の閲覧できるものに限られるから。</li>
+<li><strong>C.</strong> Service Access Policy が管理者のコンテンツを隠すから。</li>
+<li><strong>D.</strong> LLM エージェントが非公開の結果を除外するから。</li>
+</ul>
+<p class="wb wb-quiz-q"><strong>問題 2.</strong> チャットボットが Clarity のサイトにない事実で答えないようにしているのは、どの設定ですか。</p>
+<ul class="wb-list wb-quiz">
+<li><strong>A.</strong> Service Access Policy。</li>
+<li><strong>B.</strong> 検索エージェントの Retrieval-Augmented Generation の設定、<code>"key": "liferay"</code>。</li>
+<li><strong>C.</strong> LLM エージェントのプロンプト（集めた情報だけから答える）。</li>
+<li><strong>D.</strong> チャットボットの紹介メッセージ。</li>
+</ul>
+<p class="wb wb-quiz-q"><strong>問題 3.</strong> Service Access Policy を削除します。訪問者には何が見えますか。</p>
+<ul class="wb-list wb-quiz">
+<li><strong>A.</strong> チャットボットは前と同じように答えるが、出典が少なくなる。</li>
+<li><strong>B.</strong> サイトからバブルが消える。</li>
+<li><strong>C.</strong> Liferay が訪問者にサインインを求める。</li>
+<li><strong>D.</strong> チャットボットは検索できないので、答えられない。</li>
+</ul>
+<h2 id="extras">⭐ エクストラ<a aria-hidden="true" class="heading-anchor" href="#extras" tabindex="-1">#</a></h2>
+<p>早く終わったときのための任意の演習です。</p>
+<h2 id="146-bonus-search-through-a-blueprint">⭐ 14.6 — ボーナス: ブループリントを使って検索する<a aria-hidden="true" class="heading-anchor" href="#146-bonus-search-through-a-blueprint" tabindex="-1">#</a></h2>
+<p class="wb wb-goal">🎯 <strong>目標:</strong> 11.2 の <strong>Boost Associate Job Listings</strong> ブループリントを使って検索する 2 つ目の検索エージェントです。これで、採用についての質問には求人情報だけが返ります。</p>
+<p class="wb wb-prompt-label">💬 <strong>プロンプト:</strong></p>
+<div class="copy-frame copy-frame-code"><button aria-label="クリップボードにコピー" class="copy-btn" type="button"><svg class="icon-copy" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="16"><rect height="13" rx="2" width="13" x="9" y="9"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg><svg class="icon-check" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="16"><polyline points="20 6 9 17 4 12"></polyline></svg></button><pre><code>Using the AI Hub mock's API, add an enabled Liferay Search agent "Clarity
+Jobs Search" (ERC CLARITY_JOBS_SEARCH, description "Job openings at
+Clarity.") that searches through the BOOST_ASSOCIATE_JOB_LISTINGS
+blueprint (if no blueprint has that ERC, use the ERC of the "Boost
+Associate Job Listings" blueprint), and assign it to CLARITY_ASSISTANT
+too. Then ask the chatbot "Are you hiring warehouse staff?" and show me
+the run log.
+</code></pre></div>
+<p class="wb wb-verify-label">✅ <strong>成功の目安:</strong> コンソールのエージェントのワークフローパネルに <code>"blueprintExternalReferenceCode": "BOOST_ASSOCIATE_JOB_LISTINGS"</code>（またはあなたのブループリントの ERC）が表示され、同じ質問の <strong>Try It</strong> の実行ログに 2 回の検索があり、2 回目には <code>blueprintExternalReferenceCode</code> が付いています。</p>
+<p class="wb wb-note">ℹ️ <strong>注:</strong> ブループリントは Liferay Enterprise Search の一部で、DXP Free Tier のキーには含まれていません（<em>セットアップ</em>、S.2）。<em>Applications</em> に <em>Blueprints</em> がない場合は、このボーナスを飛ばします。11.2 で無料キーの手順を選んだ場合も、検索に使うブループリントがありません。</p>
+<h2 id="147-bonus-check-level-14-with-playwright">⭐ 14.7 — ボーナス: Playwright でレベル 14 を確認する<a aria-hidden="true" class="heading-anchor" href="#147-bonus-check-level-14-with-playwright" tabindex="-1">#</a></h2>
+<p class="wb wb-goal">🎯 <strong>目標:</strong> <code>tests/e2e/level-14.spec.ts</code>。レベル 14 の受け入れ基準（🧪）ごとに 1 つのテストを持ち、1.3 の Playwright スイートに追加します。プロンプトは自分で書きます。1.3 のプロンプトから始めて、このレベルの基準に向けます。AC 14.4-2 はエージェントの回答を待つので、2 分のタイムアウトを付けます。</p>
+<p class="wb wb-verify-label">✅ <strong>成功の目安:</strong></p>
+<ol class="wb-list wb-verify">
+<li>モックを動かしたまま <code>npx playwright test level-14</code> を実行すると、受け入れ基準ごとに 1 つのテストが、それぞれの id の名前で実行され、すべて成功します。</li>
+<li>モックを止めます。AC 14.4-1、AC 14.4-2、AC 14.5-1 が失敗し、AC 14.2-1 は成功したままです。14.9 をすでに作っている場合は、その 5 つのテストも失敗します。そのチャットはモックを通るからです。モックをもう一度起動すると、すべて成功します。</li>
+</ol>
+<h2 id="148-bonus-the-embed-snippet-instead-of-click-to-chat">⭐ 14.8 — ボーナス: Click to Chat の代わりに埋め込みスニペットを使う<a aria-hidden="true" class="heading-anchor" href="#148-bonus-the-embed-snippet-instead-of-click-to-chat" tabindex="-1">#</a></h2>
+<p class="wb wb-goal">🎯 <strong>目標:</strong> Click to Chat を使わないサイトのために、同じバブルをフラグメントから表示します。モックと同じく、AI Hub がチャットボットのページの下部に表示する <strong>Chatbot Code</strong> を使います。</p>
+<p class="wb wb-prompt-label">💬 <strong>プロンプト:</strong></p>
+<div class="copy-frame copy-frame-code"><button aria-label="クリップボードにコピー" class="copy-btn" type="button"><svg class="icon-copy" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="16"><rect height="13" rx="2" width="13" x="9" y="9"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg><svg class="icon-check" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="16"><polyline points="20 6 9 17 4 12"></polyline></svg></button><pre><code>Using the scaffold-fragment and theme-and-design skills, add a "Clarity
+Chat" fragment to the Clarity Components set in
+client-extensions/clarity-site. Configuration: chatbotERC (text, default
+"CLARITY_ASSISTANT") and aiHubURL (text, default "http://localhost:3010").
+On the live page, its HTML is only the Chatbot Code that the AI Hub
+mock shows at the bottom of the Clarity Assistant chatbot's page, with
+the chatbot's ERC and the AI Hub URL taken from those two values.
+In the page editor (layoutMode "edit"), render a small dashed label
+"Clarity Chat: &lt;chatbotERC&gt;" instead of the script. Place it at the end of
+both master pages, after the footer, with those two values. Deploy with
+scripts/deploy_site.sh, then fetch Home as Guest and show me the
+chatbot code in the HTML.
+</code></pre></div>
+<p class="wb wb-verify-label">✅ <strong>成功の目安:</strong> Clarity の <em>Site Settings</em> で Click to Chat をオフにします。バブルは、今度はフラグメントから、すべてのページに表示されたままです。両方がオンでも、1 つのページに表示されるバブルは 1 つです。</p>
+<h2 id="149-bonus-a-team-assistant-that-adds-tasks-to-liferay-cms">⭐ 14.9 — ボーナス: Liferay CMS にタスクを追加するチームアシスタント<a aria-hidden="true" class="heading-anchor" href="#149-bonus-a-team-assistant-that-adds-tasks-to-liferay-cms" tabindex="-1">#</a></h2>
+<p class="wb wb-goal">🎯 <strong>目標:</strong> <em>"Remind Christian to update the returns FAQ by Friday"</em> のような依頼を、Liferay CMS の <strong>Team Tasks</strong> スペースのタスクにする <strong>Clarity Team Assistant</strong> チャットボットです。AI Hub の <strong>HTTP Request</strong> ノードを使い、専用の OAuth クライアントで Liferay にサインインして行います。</p>
+<p class="wb wb-meta">⏱ <strong>約 30 分。</strong> <strong>前提:</strong> レベル 6（スペース、ストラクチャー、スペースのロール）と 14.1（モックが動いていること）。14.2 の検索用ポリシーは不要です。このチャットボットは検索しません。</p>
+<p class="wb wb-note">ℹ️ <strong>注:</strong> これまでチャットボットは、Guest として Liferay を <em>読む</em> だけでした。<em>書き込む</em> には ID が必要です。ここでは <code>oAuthApplicationHeadlessServer</code> のクライアントエクステンションがそれで、Team Task のエントリだけを操作でき、ほかには何もできません。モックはこれでサインインします（<code>client_credentials</code>）。このチャットボットは訪問者向けではなく、Clarity のチーム向けです。モックは自分のコンソールにだけ答えるようにしているので、<strong>Try It</strong> で試し、公開サイトには決して置きません。<code>bonus/ai-hub/README.md</code> の <em>HTTP Request agents</em> を参照してください。</p>
+<p class="wb wb-prompt-label">💬 <strong>プロンプト 1（Liferay で）:</strong></p>
+<div class="copy-frame copy-frame-code"><button aria-label="クリップボードにコピー" class="copy-btn" type="button"><svg class="icon-copy" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="16"><rect height="13" rx="2" width="13" x="9" y="9"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg><svg class="icon-check" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="16"><polyline points="20 6 9 17 4 12"></polyline></svg></button><pre><code>Using the manage-cms, manage-roles-permissions, scaffold-client-extension
+and setup-oauth skills, set up a task list for Clarity's team in CMS:
+1. A Space "Team Tasks" (ERC space-team-tasks), connected to no site,
+   with the Marketing and IT user groups as members and Clara Murphy as
+   its administrator.
+2. A structure "Team Task" (name TeamTask, ERC TEAM_TASK_STRUCTURE),
+   accepted only in space-team-tasks, with a field ERC for every field:
+   title (the task, required), assignee (text), dueDate (date) and
+   details (long text).
+   Access expectations: Space members can add, view and update tasks;
+   only the Space administrator can delete; Guest gets nothing.
+3. A client extension project client-extensions/clarity-ai-hub-oauth
+   with only an oAuthApplicationHeadlessServer entry (ERC
+   clarity-ai-hub-oauth) whose one scope is c_teamtask.everything.
+   Deploy it after the structure exists.
+Then prove it: get a token with that client without printing its secret,
+create a task "Test the team task list" in space-team-tasks with it,
+read it back, show that Guest can't list the Space's tasks, and delete
+the test task twice, so it leaves the Recycle Bin too.
+</code></pre></div>
+<p class="wb wb-prompt-label">💬 <strong>プロンプト 2（AI Hub のモックで）:</strong></p>
+<div class="copy-frame copy-frame-code"><button aria-label="クリップボードにコピー" class="copy-btn" type="button"><svg class="icon-copy" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="16"><rect height="13" rx="2" width="13" x="9" y="9"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg><svg class="icon-check" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="16"><polyline points="20 6 9 17 4 12"></polyline></svg></button><pre><code>Using the AI Hub mock's API (bonus/ai-hub/README.md, "HTTP Request
+agents"), build a team assistant:
+1. Save the clarity-ai-hub-oauth client's ID and secret from
+   bundles/routes as the mock's Liferay connection, without printing
+   the secret, and run its sign-in test.
+2. An enabled HTTP Request agent "Clarity Task Creator" (ERC
+   CLARITY_TASK_CREATOR, description "Adds a task to the Clarity team's
+   task list.") that POSTs title, assignee, dueDate and details to
+   /o/c/teamtasks/scopes/space-team-tasks. Its prompt: create a task only
+   when the request asks for one; title is a short task in the imperative;
+   assignee is the full name of the Clarity team member named (list the
+   people in context-source/data/personas.csv in the prompt); dueDate is
+   YYYY-MM-DD, or empty when no date is given; details holds anything else.
+3. An enabled LLM agent "Clarity Task Reporter" (ERC
+   CLARITY_TASK_REPORTER) whose prompt says: in one or two sentences,
+   confirm what was added, for whom and by when; if nothing was added,
+   say so and give an example of how to ask for a task.
+4. An enabled chatbot "Clarity Team Assistant" (ERC
+   CLARITY_TEAM_ASSISTANT) with both agents, the placeholder "Add a task
+   for the team" and the intro "Hi! Tell me a task for the Clarity team,
+   who it's for and when it's due."
+Then ask it "Remind Christian to update the returns FAQ by Friday", and
+show me the answer, the run log and the task as Liferay stores it.
+</code></pre></div>
+<p class="wb wb-verify-label">✅ <strong>成功の目安:</strong></p>
+<ol class="wb-list wb-verify">
+<li>モックの <strong>Agent Builder</strong> で、<em>Clarity Task Creator</em> は <strong>HTTP Request agent</strong> です。ワークフローは <strong>Start → HTTP Request → End</strong> で、ノードの <strong>Request</strong> に <code>POST</code>、パス、そして <code>{{variables}}</code> を含む本文が表示されます。</li>
+<li><strong>Configurations</strong> → <strong>Liferay Connection</strong>: Client ID が入力されていて、<strong>Test Sign-In</strong> にスコープ <code>c_teamtask.everything</code> が表示されます。</li>
+<li>チャットボットの <strong>Try It</strong> で <em>Remind Christian to update the returns FAQ by Friday</em> と頼みます。回答がタスクを確認し、<strong>Created in Liferay</strong> にタスクが表示され、実行ログに本文と <code>POST</code>（200）が表示されます。トークンのリクエスト（200）が表示されるのは、モックがもう一度サインインしたときだけです。<strong>Test Sign-In</strong> の直後は、そのトークンを再利用します。</li>
+<li>Clara Murphy として、<em>Global Menu</em> → <em>CMS</em> → <strong>Team Tasks</strong>: <em>Christian Carter</em> 向けの、今週金曜日が期限のタスクがあります。</li>
+<li><em>What's the weather like?</em> と尋ねます。何も作られず、回答はタスクの頼み方を説明します。</li>
+</ol>
+<p><img alt="モックの Clarity Task Creator のワークフロー: Start → HTTP Request → End と、ノードのプロンプト。" src="../../screenshots/14-9-http-request.png"/></p>
+<p class="wb wb-ac-label">🧪 <strong>受け入れ基準</strong>（レベルの Playwright チェックに含まれます。モックに Team Assistant がない場合はスキップされます）:</p>
+<ul class="wb-list wb-ac">
+<li><strong>AC 14.9-1</strong> · <em>API（管理者として、および Guest として）:</em> ストラクチャー <code>TEAM_TASK_STRUCTURE</code>（<code>/o/c/teamtasks</code>）は <code>space-team-tasks</code> だけを受け入れ、<code>title</code>、<code>assignee</code>、<code>dueDate</code>、<code>details</code> を持ちます。Guest は <code>/o/c/teamtasks/scopes/space-team-tasks</code> を一覧できません。</li>
+<li><strong>AC 14.9-2</strong> · <em>API（コンソールとして）:</em> <code>CLARITY_TEAM_ASSISTANT</code> が有効で、<code>/o/c/teamtasks/scopes/space-team-tasks</code> に <code>POST</code> する有効な HTTP Request エージェントと、有効な LLM エージェントを持ちます。Liferay Connection のシークレットが保存されていて、そのサインインテストに <code>c_teamtask.everything</code> が表示されます。</li>
+<li><strong>AC 14.9-3</strong> · <em>API（コンソールとして）:</em> <em>Remind Christian to update the returns FAQ by Friday</em> で、<em>Christian Carter</em> 向けの、次の金曜日が期限のタスクが 1 つ作られます。（チェックはそれをまた削除します。）</li>
+<li><strong>AC 14.9-4</strong> · <em>API（コンソールとして）:</em> <em>What's the weather like?</em> では何も作られず、回答がタスクの頼み方を説明します。</li>
+<li><strong>AC 14.9-5</strong> · <em>API（Web ページとして、<code>Origin: http://localhost:8080</code>）:</em> チャットが <code>403</code> を返します。</li>
+</ul>
+<p class="adm-block adm-warning">⚠️ <strong>一致しない場合:</strong></p>
+<ul>
+<li><em>Liferay refused the OAuth client (401):</em> クライアントエクステンションがもう一度デプロイされ、その Client ID とシークレットが変わりました。2 つ目のプロンプトのステップ 1 をやり直します。</li>
+<li><em>Liferay refused the entry (403)</em> で、ほかに何もない: トークンに <code>c_teamtask.everything</code> がありません。ストラクチャーができる前にクライアントエクステンションがデプロイされたためです。もう一度デプロイしてから、2 つ目のプロンプトのステップ 1 をやり直します。</li>
+<li><em>Liferay refused the entry (404):</em> ストラクチャーが <code>space-team-tasks</code> を受け入れていないか、パスの複数形が <code>teamtasks</code> ではありません。ストラクチャーの REST パスと受け入れるスペースを読み返すよう、エージェントに頼みます。</li>
+</ul>
+<p class="wb wb-why">📖 <strong>なぜ重要か:</strong> 読み取りと書き込みには、別の ID が必要です。検索は Guest として実行されるので、どの訪問者にも見えるものしか見えません。書き込みにはサインインが必要で、このクライアントのスコープは 1 つだけなので、Team Tasks を追加することはできても、Liferay のほかのものには何もできません。モデルは値を埋めるだけです。メソッドとパスはエージェントに固定されていて、これはモデルが守ってくれるよう願うガードレールではなく、あなたが設定するガードレールです。モックは 1 つのサービスアカウントでサインインするので、すべてのタスクはそのアカウントが作成したことになります。本物の AI Hub はチャットしている人の代わりに操作できるので、Liferay の権限と履歴に、誰が依頼したかが残ります。</p>
+<nav class="wb-pager" aria-label="ワークブックのページ"><a class="prev" href="level-13.html"><span>← 前へ</span>レベル 13 — パーソナライゼーション: ディストリビューター向けの Home ページ</a></nav>
+    </main>
+  </div>
+</div>
+<button class="back-to-top" type="button" aria-label="ページの先頭へ">&#8593;</button>
+<script>
+
+(function () {
+  // Copy-to-clipboard for every prompt frame.
+  document.addEventListener("click", function (event) {
+    var btn = event.target.closest(".copy-btn");
+    if (!btn) return;
+    var frame = btn.closest(".copy-frame");
+    var target = frame.querySelector("pre, blockquote");
+    var text = target ? target.innerText : "";
+
+    function feedback() {
+      btn.classList.add("copied");
+      setTimeout(function () {
+        btn.classList.remove("copied");
+      }, 1500);
+    }
+
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(feedback).catch(function () {
+        fallbackCopy(text, feedback);
+      });
+    } else {
+      fallbackCopy(text, feedback);
+    }
+  });
+
+  function fallbackCopy(text, done) {
+    var textarea = document.createElement("textarea");
+    textarea.value = text;
+    textarea.style.position = "fixed";
+    textarea.style.opacity = "0";
+    document.body.appendChild(textarea);
+    textarea.select();
+    try { document.execCommand("copy"); } catch (err) { /* no-op */ }
+    document.body.removeChild(textarea);
+    done();
+  }
+
+  // Mobile sidebar toggle.
+  var menuToggle = document.querySelector(".menu-toggle");
+  if (menuToggle) {
+    menuToggle.addEventListener("click", function () {
+      document.body.classList.toggle("sidebar-open");
+    });
+  }
+  document.querySelectorAll(".toc a").forEach(function (link) {
+    link.addEventListener("click", function () {
+      document.body.classList.remove("sidebar-open");
+    });
+  });
+
+  // Table-of-contents filter (recursively keeps a branch visible if any
+  // descendant entry matches).
+  var filterInput = document.querySelector(".toc-filter");
+  if (filterInput) {
+    filterInput.addEventListener("input", function () {
+      var query = filterInput.value.trim().toLowerCase();
+      document.querySelectorAll(".toc > ul > li").forEach(function (li) {
+        filterItem(li, query);
+      });
+    });
+  }
+
+  function filterItem(li, query) {
+    var link = li.querySelector(":scope > a");
+    var text = link ? link.textContent.toLowerCase() : "";
+    var childList = li.querySelector(":scope > ul");
+    var childMatch = false;
+    if (childList) {
+      childList.querySelectorAll(":scope > li").forEach(function (childLi) {
+        if (filterItem(childLi, query)) childMatch = true;
+      });
+    }
+    var selfMatch = !query || text.indexOf(query) !== -1;
+    var show = selfMatch || childMatch;
+    li.style.display = show ? "" : "none";
+    return show;
+  }
+
+  // Scroll-spy: highlight the current section in the sidebar.
+  var headings = document.querySelectorAll(".doc-content h2[id], .doc-content h3[id], .doc-content h4[id]");
+  var linkMap = {};
+  document.querySelectorAll(".toc a").forEach(function (a) {
+    linkMap[a.getAttribute("href").slice(1)] = a;
+  });
+
+  if ("IntersectionObserver" in window && headings.length) {
+    var observer = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        var link = linkMap[entry.target.id];
+        if (!link || !entry.isIntersecting) return;
+        document.querySelectorAll(".toc a.active").forEach(function (a) { a.classList.remove("active"); });
+        link.classList.add("active");
+      });
+    }, { rootMargin: "0px 0px -72% 0px", threshold: 0 });
+    headings.forEach(function (h) { observer.observe(h); });
+  }
+
+  // Back-to-top button.
+  var backToTop = document.querySelector(".back-to-top");
+  if (backToTop) {
+    window.addEventListener("scroll", function () {
+      backToTop.classList.toggle("visible", window.scrollY > 600);
+    }, { passive: true });
+    backToTop.addEventListener("click", function () {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+  }
+})();
+
+// New-version check: the course pages change during the course. Every minute, and when the
+// tab comes back into view, ask the server for this page's version (its ETag or Last-Modified).
+// When it differs from the one the page loaded with, offer a reload that keeps the scroll position.
+(function () {
+  if (!/^https?:$/.test(location.protocol)) return;
+  var KEY = 'bewl-update-scroll:' + location.pathname;
+  try {
+    var y = sessionStorage.getItem(KEY);
+    if (y !== null) { sessionStorage.removeItem(KEY); window.addEventListener('load', function () { window.scrollTo(0, +y); }); }
+  } catch (e) {}
+  var loaded = null, shown = false;
+  function version(r) { return r.headers.get('ETag') || r.headers.get('Last-Modified'); }
+  function check() {
+    if (shown || document.hidden) return;
+    fetch(location.pathname, {method: 'HEAD', cache: 'no-store'}).then(function (r) {
+      var v = r.ok && version(r);
+      if (!v) return;
+      if (loaded === null) loaded = v;
+      else if (v !== loaded) show();
+    }).catch(function () {});
+  }
+  function show() {
+    shown = true;
+    var bar = document.createElement('div');
+    bar.setAttribute('role', 'status');
+    bar.style.cssText = 'position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:1000;display:flex;gap:12px;align-items:center;' +
+      'max-width:calc(100% - 32px);padding:10px 12px 10px 16px;border-radius:8px;background:#25488a;color:#fff;font:15px/1.4 system-ui,sans-serif;box-shadow:0 4px 16px rgba(0,0,0,.25)';
+    bar.innerHTML = '<span>このページの新しいバージョンがあります。</span>';
+    var reload = document.createElement('button');
+    reload.type = 'button';
+    reload.textContent = '再読み込み';
+    reload.style.cssText = 'border:0;border-radius:6px;padding:6px 14px;background:#fff;color:#25488a;font:600 15px system-ui,sans-serif;cursor:pointer';
+    reload.onclick = function () { try { sessionStorage.setItem(KEY, String(window.scrollY)); } catch (e) {} location.reload(); };
+    var close = document.createElement('button');
+    close.type = 'button';
+    close.setAttribute('aria-label', '閉じる');
+    close.textContent = '×';
+    close.style.cssText = 'border:0;background:none;color:#fff;font-size:20px;cursor:pointer;padding:0 4px';
+    close.onclick = function () { bar.remove(); };
+    bar.appendChild(reload);
+    bar.appendChild(close);
+    document.body.appendChild(bar);
+  }
+  check();
+  setInterval(check, 60000);
+  document.addEventListener('visibilitychange', check);
+})();
+
+</script>
+<script>window.addEventListener('message',function(e){var d=e.data;if(!d||d.type!=='wt-height')return;document.querySelectorAll('figure.wb-video iframe').forEach(function(f){if(f.contentWindow===e.source){f.style.aspectRatio='auto';f.style.height=d.height+'px';}});});</script>
+</body>
+</html>

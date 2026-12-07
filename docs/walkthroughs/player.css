@@ -842,3 +842,21 @@ a {
 		animation: none;
 	}
 }
+
+/* Embedded in a workbook page (<name>.ja.html?embed, in an iframe): the player only */
+html.wt-embed body {
+	background: transparent;
+}
+
+html.wt-embed .wt-head,
+html.wt-embed .wt-main > h1,
+html.wt-embed .wt-intro,
+html.wt-embed .wt-main > h2,
+html.wt-embed .wt-transcript {
+	display: none;
+}
+
+html.wt-embed .wt-main {
+	max-width: none;
+	padding: 0;
+}

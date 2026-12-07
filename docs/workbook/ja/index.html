@@ -1,0 +1,758 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Liferay と AI でエンタープライズ Web サイトを構築する — ワークブック</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@400;600&family=Source+Sans+3:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+
+:root {
+  /* Design tokens pulled from learn.liferay.com's own stylesheet
+     (https://liferaylearnglobalcss-exte5a2learn-extprd.lfr.cloud/global.css)
+     — the CSS custom-property fallback values there, e.g.
+     var(--color-brand-primary, #0b5fff), are learn.liferay.com's real
+     palette, not an approximation of it. */
+  --lf-brand: #0b5fff;
+  --lf-brand-hover: #0053f0;
+  --lf-brand-active: #004ad7;
+
+  --lf-neutral-0: #ffffff;
+  --lf-neutral-1: #f7f7f8;
+  --lf-neutral-2: #e2e2e4;
+  --lf-neutral-4: #b1b2b9;
+  --lf-neutral-6: #82828c;
+  --lf-neutral-8: #54555f;
+  --lf-neutral-9: #33343d;
+  --lf-neutral-10: #282934;
+
+  --lf-active-bg: #e6edfb;
+  --lf-hover-bg: #edf3fe;
+
+  --lf-warning-bg: #f7eae0;   --lf-warning-text: #944000;
+  --lf-success-bg: #e9f5e8;   --lf-success-text: #3b892f;
+  --lf-info-bg: #e6ebf5;      --lf-info-text: #25488a;
+
+  --lf-font-sans: 'Source Sans 3', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+  --lf-font-mono: 'Source Code Pro', Consolas, Menlo, "Liberation Mono", monospace;
+  --lf-radius: 0.5rem;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  font-family: var(--lf-font-sans);
+  color: var(--lf-neutral-8);
+  background: var(--lf-neutral-0);
+  line-height: 1.6;
+}
+
+/* Top bar */
+.topbar {
+  position: fixed; top: 0; left: 0; right: 0; height: 60px;
+  background: var(--lf-neutral-0); color: var(--lf-neutral-10);
+  display: flex; align-items: center; gap: .75rem; padding: 0 1rem;
+  z-index: 50; border-bottom: 1px solid var(--lf-neutral-2);
+}
+.topbar .logo { font-weight: 700; font-size: 1.05rem; display: flex; align-items: center; gap: .45rem; letter-spacing: .01em; color: var(--lf-neutral-10); }
+.topbar .logo .dot { width: .55rem; height: .55rem; border-radius: 50%; background: var(--lf-brand); }
+.topbar .doc-title {
+  color: var(--lf-neutral-6); font-size: .85rem; border-left: 1px solid var(--lf-neutral-2);
+  padding-left: .75rem; margin-left: .1rem; white-space: nowrap; overflow: hidden;
+  text-overflow: ellipsis; max-width: 55vw;
+}
+.topbar .spacer { flex: 1; }
+.topbar .lang-switch { font-size: .85rem; border: 1px solid var(--lf-neutral-2); border-radius: 999px; padding: .1rem .7rem; color: var(--lf-neutral-8); text-decoration: none; white-space: nowrap; }
+.topbar .lang-switch:hover { background: var(--lf-hover-bg); color: var(--lf-neutral-10); }
+html:lang(ja) body { font-family: "Source Sans 3", "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic UI", "Yu Gothic", Meiryo, "Noto Sans JP", system-ui, sans-serif; line-break: strict; }
+html:lang(ja) .wb-levels .wb-levels-title, html:lang(ja) .wb-levels .day { text-transform: none; letter-spacing: 0; }
+/* An embedded walkthrough player (docs/walkthroughs/<name>.ja.html?embed) */
+.doc-content figure.wb-video { margin: 0 0 1.25rem; }
+.doc-content figure.wb-video iframe { display: block; width: 100%; aspect-ratio: 16 / 10.4; border: 0; border-radius: 12px; background: #10151c; }
+.doc-content figure.wb-video figcaption { font-size: .85rem; color: var(--lf-neutral-6); margin-top: .35rem; }
+.menu-toggle {
+  display: none; background: transparent; border: 1px solid var(--lf-neutral-2);
+  color: var(--lf-neutral-10); border-radius: 6px; padding: .3rem .55rem; font-size: 1rem; cursor: pointer;
+}
+
+/* Layout */
+.layout { display: flex; padding-top: 60px; min-height: 100vh; }
+.sidebar {
+  position: fixed; top: 60px; bottom: 0; left: 0; width: 300px;
+  overflow-y: auto; background: var(--lf-neutral-1); border-right: 1px solid var(--lf-neutral-2);
+  padding: 1rem .85rem 2.5rem; z-index: 40;
+}
+.toc-filter {
+  width: 100%; padding: .5rem .65rem; border: 1px solid var(--lf-neutral-2);
+  border-radius: 6px; font-size: .85rem; margin-bottom: .85rem; background: var(--lf-neutral-0);
+  font-family: inherit; color: var(--lf-neutral-10);
+}
+.toc ul { list-style: none; margin: 0; padding-left: 1rem; }
+.toc > div > ul, .toc > ul { padding-left: 0; }
+.toc a {
+  display: block; padding: .32rem .55rem .32rem .65rem; color: var(--lf-neutral-8);
+  text-decoration: none; font-size: .86rem; line-height: 1.35; border-left: 2px solid transparent;
+}
+.toc li.toc-level-2 > a { font-weight: 700; color: var(--lf-neutral-10); font-size: .9rem; margin-top: .4rem; }
+.toc li.toc-level-3 > a { font-weight: 500; }
+.toc li.toc-level-4 > a { font-size: .8rem; color: var(--lf-neutral-6); }
+.toc a:hover { color: var(--lf-neutral-10); background: var(--lf-hover-bg); }
+.toc a.active { background: var(--lf-active-bg); border-left-color: var(--lf-brand); color: var(--lf-brand-active); font-weight: 700; }
+
+.content-wrap { margin-left: 300px; flex: 1; min-width: 0; display: flex; justify-content: center; padding: 2.5rem 2rem 7rem; }
+.doc-content { max-width: 840px; width: 100%; min-width: 0; }
+
+/* Headings — learn.liferay.com's article headings are plain, undecorated:
+   no colored rule under h1, just weight and the neutral-10 ink. */
+.doc-content h1 { font-size: 2rem; line-height: 1.25; margin: 0 0 1rem; color: var(--lf-neutral-10); font-weight: 700; }
+.doc-content h1 + p { font-size: 1.1rem; color: var(--lf-neutral-6); margin-top: 0; }
+.doc-content h2 {
+  font-size: 1.5rem; margin: 2.75rem 0 1rem; padding-top: .75rem;
+  border-top: 1px solid var(--lf-neutral-2); color: var(--lf-neutral-10); font-weight: 700; scroll-margin-top: 78px;
+}
+.doc-content h2:first-of-type { border-top: 0; margin-top: 1.75rem; }
+.doc-content h3 { font-size: 1.2rem; margin: 2rem 0 .75rem; color: var(--lf-neutral-10); font-weight: 600; scroll-margin-top: 78px; }
+.doc-content h4 { font-size: 1rem; margin: 1.5rem 0 .6rem; color: var(--lf-neutral-10); font-weight: 600; scroll-margin-top: 78px; }
+/* Workbook blocks */
+.doc-content p.wb { margin: 1rem 0 .5rem; }
+.doc-content p.wb-meta { display: inline-block; background: var(--lf-neutral-1); border: 1px solid var(--lf-neutral-2); border-radius: 999px; padding: .2rem .8rem; font-size: .9rem; color: var(--lf-neutral-8); margin: 0 0 1rem; }
+.doc-content p.wb-goal { font-size: 1.05rem; color: var(--lf-neutral-10); margin-top: .25rem; }
+.doc-content p.wb-tags { font-size: .85rem; color: var(--lf-neutral-6); margin-top: -.25rem; }
+.doc-content p.wb-say { background: #fff8e6; border-left: 4px solid #d79839; padding: .6rem .9rem; border-radius: 0 var(--lf-radius) var(--lf-radius) 0; }
+.doc-content p.wb-why { background: var(--lf-info-bg); color: var(--lf-info-text); padding: .65rem .95rem; border-radius: var(--lf-radius); margin-top: 1.25rem; }
+.doc-content p.wb-note { background: var(--lf-info-bg); color: var(--lf-info-text); padding: .65rem .95rem; border-radius: var(--lf-radius); }
+.doc-content p.wb-verify-label { margin-top: 1.5rem; }
+.doc-content ol.wb-verify { background: var(--lf-success-bg); border-radius: var(--lf-radius); padding: .75rem 1rem .75rem 2.4rem; margin-top: .25rem; }
+.doc-content ol.wb-verify li { margin: .35rem 0; }
+.doc-content ol.wb-do, .doc-content ul.wb-do { background: var(--lf-neutral-1); border-radius: var(--lf-radius); padding: .75rem 1rem .75rem 2.4rem; margin-top: .25rem; }
+.doc-content h2 + p.wb-meta { margin-top: -.25rem; }
+/* Acceptance criteria: what the Playwright bonus tests */
+.doc-content p.wb-ac-label { margin-top: 1.25rem; font-size: .95rem; }
+.doc-content ul.wb-ac { border-left: 3px solid var(--lf-neutral-3, #cdced9); padding: .25rem .5rem .25rem 1.9rem; margin-top: .25rem; font-size: .92rem; color: var(--lf-neutral-8); }
+.doc-content ul.wb-ac li { margin: .3rem 0; }
+/* Knowledge checks: questions in the learners' workbook, answers in the demo workbook */
+.doc-content p.wb-quiz-q { margin-top: 1.5rem; font-weight: 500; }
+.doc-content ul.wb-quiz { list-style: none; padding: 0; margin: .4rem 0 1rem; display: grid; gap: .35rem; }
+.doc-content ul.wb-quiz li { border: 1px solid var(--lf-neutral-2); border-radius: var(--lf-radius); padding: .45rem .8rem; margin: 0; }
+.doc-content p.wb-answer { background: var(--lf-success-bg); padding: .6rem .9rem; border-radius: var(--lf-radius); }
+.doc-content ul.wb-quiz-why { color: var(--lf-neutral-8); font-size: .95rem; }
+.doc-content p.wb-ask { border-left: 4px solid var(--lf-neutral-3, #cdced9); padding: .2rem .9rem; color: var(--lf-neutral-8); }
+
+/* Workbook navigation */
+.wb-levels { padding: 0 .25rem .75rem; margin-bottom: .75rem; border-bottom: 1px solid var(--lf-neutral-2); }
+.wb-levels summary { cursor: pointer; list-style: none; display: flex; justify-content: space-between; align-items: center; padding: .35rem .5rem; border: 1px solid var(--lf-neutral-2); border-radius: var(--lf-radius); margin-bottom: .4rem; }
+.wb-levels summary::-webkit-details-marker { display: none; }
+.wb-levels summary::after { content: "▾"; color: var(--lf-neutral-6); }
+.wb-levels[open] summary::after { content: "▴"; }
+.wb-levels .wb-levels-title { font-size: .72rem; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; color: var(--lf-neutral-6); }
+.wb-levels .wb-pos { font-size: .85rem; font-weight: 700; color: var(--lf-brand-active); margin-left: auto; margin-right: .4rem; }
+.wb-levels a { display: block; padding: .2rem .5rem; border-radius: 4px; font-size: .86rem; color: var(--lf-neutral-8); text-decoration: none; }
+.wb-levels a:hover { background: var(--lf-hover-bg); color: var(--lf-neutral-10); }
+.wb-levels a.current { background: var(--lf-active-bg); color: var(--lf-brand-active); font-weight: 700; }
+.wb-levels .day { font-size: .72rem; font-weight: 700; color: var(--lf-neutral-6); margin: .5rem .5rem .1rem; text-transform: uppercase; letter-spacing: .05em; }
+.wb-crumb { font-size: .85rem; color: var(--lf-neutral-6); margin-bottom: .5rem; }
+.wb-crumb a { color: var(--lf-neutral-6); }
+.wb-pager { display: flex; justify-content: space-between; gap: 1rem; margin-top: 3.5rem; padding-top: 1.25rem; border-top: 1px solid var(--lf-neutral-2); }
+.wb-pager a { display: block; flex: 1; max-width: 48%; border: 1px solid var(--lf-neutral-2); border-radius: var(--lf-radius); padding: .7rem 1rem; text-decoration: none; color: var(--lf-neutral-10); }
+.wb-pager a:hover { border-color: var(--lf-brand); }
+.wb-pager a span { display: block; font-size: .78rem; color: var(--lf-neutral-6); text-transform: uppercase; letter-spacing: .05em; }
+.wb-pager a.next { text-align: right; margin-left: auto; }
+.heading-anchor { margin-left: .45rem; opacity: 0; text-decoration: none; color: var(--lf-brand); font-weight: 400; font-size: .8em; }
+h2:hover .heading-anchor, h3:hover .heading-anchor, h4:hover .heading-anchor { opacity: 1; }
+
+/* Body text — learn.liferay.com renders article paragraphs in neutral-8,
+   reserving neutral-10 for headings and emphasis. */
+.doc-content p { margin: .85rem 0; color: var(--lf-neutral-8); }
+.doc-content strong { color: var(--lf-neutral-10); font-weight: 600; }
+.doc-content ul, .doc-content ol { padding-left: 1.4rem; }
+.doc-content li { margin: .3rem 0; color: var(--lf-neutral-8); }
+.doc-content hr { border: 0; border-top: 1px solid var(--lf-neutral-2); margin: 2.75rem 0; }
+.doc-content a { color: var(--lf-brand); }
+.doc-content a:hover { color: var(--lf-brand-active); text-decoration: underline; }
+.doc-content code {
+  font-family: var(--lf-font-mono); background: var(--lf-neutral-2); color: var(--lf-neutral-10);
+  padding: .125rem .4rem; border-radius: 4px; font-size: .88em;
+}
+em { color: inherit; }
+.doc-content img {
+  max-width: 100%; height: auto; display: block; margin: 1.1rem 0;
+  border: 1px solid var(--lf-neutral-2); border-radius: 8px; box-shadow: 0 1px 3px rgba(0,0,0,.08);
+}
+
+/* Admonitions — learn.liferay.com's own "adm-*" callout vocabulary
+   (adm-warning / adm-note / adm-important), same background/text pairs. */
+.doc-content p.adm-block { padding: .75rem 1rem; border-radius: var(--lf-radius); margin: 1.1rem 0; }
+.doc-content p.adm-warning { background: var(--lf-warning-bg); color: var(--lf-warning-text); }
+.doc-content p.adm-note { background: var(--lf-success-bg); color: var(--lf-success-text); }
+.doc-content p.adm-important { background: var(--lf-info-bg); color: var(--lf-info-text); }
+.doc-content p.adm-block strong:first-child { color: inherit; }
+
+/* Blockquotes — learn.liferay.com's lightweight quoted style: a thin blue
+   rule and no filled background, used both for a short quoted prompt and
+   for a documentation aside that mixes prose with nested code examples. */
+.doc-content blockquote {
+  border-left: 2px solid var(--lf-brand); color: var(--lf-neutral-8);
+  font-size: 1.125rem; font-weight: 300; line-height: 1.5;
+  margin: 1.5rem 0; padding-left: 1.5rem;
+}
+.doc-content blockquote p { margin: .6rem 0; }
+.doc-content blockquote code { background: var(--lf-neutral-2); }
+.doc-content blockquote.aside { font-size: 1rem; font-weight: 400; }
+.doc-content blockquote.aside h3 { font-size: 1.1rem; margin-top: 0; }
+.doc-content blockquote.aside .copy-frame-code { margin: 1rem 0; }
+
+/* Prompt / copy frames: a dark "code" frame for fenced code (matching
+   learn.liferay.com's own pre[class*="language-"] surface) and a light
+   "quote" frame that leaves the blockquote's own thin-rule style intact. */
+.copy-frame { position: relative; margin: 1rem 0 1.6rem; }
+.copy-frame-code { border-radius: var(--lf-radius); overflow: hidden; background: var(--lf-neutral-9); }
+.copy-frame-code pre {
+  margin: 0; padding: 1em 3.4rem 1em 1.25rem; color: var(--lf-neutral-0);
+  background: transparent; border: 0; font-family: var(--lf-font-mono);
+  font-size: .9rem; line-height: 1.6; white-space: pre-wrap; word-break: break-word;
+}
+.copy-frame-code pre code { background: transparent; color: inherit; padding: 0; border-radius: 0; }
+.copy-frame-quote blockquote { margin: 0; padding-right: 3.2rem; }
+
+.copy-btn {
+  position: absolute; top: .6rem; right: .6rem; z-index: 2;
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 28px; height: 28px; padding: 0; border: 0; border-radius: 6px; background: transparent;
+  cursor: pointer; transition: background .15s ease, color .15s ease;
+}
+.copy-btn .icon-check { display: none; }
+.copy-btn.copied .icon-copy { display: none; }
+.copy-btn.copied .icon-check { display: inline; }
+.copy-frame-code .copy-btn { color: rgba(255,255,255,.75); }
+.copy-frame-code .copy-btn:hover { background: rgba(255,255,255,.12); color: var(--lf-neutral-0); }
+.copy-frame-quote .copy-btn { top: .4rem; color: var(--lf-neutral-6); }
+.copy-frame-quote .copy-btn:hover { background: var(--lf-hover-bg); color: var(--lf-brand-active); }
+.copy-btn.copied { color: var(--lf-success-text) !important; }
+
+/* Tables */
+.table-wrap { overflow-x: auto; margin: 1.4rem 0; border: 1px solid var(--lf-neutral-2); border-radius: var(--lf-radius); }
+.doc-content table { border-collapse: collapse; width: 100%; font-size: .88rem; }
+.doc-content th, .doc-content td { padding: .55rem .75rem; border-bottom: 1px solid var(--lf-neutral-2); text-align: left; vertical-align: top; color: var(--lf-neutral-8); }
+.doc-content thead th { background: var(--lf-neutral-1); color: var(--lf-neutral-10); font-weight: 600; position: sticky; top: 0; }
+.doc-content tbody tr:nth-child(even) { background: var(--lf-neutral-1); }
+
+/* Schedule tables: values that must not break stay on one line */
+.doc-content table.schedule tbody tr:nth-child(even) { background: none; }
+.doc-content table.schedule td:first-child { white-space: nowrap; font-variant-numeric: tabular-nums; font-weight: 600; color: var(--lf-neutral-10); }
+.doc-content table.schedule td:nth-child(3),
+.doc-content table.schedule td:nth-child(4),
+.doc-content table.schedule td:nth-child(5),
+.doc-content table.schedule th { white-space: nowrap; }
+.doc-content table.schedule td:nth-child(6) a { white-space: nowrap; }
+.doc-content table.schedule td:nth-child(2) { min-width: 11rem; }
+.doc-content table.schedule tr.row-break td { background: var(--lf-neutral-1); color: var(--lf-neutral-6); font-size: .82rem; padding-top: .35rem; padding-bottom: .35rem; }
+.doc-content table.schedule tr.row-break td:first-child { font-weight: 400; color: var(--lf-neutral-6); }
+.doc-content table.schedule tr.row-break td:nth-child(2) { font-style: italic; }
+
+/* Who each column is for */
+.doc-content table.schedule thead tr.audience-row th { position: static; font-size: .72rem; text-transform: uppercase; letter-spacing: .06em; padding: .3rem .75rem; border-bottom: 0; background: var(--lf-neutral-0); }
+.doc-content table.schedule th.aud-learners { background: #e6f6f3; color: #0f6b5c; border-top: 3px solid #1d8c8c; }
+.doc-content table.schedule th.aud-instructor { background: #eef0fb; color: #3b3e9e; border-top: 3px solid #5b5fd6; }
+.doc-content table.schedule .col-learners { background: rgba(29, 140, 140, .06); }
+.doc-content table.schedule .col-instructor { background: rgba(91, 95, 214, .06); }
+.doc-content table.schedule thead th.col-learners { background: #e6f6f3; }
+.doc-content table.schedule thead th.col-instructor { background: #eef0fb; }
+.doc-content table.schedule tr.row-break td { background: var(--lf-neutral-1); }
+
+/* Phone: each schedule row becomes a card */
+@media (max-width: 640px) {
+  .doc-content table.schedule thead { display: none; }
+  .doc-content table.schedule td.col-learners:not(:empty)::before { content: "Learners · " attr(data-label) ": " !important; }
+  .doc-content table.schedule td.col-instructor:not(:empty)::before { content: "Instructor · " attr(data-label) ": " !important; }
+  .doc-content table.schedule, .doc-content table.schedule tbody, .doc-content table.schedule tr { display: block; width: 100%; }
+  .doc-content table.schedule tr { border-bottom: 1px solid var(--lf-neutral-2); padding: .6rem .75rem; }
+  .doc-content table.schedule td { display: none; border: 0; padding: .1rem 0; white-space: normal; min-width: 0; }
+  .doc-content table.schedule td:nth-child(1), .doc-content table.schedule td:nth-child(2) { display: block; }
+  .doc-content table.schedule td:nth-child(n+3) { display: inline-block; margin-right: 1rem; font-size: .82rem; }
+  .doc-content table.schedule td:nth-child(n+3):not(:empty)::before { content: attr(data-label) ": "; color: var(--lf-neutral-6); }
+  .doc-content table.schedule tr.row-break { padding: .35rem .75rem; background: var(--lf-neutral-1); }
+  .doc-content table.schedule tr.row-break td { display: inline; background: none; padding: 0 .5rem 0 0; }
+}
+
+/* Back to top */
+.back-to-top {
+  position: fixed; right: 1.5rem; bottom: 1.5rem; width: 44px; height: 44px; border-radius: 50%;
+  background: var(--lf-brand); color: #fff; border: 0; display: flex; align-items: center;
+  justify-content: center; cursor: pointer; box-shadow: 0 2px 10px rgba(11,95,255,.35);
+  opacity: 0; pointer-events: none; transition: opacity .2s ease, transform .2s ease, background .15s ease; z-index: 45; font-size: 1.1rem;
+}
+.back-to-top:hover { background: var(--lf-brand-active); transform: translateY(-2px); }
+.back-to-top.visible { opacity: 1; pointer-events: auto; }
+
+/* Responsive */
+@media (max-width: 900px) {
+  .menu-toggle { display: inline-flex; align-items: center; justify-content: center; }
+  .sidebar { transform: translateX(-100%); transition: transform .2s ease; box-shadow: 2px 0 14px rgba(0,0,0,.12); }
+  body.sidebar-open .sidebar { transform: translateX(0); }
+  .content-wrap { margin-left: 0; padding: 2rem 1.15rem 5rem; }
+  body.sidebar-open::after {
+    content: ""; position: fixed; inset: 60px 0 0 0; background: rgba(40,41,52,.35); z-index: 39;
+  }
+}
+
+@media print {
+  .topbar, .sidebar, .copy-btn, .menu-toggle, .back-to-top { display: none !important; }
+  .content-wrap { margin-left: 0; padding: 0; }
+  .copy-frame-code { border: 1px solid #999; }
+  .copy-frame-code pre { color: #111; }
+  :root { --lf-neutral-9: #f4f4f4; }
+}
+
+</style>
+<script>(function(){var m={"101-approval-workflow-for-marketing-articles": "level-10.html#101-approval-workflow-for-marketing-articles", "102-christian-submits-an-article-clara-approves-it": "level-10.html#102-christian-submits-an-article-clara-approves-it", "103-publish-a-site-wide-change-through-workflow": "level-10.html#103-publish-a-site-wide-change-through-workflow", "104-bonus-check-level-10-with-playwright": "level-10.html#104-bonus-check-level-10-with-playwright", "11-create-claritys-user-groups-roles-and-personas": "level-1.html#11-create-claritys-user-groups-roles-and-personas", "111-the-open-positions-job-search": "level-11.html#111-the-open-positions-job-search", "112-a-blueprint-that-keeps-only-job-listings-and-boosts-associates": "level-11.html#112-a-blueprint-that-keeps-only-job-listings-and-boosts-associates", "113-the-events-page-of-upcoming-hiring-events": "level-11.html#113-the-events-page-of-upcoming-hiring-events", "114-bonus-find-an-employee-by-an-external-id-through-search": "level-11.html#114-bonus-find-an-employee-by-an-external-id-through-search", "115-bonus-check-level-11-with-playwright": "level-11.html#115-bonus-check-level-11-with-playwright", "12-bonus-a-manager-for-the-marketing-team": "level-1.html#12-bonus-a-manager-for-the-marketing-team", "121-the-inquiry-types-picklist-and-the-contact-us-object": "level-12.html#121-the-inquiry-types-picklist-and-the-contact-us-object", "122-the-contact-us-form": "level-12.html#122-the-contact-us-form", "123-a-follow-up-workflow-for-new-requests": "level-12.html#123-a-follow-up-workflow-for-new-requests", "124-the-contact-us-responses-dashboard": "level-12.html#124-the-contact-us-responses-dashboard", "125-bonus-a-two-step-form": "level-12.html#125-bonus-a-two-step-form", "126-bonus-check-level-12-with-playwright": "level-12.html#126-bonus-check-level-12-with-playwright", "13-bonus-check-setup-and-level-1-with-playwright": "level-1.html#13-bonus-check-setup-and-level-1-with-playwright", "131-the-clarity-audience-container-fragment": "level-13.html#131-the-clarity-audience-container-fragment", "132-a-distributor-variant-of-home": "level-13.html#132-a-distributor-variant-of-home", "133-bonus-check-level-13-with-playwright": "level-13.html#133-bonus-check-level-13-with-playwright", "141-start-the-ai-hub-mock": "level-14.html#141-start-the-ai-hub-mock", "142-connect-the-mock-and-let-anonymous-visitors-search": "level-14.html#142-connect-the-mock-and-let-anonymous-visitors-search", "143-build-the-two-agents": "level-14.html#143-build-the-two-agents", "144-create-the-chatbot-and-try-it": "level-14.html#144-create-the-chatbot-and-try-it", "145-put-the-chatbot-on-every-page-with-click-to-chat": "level-14.html#145-put-the-chatbot-on-every-page-with-click-to-chat", "146-bonus-search-through-a-blueprint": "level-14.html#146-bonus-search-through-a-blueprint", "147-bonus-check-level-14-with-playwright": "level-14.html#147-bonus-check-level-14-with-playwright", "148-bonus-the-embed-snippet-instead-of-click-to-chat": "level-14.html#148-bonus-the-embed-snippet-instead-of-click-to-chat", "149-bonus-a-team-assistant-that-adds-tasks-to-liferay-cms": "level-14.html#149-bonus-a-team-assistant-that-adds-tasks-to-liferay-cms", "21-create-claritys-two-sites": "level-2.html#21-create-claritys-two-sites", "22-add-members-and-assign-site-roles": "level-2.html#22-add-members-and-assign-site-roles", "23-configure-the-public-site": "level-2.html#23-configure-the-public-site", "24-give-the-marketing-coordinator-role-its-permissions": "level-2.html#24-give-the-marketing-coordinator-role-its-permissions", "25-point-the-instance-at-the-public-site": "level-2.html#25-point-the-instance-at-the-public-site", "26-bonus-check-level-2-with-playwright": "level-2.html#26-bonus-check-level-2-with-playwright", "31-scaffold-the-site-initializer-and-the-page-hierarchy": "level-3.html#31-scaffold-the-site-initializer-and-the-page-hierarchy", "32-build-the-primary-and-secondary-master-pages": "level-3.html#32-build-the-primary-and-secondary-master-pages", "33-create-the-navigation-menus-and-wire-them-in": "level-3.html#33-create-the-navigation-menus-and-wire-them-in", "34-bonus-the-sign-in-utility-page": "level-3.html#34-bonus-the-sign-in-utility-page", "35-bonus-check-level-3-with-playwright": "level-3.html#35-bonus-check-level-3-with-playwright", "41-create-the-clarity-components-fragments": "level-4.html#41-create-the-clarity-components-fragments", "42-put-the-custom-fragments-in-the-master-pages": "level-4.html#42-put-the-custom-fragments-in-the-master-pages", "43-wireframe-the-home-and-faq-pages": "level-4.html#43-wireframe-the-home-and-faq-pages", "44-bonus-a-configurable-sign-in-url": "level-4.html#44-bonus-a-configurable-sign-in-url", "45-bonus-check-level-4-with-playwright": "level-4.html#45-bonus-check-level-4-with-playwright", "51-a-style-book-for-a-quick-brand-check": "level-5.html#51-a-style-book-for-a-quick-brand-check", "52-claritys-theme-css-and-favicon-client-extensions": "level-5.html#52-claritys-theme-css-and-favicon-client-extensions", "53-apply-the-brand-to-the-site-and-its-master-pages": "level-5.html#53-apply-the-brand-to-the-site-and-its-master-pages", "54-bonus-check-level-5-with-playwright": "level-5.html#54-bonus-check-level-5-with-playwright", "61-create-the-spaces-and-their-members": "level-6.html#61-create-the-spaces-and-their-members", "62-model-claritys-content-structures": "level-6.html#62-model-claritys-content-structures", "63-create-the-vocabularies": "level-6.html#63-create-the-vocabularies", "64-load-claritys-content-and-files": "level-6.html#64-load-claritys-content-and-files", "65-bonus-relate-events-to-their-images": "level-6.html#65-bonus-relate-events-to-their-images", "66-bonus-check-level-6-with-playwright": "level-6.html#66-bonus-check-level-6-with-playwright", "71-map-the-home-page-images-to-marketing-files": "level-7.html#71-map-the-home-page-images-to-marketing-files", "72-display-page-templates-for-articles-and-leadership-profiles": "level-7.html#72-display-page-templates-for-articles-and-leadership-profiles", "73-helpful-articles-a-collection-on-home": "level-7.html#73-helpful-articles-a-collection-on-home", "74-the-faq-page-from-dynamic-collections": "level-7.html#74-the-faq-page-from-dynamic-collections", "75-the-announcement-bar": "level-7.html#75-the-announcement-bar", "76-bonus-a-manual-collection-by-hand": "level-7.html#76-bonus-a-manual-collection-by-hand", "77-bonus-check-level-7-with-playwright": "level-7.html#77-bonus-check-level-7-with-playwright", "81-the-clarity-eyewear-catalog-and-its-specifications": "level-8.html#81-the-clarity-eyewear-catalog-and-its-specifications", "82-create-the-products": "level-8.html#82-create-the-products", "83-a-channel-for-the-public-site": "level-8.html#83-a-channel-for-the-public-site", "84-category-cards-on-the-products-page": "level-8.html#84-category-cards-on-the-products-page", "85-the-product-list-page-and-a-product-display-page": "level-8.html#85-the-product-list-page-and-a-product-display-page", "86-bonus-check-level-8-with-playwright": "level-8.html#86-bonus-check-level-8-with-playwright", "91-explore-the-api-your-agent-uses": "level-9.html#91-explore-the-api-your-agent-uses", "92-import-the-legacy-blog-post-and-articles": "level-9.html#92-import-the-legacy-blog-post-and-articles", "93-import-legacy-products-and-office-locations": "level-9.html#93-import-legacy-products-and-office-locations", "94-bonus-check-level-9-with-playwright": "level-9.html#94-bonus-check-level-9-with-playwright", "bonus-look-up-file-ids-by-name-after-72": "level-7.html#bonus-look-up-file-ids-by-name-after-72", "bonus-schedule-the-next-announcement-after-103": "level-10.html#bonus-schedule-the-next-announcement-after-103", "extras": "level-1.html#extras", "first-for-both-options-your-activation-key": "setup.html#first-for-both-options-your-activation-key", "knowledge-check": "level-1.html#knowledge-check", "level-1-users-and-permissions": "level-1.html", "level-10-workflow-and-publishing": "level-10.html", "level-11-search-job-openings-blueprints-and-events": "level-11.html", "level-12-objects-the-contact-us-form-and-its-follow-up": "level-12.html", "level-13-personalization-a-home-page-for-distributors": "level-13.html", "level-14-liferay-ai-hub-an-ai-chatbot-for-your-website-bonus": "level-14.html", "level-2-sites": "level-2.html", "level-3-pages-master-pages-and-navigation": "level-3.html", "level-4-fragments-and-page-compositions": "level-4.html", "level-5-design-style-book-theme-css-favicon-and-logo": "level-5.html", "level-6-content-in-liferay-cms": "level-6.html", "level-7-displaying-content-mapping-display-pages-and-collections": "level-7.html", "level-8-commerce-catalog-products-and-product-pages": "level-8.html", "level-9-headless-apis-importing-legacy-data": "level-9.html", "option-a-docker": "setup.html#option-a-docker", "option-b-postgresql-hypersonic": "setup.html#option-b-postgresql-hypersonic", "option-b-without-docker": "setup.html#option-b-without-docker", "part-1-christian-submits": "level-10.html#part-1-christian-submits", "part-1-workflow-on-announcements": "level-10.html#part-1-workflow-on-announcements", "part-1-you-run-an-endpoint": "level-9.html#part-1-you-run-an-endpoint", "part-2-christian-prepares-the-announcement": "level-10.html#part-2-christian-prepares-the-announcement", "part-2-clara-approves": "level-10.html#part-2-clara-approves", "part-2-the-agent-finds-the-batch-endpoints": "level-9.html#part-2-the-agent-finds-the-batch-endpoints", "part-3-clara-publishes-it": "level-10.html#part-3-clara-publishes-it", "running-the-course-in-github-codespaces": "setup.html#running-the-course-in-github-codespaces", "s0-get-the-course-repository-and-open-it-in-vs-code": "setup.html#s0-get-the-course-repository-and-open-it-in-vs-code", "s1-seed-the-context-files": "setup.html#s1-seed-the-context-files", "s2-start-postgresql-and-liferay-dxp": "setup.html#s2-start-postgresql-and-liferay-dxp", "s3-save-the-admin-credentials-for-the-agent": "setup.html#s3-save-the-admin-credentials-for-the-agent", "s4-turn-on-liferays-mcp-server": "setup.html#s4-turn-on-liferays-mcp-server", "s5-read-the-terrain": "setup.html#s5-read-the-terrain", "setup-your-workspace-liferay-dxp-and-the-mcp-server": "setup.html", "verify-for-both-options": "setup.html#verify-for-both-options"};var h=decodeURIComponent(location.hash.slice(1));if(h&&m[h]&&!document.getElementById(h)){location.replace(m[h]);}})();</script>
+</head>
+<body>
+<header class="topbar">
+  <button class="menu-toggle" type="button" aria-label="目次の表示を切り替える">&#9776;</button>
+  <a class="logo" href="../../"><span class="dot"></span>BEWL with AI</a>
+  <div class="doc-title">Liferay と AI でエンタープライズ Web サイトを構築する — ワークブック</div>
+  <div class="spacer"></div>
+<a class="lang-switch" href="../index.html" lang="en" hreflang="en" onclick="this.href=this.href.split('#')[0]+location.hash">English</a>
+</header>
+<div class="layout">
+  <nav class="sidebar" aria-label="目次">
+    <details class="wb-levels" open><summary><span class="wb-levels-title">ワークブック</span> <span class="wb-pos">はじめに</span></summary><a href="index.html" class="current">はじめに</a><p class="day">1日目</p><a href="setup.html">セットアップ</a><a href="level-1.html">1 · ユーザーと権限</a><a href="level-2.html">2 · サイト</a><a href="level-3.html">3 · ページ、マスターページ、ナビゲーション</a><a href="level-4.html">4 · フラグメントとページコンポジション</a><a href="level-5.html">5 · デザイン</a><a href="level-6.html">6 · Liferay CMS のコンテンツ</a><p class="day">2日目</p><a href="level-7.html">7 · コンテンツの表示</a><a href="level-8.html">8 · Commerce</a><a href="level-9.html">9 · ヘッドレス API</a><a href="level-10.html">10 · ワークフローと公開</a><a href="level-11.html">11 · 検索</a><a href="level-12.html">12 · オブジェクト</a><a href="level-13.html">13 · パーソナライゼーション</a><p class="day">ボーナス</p><a href="level-14.html">14 · Liferay AI Hub</a></details>
+    <input class="toc-filter" type="search" placeholder="このページを絞り込む&hellip;" aria-label="目次を絞り込む">
+    <div class="toc"><ul><li class="toc-level-2"><a href="#how-the-workbook-works">ワークブックの使い方</a></li><li class="toc-level-2"><a href="#working-rules">作業のルール</a></li><li class="toc-level-2"><a href="#making-github-copilot-faster">GitHub Copilot を速くする</a></li><li class="toc-level-2"><a href="#glossary">用語集</a></li><li class="toc-level-2"><a href="#roadmap">ロードマップ</a></li><li class="toc-level-2"><a href="#after-the-course-keep-your-work-optional">コースの後: 作業を残す（任意）</a></li></ul></div>
+  </nav>
+  <div class="content-wrap">
+    <main class="doc-content">
+
+<h1 id="building-enterprise-websites-with-liferay-and-ai-workbook">Liferay と AI でエンタープライズ Web サイトを構築する — ワークブック</h1>
+<p>2 日間で、Liferay DXP 2026.Q3 上に <strong>Clarity Vision Solutions の公開エンタープライズ Web サイト</strong>を構築します。どの演習も、AI コーディングエージェントに渡す<strong>プロンプト</strong>と、Liferay で自分で行う<strong>確認</strong>の組み合わせです。入力はエージェントが行い、あなたは画面で結果を確かめてから次に進みます。</p>
+<p class="wb wb-note">ℹ️ <strong>日本語版について:</strong> 説明は日本語ですが、<strong>プロンプトとコマンドは英語のまま</strong>です。コピーしてそのままエージェントに渡してください。コースの Liferay は英語で動くため、<em>Control Panel</em> などの<strong>画面のラベルも英語</strong>で書いています。各レベルの先頭には、日本語ナレーション付きのウォークスルーが埋め込まれています。右上の <strong>English</strong> で、同じページの英語版に切り替えられます。</p>
+<p>🔑 <strong>どのアクティベーションキーを使いますか？</strong> このコースは、どちらのキーでも Liferay DXP で動きます。<a href="https://one.liferay.com/p/liferay-dxp-free-tier">Liferay DXP Free Tier</a> の無料キーか、one.liferay.com で発行された開発者キーです。制限が 1 つあります。<strong>無料キーには Liferay Enterprise Search が含まれない</strong>ため、<strong>Search Blueprints</strong> がありません。レベル 11.2 と 11.3 はブループリントを使います。どちらにも、別の方法で同じ結果にたどり着く<strong>無料キーの手順</strong>があり、失うのはブループリントそのものだけです。ボーナスの ⭐ 14.6 はブループリントが必要で、無料キーの手順はありません。開発者キーなら、すべて書かれたとおりに動きます。詳しくは <em>セットアップ</em> の S.2 を参照してください。</p>
+<h2 id="how-the-workbook-works">ワークブックの使い方<a aria-hidden="true" class="heading-anchor" href="#how-the-workbook-works" tabindex="-1">#</a></h2>
+<p>各レベルは短い導入で始まり、そのあとに演習が続きます。どの演習も同じブロックを、常に同じ順序で使います。演習に不要なブロックは省かれます。</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>ブロック</th>
+<th>意味</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>🎯 <strong>目標</strong></td>
+<td>終わったときに何ができているか。</td>
+</tr>
+<tr>
+<td><strong>要件</strong> と <strong>スキル</strong></td>
+<td>演習で構築する要件（R1 から R13）と、エージェントが頼るスキル。</td>
+</tr>
+<tr>
+<td>📋 <strong>プロンプトの前に</strong></td>
+<td>プロンプトを送る前に、自分で行う手順。</td>
+</tr>
+<tr>
+<td>💬 <strong>プロンプト</strong></td>
+<td>エージェントに貼り付けるテキスト。</td>
+</tr>
+<tr>
+<td>🔑 <strong>無料キーの手順</strong></td>
+<td>同じ目標のための 2 つ目のプロンプト。メインのプロンプトが使う機能を持たない DXP Free Tier キー用です（レベル 11.2 と 11.3 のみ）。</td>
+</tr>
+<tr>
+<td>📋 <strong>プロンプトの後に</strong></td>
+<td>エージェントが回答したあとに、自分で行う手順。</td>
+</tr>
+<tr>
+<td>✅ <strong>確認</strong></td>
+<td>Liferay のどこを見て、何が表示されるべきか。見るだけで、何も変更しません。</td>
+</tr>
+<tr>
+<td>🧪 <strong>受け入れ基準</strong></td>
+<td>演習の完了時に成り立つべきこと。テストで実行できる確認として書かれています。誰が確認するか（Guest、ペルソナ、API 経由の管理者、またはファイル）と、何が見つかるか。それぞれに AC 2.3-1 のような ID があります。</td>
+</tr>
+<tr>
+<td>⚠️ <strong>一致しない場合</strong></td>
+<td>考えられる原因と、エージェントに伝えること。</td>
+</tr>
+<tr>
+<td>📖 <strong>なぜ重要か</strong></td>
+<td>演習の背景にある概念を、数文で説明します。</td>
+</tr>
+<tr>
+<td>🧠 <strong>ナレッジチェック</strong></td>
+<td>各レベルの最後、演習のあとにある 3 つの問題。最後のプロンプトが動いている間に、各自で答えます（約 3 分）。そのあと講師がクラス全体で答えを確認します。自分のためのもので、採点はされません。</td>
+</tr>
+<tr>
+<td>⭐ <strong>エクストラ</strong></td>
+<td>レベルの最後にある任意のボーナス演習。早く終わったときに取り組みます。どのレベルも最後のボーナスで、そのレベルの受け入れ基準を確かめる Playwright テストをエージェントに書かせます。これで、構築したもの全体を 1 分で再確認できます。</td>
+</tr>
+</tbody>
+</table></div>
+<p>レベルの導入には、次のブロックもあります。</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>ブロック</th>
+<th>意味</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>⏱</td>
+<td>講義を含めたレベルの所要時間と、前提となるレベル。</td>
+</tr>
+<tr>
+<td><strong>用語</strong></td>
+<td>そのレベルの演習で使う用語。必要になる前に定義します。</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="working-rules">作業のルール<a aria-hidden="true" class="heading-anchor" href="#working-rules" tabindex="-1">#</a></h2>
+<ul>
+<li><strong>エージェントが構築し、あなたが確認します。</strong> ✅ <strong>確認</strong> の手順は読み取り専用です。画面を開いて見るだけで、何も変更しません。表示が一致しない場合は、何が違うかをエージェントに伝え、修正させます。</li>
+<li><strong>各レベルの最初にコースの更新を取得します</strong>（<code>git pull --ff-only</code>。各レベルの最初の手順に示されています）。プロンプト、スキル、キャッチアップキットの修正が、コースの途中で入ることがあります。</li>
+<li><strong>演習ごとに、または関連する小さな演習のまとまりごとに、新しいエージェントセッションを 1 つ使います。</strong> 新しいセッションはトークンの消費が少なく、集中を保てます。プロジェクトの状況は <code>solution-context.md</code> と <code>solution-index.yaml</code> から読み取ります（演習 S.1）。VS Code で新しいセッションを始めるには、<em>Claude Code:</em> チャットで <code>/clear</code> と入力します。<em>OpenAI Codex:</em> Codex パネル上部の <strong>New chat</strong>（+）をクリックします。<em>GitHub Copilot:</em> Chat ビュー上部の <strong>New Chat</strong>（+）をクリックし、<em>Agent</em> モードのままであることを確認します。</li>
+<li><strong>GitHub Copilot を使いますか？</strong> レベル 1 の前に、下の <em>GitHub Copilot を速くする</em> のとおりに設定してください。ほかのエージェントより遅く、脱線しやすいためです。より強いモデルを選び、チャット 1 つにつき演習を 1 つにすると、ほとんど解決します。</li>
+<li><strong>お使いのコンピューターで Gradle や Blade がブロックされていますか？</strong> デプロイには不要です。エージェントは <code>python3 scripts/build_cx.py client-extensions/&lt;name&gt; --deploy</code> でクライアントエクステンションをビルドしてデプロイできます。必要なのは Python だけです。エージェントが Gradle を試して失敗したら、これを使うよう伝えます。</li>
+<li><strong>ペルソナはパスワード <code>learn</code> でサインインします。</strong> ペルソナにはプライベートウィンドウを使います。こうすると、もう一方のウィンドウでは管理者としてサインインしたままでいられます。</li>
+<li><strong>Liferay の起動と停止は、エージェントではなく必ず自分で行います。</strong> エージェントのセッション内で起動したサーバーは、そのセッションが終わると停止します（演習 S.2）。</li>
+<li><strong>アクセスに関する行は残します。</strong> 公開されるものを作るプロンプトには、誰がそれを見られるかが書かれています。権限の抜けは気づかれずに失敗します。ページは応答し、フォームは保存され、訪問者だけが気づきます。プロンプトを変更するときも、これらの行は残してください。</li>
+</ul>
+<h2 id="making-github-copilot-faster">GitHub Copilot を速くする<a aria-hidden="true" class="heading-anchor" href="#making-github-copilot-faster" tabindex="-1">#</a></h2>
+<p>Copilot は Claude Code や Codex と同じプロンプトとスキルを実行しますが、モデルを自動で選び、頻繁に承認を求めて止まり、長いチャットの履歴を保持します。どれも動作を遅くします。レベル 1 の前と、遅くなり始めたときに、次を行います。</p>
+<ol>
+<li><strong><em>Auto</em> ではなく、より強いモデルを選びます。</strong> チャット欄の下にあるモデル名をクリックし、一覧の最新の <strong>Claude Sonnet</strong> を選びます（組織で Claude が提供されていない場合は、最新の GPT モデル）。<em>Auto</em> はステップを小さなモデルに回すことがあり、存在しない API 呼び出しを作ったり、同じ手順を繰り返したりするのは小さなモデルです。思考レベル（モデルの横の <strong>&gt;</strong>）は上げないでください。このコースには既定値が適切で、高くすると遅くなります。無料の Copilot プランでは選べません。提供されるのは <em>Auto</em>（<em>Copilot Fusion</em> と表示）だけなので、チャット 1 つにつき演習を 1 つにし、脱線したらすぐに手順 5 を使います。</li>
+<li><strong><em>Agent</em> モードのままにし</strong>、演習ごとに <strong>New Chat</strong>（+）を始めます。長いチャットではすべてのリクエストが遅くなり、Copilot が演習を混同し始めます。</li>
+<li><strong>承認はセッションごとに 1 回にします。</strong> Copilot がツールの実行を求めたら、<strong>Allow</strong> の横の矢印を開き、このセッションで許可する選択肢を選びます。こうすると、呼び出しのたびに止まりません。いつもどおり、まず何をしようとしているかを読んでください。</li>
+<li><strong>プロンプトを書かれたとおりに送り、そのまま実行させます。</strong> 「Continue?」と聞かれたら <strong>Continue</strong> をクリックします。ワークスペースがこの上限を引き上げている（<code>.vscode/settings.json</code>）ので、めったに出ないはずです。</li>
+<li>
+<p><strong>脱線したら止めます。</strong> 兆候は、同じファイルを何度も読む、同じ失敗をした呼び出しを再試行する、失敗した <code>gradle</code> や <code>blade</code> を再び実行する、演習に出てこないファイルを編集する、などです。<strong>Stop</strong> をクリックし、<strong>New Chat</strong> を始め、先頭に次の行を加えてプロンプトを送り直します。</p>
+<div class="copy-frame copy-frame-code"><button aria-label="クリップボードにコピー" class="copy-btn" type="button"><svg class="icon-copy" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="16"><rect height="13" rx="2" width="13" x="9" y="9"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg><svg class="icon-check" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="16"><polyline points="20 6 9 17 4 12"></polyline></svg></button><pre><code>Read solution-context.md and the skill this exercise names first. Do only this
+exercise. Deploy with python3 scripts/build_cx.py if Gradle fails. Stop and ask me
+if something fails twice.
+</code></pre></div>
+</li>
+<li>
+<p><strong>時間が足りませんか？</strong> 見逃したレベルを Copilot に作り直させるのではなく、講師が指定するキャッチアップキット（<code>catch-up/</code>）を使います。</p>
+</li>
+</ol>
+<p>ワークスペースの <code>.vscode/settings.json</code> は、Copilot がコースの指示とスキルを 2 回読むのも防ぎます。コースはエージェントごとに 1 部ずつ持っていて、Copilot は既定ですべてを読むためです。</p>
+<h2 id="glossary">用語集<a aria-hidden="true" class="heading-anchor" href="#glossary" tabindex="-1">#</a></h2>
+<ul>
+<li><strong>Global Menu:</strong> 右上のグリッドアイコン。<em>Control Panel</em>、<em>CMS</em>、<em>Applications</em>、<em>Commerce</em> を開きます。</li>
+<li><strong>Site Menu:</strong> サイトの左側のパネル。左上のアイコンで開きます。サイトの <em>Site Builder</em>、<em>Design</em>、<em>People</em>、<em>Configuration</em> のセクションがあります。</li>
+<li><strong>Control Panel:</strong> <em>Global Menu</em> → <em>Control Panel</em>。インスタンス全体の設定です。ユーザー、ユーザーグループ、ロール、サイト、インスタンス設定があります。</li>
+<li><strong>CMS:</strong> <em>Global Menu</em> → <em>CMS</em>。Liferay CMS です。スペース、コンテンツストラクチャー、コンテンツ、ファイルがここにあります（レベル 6）。</li>
+<li><strong>Applications メニュー:</strong> <em>Global Menu</em> → <em>Applications</em>。<em>Client Extensions</em> など、インスタンス全体のアプリケーションです。</li>
+<li><strong>プライベートウィンドウ:</strong> ブラウザーのプライベート（シークレット）ウィンドウ。訪問者としてサイトを見るときや、管理者としてサインインしたまま、ペルソナとしてサインインするときに使います。</li>
+<li><strong>ペルソナ:</strong> Clarity のテストユーザーの 1 人。たとえば Christian Carter（Marketing Coordinator）です。レベル 1 で <code>context-source/data/personas.csv</code> から作成します。パスワードは <code>learn</code> です。</li>
+<li><strong>外部参照コード（ERC）:</strong> <code>clarity-public</code> のように自分で決める ID で、プロンプトが項目を指定するのに使います。エージェントがプロンプトを再実行しても、別の環境で実行しても変わりません。</li>
+<li><strong>要件 ID（R1 から R13）:</strong> Clarity の要件です。<code>context-source/clarity-brief.md</code> のセクション 8 にあります。どれが完了したかは <code>solution-index.yaml</code> が記録します。</li>
+<li><strong>スキル:</strong> <code>.claude/skills/</code>（または <code>.agents/skills/</code>）にある指示で、Liferay の振る舞いをエージェントに教えます。名前を指定する必要はありません。エージェントはプロンプトの言葉からスキルを読み込みます。能力の低いエージェントには、名前を指定すると役立ちます。</li>
+<li><strong>ワークスペースのルート:</strong> VS Code で開く <code>bewl-ai</code> フォルダー（演習 S.0）。VS Code のターミナルはここで開きます。</li>
+<li><strong>MCP:</strong> Model Context Protocol。AI エージェントがツールを使うための標準的な方法です。Liferay の MCP サーバーは、Liferay のヘッドレス API をエージェント用のツールとして公開します（演習 S.4）。</li>
+</ul>
+<h2 id="roadmap">ロードマップ<a aria-hidden="true" class="heading-anchor" href="#roadmap" tabindex="-1">#</a></h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>日</th>
+<th>レベル</th>
+<th>作るもの</th>
+<th>元の BEWL チャレンジ</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><a href="setup.html">セットアップ</a></td>
+<td>VS Code のコースリポジトリ、PostgreSQL、DXP、MCP サーバー、コンテキストファイル</td>
+<td>2</td>
+</tr>
+<tr>
+<td>1</td>
+<td><a href="level-1.html">1 — ユーザーと権限</a></td>
+<td>ペルソナ、ユーザーグループ、ロール、最小権限の権限設定</td>
+<td>3</td>
+</tr>
+<tr>
+<td>1</td>
+<td><a href="level-2.html">2 — サイト</a></td>
+<td>公開サイトと代理店ポータル、メンバーシップ、サイト設定、インスタンスのホームページ</td>
+<td>4</td>
+</tr>
+<tr>
+<td>1</td>
+<td><a href="level-3.html">3 — ページとナビゲーション</a></td>
+<td>ページ階層、マスターページ、表示ページテンプレート、ナビゲーションメニュー</td>
+<td>5, 6</td>
+</tr>
+<tr>
+<td>1</td>
+<td><a href="level-4.html">4 — フラグメント</a></td>
+<td>Clarity Components フラグメントセットとページコンポジション</td>
+<td>7</td>
+</tr>
+<tr>
+<td>1</td>
+<td><a href="level-5.html">5 — デザイン</a></td>
+<td>スタイルブック、Theme CSS クライアントエクステンション、ファビコン、ロゴ</td>
+<td>8</td>
+</tr>
+<tr>
+<td>1</td>
+<td><a href="level-6.html">6 — CMS コンテンツ</a></td>
+<td>スペース、コンテンツストラクチャー、ファイルストラクチャー、エントリ、タクソノミー</td>
+<td>9, 10, 11, 14</td>
+</tr>
+<tr>
+<td>2</td>
+<td><a href="level-7.html">7 — コンテンツの表示</a></td>
+<td>マッピング、コレクション、FAQ ページ、お知らせバー</td>
+<td>12, 15</td>
+</tr>
+<tr>
+<td>2</td>
+<td><a href="level-8.html">8 — コマース</a></td>
+<td>カタログ、仕様、商品、チャネル、商品ページ</td>
+<td>16</td>
+</tr>
+<tr>
+<td>2</td>
+<td><a href="level-9.html">9 — ヘッドレス API</a></td>
+<td>API Explorer、既存コンテンツと商品のバッチインポート</td>
+<td>17</td>
+</tr>
+<tr>
+<td>2</td>
+<td><a href="level-10.html">10 — ワークフローと公開</a></td>
+<td>記事とサイト全体のお知らせの承認ワークフロー</td>
+<td>18</td>
+</tr>
+<tr>
+<td>2</td>
+<td><a href="level-11.html">11 — 検索</a></td>
+<td>求人検索ページ、ファセット、検索ブループリント、今後のイベント</td>
+<td>19, 20</td>
+</tr>
+<tr>
+<td>2</td>
+<td><a href="level-12.html">12 — オブジェクト</a></td>
+<td>Contact Us オブジェクト、フォーム、フォローアップのワークフロー、データセットのダッシュボード</td>
+<td>21</td>
+</tr>
+<tr>
+<td>2</td>
+<td><a href="level-13.html">13 — パーソナライゼーション</a></td>
+<td>ユーザーグループ別の、代理店向け Home ページのバリエーション</td>
+<td>22</td>
+</tr>
+<tr>
+<td>ボーナス</td>
+<td><a href="level-14.html">14 — Liferay AI Hub</a></td>
+<td>すべてのページにある AI チャットボット。Liferay AI Hub のエージェントとチャットボットで作り、サイトのコンテンツから回答します</td>
+<td>—</td>
+</tr>
+</tbody>
+</table></div>
+<p>チャレンジ 1（完成したサイトの見学）、チャレンジ 13（ChatGPT によるコンテンツ作成）、Liferay Data Platform の概要、パフォーマンスチューニングのモジュールは、このコースの演習には含まれません。講師がスライドで説明します。</p>
+<p>このコースは、2026.Q3 で Liferay が非推奨またはメンテナンスモードにした機能を避けています。Web Content、Blogs、Documents and Media、Asset Libraries の代わりに Liferay CMS を、Publications の代わりにワークフローを、Custom Fields の代わりに Object のフィールドを、DXP のセグメントの代わりにユーザーグループによるターゲティングを使います。</p>
+<h2 id="after-the-course-keep-your-work-optional">コースの後: 作業を残す（任意）<a aria-hidden="true" class="heading-anchor" href="#after-the-course-keep-your-work-optional" tabindex="-1">#</a></h2>
+<p>エージェントが構築したものはすべて、あなたのコンピューター上のコースリポジトリのコピーにだけあります。どこにもプッシュされておらず、コースリポジトリにはプッシュできません。作業を残したい場合は、GitHub 上の<strong>自分のプライベートリポジトリ</strong>にプッシュします。5 分ほどかかります。</p>
+<p class="wb wb-do-label">📋 <strong>手順:</strong></p>
+<ol class="wb-list wb-do">
+<li>
+<p><strong>秘密情報が含まれないことを確認します。</strong> 管理者の認証情報、アクティベーションキー、エージェントの MCP 設定は git で無視されます。VS Code のターミナルで、ワークスペースのルートで実行します。</p>
+<div class="copy-frame copy-frame-code"><button aria-label="クリップボードにコピー" class="copy-btn" type="button"><svg class="icon-copy" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="16"><rect height="13" rx="2" width="13" x="9" y="9"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg><svg class="icon-check" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="16"><polyline points="20 6 9 17 4 12"></polyline></svg></button><pre><code>git status --short
+</code></pre></div>
+<p>一覧には、変更や追加したもの（<code>client-extensions/</code>、<code>scripts/</code>、<code>solution-context.md</code> など）が表示されます。<code>admin.properties</code>、<code>.xml</code> のキー、<code>.mcp.json</code> が表示されてはいけません。表示された場合は、先に進む前に止まり、講師かエージェントに理由を聞いてください。</p>
+</li>
+<li>
+<p><strong>作業をコミットします:</strong></p>
+<div class="copy-frame copy-frame-code"><button aria-label="クリップボードにコピー" class="copy-btn" type="button"><svg class="icon-copy" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="16"><rect height="13" rx="2" width="13" x="9" y="9"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg><svg class="icon-check" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="16"><polyline points="20 6 9 17 4 12"></polyline></svg></button><pre><code>git add -A
+git commit -m "My Clarity build"
+</code></pre></div>
+</li>
+<li>
+<p>GitHub で<strong>空のプライベートリポジトリを作成します</strong>。<em>New repository</em> を選び、<code>bewl-ai-clarity</code> のような名前を付け、<strong>Private</strong> を選び、README、<code>.gitignore</code>、ライセンスは<strong>付けず</strong>に、空の状態で始めます。その URL をコピーします。</p>
+</li>
+<li>
+<p><strong>そこにプッシュします。</strong> コースリポジトリは <code>course</code> という 2 つ目のリモートとして残し、更新を引き続き取得できるようにします。新しいリポジトリを <code>origin</code> にします。URL は自分のものに置き換えてください。</p>
+<div class="copy-frame copy-frame-code"><button aria-label="クリップボードにコピー" class="copy-btn" type="button"><svg class="icon-copy" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="16"><rect height="13" rx="2" width="13" x="9" y="9"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg><svg class="icon-check" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="16"><polyline points="20 6 9 17 4 12"></polyline></svg></button><pre><code>git remote rename origin course
+git remote add origin https://github.com/&lt;your-account&gt;/bewl-ai-clarity.git
+git push -u origin main
+</code></pre></div>
+<p>初回は GitHub がサインインを求めます。</p>
+</li>
+</ol>
+<p class="wb wb-verify-label">✅ <strong>確認:</strong> GitHub のリポジトリのページに、<code>client-extensions</code> フォルダーと <em>Private</em> ラベルが表示されます。</p>
+<p class="wb wb-note">ℹ️ <strong>注:</strong> Git が保存するのは<strong>ファイル</strong>です。サイトイニシャライザー、テーマ、スクリプト、コンテキストファイルです。Liferay の<strong>データ</strong>は保存しません。コンテンツ、ユーザー、設定は Liferay のデータベースにあります（Option A: Docker のボリューム、Option B: あなたの PostgreSQL）。別のコンピューターでサイトを作り直すには、セットアップのとおりに Liferay を用意し、クライアントエクステンションをデプロイし、スクリプトとプロンプトを再実行します。コースの今後の更新を取得するには、<code>git pull course main</code> を実行します。</p>
+<nav class="wb-pager" aria-label="ワークブックのページ"><a class="next" href="setup.html"><span>開始 →</span>セットアップ — ワークスペース、Liferay DXP、MCP サーバー</a></nav>
+    </main>
+  </div>
+</div>
+<button class="back-to-top" type="button" aria-label="ページの先頭へ">&#8593;</button>
+<script>
+
+(function () {
+  // Copy-to-clipboard for every prompt frame.
+  document.addEventListener("click", function (event) {
+    var btn = event.target.closest(".copy-btn");
+    if (!btn) return;
+    var frame = btn.closest(".copy-frame");
+    var target = frame.querySelector("pre, blockquote");
+    var text = target ? target.innerText : "";
+
+    function feedback() {
+      btn.classList.add("copied");
+      setTimeout(function () {
+        btn.classList.remove("copied");
+      }, 1500);
+    }
+
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(feedback).catch(function () {
+        fallbackCopy(text, feedback);
+      });
+    } else {
+      fallbackCopy(text, feedback);
+    }
+  });
+
+  function fallbackCopy(text, done) {
+    var textarea = document.createElement("textarea");
+    textarea.value = text;
+    textarea.style.position = "fixed";
+    textarea.style.opacity = "0";
+    document.body.appendChild(textarea);
+    textarea.select();
+    try { document.execCommand("copy"); } catch (err) { /* no-op */ }
+    document.body.removeChild(textarea);
+    done();
+  }
+
+  // Mobile sidebar toggle.
+  var menuToggle = document.querySelector(".menu-toggle");
+  if (menuToggle) {
+    menuToggle.addEventListener("click", function () {
+      document.body.classList.toggle("sidebar-open");
+    });
+  }
+  document.querySelectorAll(".toc a").forEach(function (link) {
+    link.addEventListener("click", function () {
+      document.body.classList.remove("sidebar-open");
+    });
+  });
+
+  // Table-of-contents filter (recursively keeps a branch visible if any
+  // descendant entry matches).
+  var filterInput = document.querySelector(".toc-filter");
+  if (filterInput) {
+    filterInput.addEventListener("input", function () {
+      var query = filterInput.value.trim().toLowerCase();
+      document.querySelectorAll(".toc > ul > li").forEach(function (li) {
+        filterItem(li, query);
+      });
+    });
+  }
+
+  function filterItem(li, query) {
+    var link = li.querySelector(":scope > a");
+    var text = link ? link.textContent.toLowerCase() : "";
+    var childList = li.querySelector(":scope > ul");
+    var childMatch = false;
+    if (childList) {
+      childList.querySelectorAll(":scope > li").forEach(function (childLi) {
+        if (filterItem(childLi, query)) childMatch = true;
+      });
+    }
+    var selfMatch = !query || text.indexOf(query) !== -1;
+    var show = selfMatch || childMatch;
+    li.style.display = show ? "" : "none";
+    return show;
+  }
+
+  // Scroll-spy: highlight the current section in the sidebar.
+  var headings = document.querySelectorAll(".doc-content h2[id], .doc-content h3[id], .doc-content h4[id]");
+  var linkMap = {};
+  document.querySelectorAll(".toc a").forEach(function (a) {
+    linkMap[a.getAttribute("href").slice(1)] = a;
+  });
+
+  if ("IntersectionObserver" in window && headings.length) {
+    var observer = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        var link = linkMap[entry.target.id];
+        if (!link || !entry.isIntersecting) return;
+        document.querySelectorAll(".toc a.active").forEach(function (a) { a.classList.remove("active"); });
+        link.classList.add("active");
+      });
+    }, { rootMargin: "0px 0px -72% 0px", threshold: 0 });
+    headings.forEach(function (h) { observer.observe(h); });
+  }
+
+  // Back-to-top button.
+  var backToTop = document.querySelector(".back-to-top");
+  if (backToTop) {
+    window.addEventListener("scroll", function () {
+      backToTop.classList.toggle("visible", window.scrollY > 600);
+    }, { passive: true });
+    backToTop.addEventListener("click", function () {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+  }
+})();
+
+// New-version check: the course pages change during the course. Every minute, and when the
+// tab comes back into view, ask the server for this page's version (its ETag or Last-Modified).
+// When it differs from the one the page loaded with, offer a reload that keeps the scroll position.
+(function () {
+  if (!/^https?:$/.test(location.protocol)) return;
+  var KEY = 'bewl-update-scroll:' + location.pathname;
+  try {
+    var y = sessionStorage.getItem(KEY);
+    if (y !== null) { sessionStorage.removeItem(KEY); window.addEventListener('load', function () { window.scrollTo(0, +y); }); }
+  } catch (e) {}
+  var loaded = null, shown = false;
+  function version(r) { return r.headers.get('ETag') || r.headers.get('Last-Modified'); }
+  function check() {
+    if (shown || document.hidden) return;
+    fetch(location.pathname, {method: 'HEAD', cache: 'no-store'}).then(function (r) {
+      var v = r.ok && version(r);
+      if (!v) return;
+      if (loaded === null) loaded = v;
+      else if (v !== loaded) show();
+    }).catch(function () {});
+  }
+  function show() {
+    shown = true;
+    var bar = document.createElement('div');
+    bar.setAttribute('role', 'status');
+    bar.style.cssText = 'position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:1000;display:flex;gap:12px;align-items:center;' +
+      'max-width:calc(100% - 32px);padding:10px 12px 10px 16px;border-radius:8px;background:#25488a;color:#fff;font:15px/1.4 system-ui,sans-serif;box-shadow:0 4px 16px rgba(0,0,0,.25)';
+    bar.innerHTML = '<span>このページの新しいバージョンがあります。</span>';
+    var reload = document.createElement('button');
+    reload.type = 'button';
+    reload.textContent = '再読み込み';
+    reload.style.cssText = 'border:0;border-radius:6px;padding:6px 14px;background:#fff;color:#25488a;font:600 15px system-ui,sans-serif;cursor:pointer';
+    reload.onclick = function () { try { sessionStorage.setItem(KEY, String(window.scrollY)); } catch (e) {} location.reload(); };
+    var close = document.createElement('button');
+    close.type = 'button';
+    close.setAttribute('aria-label', '閉じる');
+    close.textContent = '×';
+    close.style.cssText = 'border:0;background:none;color:#fff;font-size:20px;cursor:pointer;padding:0 4px';
+    close.onclick = function () { bar.remove(); };
+    bar.appendChild(reload);
+    bar.appendChild(close);
+    document.body.appendChild(bar);
+  }
+  check();
+  setInterval(check, 60000);
+  document.addEventListener('visibilitychange', check);
+})();
+
+</script>
+<script>window.addEventListener('message',function(e){var d=e.data;if(!d||d.type!=='wt-height')return;document.querySelectorAll('figure.wb-video iframe').forEach(function(f){if(f.contentWindow===e.source){f.style.aspectRatio='auto';f.style.height=d.height+'px';}});});</script>
+</body>
+</html>

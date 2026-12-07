@@ -423,7 +423,7 @@ sites already exist in the instance.
 3. **Open it in VS Code on your computer** if you can: in the codespace, open the menu (☰, top left) and choose **Open in VS Code Desktop**. VS Code then forwards Liferay to `http://localhost:8080` on your computer, exactly as the workbook writes it, which also suits the free key, issued for `localhost`.
 
    **In the browser only?** That works too. Liferay is then at the address in the **Ports** tab (next to *Terminal*), on the **Liferay (8080)** row: `https://<your-codespace>-8080.app.github.dev`. Wherever the workbook says `http://localhost:8080` for your browser, use that address instead. Your agent keeps using `localhost:8080` inside the codespace.
-4. **Continue with S.0's step 6.** Two differences:
+4. **Continue with S.0's step 6.** Three differences:
    - Your workspace root is `/workspaces/liferay-course-building-enterprise-websites-ai`, not `bewl-ai`.
    - The Claude Code, Codex and GitHub Copilot Chat extensions are already installed. Sign in to yours.
    - In the browser, VS Code can open the folder in **Restricted Mode** without asking (*Restricted Mode* at the left of the status bar). Click it, then **Trust**, as in S.0's step 5.
