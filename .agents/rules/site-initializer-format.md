@@ -167,6 +167,11 @@ client-extensions/<name>/
     layout-utility-page-entries/  # 404, 500, Cookie Policy, Sign In... (verified 2026.q3.5)
       <name>/
         utility-page.json         # {"externalReferenceCode", "name", "type": "ErrorCode404" | "CookiePolicy" | ...}
+                                  # The Sign In page's type is "Login" (headless-admin-site's UtilityPage type enum),
+                                  # with "Login": "<name>" in default-utility-page-entries.json. An unknown type such as
+                                  # "SignIn" is skipped without an error. It renders at /web/<site>/<name, lowercased and
+                                  # dashed> (/web/clarity/sign-in), and a Widget element with widgetName
+                                  # com_liferay_login_web_portlet_LoginPortlet holds the form (verified 2026.q3.10)
         page-definition.json      # a css.css beside it becomes settings.css
       default-utility-page-entries.json  # optional {"<type>": "<name>"}: which entry is the site's default
                                   # An entry whose ERC exists on the site (e.g. LFR-404-ERROR) is updated in place,
