@@ -389,8 +389,9 @@ of the site clarity-public:
   Contributor.
 - Ian Miller and Clara Murphy are members with no extra site role.
 
-Don't add any other member or role. Read the memberships and site roles
-back from Liferay and show them as a table. Then tell me how I'd add a
+Don't add any other member or role, and keep my own membership (I created
+the site). Read the memberships and site roles back from Liferay and show
+them as a table. Then tell me how I'd add a
 whole user group as a site member, and whether you can do that through
 the API on this release.
 </code></pre></div>
@@ -456,7 +457,7 @@ check the accessibility menu is NOT on for the Clarity Distributor Portal.
 <p class="wb wb-do-label">📋 <strong>プロンプトの前に:</strong></p>
 <ol class="wb-list wb-do">
 <li>Clarity Admin として <em>Global Menu</em> → <em>Control Panel</em> → <em>Users and Organizations</em> に行き、<strong>Christian Carter</strong> の横の Actions メニュー（⋮）をクリックして <strong>Impersonate User</strong> を選びます。</li>
-<li>開いたタブで <code>http://localhost:8080/web/clarity</code> に行き、<em>Site Menu</em> を開きます: Christian には <em>Site Builder</em> セクションも <em>Categorization</em> セクションもありません。このタブは開いたままにします。</li>
+<li>開いたタブで <code>http://localhost:8080/web/clarity</code> に行きます。サイトにはレベル 3 までページがないため、Christian にはサイトの Not Found ページが表示され、開ける <em>Site Menu</em> もありません。このサイトのツールはまだ何も持っていません。このタブは開いたままにします。</li>
 </ol>
 <p class="wb wb-prompt-label">💬 <strong>プロンプト:</strong></p>
 <div class="copy-frame copy-frame-code"><button aria-label="クリップボードにコピー" class="copy-btn" type="button"><svg class="icon-copy" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="16"><rect height="13" rx="2" width="13" x="9" y="9"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg><svg class="icon-check" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="16"><polyline points="20 6 9 17 4 12"></polyline></svg></button><pre><code>Using the manage-roles-permissions skill, grant the regular role "Marketing
@@ -479,7 +480,14 @@ difference.
 <p class="wb wb-verify-label">✅ <strong>確認</strong>（見るだけで、何も変更しません）:</p>
 <ol class="wb-list wb-verify">
 <li><em>Global Menu</em> → <em>Control Panel</em> → <em>Roles</em> → <strong>Marketing Coordinator</strong> → <em>Define Permissions</em> → <em>Summary</em>: エージェントが挙げた権限があり、それ以外はない。</li>
-<li>Christian Carter として代理ログインしているタブを再読み込みする: <em>Site Menu</em> に <em>Site Builder</em> → <strong>Collections</strong> と <em>Categorization</em> → <strong>Categories</strong> が現れ、それぞれに <strong>New</strong> ボタンがある。何も保存しない。終わったらタブを閉じる（ユーザーメニューの <em>Be Yourself Again</em>）。</li>
+<li>
+<p>Christian Carter として代理ログインしているタブで、2 つのアプリケーションをアドレスで開く（レベル 3 でサイトにページができるまでは、そこへ行く <em>Site Menu</em> がありません）:</p>
+<ul>
+<li><code>http://localhost:8080/group/clarity/~/control_panel/manage?p_p_id=com_liferay_asset_list_web_portlet_AssetListPortlet</code>: <em>Collections</em> が開き、<strong>New</strong> ボタンがある。</li>
+<li><code>http://localhost:8080/group/clarity/~/control_panel/manage?p_p_id=com_liferay_asset_categories_admin_web_portlet_AssetCategoriesAdminPortlet</code>: <em>Categories</em> が開き、<strong>Add New Vocabulary</strong> がある。</li>
+</ul>
+<p>何も保存しない。終わったらタブを閉じる（ユーザーメニューの <em>Be Yourself Again</em>）。</p>
+</li>
 </ol>
 <p><img alt="Marketing Coordinator ロールの権限のサマリー。すべてのサイトとアセットライブラリーでのカテゴリーとコレクション。" src="../../screenshots/2-4-permissions.png"/></p>
 <p class="wb wb-ac-label">🧪 <strong>受け入れ基準</strong>（このレベルの Playwright チェックがテストする内容。⭐ エクストラにあります）:</p>
@@ -506,11 +514,11 @@ Liferay: give me the exact screen and fields to set them myself.
 <p class="wb wb-verify-label">✅ <strong>確認</strong>（見るだけで、何も変更しません）:</p>
 <ol class="wb-list wb-verify">
 <li><em>Global Menu</em> → <em>Control Panel</em> → <em>Instance Settings</em> → <em>Platform</em> → <em>Instance Configuration</em> → <em>General</em>: 3 つのフィールドが <code>/web/clarity</code> になっている。</li>
-<li>プライベートウィンドウで <code>http://localhost:8080/</code> を開く: Clarity のサイト（レベル 3 まではまだ空）が表示され、アドレスは <code>/</code> のまま。</li>
+<li>プライベートウィンドウで <code>http://localhost:8080/</code> を開く: アドレスは <code>/</code> のまま。Clarity のサイトにはレベル 3 までページがないため、今は Not Found ページが表示され、<code>http://localhost:8080/web/clarity</code> と同じページになる。レベル 3 からは、<code>/</code> に Clarity の Home ページが表示される。</li>
 </ol>
 <p class="wb wb-ac-label">🧪 <strong>受け入れ基準</strong>（このレベルの Playwright チェックがテストする内容。⭐ エクストラにあります）:</p>
 <ul class="wb-list wb-ac">
-<li><strong>AC 2.5-1</strong> · <em>ブラウザー（Guest として）:</em> <code>/</code> で Clarity のパブリックサイトが表示される（Liferay はリダイレクトせずに <code>/</code> でそれを返す）。</li>
+<li><strong>AC 2.5-1</strong> · <em>ブラウザー（Guest として）:</em> <code>/</code> はリダイレクトせずに応答し（アドレスは <code>/</code> のまま）、<code>/web/clarity</code> と同じもの（同じページタイトル、同じサイト）を表示する。レベル 3 でサイトにページができるまでは、それは Not Found ページ。</li>
 <li><strong>AC 2.5-2</strong> · <em>ブラウザー（Christian Carter として）:</em> <code>/c/portal/login</code> からサインインすると <code>/web/clarity</code> に着く。</li>
 </ul>
 <h2 id="knowledge-check">🧠 ナレッジチェック<a aria-hidden="true" class="heading-anchor" href="#knowledge-check" tabindex="-1">#</a></h2>

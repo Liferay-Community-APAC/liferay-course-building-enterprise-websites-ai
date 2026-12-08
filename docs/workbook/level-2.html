@@ -388,8 +388,9 @@ of the site clarity-public:
   Contributor.
 - Ian Miller and Clara Murphy are members with no extra site role.
 
-Don't add any other member or role. Read the memberships and site roles
-back from Liferay and show them as a table. Then tell me how I'd add a
+Don't add any other member or role, and keep my own membership (I created
+the site). Read the memberships and site roles back from Liferay and show
+them as a table. Then tell me how I'd add a
 whole user group as a site member, and whether you can do that through
 the API on this release.
 </code></pre></div>
@@ -455,7 +456,7 @@ check the accessibility menu is NOT on for the Clarity Distributor Portal.
 <p class="wb wb-do-label">📋 <strong>Before the prompt:</strong></p>
 <ol class="wb-list wb-do">
 <li>As the Clarity Admin, go to <em>Global Menu</em> → <em>Control Panel</em> → <em>Users and Organizations</em>, click the Actions menu (⋮) next to <strong>Christian Carter</strong>, and choose <strong>Impersonate User</strong>.</li>
-<li>In the tab that opens, go to <code>http://localhost:8080/web/clarity</code> and open the <em>Site Menu</em>: Christian has no <em>Site Builder</em> or <em>Categorization</em> section. Keep the tab open.</li>
+<li>In the tab that opens, go to <code>http://localhost:8080/web/clarity</code>. The site has no pages until Level 3, so Christian sees its not-found page, and he has no <em>Site Menu</em> to open: no tools in this site yet. Keep the tab open.</li>
 </ol>
 <p class="wb wb-prompt-label">💬 <strong>Prompt:</strong></p>
 <div class="copy-frame copy-frame-code"><button aria-label="Copy to clipboard" class="copy-btn" type="button"><svg class="icon-copy" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="16"><rect height="13" rx="2" width="13" x="9" y="9"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg><svg class="icon-check" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="16"><polyline points="20 6 9 17 4 12"></polyline></svg></button><pre><code>Using the manage-roles-permissions skill, grant the regular role "Marketing
@@ -478,7 +479,14 @@ difference.
 <p class="wb wb-verify-label">✅ <strong>Verify</strong> (look, don't change anything):</p>
 <ol class="wb-list wb-verify">
 <li><em>Global Menu</em> → <em>Control Panel</em> → <em>Roles</em> → <strong>Marketing Coordinator</strong> → <em>Define Permissions</em> → <em>Summary</em>: the permissions the agent listed, and nothing else.</li>
-<li>Refresh the tab where you're impersonating Christian Carter: the <em>Site Menu</em> now has <em>Site Builder</em> → <strong>Collections</strong> and <em>Categorization</em> → <strong>Categories</strong>, with a <strong>New</strong> button in each. Don't save anything. Close the tab when you're done (<em>Be Yourself Again</em> in the user menu).</li>
+<li>
+<p>In the tab where you're impersonating Christian Carter, open the two applications by their addresses (until the site has pages in Level 3, there's no <em>Site Menu</em> to reach them from):</p>
+<ul>
+<li><code>http://localhost:8080/group/clarity/~/control_panel/manage?p_p_id=com_liferay_asset_list_web_portlet_AssetListPortlet</code>: <em>Collections</em> opens, with a <strong>New</strong> button.</li>
+<li><code>http://localhost:8080/group/clarity/~/control_panel/manage?p_p_id=com_liferay_asset_categories_admin_web_portlet_AssetCategoriesAdminPortlet</code>: <em>Categories</em> opens, with <strong>Add New Vocabulary</strong>.</li>
+</ul>
+<p>Don't save anything. Close the tab when you're done (<em>Be Yourself Again</em> in the user menu).</p>
+</li>
 </ol>
 <p><img alt="The Marketing Coordinator role's permissions summary: categories and collections, in all sites and asset libraries." src="../screenshots/2-4-permissions.png"/></p>
 <p class="wb wb-ac-label">🧪 <strong>Acceptance criteria</strong> (what the level's Playwright check tests, in ⭐ Extras):</p>
@@ -505,11 +513,11 @@ Liferay: give me the exact screen and fields to set them myself.
 <p class="wb wb-verify-label">✅ <strong>Verify</strong> (look, don't change anything):</p>
 <ol class="wb-list wb-verify">
 <li><em>Global Menu</em> → <em>Control Panel</em> → <em>Instance Settings</em> → <em>Platform</em> → <em>Instance Configuration</em> → <em>General</em>: the three fields read <code>/web/clarity</code>.</li>
-<li>Open <code>http://localhost:8080/</code> in a private window: it shows the Clarity site (still empty until Level 3), with the address still <code>/</code>.</li>
+<li>Open <code>http://localhost:8080/</code> in a private window: the address stays <code>/</code>. The Clarity site has no pages until Level 3, so for now it answers with a not-found page, the same one <code>http://localhost:8080/web/clarity</code> shows. From Level 3 on, <code>/</code> shows Clarity's Home page.</li>
 </ol>
 <p class="wb wb-ac-label">🧪 <strong>Acceptance criteria</strong> (what the level's Playwright check tests, in ⭐ Extras):</p>
 <ul class="wb-list wb-ac">
-<li><strong>AC 2.5-1</strong> · <em>Browser, as Guest:</em> <code>/</code> shows the Clarity public site (Liferay serves it at <code>/</code>, without a redirect).</li>
+<li><strong>AC 2.5-1</strong> · <em>Browser, as Guest:</em> <code>/</code> answers without a redirect (the address stays <code>/</code>) and shows what <code>/web/clarity</code> shows: the same page title, from the same site. Until Level 3 gives the site pages, that's a not-found page.</li>
 <li><strong>AC 2.5-2</strong> · <em>Browser, as Christian Carter:</em> signing in through <code>/c/portal/login</code> ends on <code>/web/clarity</code>.</li>
 </ul>
 <h2 id="knowledge-check">🧠 Knowledge check<a aria-hidden="true" class="heading-anchor" href="#knowledge-check" tabindex="-1">#</a></h2>

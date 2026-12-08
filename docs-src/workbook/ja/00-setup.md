@@ -1,4 +1,4 @@
-<!-- source-sha: bb01b0f2768d -->
+<!-- source-sha: f84da43582ba -->
 # セットアップ — ワークスペース、Liferay DXP、MCP サーバー
 
 ⏱ **約 60 分**（講義を含む）· **前提:** 事前準備
@@ -360,6 +360,7 @@ of this workspace's running DXP.
 📋 **プロンプトの後に:**
 1. **エージェントのセッションを再起動します**（チャットを閉じて開き直すか、VS Code のウィンドウを再読み込みします）。エージェントが MCP の設定を読むのは、セッションの開始時だけです。
 2. エージェントに求められたら、プロジェクトの `liferay` サーバーを承認します（Claude Code は `.mcp.json` のサーバーについて確認を求めます）。
+3. **GitHub Copilot:** あとでチャットに *1 workspace customization needs an update to keep working* と表示されたら、**Review Migrations** をクリックし、**Migrate…**、**Migrate** の順にクリックします。Copilot の新しいエージェントランタイムは MCP サーバーを `.mcp.json` から読むため、`liferay` を `.vscode/mcp.json` からそこへ移します。サーバーはそのまま動き、`.mcp.json` も git に無視されます。
 
 ✅ **確認**（見るだけで、何も変更しません）:
 1. *Global Menu* → *Control Panel* → *Instance Settings* → *Platform* → *MCP Server*: **Enabled** にチェックが入っている。変更はしません。

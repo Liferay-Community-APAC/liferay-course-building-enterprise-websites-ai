@@ -1,4 +1,4 @@
-<!-- source-sha: d9981f7b79e3 -->
+<!-- source-sha: a7b57614d3d9 -->
 # レベル 2 — サイト
 
 ⏱ **約 65 分**（講義とナレッジチェックを含む）· **前提:** レベル 1
@@ -80,8 +80,9 @@ of the site clarity-public:
   Contributor.
 - Ian Miller and Clara Murphy are members with no extra site role.
 
-Don't add any other member or role. Read the memberships and site roles
-back from Liferay and show them as a table. Then tell me how I'd add a
+Don't add any other member or role, and keep my own membership (I created
+the site). Read the memberships and site roles back from Liferay and show
+them as a table. Then tell me how I'd add a
 whole user group as a site member, and whether you can do that through
 the API on this release.
 ```
@@ -156,7 +157,7 @@ check the accessibility menu is NOT on for the Clarity Distributor Portal.
 
 📋 **プロンプトの前に:**
 1. Clarity Admin として *Global Menu* → *Control Panel* → *Users and Organizations* に行き、**Christian Carter** の横の Actions メニュー（⋮）をクリックして **Impersonate User** を選びます。
-2. 開いたタブで `http://localhost:8080/web/clarity` に行き、*Site Menu* を開きます: Christian には *Site Builder* セクションも *Categorization* セクションもありません。このタブは開いたままにします。
+2. 開いたタブで `http://localhost:8080/web/clarity` に行きます。サイトにはレベル 3 までページがないため、Christian にはサイトの Not Found ページが表示され、開ける *Site Menu* もありません。このサイトのツールはまだ何も持っていません。このタブは開いたままにします。
 
 💬 **プロンプト:**
 ```
@@ -180,7 +181,11 @@ difference.
 
 ✅ **確認**（見るだけで、何も変更しません）:
 1. *Global Menu* → *Control Panel* → *Roles* → **Marketing Coordinator** → *Define Permissions* → *Summary*: エージェントが挙げた権限があり、それ以外はない。
-2. Christian Carter として代理ログインしているタブを再読み込みする: *Site Menu* に *Site Builder* → **Collections** と *Categorization* → **Categories** が現れ、それぞれに **New** ボタンがある。何も保存しない。終わったらタブを閉じる（ユーザーメニューの *Be Yourself Again*）。
+2. Christian Carter として代理ログインしているタブで、2 つのアプリケーションをアドレスで開く（レベル 3 でサイトにページができるまでは、そこへ行く *Site Menu* がありません）:
+   - `http://localhost:8080/group/clarity/~/control_panel/manage?p_p_id=com_liferay_asset_list_web_portlet_AssetListPortlet`: *Collections* が開き、**New** ボタンがある。
+   - `http://localhost:8080/group/clarity/~/control_panel/manage?p_p_id=com_liferay_asset_categories_admin_web_portlet_AssetCategoriesAdminPortlet`: *Categories* が開き、**Add New Vocabulary** がある。
+
+   何も保存しない。終わったらタブを閉じる（ユーザーメニューの *Be Yourself Again*）。
 
 ![Marketing Coordinator ロールの権限のサマリー。すべてのサイトとアセットライブラリーでのカテゴリーとコレクション。](screenshots/2-4-permissions.png)
 
@@ -212,11 +217,11 @@ Liferay: give me the exact screen and fields to set them myself.
 
 ✅ **確認**（見るだけで、何も変更しません）:
 1. *Global Menu* → *Control Panel* → *Instance Settings* → *Platform* → *Instance Configuration* → *General*: 3 つのフィールドが `/web/clarity` になっている。
-2. プライベートウィンドウで `http://localhost:8080/` を開く: Clarity のサイト（レベル 3 まではまだ空）が表示され、アドレスは `/` のまま。
+2. プライベートウィンドウで `http://localhost:8080/` を開く: アドレスは `/` のまま。Clarity のサイトにはレベル 3 までページがないため、今は Not Found ページが表示され、`http://localhost:8080/web/clarity` と同じページになる。レベル 3 からは、`/` に Clarity の Home ページが表示される。
 
 🧪 **受け入れ基準**（このレベルの Playwright チェックがテストする内容。⭐ エクストラにあります）:
 
-- **AC 2.5-1** · *ブラウザー（Guest として）:* `/` で Clarity のパブリックサイトが表示される（Liferay はリダイレクトせずに `/` でそれを返す）。
+- **AC 2.5-1** · *ブラウザー（Guest として）:* `/` はリダイレクトせずに応答し（アドレスは `/` のまま）、`/web/clarity` と同じもの（同じページタイトル、同じサイト）を表示する。レベル 3 でサイトにページができるまでは、それは Not Found ページ。
 - **AC 2.5-2** · *ブラウザー（Christian Carter として）:* `/c/portal/login` からサインインすると `/web/clarity` に着く。
 
 ## 🧠 ナレッジチェック

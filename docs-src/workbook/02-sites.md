@@ -77,8 +77,9 @@ of the site clarity-public:
   Contributor.
 - Ian Miller and Clara Murphy are members with no extra site role.
 
-Don't add any other member or role. Read the memberships and site roles
-back from Liferay and show them as a table. Then tell me how I'd add a
+Don't add any other member or role, and keep my own membership (I created
+the site). Read the memberships and site roles back from Liferay and show
+them as a table. Then tell me how I'd add a
 whole user group as a site member, and whether you can do that through
 the API on this release.
 ```
@@ -153,7 +154,7 @@ check the accessibility menu is NOT on for the Clarity Distributor Portal.
 
 📋 **Before the prompt:**
 1. As the Clarity Admin, go to *Global Menu* → *Control Panel* → *Users and Organizations*, click the Actions menu (⋮) next to **Christian Carter**, and choose **Impersonate User**.
-2. In the tab that opens, go to `http://localhost:8080/web/clarity` and open the *Site Menu*: Christian has no *Site Builder* or *Categorization* section. Keep the tab open.
+2. In the tab that opens, go to `http://localhost:8080/web/clarity`. The site has no pages until Level 3, so Christian sees its not-found page, and he has no *Site Menu* to open: no tools in this site yet. Keep the tab open.
 
 💬 **Prompt:**
 ```
@@ -177,7 +178,11 @@ difference.
 
 ✅ **Verify** (look, don't change anything):
 1. *Global Menu* → *Control Panel* → *Roles* → **Marketing Coordinator** → *Define Permissions* → *Summary*: the permissions the agent listed, and nothing else.
-2. Refresh the tab where you're impersonating Christian Carter: the *Site Menu* now has *Site Builder* → **Collections** and *Categorization* → **Categories**, with a **New** button in each. Don't save anything. Close the tab when you're done (*Be Yourself Again* in the user menu).
+2. In the tab where you're impersonating Christian Carter, open the two applications by their addresses (until the site has pages in Level 3, there's no *Site Menu* to reach them from):
+   - `http://localhost:8080/group/clarity/~/control_panel/manage?p_p_id=com_liferay_asset_list_web_portlet_AssetListPortlet`: *Collections* opens, with a **New** button.
+   - `http://localhost:8080/group/clarity/~/control_panel/manage?p_p_id=com_liferay_asset_categories_admin_web_portlet_AssetCategoriesAdminPortlet`: *Categories* opens, with **Add New Vocabulary**.
+
+   Don't save anything. Close the tab when you're done (*Be Yourself Again* in the user menu).
 
 ![The Marketing Coordinator role's permissions summary: categories and collections, in all sites and asset libraries.](screenshots/2-4-permissions.png)
 
@@ -209,11 +214,11 @@ Liferay: give me the exact screen and fields to set them myself.
 
 ✅ **Verify** (look, don't change anything):
 1. *Global Menu* → *Control Panel* → *Instance Settings* → *Platform* → *Instance Configuration* → *General*: the three fields read `/web/clarity`.
-2. Open `http://localhost:8080/` in a private window: it shows the Clarity site (still empty until Level 3), with the address still `/`.
+2. Open `http://localhost:8080/` in a private window: the address stays `/`. The Clarity site has no pages until Level 3, so for now it answers with a not-found page, the same one `http://localhost:8080/web/clarity` shows. From Level 3 on, `/` shows Clarity's Home page.
 
 🧪 **Acceptance criteria** (what the level's Playwright check tests, in ⭐ Extras):
 
-- **AC 2.5-1** · *Browser, as Guest:* `/` shows the Clarity public site (Liferay serves it at `/`, without a redirect).
+- **AC 2.5-1** · *Browser, as Guest:* `/` answers without a redirect (the address stays `/`) and shows what `/web/clarity` shows: the same page title, from the same site. Until Level 3 gives the site pages, that's a not-found page.
 - **AC 2.5-2** · *Browser, as Christian Carter:* signing in through `/c/portal/login` ends on `/web/clarity`.
 
 ## 🧠 Knowledge check
