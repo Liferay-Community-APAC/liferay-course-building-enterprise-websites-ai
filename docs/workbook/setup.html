@@ -693,6 +693,7 @@ of this workspace's running DXP.
 <ol class="wb-list wb-do">
 <li><strong>Restart your agent session</strong> (close and reopen the chat, or reload the VS Code window). Agents read their MCP configuration only when a session starts.</li>
 <li>Approve the project's <code>liferay</code> server if your agent asks (Claude Code does, for servers in <code>.mcp.json</code>).</li>
+<li><strong>GitHub Copilot:</strong> if the chat later shows <em>1 workspace customization needs an update to keep working</em>, click <strong>Review Migrations</strong>, then <strong>Migrate…</strong> and <strong>Migrate</strong>. Copilot's new agent runtime reads MCP servers from <code>.mcp.json</code>, so it moves <code>liferay</code> there from <code>.vscode/mcp.json</code>. The server keeps working, and <code>.mcp.json</code> is git-ignored too.</li>
 </ol>
 <p class="wb wb-verify-label">✅ <strong>Verify</strong> (look, don't change anything):</p>
 <ol class="wb-list wb-verify">

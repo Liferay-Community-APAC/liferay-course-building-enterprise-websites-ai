@@ -357,6 +357,7 @@ of this workspace's running DXP.
 📋 **After the prompt:**
 1. **Restart your agent session** (close and reopen the chat, or reload the VS Code window). Agents read their MCP configuration only when a session starts.
 2. Approve the project's `liferay` server if your agent asks (Claude Code does, for servers in `.mcp.json`).
+3. **GitHub Copilot:** if the chat later shows *1 workspace customization needs an update to keep working*, click **Review Migrations**, then **Migrate…** and **Migrate**. Copilot's new agent runtime reads MCP servers from `.mcp.json`, so it moves `liferay` there from `.vscode/mcp.json`. The server keeps working, and `.mcp.json` is git-ignored too.
 
 ✅ **Verify** (look, don't change anything):
 1. *Global Menu* → *Control Panel* → *Instance Settings* → *Platform* → *MCP Server*: **Enabled** is checked. Don't change it.
