@@ -425,9 +425,9 @@ Name each container exactly as above (the names show in the page editor's
 Browser panel). The Header Branding and Footer Branding Image fragments are
 Clarity's logo (Level 7 maps it): keep them no wider than 200px.
 Turn off the Classic theme's own header and footer on both masters. Apply
-the Primary Master Page to every page from 3.1. Deploy, and confirm from
-the log and from the pages' data that both masters exist and each page
-uses the primary one.
+the Primary Master Page to every page from 3.1. Deploy with
+scripts/deploy_site.sh, and confirm from the log and from the pages' data
+that both masters exist and each page uses the primary one.
 </code></pre></div>
 <p class="wb wb-verify-label">✅ <strong>確認</strong>（見るだけで、何も変更しません）:</p>
 <ol class="wb-list wb-verify">
@@ -456,8 +456,8 @@ in a new tab.
 Then point the Menu Display fragments of both master pages at them: the
 header one at Header Page Menu (on both masters), and the three footer ones
 at Footer Resources Menu, Footer Company Menu and Footer Legal Menu, in that
-order. Deploy, then count each menu's items over the API and compare with
-the brief.
+order. Deploy with scripts/deploy_site.sh, then count each menu's items
+over the API and compare with the brief.
 </code></pre></div>
 <p class="wb wb-verify-label">✅ <strong>確認</strong>（見るだけで、何も変更しません）:</p>
 <ol class="wb-list wb-verify">
@@ -503,7 +503,7 @@ the brief.
 <p class="wb wb-goal">🎯 <strong>目標:</strong> <strong>Secondary Master Page</strong> を使い、Liferay の Sign In ウィジェットを置いた <strong>Sign In</strong> ユーティリティページ。サイトのデフォルトのサインインページに設定します。プロンプトは自分で書きます。</p>
 <p class="wb wb-verify-label">✅ <strong>成功の目安:</strong></p>
 <ol class="wb-list wb-verify">
-<li>サインアウトして <em>Sign In</em> をクリックする: Clarity の軽めのヘッダーとフッターが、サインインフォームを囲んでいる。</li>
+<li>プライベートウィンドウで <code>http://localhost:8080/web/clarity/sign-in</code> を開く: Clarity の軽めのヘッダーとフッターが、サインインフォームを囲んでいる。ヘッダーの <strong>Sign In</strong> ボタンは、レベル 4 で追加します。</li>
 </ol>
 <h2 id="35-bonus-check-level-3-with-playwright">⭐ 3.5 — ボーナス: レベル 3 を Playwright で確認する<a aria-hidden="true" class="heading-anchor" href="#35-bonus-check-level-3-with-playwright" tabindex="-1">#</a></h2>
 <p class="wb wb-goal">🎯 <strong>目標:</strong> <code>tests/e2e/level-3.spec.ts</code>。レベル 3 の受け入れ基準（🧪）ごとに 1 つのテストを持ち、1.3 の Playwright スイートに追加します。プロンプトは自分で書きます。1.3 のプロンプトから始めて、このレベルの基準を指すようにします。</p>

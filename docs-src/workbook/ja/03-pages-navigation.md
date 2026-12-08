@@ -1,4 +1,4 @@
-<!-- source-sha: ccb6a1b222a3 -->
+<!-- source-sha: 4c06ff1ee7da -->
 # レベル 3 — ページ、マスターページ、ナビゲーション
 
 ⏱ **約 70 分**（講義とナレッジチェックを含む）· **前提:** レベル 2
@@ -117,9 +117,9 @@ Name each container exactly as above (the names show in the page editor's
 Browser panel). The Header Branding and Footer Branding Image fragments are
 Clarity's logo (Level 7 maps it): keep them no wider than 200px.
 Turn off the Classic theme's own header and footer on both masters. Apply
-the Primary Master Page to every page from 3.1. Deploy, and confirm from
-the log and from the pages' data that both masters exist and each page
-uses the primary one.
+the Primary Master Page to every page from 3.1. Deploy with
+scripts/deploy_site.sh, and confirm from the log and from the pages' data
+that both masters exist and each page uses the primary one.
 ```
 
 ✅ **確認**（見るだけで、何も変更しません）:
@@ -153,8 +153,8 @@ in a new tab.
 Then point the Menu Display fragments of both master pages at them: the
 header one at Header Page Menu (on both masters), and the three footer ones
 at Footer Resources Menu, Footer Company Menu and Footer Legal Menu, in that
-order. Deploy, then count each menu's items over the API and compare with
-the brief.
+order. Deploy with scripts/deploy_site.sh, then count each menu's items
+over the API and compare with the brief.
 ```
 
 ✅ **確認**（見るだけで、何も変更しません）:
@@ -206,7 +206,7 @@ the brief.
 🎯 **目標:** **Secondary Master Page** を使い、Liferay の Sign In ウィジェットを置いた **Sign In** ユーティリティページ。サイトのデフォルトのサインインページに設定します。プロンプトは自分で書きます。
 
 ✅ **成功の目安:**
-1. サインアウトして *Sign In* をクリックする: Clarity の軽めのヘッダーとフッターが、サインインフォームを囲んでいる。
+1. プライベートウィンドウで `http://localhost:8080/web/clarity/sign-in` を開く: Clarity の軽めのヘッダーとフッターが、サインインフォームを囲んでいる。ヘッダーの **Sign In** ボタンは、レベル 4 で追加します。
 
 ### ⭐ 3.5 — ボーナス: レベル 3 を Playwright で確認する
 

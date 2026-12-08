@@ -4,7 +4,7 @@
 2. Membership type: Open.
 3. Languages: only English (United States), the default, and Spanish (Spain).
 4. The accessibility menu, for clarity-public only: a group-scoped OSGi .config with the
-   instance's companyWebId and the site's numeric groupId (both resolved at run time), written
+   instance's numeric companyId and the site's numeric groupId (both resolved at run time), written
    to bundles/osgi/configs (applies live) and configs/local/osgi/configs.
 
 1 to 3 go through PUT /o/headless-admin-site/v1.0/sites/clarity-public (a full replacement of
@@ -124,8 +124,13 @@ def read_properties(path):
 	return props
 
 
-def company_web_id(lr):
-	"""The instance's web id: the Portal Instances API first, then company.default.web.id."""
+def company_id(lr):
+	"""The instance's numeric company id, from the Portal Instances API.
+
+	The .config needs companyId, not companyWebId: a file with companyWebId applies when it's
+	written to bundles/osgi/configs, but the copy in configs/local/osgi/configs, which the
+	container copies in at every start, isn't applied at startup, and the menu reads off after a
+	restart (2026.q3.10)."""
 
 	status, body = lr.request("GET", "/o/headless-portal-instances/v1.0/portal-instances", raise_errors=False)
 
@@ -133,34 +138,23 @@ def company_web_id(lr):
 		instances = (body or {}).get("items") or []
 
 		if len(instances) == 1:
-			return instances[0]["portalInstanceId"], "Portal Instances API"
+			return instances[0]["companyId"]
 
 		for instance in instances:
 			if instance.get("virtualHost") == "localhost":
-				return instance["portalInstanceId"], "Portal Instances API (virtual host localhost)"
+				return instance["companyId"]
 
-	for relative in (
-			("bundles", "portal-ext.properties"), ("bundles", "portal-setup-wizard.properties"),
-			("configs", "local", "portal-ext.properties"), ("configs", "common", "portal-ext.properties"),
-			("configs", "common", "portal-setup-wizard.properties")):
-		value = read_properties(os.path.join(ROOT, *relative)).get("company.default.web.id")
-
-		if value:
-			return value, "/".join(relative)
-
-	raise SystemExit(
-		"Couldn't resolve the instance's web id (Portal Instances API answered "
-		f"{status}, and no company.default.web.id in the portal properties).")
+	raise SystemExit(f"Couldn't read the instance's company id (Portal Instances API answered {status}).")
 
 
 def ensure_accessibility_menu(lr, sites):
 	print("Accessibility menu:")
-	web_id, source = company_web_id(lr)
+	company = company_id(lr)
 	group_id = sites[PUBLIC]["id"]
-	print(f"  companyWebId {web_id} (from {source}), groupId {group_id} ({PUBLIC})")
+	print(f"  companyId {company}, groupId {group_id} ({PUBLIC})")
 
 	wanted = {
-		"companyWebId": f'"{web_id}"',
+		"companyId": f'L"{company}"',
 		"enableAccessibilityMenu": 'B"true"',
 		"groupId": f'L"{group_id}"',
 	}
@@ -174,9 +168,7 @@ def ensure_accessibility_menu(lr, sites):
 		path = os.path.join(directory, file_name)
 		current = read_properties(path)
 
-		# DXP rewrites the file in bundles/osgi/configs with companyId in place of companyWebId
-		if all(current.get(k) == v for k, v in wanted.items() if k != "companyWebId") and (
-				current.get("companyWebId") == wanted["companyWebId"] or current.get("companyId")):
+		if all(current.get(k) == v for k, v in wanted.items()) and "companyWebId" not in current:
 			print(f"  unchanged {os.path.relpath(path, ROOT)}")
 			continue
 

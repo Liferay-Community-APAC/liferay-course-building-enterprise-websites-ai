@@ -114,9 +114,9 @@ Name each container exactly as above (the names show in the page editor's
 Browser panel). The Header Branding and Footer Branding Image fragments are
 Clarity's logo (Level 7 maps it): keep them no wider than 200px.
 Turn off the Classic theme's own header and footer on both masters. Apply
-the Primary Master Page to every page from 3.1. Deploy, and confirm from
-the log and from the pages' data that both masters exist and each page
-uses the primary one.
+the Primary Master Page to every page from 3.1. Deploy with
+scripts/deploy_site.sh, and confirm from the log and from the pages' data
+that both masters exist and each page uses the primary one.
 ```
 
 ✅ **Verify** (look, don't change anything):
@@ -150,8 +150,8 @@ in a new tab.
 Then point the Menu Display fragments of both master pages at them: the
 header one at Header Page Menu (on both masters), and the three footer ones
 at Footer Resources Menu, Footer Company Menu and Footer Legal Menu, in that
-order. Deploy, then count each menu's items over the API and compare with
-the brief.
+order. Deploy with scripts/deploy_site.sh, then count each menu's items
+over the API and compare with the brief.
 ```
 
 ✅ **Verify** (look, don't change anything):
@@ -203,7 +203,7 @@ Optional, for when you finish early. The next level doesn't depend on them.
 🎯 **Goal:** a **Sign In** utility page that uses the **Secondary Master Page** and holds Liferay's Sign In widget, set as the site's default sign-in page. Write the prompt yourself.
 
 ✅ **Success looks like:**
-1. Sign out and click *Sign In*: Clarity's lighter header and footer surround the sign-in form.
+1. In a private window, open `http://localhost:8080/web/clarity/sign-in`: Clarity's lighter header and footer surround the sign-in form. The header gets its **Sign In** button in Level 4.
 
 ### ⭐ 3.5 — Bonus: check Level 3 with Playwright
 

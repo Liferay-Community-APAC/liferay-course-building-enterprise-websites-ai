@@ -50,12 +50,13 @@ Some site settings are group-scoped OSGi configurations, for example the **acces
 
 ```properties
 # com.liferay.accessibility.menu.web.internal.configuration.AccessibilityMenuConfiguration.scoped~clarity-public.config
-companyWebId="clarityvisionsolutions.com"
+companyId=L"<company id>"
 enableAccessibilityMenu=B"true"
 groupId=L"<site id>"
 ```
 
-- **Only `companyWebId` + a numeric `groupId` resolved.** `groupKey="<site name>"` and `siteExternalReferenceCode="<erc>"` were stored and then **ignored**, and with `groupKey` unresolved the setting applied **company-wide** (every site showed it) until reverted. Always read the site id at run time, never hard-code it, and check another site afterwards.
+- **Use the numeric `companyId`, not `companyWebId`.** Read it from `GET /o/headless-portal-instances/v1.0/portal-instances` (`items[].companyId`). A file with `companyWebId` applies when written to `bundles/osgi/configs`, and DXP rewrites that copy with `companyId`. But the copy in `configs/local/osgi/configs`, which the container copies in at every start, isn't applied at startup: after `docker compose restart liferay` the setting reads off although the file says `true`. With `companyId` it survives the restart (verified on 2026.q3.10).
+- **Only a numeric `groupId` resolved.** `groupKey="<site name>"` and `siteExternalReferenceCode="<erc>"` were stored and then **ignored**, and with `groupKey` unresolved the setting applied **company-wide** (every site showed it) until reverted. Always read the site id at run time, never hard-code it, and check another site afterwards.
 - Without `companyId`/`companyWebId`, file install rejects GROUP scope: `required property companyId is missing`.
 - **Inside a site initializer, prefer `site-settings.json`** (`[{"pid": "…", "properties": {…}}]`): it injects the site's own ids, so it's portable (`rules/site-initializer-format.md`).
 - Check it in the UI: Site Settings → the setting's screen, or `/group/<site>/~/control_panel/manage?p_p_id=com_liferay_site_admin_web_portlet_SiteSettingsPortlet&_com_liferay_site_admin_web_portlet_SiteSettingsPortlet_mvcRenderCommandName=/configuration_admin/edit_configuration&_com_liferay_site_admin_web_portlet_SiteSettingsPortlet_factoryPid=<PID>`.
