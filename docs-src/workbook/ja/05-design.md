@@ -1,4 +1,4 @@
-<!-- source-sha: aba6e3ac2ee7 -->
+<!-- source-sha: 939b3269003c -->
 # レベル 5 — デザイン: スタイルブック、Theme CSS、ファビコン、ロゴ
 
 ⏱ **約 45 分**（講義とナレッジチェックを含む）· **前提:** レベル 3 と 4
@@ -42,11 +42,12 @@ resolving it.
 Using the theme-and-design skill, add a style book named "Clarity Style
 Book" for the Classic theme to client-extensions/clarity-site, setting only
 the Primary theme color to #187373, and make it the site's default style
-book. Deploy and confirm the style book exists and is the default.
+book. Deploy with scripts/deploy_site.sh and confirm the style book exists
+and is the default.
 ```
 
 ✅ **確認**（見るだけで、何も変更しません）:
-1. *Site Menu* → *Design* → *Style Books*: **Clarity Style Book** に *Default* と表示されています。
+1. *Site Menu* → *Design* → *Style Books*: **Clarity Style Book** がデフォルトになっています（カードのチェックマーク）。
 2. それを開き、*Color System* → *Theme Colors*: *Primary* が `#187373` で、プレビューのボタンが青緑色です。公開せずにスタイルブックエディターを離れます。
 3. **Home** を開きます。*Explore Products* ボタンが青緑色です。
 
@@ -108,9 +109,10 @@ and set the Clarity Favicon and the logo
 context-source/assets/branding/clarity-logo-c.png on the site's public
 pages. Use the site initializer where it supports a setting and the
 headless APIs where it doesn't, and tell me which you used for each.
-Redeploy (the Theme CSS must already be registered when the initializer
-imports the masters), then fetch the Home page as Guest and show me the
-stylesheet link of Clarity Theme CSS and the favicon link in its HTML.
+Redeploy with scripts/deploy_site.sh (the Theme CSS must already be
+registered when the initializer imports the masters), then fetch the Home
+page as Guest and show me the stylesheet link of Clarity Theme CSS and the
+favicon link in its HTML.
 ```
 
 ✅ **確認**（見るだけで、何も変更しません）:

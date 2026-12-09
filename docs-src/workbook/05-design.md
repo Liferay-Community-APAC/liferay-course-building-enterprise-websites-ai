@@ -39,11 +39,12 @@ Then start a new agent session (the workbook's *Working rules* say how for your 
 Using the theme-and-design skill, add a style book named "Clarity Style
 Book" for the Classic theme to client-extensions/clarity-site, setting only
 the Primary theme color to #187373, and make it the site's default style
-book. Deploy and confirm the style book exists and is the default.
+book. Deploy with scripts/deploy_site.sh and confirm the style book exists
+and is the default.
 ```
 
 ✅ **Verify** (look, don't change anything):
-1. *Site Menu* → *Design* → *Style Books*: **Clarity Style Book** is marked *Default*.
+1. *Site Menu* → *Design* → *Style Books*: **Clarity Style Book** is marked as the default: the check mark on its card.
 2. Open it → *Color System* → *Theme Colors*: *Primary* is `#187373`, and the preview's buttons are teal. Leave the style book editor without publishing.
 3. Open **Home**: the *Explore Products* button is teal.
 
@@ -105,9 +106,10 @@ and set the Clarity Favicon and the logo
 context-source/assets/branding/clarity-logo-c.png on the site's public
 pages. Use the site initializer where it supports a setting and the
 headless APIs where it doesn't, and tell me which you used for each.
-Redeploy (the Theme CSS must already be registered when the initializer
-imports the masters), then fetch the Home page as Guest and show me the
-stylesheet link of Clarity Theme CSS and the favicon link in its HTML.
+Redeploy with scripts/deploy_site.sh (the Theme CSS must already be
+registered when the initializer imports the masters), then fetch the Home
+page as Guest and show me the stylesheet link of Clarity Theme CSS and the
+favicon link in its HTML.
 ```
 
 ✅ **Verify** (look, don't change anything):
