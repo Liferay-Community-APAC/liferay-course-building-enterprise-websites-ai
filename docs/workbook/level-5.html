@@ -354,11 +354,12 @@ resolving it.
 <div class="copy-frame copy-frame-code"><button aria-label="Copy to clipboard" class="copy-btn" type="button"><svg class="icon-copy" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="16"><rect height="13" rx="2" width="13" x="9" y="9"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg><svg class="icon-check" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="16"><polyline points="20 6 9 17 4 12"></polyline></svg></button><pre><code>Using the theme-and-design skill, add a style book named "Clarity Style
 Book" for the Classic theme to client-extensions/clarity-site, setting only
 the Primary theme color to #187373, and make it the site's default style
-book. Deploy and confirm the style book exists and is the default.
+book. Deploy with scripts/deploy_site.sh and confirm the style book exists
+and is the default.
 </code></pre></div>
 <p class="wb wb-verify-label">✅ <strong>Verify</strong> (look, don't change anything):</p>
 <ol class="wb-list wb-verify">
-<li><em>Site Menu</em> → <em>Design</em> → <em>Style Books</em>: <strong>Clarity Style Book</strong> is marked <em>Default</em>.</li>
+<li><em>Site Menu</em> → <em>Design</em> → <em>Style Books</em>: <strong>Clarity Style Book</strong> is marked as the default: the check mark on its card.</li>
 <li>Open it → <em>Color System</em> → <em>Theme Colors</em>: <em>Primary</em> is <code>#187373</code>, and the preview's buttons are teal. Leave the style book editor without publishing.</li>
 <li>Open <strong>Home</strong>: the <em>Explore Products</em> button is teal.</li>
 </ol>
@@ -410,9 +411,10 @@ and set the Clarity Favicon and the logo
 context-source/assets/branding/clarity-logo-c.png on the site's public
 pages. Use the site initializer where it supports a setting and the
 headless APIs where it doesn't, and tell me which you used for each.
-Redeploy (the Theme CSS must already be registered when the initializer
-imports the masters), then fetch the Home page as Guest and show me the
-stylesheet link of Clarity Theme CSS and the favicon link in its HTML.
+Redeploy with scripts/deploy_site.sh (the Theme CSS must already be
+registered when the initializer imports the masters), then fetch the Home
+page as Guest and show me the stylesheet link of Clarity Theme CSS and the
+favicon link in its HTML.
 </code></pre></div>
 <p class="wb wb-verify-label">✅ <strong>Verify</strong> (look, don't change anything):</p>
 <ol class="wb-list wb-verify">
