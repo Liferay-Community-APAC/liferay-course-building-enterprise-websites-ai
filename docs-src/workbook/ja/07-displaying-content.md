@@ -1,4 +1,4 @@
-<!-- source-sha: d6d2095edd37 -->
+<!-- source-sha: 8731945d6a35 -->
 # レベル 7 — コンテンツの表示: マッピング、表示ページ、コレクション
 
 ⏱ **約 90 分**（講義とナレッジチェックを含む）· **前提:** レベル 3、4、6
@@ -57,7 +57,8 @@ master only) to logo-full-name-vector, each linking to the Home page and
 no wider than 200px. Find each file in the Space by
 its title, map by a reference that survives a rebuild (an ERC, not a
 numeric id) if the format allows it, and tell me which form you used.
-Deploy, then fetch Home as Guest and list the image URLs it renders.
+Deploy with scripts/deploy_site.sh, then fetch Home as Guest and list
+the image URLs it renders.
 ```
 
 ✅ **確認**（見るだけで、何も変更しません）:
@@ -90,8 +91,9 @@ client-extensions/clarity-site, both marked default for their structure:
   context-source/design-reference/compositions/display-composition-leadership-profile.zip:
   portrait on the left; name, job title and bio on the right.
 
-Deploy, then fetch one article's and one profile's display page URL as
-Guest and confirm they render their own fields. Give me both URLs.
+Deploy with scripts/deploy_site.sh, then fetch one article's and one
+profile's display page URL as Guest and confirm they render their own
+fields. Give me both URLs.
 ```
 
 ✅ **確認**（見るだけで、何も変更しません）:
@@ -124,8 +126,8 @@ most 3 items. On Home, put a Collection Display of it in the "Helpful
 Articles" container, one column on mobile, without pagination, rendering
 each item with the Clarity Card fragment: card-image → image, category →
 the entry's Articles category, card-title → title, summary → headline,
-card-link → the entry's display page. Deploy and check as Guest that the
-three cards render with their links.
+card-link → the entry's display page. Deploy with scripts/deploy_site.sh
+and check as Guest that the three cards render with their links.
 ```
 
 ✅ **確認**（見るだけで、何も変更しません）:
@@ -162,7 +164,8 @@ the Marketing Space that have that category. On the FAQ page:
   as on Home;
 - "FAQ Content" and "Promoted Articles" fixed width.
 
-Deploy and check as Guest that every question appears under its category.
+Deploy with scripts/deploy_site.sh and check as Guest that every question
+appears under its category.
 ```
 
 ✅ **確認**（見るだけで、何も変更しません）:
@@ -196,7 +199,8 @@ Paragraph mapped to message and a Clarity Button (borderless, primary,
 small, inverted) whose text maps to linkText and whose link maps to
 linkURL. Give the bar the "Color Brand Primary" background and the
 paragraph the "Color Neutral 0" text color from Clarity Theme CSS. Deploy
-and check every page using the primary master shows it.
+with scripts/deploy_site.sh and check every page using the primary master
+shows it.
 ```
 
 ✅ **確認**（見るだけで、何も変更しません）:
