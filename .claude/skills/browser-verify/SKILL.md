@@ -31,6 +31,7 @@ npm init -y
 npm install playwright-core
 ```
 
+- **`cd` into the directory first.** `npm init -y --prefix <dir>` ignores `--prefix` and writes `package.json` in the current directory, which overwrote the workspace root's on 2026.q3.10 (2026-12-09).
 - `playwright-core` downloads no browser. The scripts launch with `channel: 'chrome'`, which finds the installed Google Chrome; pass `--executable-path <chrome>` if it is somewhere unusual.
 - **Run the scripts from that directory.** `lib.mjs` resolves `playwright-core` from the current directory, not from its own location, so the skill folder stays free of `node_modules`.
 - In Git Bash, prefix commands with `MSYS_NO_PATHCONV=1`, or `--path /web/...` is rewritten into `C:/Program Files/Git/web/...` (the script detects it and stops). With it set, `/c/...` paths are no longer converted either, so pass the script and `--workspace` paths as `C:/...`, not `$PWD`.

@@ -58,8 +58,8 @@ colors, and needs no theme other than Classic:
 5. FAQ Question and Answer Pair: an accessible disclosure with editable
    text "main-text" (the question) and rich text "answer-text".
 
-Deploy, and check in the log that addFragmentEntries ran and none of the
-fragments failed to compile.
+Deploy with scripts/deploy_site.sh, and check in the log that
+addFragmentEntries ran and none of the fragments failed to compile.
 ```
 
 ✅ **Verify** (look, don't change anything):
@@ -72,7 +72,7 @@ fragments failed to compile.
 🧪 **Acceptance criteria** (what the level's Playwright check tests, in ⭐ Extras):
 
 - **AC 4.1-1** · *Browser, as the admin:* *Design* → *Fragments* → **Clarity Components** lists Search Button, Login and User Menu, Clarity Button, Clarity Card and FAQ Question and Answer Pair, all approved, none in draft.
-- **AC 4.1-2** · *Browser, as the admin:* in the Clarity Components set's export, Search Button's configuration has `iconName`, `iconSize`, `link`, `hideLabel` and `buttonLabel`, with the defaults from the prompt.
+- **AC 4.1-2** · *Browser, as the admin:* in the ZIP that the Clarity Components set's *Export* action downloads (its ⋮ menu in the sets list), Search Button's configuration has `iconName`, `iconSize`, `link`, `hideLabel` and `buttonLabel`, with the defaults from the prompt.
 - **AC 4.1-3** · *Browser, as the admin:* in the same export, Clarity Card's HTML has the editables `card-image`, `category`, `card-title`, `summary` and `card-link`.
 
 ### 4.2 — Put the custom fragments in the master pages
@@ -87,9 +87,9 @@ Use the scaffold-fragment and manage-pages skills.
 In client-extensions/clarity-site, add the Search Button and Login and User
 Menu fragments to the "Header User Actions" container of both master pages,
 in that order. Configure the Search Button's link to the Search page
-(/search-results). Deploy (fragments before pages: follow the deploy order
-the site-initializer rules describe), and confirm on a rendered page as
-Guest that both appear.
+(/search-results). Deploy with scripts/deploy_site.sh (fragments before
+pages: follow the deploy order the site-initializer rules describe), and
+confirm on a rendered page as Guest that both appear.
 ```
 
 ✅ **Verify** (look, don't change anything):
@@ -120,12 +120,13 @@ them; don't import the zips.
 Home: a "Banner" container holding a fixed-width "Banner Content"
 container with a two-column grid (left: heading "Elevate Your Brand with
 Premium Eyewear", a paragraph and a Clarity Button "Explore Products" to
-/products; right: an Image fragment), a "Clarity Solutions Promo" container with a
-"Content Wrapper" (heading, paragraph, Image), a "See the Difference"
-section with three short value statements, a "Helpful Articles" container
-(a heading only for now; Level 7 adds the collection) and a "Distributor
-Promo" container (heading "Become a Clarity Distributor", a paragraph and a
-Clarity Button to /contact-us).
+/web/clarity/products; right: an Image fragment), a "Clarity Solutions
+Promo" container with a "Content Wrapper" (heading, paragraph, Image), a
+"See the Difference" section with three short value statements, a
+"Helpful Articles" container (a heading only for now; Level 7 adds the
+collection) and a "Distributor Promo" container (heading "Become a
+Clarity Distributor", a paragraph and a Clarity Button to
+/web/clarity/contact-us).
 
 FAQ: a two-column grid with an Image fragment on the left and an "FAQ
 Content" container on the right holding four "FAQ Section" containers, one
@@ -134,7 +135,7 @@ per FAQ category in context-source/content/faqs.json, each with a heading
 container with a heading.
 
 Use Clarity Button and built-in fragments only, name every container as
-written, and deploy.
+written, and deploy with scripts/deploy_site.sh.
 ```
 
 ✅ **Verify** (look, don't change anything):

@@ -1,4 +1,4 @@
-<!-- source-sha: f2d29a8c82c8 -->
+<!-- source-sha: 141281e54b9f -->
 # レベル 4 — フラグメントとページコンポジション
 
 ⏱ **約 50 分**（講義とナレッジチェックを含む）· **前提:** レベル 3
@@ -61,8 +61,8 @@ colors, and needs no theme other than Classic:
 5. FAQ Question and Answer Pair: an accessible disclosure with editable
    text "main-text" (the question) and rich text "answer-text".
 
-Deploy, and check in the log that addFragmentEntries ran and none of the
-fragments failed to compile.
+Deploy with scripts/deploy_site.sh, and check in the log that
+addFragmentEntries ran and none of the fragments failed to compile.
 ```
 
 ✅ **確認**（見るだけで、何も変更しません）:
@@ -75,7 +75,7 @@ fragments failed to compile.
 🧪 **受け入れ基準**（このレベルの Playwright チェックがテストする内容。⭐ エクストラにあります）:
 
 - **AC 4.1-1** · *ブラウザー（管理者として）:* *Design* → *Fragments* → **Clarity Components** に Search Button、Login and User Menu、Clarity Button、Clarity Card、FAQ Question and Answer Pair があり、すべて承認済みで、下書きのものはない。
-- **AC 4.1-2** · *ブラウザー（管理者として）:* Clarity Components セットのエクスポートで、Search Button の設定に `iconName`、`iconSize`、`link`、`hideLabel`、`buttonLabel` があり、プロンプトのデフォルト値を持つ。
+- **AC 4.1-2** · *ブラウザー（管理者として）:* Clarity Components セットの *Export* アクション（セット一覧の ⋮ メニュー）でダウンロードした ZIP で、Search Button の設定に `iconName`、`iconSize`、`link`、`hideLabel`、`buttonLabel` があり、プロンプトのデフォルト値を持つ。
 - **AC 4.1-3** · *ブラウザー（管理者として）:* 同じエクスポートで、Clarity Card の HTML にエディタブル `card-image`、`category`、`card-title`、`summary`、`card-link` がある。
 
 ### 4.2 — カスタムフラグメントをマスターページに置く
@@ -90,9 +90,9 @@ Use the scaffold-fragment and manage-pages skills.
 In client-extensions/clarity-site, add the Search Button and Login and User
 Menu fragments to the "Header User Actions" container of both master pages,
 in that order. Configure the Search Button's link to the Search page
-(/search-results). Deploy (fragments before pages: follow the deploy order
-the site-initializer rules describe), and confirm on a rendered page as
-Guest that both appear.
+(/search-results). Deploy with scripts/deploy_site.sh (fragments before
+pages: follow the deploy order the site-initializer rules describe), and
+confirm on a rendered page as Guest that both appear.
 ```
 
 ✅ **確認**（見るだけで、何も変更しません）:
@@ -123,12 +123,13 @@ them; don't import the zips.
 Home: a "Banner" container holding a fixed-width "Banner Content"
 container with a two-column grid (left: heading "Elevate Your Brand with
 Premium Eyewear", a paragraph and a Clarity Button "Explore Products" to
-/products; right: an Image fragment), a "Clarity Solutions Promo" container with a
-"Content Wrapper" (heading, paragraph, Image), a "See the Difference"
-section with three short value statements, a "Helpful Articles" container
-(a heading only for now; Level 7 adds the collection) and a "Distributor
-Promo" container (heading "Become a Clarity Distributor", a paragraph and a
-Clarity Button to /contact-us).
+/web/clarity/products; right: an Image fragment), a "Clarity Solutions
+Promo" container with a "Content Wrapper" (heading, paragraph, Image), a
+"See the Difference" section with three short value statements, a
+"Helpful Articles" container (a heading only for now; Level 7 adds the
+collection) and a "Distributor Promo" container (heading "Become a
+Clarity Distributor", a paragraph and a Clarity Button to
+/web/clarity/contact-us).
 
 FAQ: a two-column grid with an Image fragment on the left and an "FAQ
 Content" container on the right holding four "FAQ Section" containers, one
@@ -137,7 +138,7 @@ per FAQ category in context-source/content/faqs.json, each with a heading
 container with a heading.
 
 Use Clarity Button and built-in fragments only, name every container as
-written, and deploy.
+written, and deploy with scripts/deploy_site.sh.
 ```
 
 ✅ **確認**（見るだけで、何も変更しません）:
