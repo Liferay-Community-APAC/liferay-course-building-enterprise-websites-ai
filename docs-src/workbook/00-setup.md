@@ -4,8 +4,6 @@
 
 **What you'll build:** the course repository open in VS Code, Liferay DXP running on PostgreSQL, your AI agent connected to Liferay's MCP server, and the two context files every later session reads. Do this once, on the first morning.
 
-▶ **Watch first:** [Setup with Option A (Docker)](../walkthroughs/setup-option-a.html) ([日本語](../walkthroughs/setup-option-a.ja.html)), a 4-minute narrated walkthrough. It was recorded before Setup was shortened: there you create `admin.properties` by hand and turn on MCP in a separate step, both of which S.3 now does in one prompt.
-
 **Key terms**
 - **Workspace root:** the `bewl-ai` folder you open in VS Code. Its terminal opens there, and every command runs there unless a step says otherwise.
 - **Context files:** `solution-context.md` (what Clarity is building) and `solution-index.yaml` (what's done and what's left). A new agent session picks the project up from them.
