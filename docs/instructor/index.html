@@ -388,7 +388,7 @@ git clone https://github.com/Liferay-Community-APAC/liferay-course-building-ente
 <p>Open <code>~/courses/bewl-ai</code> in VS Code, trust the folder, open the terminal and your agent's chat.</p>
 </li>
 <li>
-<p><strong>Run the whole workbook</strong>: Setup S.1 to S.5, then Levels 1 to 13, including the verify steps. It takes most of a day. Note the prompts where your agent needed help: learners' agents will too.</p>
+<p><strong>Run the whole workbook</strong>: Setup S.1 to S.4, then Levels 1 to 13, including the verify steps. It takes most of a day. Note the prompts where your agent needed help: learners' agents will too.</p>
 </li>
 <li><strong>Check the result</strong> with <a href="demos-kickoff.html#d11-tour-of-the-finished-clarity-site">demo D1.1</a>: Home as Guest and as Terrence. Then stop Liferay (Option A: <code>docker compose stop</code> at the workspace root, and the data stays in Docker volumes; Option B: <code>blade server stop</code>, and the data stays in your PostgreSQL). Use the option most of the room will use; if you can, try the other one once, so you can help both.</li>
 <li><strong>Keep the build.</strong> Don't reset it before the course. Every copy of the course uses the same database (Option A: the Compose project <code>clarity</code>, with containers <code>clarity-postgres</code> and <code>clarity-liferay</code> and their volumes; Option B: <code>lportal</code> on <code>localhost:5432</code>), so a second clone on the same laptop would share it: keep one copy.</li>
@@ -413,7 +413,7 @@ git clone https://github.com/Liferay-Community-APAC/liferay-course-building-ente
 </ul>
 </li>
 <li>
-<p><strong>Then demo S.1</strong> (<a href="demos-setup.html#d14-setup-s1-on-the-projector">D1.4</a>) and let learners run S.1 to S.5 at their own pace while you walk the room.</p>
+<p><strong>Then demo S.1</strong> (<a href="demos-setup.html#d14-setup-s1-on-the-projector">D1.4</a>) and let learners run S.1 to S.4 at their own pace while you walk the room.</p>
 </li>
 </ol>
 <h2 id="running-the-hands-on-blocks">Running the hands-on blocks<a aria-hidden="true" class="heading-anchor" href="#running-the-hands-on-blocks" tabindex="-1">#</a></h2>
@@ -556,7 +556,7 @@ git clone https://github.com/Liferay-Community-APAC/liferay-course-building-ente
 <tr>
 <td><code>clarity-liferay</code> restarts in a loop, or exits with code 137</td>
 <td>Docker doesn't have enough memory</td>
-<td>Raise it to 8 GB or more (Setup S.2, Option A's step 1), then <code>docker compose up -d</code>. Or move the learner to Option B.</td>
+<td>Raise it to 8 GB or more (Setup S.2, <em>If it doesn't match</em>), then <code>docker compose up -d --wait</code>. Or move the learner to Option B.</td>
 </tr>
 <tr>
 <td>Linux: the agent can't read <code>bundles/logs</code></td>
@@ -566,12 +566,12 @@ git clone https://github.com/Liferay-Community-APAC/liferay-course-building-ente
 <tr>
 <td>Liferay won't start: database connection refused</td>
 <td>PostgreSQL isn't running</td>
-<td>Option A: <code>docker compose up -d</code>, wait for <em>healthy</em>. Option B: start the learner's PostgreSQL first (Windows zip: the <code>pg_ctl.exe … start</code> line of Setup S.2, after every reboot), then Liferay again.</td>
+<td>Option A: <code>docker compose up -d --wait</code>. Option B: start the learner's PostgreSQL first (Windows zip: the <code>pg_ctl.exe … start</code> line of Setup S.2, after every reboot), then Liferay again.</td>
 </tr>
 <tr>
 <td>Option B: every API call is 403, or the Clarity admin can't sign in</td>
 <td>The bundle started once with its sample data</td>
-<td>Stop Liferay, drop and create the <code>lportal</code> database, delete <code>bundles/data</code> and <code>bundles/osgi/state</code>, start again (Setup S.2, Option B's step 3).</td>
+<td>Stop Liferay, delete <code>bundles/</code>, drop and create the <code>lportal</code> database, run <code>scripts/setup_bundle.sh</code> again, start again (Setup S.2, Option B's step 2).</td>
 </tr>
 <tr>
 <td>A CMS structure delete or a new entry hangs Liferay</td>
@@ -590,8 +590,8 @@ git clone https://github.com/Liferay-Community-APAC/liferay-course-building-ente
 </tr>
 <tr>
 <td><code>/o/mcp</code> answers 404</td>
-<td>The MCP Server instance setting is off</td>
-<td>Rerun prompt S.4.</td>
+<td>The MCP Server instance setting is off: <code>configs/local/osgi/configs</code> is missing its <code>MCPServerConfiguration.config</code>, or someone saved it off in Instance Settings</td>
+<td>Rerun prompt S.3: it turns it on with the skill.</td>
 </tr>
 <tr>
 <td>Docker, Java or Blade can't be installed or run at all, or the computer has 8 GB</td>

@@ -72,7 +72,7 @@ The workspace's `.vscode/settings.json` also stops Copilot from reading the cour
 - **Requirement IDs (R1 to R13):** Clarity's requirements, from section 8 of `context-source/clarity-brief.md`. `solution-index.yaml` tracks which are done.
 - **Skills:** instructions in `.claude/skills/` (or `.agents/skills/`) that tell your agent how Liferay behaves. You don't have to name them: the agent loads them from the prompt's wording. Naming one helps a less capable agent.
 - **Workspace root:** the `bewl-ai` folder you open in VS Code (Exercise S.0). VS Code's terminal opens there.
-- **MCP:** the Model Context Protocol, a standard way for an AI agent to use tools. Liferay's MCP server exposes Liferay's headless APIs as tools for your agent (Exercise S.4).
+- **MCP:** the Model Context Protocol, a standard way for an AI agent to use tools. Liferay's MCP server exposes Liferay's headless APIs as tools for your agent (Exercise S.3).
 
 ## Roadmap
 

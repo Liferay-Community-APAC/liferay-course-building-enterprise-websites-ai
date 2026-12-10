@@ -1,4 +1,4 @@
-<!-- source-sha: 8deea7e340c8 -->
+<!-- source-sha: 5d5494b340be -->
 # Liferay と AI でエンタープライズ Web サイトを構築する — ワークブック
 
 2 日間で、Liferay DXP 2026.Q3 上に **Clarity Vision Solutions の公開エンタープライズ Web サイト**を構築します。どの演習も、AI コーディングエージェントに渡す**プロンプト**と、Liferay で自分で行う**確認**の組み合わせです。入力はエージェントが行い、あなたは画面で結果を確かめてから次に進みます。
@@ -75,7 +75,7 @@ Copilot は Claude Code や Codex と同じプロンプトとスキルを実行�
 - **要件 ID（R1 から R13）:** Clarity の要件です。`context-source/clarity-brief.md` のセクション 8 にあります。どれが完了したかは `solution-index.yaml` が記録します。
 - **スキル:** `.claude/skills/`（または `.agents/skills/`）にある指示で、Liferay の振る舞いをエージェントに教えます。名前を指定する必要はありません。エージェントはプロンプトの言葉からスキルを読み込みます。能力の低いエージェントには、名前を指定すると役立ちます。
 - **ワークスペースのルート:** VS Code で開く `bewl-ai` フォルダー（演習 S.0）。VS Code のターミナルはここで開きます。
-- **MCP:** Model Context Protocol。AI エージェントがツールを使うための標準的な方法です。Liferay の MCP サーバーは、Liferay のヘッドレス API をエージェント用のツールとして公開します（演習 S.4）。
+- **MCP:** Model Context Protocol。AI エージェントがツールを使うための標準的な方法です。Liferay の MCP サーバーは、Liferay のヘッドレス API をエージェント用のツールとして公開します（演習 S.3）。
 
 ## ロードマップ
 

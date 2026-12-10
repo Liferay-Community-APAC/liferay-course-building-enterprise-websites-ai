@@ -1,8 +1,9 @@
 #!/usr/bin/env bash
 
 #
-# Runs once, when the codespace is created: installs Blade and Chrome, and pulls the
-# PostgreSQL and Liferay images so the first start doesn't wait for them.
+# Runs once, when the codespace is created: writes the agent's admin credentials, installs
+# Blade and Chrome, and pulls the PostgreSQL and Liferay images so the first start doesn't
+# wait for them. post-start.sh then starts Liferay.
 #
 
 set -o errexit
@@ -15,6 +16,12 @@ cat > .env <<EOF
 COMPOSE_FILE=docker-compose.yml:.devcontainer/compose.codespaces.yml
 CODESPACE_LIFERAY_HOST=${CODESPACE_NAME:-localhost}-8080.${GITHUB_CODESPACES_PORT_FORWARDING_DOMAIN:-app.github.dev}
 EOF
+
+# The training admin account for the agent (workbook Setup S.3); git ignores admin.properties.
+if [[ ! -f configs/local/admin.properties ]]
+then
+	cp configs/local/admin.properties.example configs/local/admin.properties
+fi
 
 echo "Installing Blade..."
 curl --fail --location --silent --show-error \
@@ -31,4 +38,4 @@ npx --yes playwright@1.64.1 install --with-deps chrome
 echo "Pulling the PostgreSQL and Liferay images (a few GB)..."
 docker compose pull --quiet 2> /dev/null
 
-echo "Done. Start Liferay with: docker compose up -d"
+echo "Done. post-start.sh starts Liferay once your activation key is in configs/local/deploy."

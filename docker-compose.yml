@@ -1,13 +1,13 @@
 # PostgreSQL and Liferay DXP for the course. Works the same on macOS, Linux and Windows.
 #
-#   docker compose up -d                  start PostgreSQL and Liferay (the default)
-#   docker compose logs -f liferay        watch Liferay start; wait for "Server startup in"
+#   docker compose up -d --wait           start PostgreSQL and Liferay; returns once Liferay answers
+#   docker compose logs -f liferay        watch Liferay start
 #   docker compose restart liferay        restart Liferay (re-reads configs/local)
 #   docker compose stop                   stop both; your data stays in the volumes below
 #   docker compose down -v                stop both AND delete all data (a clean start)
 #
 # This is Option A (workbook Setup S.2). Option B runs Liferay without Docker, as a Tomcat
-# bundle (`blade server init`, then `blade server start`), with PostgreSQL installed on the
+# bundle (`bash scripts/setup_bundle.sh`, then `blade server start`), with PostgreSQL installed on the
 # computer or started alone here (`docker compose up -d postgres`).
 # Never run both Liferays: they share port 8080 and the database.
 #
@@ -21,7 +21,8 @@
 #   bundles/routes                   client extension OAuth routes
 #
 # At every container start, configs/local/portal-ext.properties, configs/local/osgi/configs
-# and configs/local/deploy (your activation key) are copied into the container.
+# (with the MCP Server setting) and configs/local/deploy (your activation key) are copied
+# into the container.
 #
 # Give Docker at least 8 GB of memory (Colima: colima start --memory 8; Docker Desktop on macOS:
 # Settings → Resources; Windows: %UserProfile%\.wslconfig; see the workbook's Setup chapter).
@@ -102,8 +103,12 @@ services:
       # Document library, search index and license: kept between restarts.
       - clarity-liferay-data:/opt/liferay/data
     healthcheck:
-      # Healthy once Liferay answers HTTP; the first start takes several minutes.
-      test: ["CMD", "bash", "-c", "exec 3<>/dev/tcp/127.0.0.1/8080 && printf 'GET / HTTP/1.0\\r\\n\\r\\n' >&3 && head -n 1 <&3 | grep -q '^HTTP/'"]
+      # Healthy once the portal answers 200 on /c/portal/robots, the readiness URL of Liferay's
+      # own image (LIFERAY_CONTAINER_STATUS_REQUEST_URL). Not /: Tomcat answers 404 there while
+      # the portal is still deploying or after it failed to start, and so does Liferay itself
+      # while the default site has no pages (Level 2.5 to Level 3). The first start takes
+      # several minutes; `docker compose up -d --wait` waits on this.
+      test: ["CMD", "bash", "-c", "exec 3<>/dev/tcp/127.0.0.1/8080 && printf 'GET /c/portal/robots HTTP/1.0\\r\\n\\r\\n' >&3 && head -n 1 <&3 | grep -Eq '^HTTP/1\\.[01] 200'"]
       interval: 15s
       timeout: 10s
       retries: 10

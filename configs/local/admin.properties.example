@@ -1,0 +1,7 @@
+#
+# The course's admin account, for your agent. Your agent copies this file to
+# admin.properties (git-ignored) in Setup and reads it for Basic auth, so you never type
+# the password into a chat. These are the training credentials from portal-ext.properties.
+#
+ADMIN_EMAIL=admin@clarityvisionsolutions.com
+ADMIN_PASSWORD=learn

@@ -28,14 +28,13 @@ You need Git, JDK 21 and Blade CLI 7+ (to build client extensions), Docker with 
    git clone https://github.com/Liferay-Community-APAC/liferay-course-building-enterprise-websites-ai.git bewl-ai
    ```
 2. Copy your DXP activation key into `configs/local/deploy/` (it's git-ignored). Get the free key from the [Liferay DXP Free Tier](https://one.liferay.com/p/liferay-dxp-free-tier) (*Get Activation Key*, valid for a year on `localhost`), or use a DXP developer key issued to you on one.liferay.com.
-3. Start PostgreSQL and Liferay DXP, and wait for `Server startup in` in the log (`Ctrl+C` stops following it, not Liferay). The commands are the same on all three systems:
+3. Start PostgreSQL and Liferay DXP. The command returns once Liferay answers (the first start takes several minutes), and it's the same on all three systems:
    ```bash
-   docker compose up -d
-   docker compose logs -f liferay
+   docker compose up -d --wait
    ```
-   That's **Option A, Docker**. **Option B, without Docker,** works just as well: install PostgreSQL 16 on your computer (a user `liferay`, password `liferay`, and a database `lportal`), then `blade server init`, delete the bundle's sample data (`bundles/data` and `bundles/osgi/state`) before the first start, and `blade server start --tail`. Setup S.2 in the workbook has both options step by step per system, Docker's memory setting, and Hypersonic as Option B's last resort (`configs/hypersonic/`).
+   That's **Option A, Docker**. **Option B, without Docker,** works just as well: install PostgreSQL 16 on your computer (a user `liferay`, password `liferay`, and a database `lportal`), then `bash scripts/setup_bundle.sh` (`scripts\setup_bundle.ps1` on Windows: it runs `blade server init` and removes the bundle's sample data) and `blade server start --tail`. Setup S.2 in the workbook has both options step by step per system, Docker's memory setting, and Hypersonic as Option B's last resort (`setup_bundle.sh --hypersonic`).
 4. Open `http://localhost:8080` and sign in as `admin@clarityvisionsolutions.com` / `learn`.
-5. Open your agent's chat in VS Code, and follow the workbook from **Setup S.1**.
+5. Open your agent's chat in VS Code, and follow the workbook from **Setup S.0**'s prompt: it checks your computer, and S.3 connects the agent to Liferay.
 
 This is a training environment: the passwords are shared training values, and it must not be exposed to the internet.
 

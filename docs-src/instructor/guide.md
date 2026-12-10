@@ -39,7 +39,7 @@ Do this the week before, on the laptop you'll present from. You run the whole wo
    git clone https://github.com/Liferay-Community-APAC/liferay-course-building-enterprise-websites-ai.git bewl-ai
    ```
    Open `~/courses/bewl-ai` in VS Code, trust the folder, open the terminal and your agent's chat.
-4. **Run the whole workbook**: Setup S.1 to S.5, then Levels 1 to 13, including the verify steps. It takes most of a day. Note the prompts where your agent needed help: learners' agents will too.
+4. **Run the whole workbook**: Setup S.1 to S.4, then Levels 1 to 13, including the verify steps. It takes most of a day. Note the prompts where your agent needed help: learners' agents will too.
 5. **Check the result** with [demo D1.1](demos.html#d11-tour-of-the-finished-clarity-site): Home as Guest and as Terrence. Then stop Liferay (Option A: `docker compose stop` at the workspace root, and the data stays in Docker volumes; Option B: `blade server stop`, and the data stays in your PostgreSQL). Use the option most of the room will use; if you can, try the other one once, so you can help both.
 6. **Keep the build.** Don't reset it before the course. Every copy of the course uses the same database (Option A: the Compose project `clarity`, with containers `clarity-postgres` and `clarity-liferay` and their volumes; Option B: `lportal` on `localhost:5432`), so a second clone on the same laptop would share it: keep one copy.
 7. **Prepare the projector view:** VS Code's zoom (*View* → *Appearance* → *Zoom In*) so the back row can read prompts, the terminal and the agent's chat side by side, and a browser with the workbook, the slides and a private window. Try the slides' **▶ Present** button once: it puts the deck full screen and opens a presenter window (timer, current and next slides, speaker notes). Allow pop-ups for the slides' site, then move the presenter window to your laptop's screen and the full-screen deck to the projector.
@@ -59,7 +59,7 @@ Most setup problems show up in the first half hour. Before the first slide, put 
    - Option B: PostgreSQL isn't running (on Windows with the zip, after every reboot), or the bundle wasn't downloaded before the course.
    - Option A: two Dockers installed (Docker Desktop and Colima or Rancher Desktop): quit the one the learner doesn't use, and check `docker context show`.
    - Option A: Docker has less than 8 GB of memory: Setup S.2, Option A's step 1, has the setting for macOS and Windows. Check with `docker info --format '{{.MemTotal}}'` (about 8000000000 or more).
-3. **Then demo S.1** ([D1.4](demos.html#d14-setup-s1-on-the-projector)) and let learners run S.1 to S.5 at their own pace while you walk the room.
+3. **Then demo S.1** ([D1.4](demos.html#d14-setup-s1-on-the-projector)) and let learners run S.1 to S.4 at their own pace while you walk the room.
 
 ## Running the hands-on blocks
 
@@ -130,14 +130,14 @@ After the course, read the answers to questions 1 and 2 against your own notes o
 | Symptom | Likely cause | Fix |
 | --- | --- | --- |
 | `docker compose up` downloads the images again, slowly | The images weren't pulled before the course | Let it download, or load them from a USB stick (`docker save` on your laptop, `docker load` on theirs). |
-| `clarity-liferay` restarts in a loop, or exits with code 137 | Docker doesn't have enough memory | Raise it to 8 GB or more (Setup S.2, Option A's step 1), then `docker compose up -d`. Or move the learner to Option B. |
+| `clarity-liferay` restarts in a loop, or exits with code 137 | Docker doesn't have enough memory | Raise it to 8 GB or more (Setup S.2, *If it doesn't match*), then `docker compose up -d --wait`. Or move the learner to Option B. |
 | Linux: the agent can't read `bundles/logs` | The learner's user ID isn't 1000 (`id -u`) | Use Option B (Setup S.2). |
-| Liferay won't start: database connection refused | PostgreSQL isn't running | Option A: `docker compose up -d`, wait for *healthy*. Option B: start the learner's PostgreSQL first (Windows zip: the `pg_ctl.exe … start` line of Setup S.2, after every reboot), then Liferay again. |
-| Option B: every API call is 403, or the Clarity admin can't sign in | The bundle started once with its sample data | Stop Liferay, drop and create the `lportal` database, delete `bundles/data` and `bundles/osgi/state`, start again (Setup S.2, Option B's step 3). |
+| Liferay won't start: database connection refused | PostgreSQL isn't running | Option A: `docker compose up -d --wait`. Option B: start the learner's PostgreSQL first (Windows zip: the `pg_ctl.exe … start` line of Setup S.2, after every reboot), then Liferay again. |
+| Option B: every API call is 403, or the Clarity admin can't sign in | The bundle started once with its sample data | Stop Liferay, delete `bundles/`, drop and create the `lportal` database, run `scripts/setup_bundle.sh` again, start again (Setup S.2, Option B's step 2). |
 | A CMS structure delete or a new entry hangs Liferay | The learner is on Hypersonic | `blade server stop`, then `blade server start --tail`. Move them to PostgreSQL if you can. |
 | Port 8080 or 5432 in use | Another Liferay or PostgreSQL, or Options A and B both started | Stop the other one, or change the port in `docker-compose.yml` and `portal-ext.properties` (and `server.xml` for Option B). |
 | The agent's MCP server shows connected with no tools | Liferay restarted since the session started | Reconnect or restart the agent session. |
-| `/o/mcp` answers 404 | The MCP Server instance setting is off | Rerun prompt S.4. |
+| `/o/mcp` answers 404 | The MCP Server instance setting is off: `configs/local/osgi/configs` is missing its `MCPServerConfiguration.config`, or someone saved it off in Instance Settings | Rerun prompt S.3: it turns it on with the skill. |
 | Docker, Java or Blade can't be installed or run at all, or the computer has 8 GB | A locked-down or small computer | Move the learner to GitHub Codespaces (Setup's *Running the course in GitHub Codespaces*): about 10 minutes to create, then Option A as usual. With the catch-up kit, they lose little. |
 | `blade` or Gradle fails to run (blocked network, proxy, `Could not resolve`, no Blade) | A locked-down computer | Don't fix Gradle in class. Deploys: `python3 scripts/build_cx.py client-extensions/<name> --deploy` (the catch-up kits' `deploy_site.sh` already uses it). Option B without Blade: Setup S.2's *If Blade or Gradle is blocked*. Bring the bundle on a USB stick if downloads are blocked too |
 | A deploy "succeeds" but nothing changes | Unchanged zip, or the wrong deploy order | Ask the agent to `blade gw clean deploy` and check the `Initialized` log line, per the site-initializer rules. |

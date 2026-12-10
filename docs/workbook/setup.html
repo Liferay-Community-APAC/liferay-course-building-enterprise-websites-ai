@@ -319,7 +319,7 @@ em { color: inherit; }
   <nav class="sidebar" aria-label="Table of contents">
     <details class="wb-levels"><summary><span class="wb-levels-title">Workbook</span> <span class="wb-pos">Setup</span></summary><a href="index.html">Start here</a><p class="day">Day 1</p><a href="setup.html" class="current">Setup</a><a href="level-1.html">1 · Users and permissions</a><a href="level-2.html">2 · Sites</a><a href="level-3.html">3 · Pages, master pages and navigation</a><a href="level-4.html">4 · Fragments and page compositions</a><a href="level-5.html">5 · Design</a><a href="level-6.html">6 · Content in Liferay CMS</a><p class="day">Day 2</p><a href="level-7.html">7 · Displaying content</a><a href="level-8.html">8 · Commerce</a><a href="level-9.html">9 · Headless APIs</a><a href="level-10.html">10 · Workflow and publishing</a><a href="level-11.html">11 · Search</a><a href="level-12.html">12 · Objects</a><a href="level-13.html">13 · Personalization</a><p class="day">Bonus</p><a href="level-14.html">14 · Liferay AI Hub</a></details>
     <input class="toc-filter" type="search" placeholder="Filter this guide&hellip;" aria-label="Filter table of contents">
-    <div class="toc"><ul><li class="toc-level-2"><a href="#s0-get-the-course-repository-and-open-it-in-vs-code">S.0 — Get the course repository and open it in VS Code</a></li><li class="toc-level-2"><a href="#s1-seed-the-context-files">S.1 — Seed the context files</a></li><li class="toc-level-2"><a href="#s2-start-postgresql-and-liferay-dxp">S.2 — Start PostgreSQL and Liferay DXP</a><ul><li class="toc-level-3"><a href="#first-for-both-options-your-activation-key">First, for both options: your activation key</a></li><li class="toc-level-3"><a href="#option-a-docker">Option A: Docker</a></li><li class="toc-level-3"><a href="#option-b-without-docker">Option B: without Docker</a></li><li class="toc-level-3"><a href="#verify-for-both-options">Verify, for both options</a></li></ul></li><li class="toc-level-2"><a href="#s3-save-the-admin-credentials-for-the-agent">S.3 — Save the admin credentials for the agent</a></li><li class="toc-level-2"><a href="#s4-turn-on-liferays-mcp-server">S.4 — Turn on Liferay&#x27;s MCP server</a></li><li class="toc-level-2"><a href="#s5-read-the-terrain">S.5 — Read the terrain</a></li><li class="toc-level-2"><a href="#running-the-course-in-github-codespaces">Running the course in GitHub Codespaces</a></li></ul></div>
+    <div class="toc"><ul><li class="toc-level-2"><a href="#s0-get-the-course-repository-and-open-it-in-vs-code">S.0 — Get the course repository and open it in VS Code</a></li><li class="toc-level-2"><a href="#s1-seed-the-context-files">S.1 — Seed the context files</a></li><li class="toc-level-2"><a href="#s2-start-postgresql-and-liferay-dxp">S.2 — Start PostgreSQL and Liferay DXP</a><ul><li class="toc-level-3"><a href="#option-a-docker">Option A: Docker</a></li><li class="toc-level-3"><a href="#option-b-without-docker">Option B: without Docker</a></li><li class="toc-level-3"><a href="#verify-for-both-options">Verify, for both options</a></li></ul></li><li class="toc-level-2"><a href="#s3-connect-your-agent-to-liferay">S.3 — Connect your agent to Liferay</a></li><li class="toc-level-2"><a href="#s4-read-the-terrain">S.4 — Read the terrain</a></li><li class="toc-level-2"><a href="#running-the-course-in-github-codespaces">Running the course in GitHub Codespaces</a></li></ul></div>
   </nav>
   <div class="content-wrap">
     <main class="doc-content">
@@ -327,7 +327,6 @@ em { color: inherit; }
 <h1 id="setup-your-workspace-liferay-dxp-and-the-mcp-server">Setup — Your workspace, Liferay DXP and the MCP server</h1>
 <p class="wb wb-meta">⏱ <strong>About 60 minutes</strong>, with the talk · <strong>Builds on:</strong> the prerequisites</p>
 <p><strong>What you'll build:</strong> the course repository open in VS Code, Liferay DXP running on PostgreSQL, your AI agent connected to Liferay's MCP server, and the two context files every later session reads. Do this once, on the first morning.</p>
-<p>▶ <strong>Watch first:</strong> <a href="../walkthroughs/setup-option-a.html">Setup with Option A (Docker)</a> (<a href="../walkthroughs/setup-option-a.ja.html">日本語</a>), a 4-minute narrated walkthrough of S.0 to S.5.</p>
 <p><strong>Key terms</strong></p>
 <ul>
 <li><strong>Workspace root:</strong> the <code>bewl-ai</code> folder you open in VS Code. Its terminal opens there, and every command runs there unless a step says otherwise.</li>
@@ -337,10 +336,10 @@ em { color: inherit; }
 <li><strong>Blade:</strong> Liferay's command-line tool. Your agent uses it to build and deploy client extensions.</li>
 <li><strong>MCP server:</strong> Liferay's Model Context Protocol server at <code>/o/mcp</code>. It lets your agent call Liferay's APIs as tools instead of hand-writing <code>curl</code> commands.</li>
 </ul>
-<p class="wb wb-note">ℹ️ <strong>Note:</strong> before you start, finish the <a href="https://liferay-community-apac.github.io/resources/bewl-ai-prerequisites/">prerequisites</a>: Git, JDK 21 and Blade (they build your client extensions), VS Code and your AI agent installed and signed in, and what your option for running Liferay needs: for Option A, Docker running with 8 GB of memory and the Liferay DXP and PostgreSQL images pulled; for Option B, PostgreSQL 16 installed and the Liferay DXP bundle downloaded. Have your DXP activation key file at hand: the free key from the <a href="https://one.liferay.com/p/liferay-dxp-free-tier">Liferay DXP Free Tier</a>, or a developer key issued to you on one.liferay.com. The free key has one limitation in this course: no Search Blueprints (see S.2).</p>
+<p class="wb wb-note">ℹ️ <strong>Note:</strong> before you start, finish the <a href="https://liferay-community-apac.github.io/resources/bewl-ai-prerequisites/">prerequisites</a>: Git, JDK 21 and Blade (they build your client extensions), VS Code and your AI agent installed and signed in, and what your option for running Liferay needs: for Option A, Docker running with 8 GB of memory and the Liferay DXP and PostgreSQL images pulled; for Option B, PostgreSQL 16 installed and the Liferay DXP bundle downloaded. Have your DXP activation key file at hand: the free key from the <a href="https://one.liferay.com/p/liferay-dxp-free-tier">Liferay DXP Free Tier</a>, or a developer key issued to you on one.liferay.com. The free key has one limitation in this course: no Search Blueprints (see S.2). S.0's prompt checks all of this for you.</p>
 <h2 id="s0-get-the-course-repository-and-open-it-in-vs-code">S.0 — Get the course repository and open it in VS Code<a aria-hidden="true" class="heading-anchor" href="#s0-get-the-course-repository-and-open-it-in-vs-code" tabindex="-1">#</a></h2>
-<p class="wb wb-goal">🎯 <strong>Goal:</strong> the course repository on your computer, open as a folder in VS Code, with a terminal and your agent's chat ready, and your agent reading the course's instructions.</p>
-<p class="wb wb-tags"><strong>Skills:</strong> none, you do this yourself</p>
+<p class="wb wb-goal">🎯 <strong>Goal:</strong> the course repository on your computer, open as a folder in VS Code, and your agent confirming that it reads the course's instructions and that your computer is ready to start Liferay.</p>
+<p class="wb wb-tags"><strong>Skills:</strong> none, the prompt is self-contained</p>
 <p class="wb wb-say">💡 <strong>Can't install or run Docker, Java or Blade on your computer, or does it have less than 16 GB of memory?</strong> Run the course in <strong>GitHub Codespaces</strong> instead, a cloud machine with everything installed: follow <a href="#running-the-course-in-github-codespaces"><em>Running the course in GitHub Codespaces</em></a> at the end of this chapter instead of steps 1 to 5, then come back for step 6.</p>
 <p class="wb wb-do-label">📋 <strong>Before the prompt:</strong></p>
 <ol class="wb-list wb-do">
@@ -371,13 +370,7 @@ git config --global core.longpaths true
 <li>
 <p><strong>Trust the folder.</strong> VS Code asks <em>Do you trust the authors of the files in this folder?</em> Click <strong>Yes, I trust the authors</strong>. In Restricted Mode, agents and the terminal can't work in the folder.</p>
 </li>
-<li><strong>Look around.</strong> In the <em>Explorer</em> (the top icon in the left bar) you see <code>.agents</code>, <code>.claude</code>, <code>catch-up</code>, <code>client-extensions</code>, <code>configs</code>, <code>context-source</code>, <code>docs</code>, <code>AGENTS.md</code>, <code>docker-compose.yml</code> and <code>gradle.properties</code>. <code>client-extensions</code> is empty: your agent builds the site there.</li>
-<li>
-<p><strong>Open VS Code's terminal</strong>: <em>Terminal</em> → <em>New Terminal</em>. It opens at the folder's root, which the workbook calls the <strong>workspace root</strong>. Run:</p>
-<div class="copy-frame copy-frame-code"><button aria-label="Copy to clipboard" class="copy-btn" type="button"><svg class="icon-copy" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="16"><rect height="13" rx="2" width="13" x="9" y="9"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg><svg class="icon-check" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="16"><polyline points="20 6 9 17 4 12"></polyline></svg></button><pre><code>git status
-</code></pre></div>
-<p>It answers <code>On branch main</code> and <code>nothing to commit, working tree clean</code>. From now on, run every command in this terminal unless a step says otherwise.</p>
-</li>
+<li><strong>Open VS Code's terminal</strong>: <em>Terminal</em> → <em>New Terminal</em>. It opens at the folder's root, which the workbook calls the <strong>workspace root</strong>. From now on, run every command in this terminal unless a step says otherwise.</li>
 <li>
 <p><strong>Open your agent's chat</strong>, as you did for the prerequisites check:</p>
 <ul>
@@ -393,20 +386,33 @@ git config --global core.longpaths true
 </ol>
 <p class="wb wb-prompt-label">💬 <strong>Prompt:</strong></p>
 <div class="copy-frame copy-frame-code"><button aria-label="Copy to clipboard" class="copy-btn" type="button"><svg class="icon-copy" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="16"><rect height="13" rx="2" width="13" x="9" y="9"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg><svg class="icon-check" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="16"><polyline points="20 6 9 17 4 12"></polyline></svg></button><pre><code>Read this workspace's instructions (.claude/CLAUDE.md, or AGENTS.md if
-that's the file you read) and answer in four short lines, without changing
-anything: what this workspace is for, the Liferay DXP version named in
-gradle.properties, the folder your skills come from, and the absolute path
-of the workspace root.
+that's the file you read). Don't install, start, stop or change anything.
+
+1. Answer in four short lines: what this workspace is for, the Liferay DXP
+   version named in gradle.properties, the folder your skills come from, and
+   the absolute path of the workspace root.
+2. Check that this computer is ready to start Liferay (workbook Setup S.2):
+   my operating system; Java 21 and Blade on the PATH; whether ports 8080
+   and 5432 are free; an activation key (.xml) in configs/local/deploy/;
+   if Docker is running, how much memory it has (Liferay needs 8 GB); if
+   it isn't, whether PostgreSQL's psql is installed. If there's no key,
+   list the activation key files (.xml) in my Downloads folder and offer to
+   copy the one I pick.
+3. Finish with a table: each check, its result, and for each one that
+   failed, the fix for my operating system.
 </code></pre></div>
+<p class="wb wb-do-label">📋 <strong>After the prompt:</strong> if your key isn't in <code>configs/local/deploy/</code> yet, tell the agent which file to copy, or drag your key file from your Downloads folder onto that folder in VS Code's Explorer yourself. It's the free key (<code>Liferay Free Activation Key.xml</code>) or a developer key you downloaded from one.liferay.com; the <a href="https://liferay-community-apac.github.io/resources/bewl-ai-prerequisites/#bw-key">prerequisites</a> show how to get either. Every <code>.xml</code> file in that folder is git-ignored: it never leaves your computer.</p>
 <p class="wb wb-verify-label">✅ <strong>Verify</strong> (look, don't change anything):</p>
 <ol class="wb-list wb-verify">
-<li>The agent's answer: it names a Liferay Workspace for Clarity Vision Solutions, <code>dxp-2026.q3.10</code>, and <code>.claude/skills</code> (Claude Code) or <code>.agents/skills</code> (other agents).</li>
-<li>The workspace root in the answer: it's the <code>bewl-ai</code> folder you opened.</li>
+<li>The agent's answer: it names a Liferay Workspace for Clarity Vision Solutions, <code>dxp-2026.q3.10</code>, and <code>.claude/skills</code> (Claude Code) or <code>.agents/skills</code> (other agents). The workspace root is the <code>bewl-ai</code> folder you opened.</li>
+<li>The agent's table: every check passes, or the failed ones come with a fix. Fix them before S.2. For Option B (S.2), Docker doesn't need to run, but PostgreSQL does.</li>
 <li>VS Code's status bar (bottom left): it shows the branch <strong>main</strong>.</li>
 </ol>
 <p class="adm-block adm-warning">⚠️ <strong>If it doesn't match:</strong></p>
 <ul>
 <li>The agent says it can't find these files: VS Code has a file open instead of the folder, or a different folder. Repeat step 4.</li>
+<li>Docker has less than 8 GB of memory: S.2, Option A, <em>If it doesn't match</em>, has the setting for your system.</li>
+<li>Port 8080 or 5432 is in use: another Liferay or PostgreSQL is running. Stop it first, or use it for Option B if it's a PostgreSQL 16 you installed for the course.</li>
 <li>The agent offers to start Liferay or install something at this point: say no. You do that yourself in S.2.</li>
 </ul>
 <h2 id="s1-seed-the-context-files">S.1 — Seed the context files<a aria-hidden="true" class="heading-anchor" href="#s1-seed-the-context-files" tabindex="-1">#</a></h2>
@@ -446,7 +452,7 @@ Don't create or change anything else. Read both files back to me.
 <h2 id="s2-start-postgresql-and-liferay-dxp">S.2 — Start PostgreSQL and Liferay DXP<a aria-hidden="true" class="heading-anchor" href="#s2-start-postgresql-and-liferay-dxp" tabindex="-1">#</a></h2>
 <p class="wb wb-goal">🎯 <strong>Goal:</strong> PostgreSQL and Liferay DXP 2026.Q3.10 running on your computer, with Liferay at <code>http://localhost:8080</code>.</p>
 <p class="wb wb-tags"><strong>Skills:</strong> none, you do this yourself</p>
-<p>There are two ways to run them. <strong>Both are fine:</strong> pick the one that suits your computer. It's the same Liferay, reading the same <code>configs/local/portal-ext.properties</code> and the same <code>bundles/</code> folders, so every later exercise, script and prompt works the same with either, and your agent finds out which one you use by itself (S.5).</p>
+<p>There are two ways to run them. <strong>Both are fine:</strong> pick the one that suits your computer. It's the same Liferay, reading the same <code>configs/local/portal-ext.properties</code> and the same <code>bundles/</code> folders, so every later exercise, script and prompt works the same with either, and your agent finds out which one you use by itself (S.4).</p>
 <div class="table-wrap"><table>
 <thead>
 <tr>
@@ -468,7 +474,7 @@ Don't create or change anything else. Read both files back to me.
 </tr>
 <tr>
 <td>You start and stop it with</td>
-<td><code>docker compose up -d</code> / <code>docker compose stop</code></td>
+<td><code>docker compose up -d --wait</code> / <code>docker compose stop</code></td>
 <td><code>blade server start --tail</code> / <code>blade server stop</code></td>
 </tr>
 <tr>
@@ -483,71 +489,22 @@ Don't create or change anything else. Read both files back to me.
 </tr>
 </tbody>
 </table></div>
+<p>Both options need your activation key in <code>configs/local/deploy/</code> first (S.0 checked it). The free key is issued for <code>localhost</code>, so open Liferay at <code>http://localhost:8080</code>, as the workbook does.</p>
 <p class="adm-block adm-warning">⚠️ <strong>Before you start:</strong> you start and stop Liferay, not the agent. Never ask the agent to run <code>docker compose up</code>, <code>stop</code>, <code>restart</code> or <code>down</code>, or <code>blade server start</code> or <code>stop</code>: restarting Liferay drops the agent's MCP connection, and a server started inside an agent session stops when that session ends.</p>
-<h3 id="first-for-both-options-your-activation-key">First, for both options: your activation key<a aria-hidden="true" class="heading-anchor" href="#first-for-both-options-your-activation-key" tabindex="-1">#</a></h3>
-<p class="wb wb-do-label">📋 <strong>Copy your activation key</strong> file into <code>configs/local/deploy/</code>: drag it from your Downloads folder onto that folder in VS Code's Explorer. It's the free key (<code>Liferay Free Activation Key.xml</code>) or a developer key you downloaded from one.liferay.com; the <a href="https://liferay-community-apac.github.io/resources/bewl-ai-prerequisites/#bw-key">prerequisites</a> show how to get either. Every <code>.xml</code> file in that folder is git-ignored: it never leaves your computer. The free key is issued for <code>localhost</code>, so open Liferay at <code>http://localhost:8080</code>, as the workbook does.</p>
-<p class="adm-block adm-warning">⚠️ <strong>The free key's limitation:</strong> the DXP Free Tier doesn't include <strong>Liferay Enterprise Search</strong> (Search Blueprints, search elements, the Blueprints Options widget, semantic search, Learning to Rank), nor search tuning's Result Rankings and Synonym Sets. This is how Liferay licenses the Free Tier, not a bug, and it can't be added to a free key: Liferay Enterprise Search needs a DXP Enterprise Subscription (a developer key includes it). In this course it affects only Level 11 and one bonus:</p>
-<div class="table-wrap"><table>
-<thead>
-<tr>
-<th>Exercise</th>
-<th>With the free key</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>11.2 Boost Associate job listings</td>
-<td>Use its <strong>free-key path</strong>: two Custom Filter widgets instead of a blueprint. Same result on Open Positions.</td>
-</tr>
-<tr>
-<td>11.3 Upcoming events</td>
-<td>Use its <strong>free-key path</strong>: expiration dates and a collection instead of a blueprint. Same Events page; past events are expired explicitly, not filtered by date at search time.</td>
-</tr>
-<tr>
-<td>⭐ 14.6 Search through a blueprint</td>
-<td>Skip it.</td>
-</tr>
-<tr>
-<td>Everything else</td>
-<td>Works as written.</td>
-</tr>
-</tbody>
-</table></div>
-<p>To check your key once Liferay is up: <em>Global Menu</em> → <em>Applications</em>. If there's no <strong>Blueprints</strong>, your key doesn't include them. A developer key runs everything as written.</p>
+<p>🔑 <strong>On the free key?</strong> The DXP Free Tier doesn't include <strong>Liferay Enterprise Search</strong> (Search Blueprints, search elements, semantic search and search tuning), and it can't be added to a free key. In this course that affects only Level 11, which has a free-key path for each exercise it affects, and bonus 14.6, which you skip. To check your key once Liferay is up: <em>Global Menu</em> → <em>Applications</em>. If there's no <strong>Blueprints</strong>, follow Level 11's free-key paths. A developer key runs everything as written.</p>
 <h3 id="option-a-docker">Option A: Docker<a aria-hidden="true" class="heading-anchor" href="#option-a-docker" tabindex="-1">#</a></h3>
 <p class="wb wb-do-label">📋 <strong>Steps</strong> (there's no prompt in this exercise):</p>
 <ol class="wb-list wb-do">
+<li><strong>Make sure Docker is running</strong> (Colima: <code>colima start</code>; Rancher Desktop or Docker Desktop: the app is open), with the 8 GB of memory S.0 checked.</li>
 <li>
-<p><strong>Check that Docker has at least 8 GB of memory.</strong> Liferay and its search engine need about 6 GB, and PostgreSQL needs some too. You set it in the prerequisites; check it:</p>
-<div class="copy-frame copy-frame-code"><button aria-label="Copy to clipboard" class="copy-btn" type="button"><svg class="icon-copy" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="16"><rect height="13" rx="2" width="13" x="9" y="9"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg><svg class="icon-check" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="16"><polyline points="20 6 9 17 4 12"></polyline></svg></button><pre><code>docker info --format "{{.MemTotal}}"
+<p><strong>Start PostgreSQL and Liferay</strong>, in VS Code's terminal, at the workspace root:</p>
+<div class="copy-frame copy-frame-code"><button aria-label="Copy to clipboard" class="copy-btn" type="button"><svg class="icon-copy" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="16"><rect height="13" rx="2" width="13" x="9" y="9"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg><svg class="icon-check" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="16"><polyline points="20 6 9 17 4 12"></polyline></svg></button><pre><code>docker compose up -d --wait
 </code></pre></div>
-<p>About 8 GB or more (a number like <code>8307101696</code>) is right. If it's less, fix it for the Docker you installed in the prerequisites:</p>
-<p><strong>macOS with Colima:</strong> restart Colima with 8 GB:</p>
-<div class="copy-frame copy-frame-code"><button aria-label="Copy to clipboard" class="copy-btn" type="button"><svg class="icon-copy" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="16"><rect height="13" rx="2" width="13" x="9" y="9"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg><svg class="icon-check" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="16"><polyline points="20 6 9 17 4 12"></polyline></svg></button><pre><code>colima stop
-colima start --cpu 4 --memory 8 --vm-type vz --mount-type virtiofs
-</code></pre></div>
-<p><strong>macOS with Docker Desktop:</strong> <em>Settings</em> (the gear icon) → <em>Resources</em> → <em>Advanced</em>, set <strong>Memory</strong> to 8 GB or more, then click <strong>Apply &amp; restart</strong>.</p>
-<p><strong>Windows (Rancher Desktop or Docker Desktop):</strong> both run their containers in WSL 2, which sets the limit. In PowerShell, write it to <code>.wslconfig</code> in your user folder, then restart WSL:</p>
-<div class="copy-frame copy-frame-code"><button aria-label="Copy to clipboard" class="copy-btn" type="button"><svg class="icon-copy" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="16"><rect height="13" rx="2" width="13" x="9" y="9"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg><svg class="icon-check" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="16"><polyline points="20 6 9 17 4 12"></polyline></svg></button><pre><code>Set-Content -Path "$env:USERPROFILE\.wslconfig" -Value "[wsl2]`nmemory=8GB"
-wsl --shutdown
-</code></pre></div>
-<p>If you already have a <code>.wslconfig</code>, open it in VS Code instead and set <code>memory=8GB</code> under <code>[wsl2]</code>. Then quit and start Rancher Desktop or Docker Desktop again.</p>
-<p><strong>Linux (Docker Engine):</strong> Docker uses your computer's memory directly, so this only fails if the computer has less than 8 GB. Make sure your user can run <code>docker</code> without <code>sudo</code> (<code>docker ps</code> works). If it can't, run <code>sudo usermod -aG docker $USER</code>, then log out and back in.</p>
-</li>
-<li>
-<p><strong>Start PostgreSQL and Liferay.</strong> Make sure Docker is running (Colima: <code>colima start</code>; Rancher Desktop or Docker Desktop: the app is open), then in VS Code's terminal, at the workspace root:</p>
-<div class="copy-frame copy-frame-code"><button aria-label="Copy to clipboard" class="copy-btn" type="button"><svg class="icon-copy" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="16"><rect height="13" rx="2" width="13" x="9" y="9"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg><svg class="icon-check" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="16"><polyline points="20 6 9 17 4 12"></polyline></svg></button><pre><code>docker compose up -d
-</code></pre></div>
-<p>It creates three containers: <code>clarity-postgres</code>, <code>clarity-liferay-init</code> (it prepares the <code>bundles/</code> folders, then exits) and <code>clarity-liferay</code>. If you didn't pull the images before the course, the first run downloads them (a few GB).</p>
-</li>
-<li>
-<p><strong>Watch Liferay start:</strong></p>
-<div class="copy-frame copy-frame-code"><button aria-label="Copy to clipboard" class="copy-btn" type="button"><svg class="icon-copy" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="16"><rect height="13" rx="2" width="13" x="9" y="9"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg><svg class="icon-check" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="16"><polyline points="20 6 9 17 4 12"></polyline></svg></button><pre><code>docker compose logs -f liferay
-</code></pre></div>
-<p>The first start creates the database and takes several minutes. Wait for <code>Server startup in [...] milliseconds</code>, then press <code>Ctrl+C</code>: that stops following the log, not Liferay.</p>
+<p>It creates three containers: <code>clarity-postgres</code>, <code>clarity-liferay-init</code> (it prepares the <code>bundles/</code> folders, then exits) and <code>clarity-liferay</code>. Then it waits until Liferay answers. The first start creates the database and takes several minutes (more if it downloads the images, a few GB, because you didn't pull them before the course). It ends with <code>Container clarity-liferay Healthy</code>.</p>
+<p>To watch Liferay start meanwhile, run <code>docker compose logs -f liferay</code> in a second terminal (<em>Terminal</em> → <em>New Terminal</em>). <code>Ctrl+C</code> stops following the log, not Liferay.</p>
 </li>
 </ol>
-<p>Then go to <em>Verify</em> below. Stop Liferay and PostgreSQL with <code>docker compose stop</code>, and start them again with <code>docker compose up -d</code>. Your data stays in Docker volumes when you stop them or restart your computer; only <code>docker compose down -v</code> deletes it.</p>
+<p>Then go to <em>Verify</em> below. Stop Liferay and PostgreSQL with <code>docker compose stop</code>, and start them again with <code>docker compose up -d --wait</code>. Your data stays in Docker volumes when you stop them or restart your computer; only <code>docker compose down -v</code> deletes it.</p>
 <h3 id="option-b-without-docker">Option B: without Docker<a aria-hidden="true" class="heading-anchor" href="#option-b-without-docker" tabindex="-1">#</a></h3>
 <p class="wb wb-do-label">📋 <strong>Steps:</strong></p>
 <ol class="wb-list wb-do">
@@ -573,19 +530,14 @@ sudo -u postgres psql -c "CREATE ROLE liferay LOGIN PASSWORD 'liferay';" -c "CRE
 <p>Each <code>psql</code> line answers <code>CREATE ROLE</code> and <code>CREATE DATABASE</code>. If it says <em>already exists</em>, it was done before: carry on.</p>
 </li>
 <li>
-<p><strong>Unpack the bundle</strong>, at the workspace root (after you copied your activation key):</p>
-<div class="copy-frame copy-frame-code"><button aria-label="Copy to clipboard" class="copy-btn" type="button"><svg class="icon-copy" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="16"><rect height="13" rx="2" width="13" x="9" y="9"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg><svg class="icon-check" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="16"><polyline points="20 6 9 17 4 12"></polyline></svg></button><pre><code>blade server init
-</code></pre></div>
-<p>It unpacks DXP 2026.Q3.10 into <code>bundles/</code>, then copies <code>configs/common</code> and <code>configs/local</code> (your <code>portal-ext.properties</code>, activation key and OSGi configuration) into it. It uses the bundle you downloaded to <code>~/.liferay/bundles</code> in the prerequisites; without one, it downloads it first (over 1 GB).</p>
-</li>
-<li>
-<p><strong>Remove the bundle's sample data, before the first start only.</strong> A downloaded bundle comes with a sample database and search index. Left in place, Liferay starts with Liferay's sample admin instead of Clarity's, and every API call your agent makes is refused. On macOS and Linux:</p>
-<div class="copy-frame copy-frame-code"><button aria-label="Copy to clipboard" class="copy-btn" type="button"><svg class="icon-copy" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="16"><rect height="13" rx="2" width="13" x="9" y="9"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg><svg class="icon-check" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="16"><polyline points="20 6 9 17 4 12"></polyline></svg></button><pre><code>rm -rf bundles/data bundles/osgi/state
+<p><strong>Prepare the bundle</strong>, at the workspace root. On macOS and Linux:</p>
+<div class="copy-frame copy-frame-code"><button aria-label="Copy to clipboard" class="copy-btn" type="button"><svg class="icon-copy" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="16"><rect height="13" rx="2" width="13" x="9" y="9"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg><svg class="icon-check" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="16"><polyline points="20 6 9 17 4 12"></polyline></svg></button><pre><code>bash scripts/setup_bundle.sh
 </code></pre></div>
 <p>On Windows (PowerShell):</p>
-<div class="copy-frame copy-frame-code"><button aria-label="Copy to clipboard" class="copy-btn" type="button"><svg class="icon-copy" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="16"><rect height="13" rx="2" width="13" x="9" y="9"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg><svg class="icon-check" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="16"><polyline points="20 6 9 17 4 12"></polyline></svg></button><pre><code>Remove-Item -Recurse -Force bundles\data, bundles\osgi\state
+<div class="copy-frame copy-frame-code"><button aria-label="Copy to clipboard" class="copy-btn" type="button"><svg class="icon-copy" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="16"><rect height="13" rx="2" width="13" x="9" y="9"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg><svg class="icon-check" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="16"><polyline points="20 6 9 17 4 12"></polyline></svg></button><pre><code>powershell -ExecutionPolicy Bypass -File scripts\setup_bundle.ps1
 </code></pre></div>
-<p>Never do this once Liferay has started: it deletes Liferay's files (and, with Hypersonic below, its database).</p>
+<p>The script runs <code>blade server init</code>, which unpacks DXP 2026.Q3.10 into <code>bundles/</code> and copies <code>configs/common</code> and <code>configs/local</code> (your <code>portal-ext.properties</code>, activation key and OSGi configuration) into it. It uses the bundle you downloaded to <code>~/.liferay/bundles</code> in the prerequisites; without one, it downloads it first (over 1 GB). Then it removes the bundle's sample database and search index: left in place, Liferay would start with Liferay's sample admin instead of Clarity's. It ends with <code>Done. Start Liferay yourself with: blade server start --tail</code>.</p>
+<p>The script runs only once: if <code>bundles/</code> already has a Tomcat bundle, it stops without changing anything, so it can't delete a Liferay that has started.</p>
 </li>
 <li>
 <p><strong>Start Liferay:</strong></p>
@@ -594,11 +546,12 @@ sudo -u postgres psql -c "CREATE ROLE liferay LOGIN PASSWORD 'liferay';" -c "CRE
 <p>The first start creates the database and takes several minutes. Wait for <code>Server startup in [...] milliseconds</code>, then press <code>Ctrl+C</code>: that stops following the log, not Liferay.</p>
 </li>
 </ol>
-<p><strong>If Blade or Gradle is blocked on your computer</strong>, do steps 2 and 4 by hand. Instead of step 2, download and unpack the bundle, then copy the workspace's settings into it. On macOS and Linux:</p>
+<p><strong>If Blade or Gradle is blocked on your computer</strong>, do step 2 by hand: download and unpack the bundle, copy the workspace's settings into it, and remove the sample data. On macOS and Linux:</p>
 <div class="copy-frame copy-frame-code"><button aria-label="Copy to clipboard" class="copy-btn" type="button"><svg class="icon-copy" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="16"><rect height="13" rx="2" width="13" x="9" y="9"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg><svg class="icon-check" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="16"><polyline points="20 6 9 17 4 12"></polyline></svg></button><pre><code class="language-bash">curl -fLO https://releases-cdn.liferay.com/dxp/2026.q3.10/liferay-dxp-tomcat-2026.q3.10-1793707249.tar.gz
 mkdir -p bundles
 tar -xzf liferay-dxp-tomcat-2026.q3.10-1793707249.tar.gz -C bundles --strip-components 1
 cp -R configs/common/. configs/local/. bundles/
+rm -rf bundles/data bundles/osgi/state
 </code></pre></div>
 <p>On Windows (PowerShell):</p>
 <div class="copy-frame copy-frame-code"><button aria-label="Copy to clipboard" class="copy-btn" type="button"><svg class="icon-copy" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="16"><rect height="13" rx="2" width="13" x="9" y="9"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg><svg class="icon-check" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="16"><polyline points="20 6 9 17 4 12"></polyline></svg></button><pre><code class="language-powershell">curl.exe -fLO https://releases-cdn.liferay.com/dxp/2026.q3.10/liferay-dxp-tomcat-2026.q3.10-1793707249.zip
@@ -606,22 +559,19 @@ New-Item -ItemType Directory -Force bundles
 tar -xf liferay-dxp-tomcat-2026.q3.10-1793707249.zip -C bundles --strip-components 1
 robocopy configs\common bundles /E
 robocopy configs\local bundles /E
+Remove-Item -Recurse -Force bundles\data, bundles\osgi\state
 </code></pre></div>
-<p>If the download is blocked too, get the file from your instructor (on a USB stick, for example) and run the rest from where it is. Then do step 3, and instead of step 4 start Liferay with <code>bundles/tomcat/bin/catalina.sh run</code> (Windows: <code>bundles\tomcat\bin\catalina.bat run</code>). Leave that terminal open: <code>Ctrl+C</code> in it stops Liferay. Deploys don't need Gradle either: the agent uses <code>scripts/build_cx.py</code> (the workbook's <em>Working rules</em>).</p>
+<p>If the download is blocked too, get the file from your instructor (on a USB stick, for example) and run the rest from where it is. Never run the last line once Liferay has started: it deletes Liferay's files. Instead of step 3, start Liferay with <code>bundles/tomcat/bin/catalina.sh run</code> (Windows: <code>bundles\tomcat\bin\catalina.bat run</code>). Leave that terminal open: <code>Ctrl+C</code> in it stops Liferay. Deploys don't need Gradle either: the agent uses <code>scripts/build_cx.py</code> (the workbook's <em>Working rules</em>).</p>
 <p>Then go to <em>Verify</em> below. Stop Liferay with <code>blade server stop</code>, and start it again with <code>blade server start --tail</code>. Start PostgreSQL first if it isn't running (on Windows with the zip, after every restart of your computer).</p>
 <h5 id="option-b-last-resort-hypersonic-instead-of-postgresql">Option B, last resort: Hypersonic instead of PostgreSQL</h5>
 <p>If you can't run PostgreSQL either, Liferay can use <strong>Hypersonic</strong>, the small database built into the bundle, as the original BEWL course did. Liferay doesn't recommend it beyond trying things out, and two problems are known on this release in parts of this course: <strong>deleting a CMS structure can hang</strong> (Level 6), and <strong>two notification actions on the same trigger can deadlock Liferay</strong> (Level 12). Either one needs a restart (<code>blade server stop</code>, then <code>blade server start --tail</code>). Use PostgreSQL if you can.</p>
-<p>After Option B's steps 2 and 3, and before its step 4, copy the Hypersonic settings into the bundle. On macOS and Linux:</p>
-<div class="copy-frame copy-frame-code"><button aria-label="Copy to clipboard" class="copy-btn" type="button"><svg class="icon-copy" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="16"><rect height="13" rx="2" width="13" x="9" y="9"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg><svg class="icon-check" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="16"><polyline points="20 6 9 17 4 12"></polyline></svg></button><pre><code class="language-bash">cp configs/hypersonic/portal-setup-wizard.properties bundles/
+<p>Skip Option B's step 1, and in step 2 add <code>--hypersonic</code> (Windows: <code>-Hypersonic</code>):</p>
+<div class="copy-frame copy-frame-code"><button aria-label="Copy to clipboard" class="copy-btn" type="button"><svg class="icon-copy" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="16"><rect height="13" rx="2" width="13" x="9" y="9"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg><svg class="icon-check" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="16"><polyline points="20 6 9 17 4 12"></polyline></svg></button><pre><code class="language-bash">bash scripts/setup_bundle.sh --hypersonic
 </code></pre></div>
-<p>On Windows (PowerShell):</p>
-<div class="copy-frame copy-frame-code"><button aria-label="Copy to clipboard" class="copy-btn" type="button"><svg class="icon-copy" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="16"><rect height="13" rx="2" width="13" x="9" y="9"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg><svg class="icon-check" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="16"><polyline points="20 6 9 17 4 12"></polyline></svg></button><pre><code class="language-powershell">Copy-Item configs\hypersonic\portal-setup-wizard.properties bundles\
-</code></pre></div>
-<p>Then start Liferay (Option B's step 4). In <em>Portal Properties</em>, <code>jdbc.default.url</code> now starts with <code>jdbc:hsqldb:</code>. The database is in <code>bundles/data/hypersonic</code>. Running <code>blade server init</code> again overwrites the copied file: copy it again afterwards, before you start Liferay.</p>
+<p>The script also copies <code>configs/hypersonic/portal-setup-wizard.properties</code> into <code>bundles/</code>. Then start Liferay (step 3). In <em>Portal Properties</em>, <code>jdbc.default.url</code> now starts with <code>jdbc:hsqldb:</code>, and the database is in <code>bundles/data/hypersonic</code>. If you ever run <code>blade server init</code> yourself, it overwrites that file: copy it again (<code>cp configs/hypersonic/portal-setup-wizard.properties bundles/</code>) before you start Liferay.</p>
 <h3 id="verify-for-both-options">Verify, for both options<a aria-hidden="true" class="heading-anchor" href="#verify-for-both-options" tabindex="-1">#</a></h3>
 <p class="wb wb-verify-label">✅ <strong>Verify</strong> (look, don't change anything):</p>
 <ol class="wb-list wb-verify">
-<li><strong>Option A only:</strong> run <code>docker compose ps</code> in the terminal: <code>clarity-postgres</code> and <code>clarity-liferay</code> are <code>running (healthy)</code>. Liferay reads <code>health: starting</code> until it answers.</li>
 <li>Open <code>http://localhost:8080</code>: the Liferay home page shows.</li>
 <li>Sign in as <code>admin@clarityvisionsolutions.com</code> with password <code>learn</code>. The first sign-in shows a <em>Terms of Use</em> notice about Liferay Enterprise Search: read it and close it with <strong>Done</strong>, after the page has finished loading. Until it's closed it covers every admin screen, and the Playwright bonus tests that read admin screens fail.</li>
 <li><em>Global Menu</em> → <em>Control Panel</em> → <em>Server Administration</em> → <em>Properties</em> → <em>Portal Properties</em>: <code>jdbc.default.url</code> contains <code>postgresql</code> (<code>jdbc:hsqldb:</code> on Hypersonic).</li>
@@ -634,60 +584,50 @@ robocopy configs\local bundles /E
 <p class="adm-block adm-warning">⚠️ <strong>If it doesn't match:</strong></p>
 <ul>
 <li><strong>Port 8080 or 5432 is already in use:</strong> stop the other program first. Never run Options A and B at the same time: both use port 8080, and their PostgreSQL both use 5432.</li>
-<li><strong>Option A: Liferay restarts in a loop, or stops with exit code 137:</strong> Docker doesn't have enough memory. Redo Option A's step 1.</li>
+<li><strong>Option A: <code>docker compose up -d --wait</code> ends with <code>clarity-liferay is unhealthy</code>, or Liferay restarts in a loop or stops with exit code 137:</strong> Docker doesn't have enough memory, most often. Read the end of <code>docker compose logs liferay</code>, then give Docker 8 GB and run <code>docker compose up -d --wait</code> again:</li>
+</ul>
+<p><strong>macOS with Colima:</strong> restart Colima with 8 GB:</p>
+<div class="copy-frame copy-frame-code"><button aria-label="Copy to clipboard" class="copy-btn" type="button"><svg class="icon-copy" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="16"><rect height="13" rx="2" width="13" x="9" y="9"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg><svg class="icon-check" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="16"><polyline points="20 6 9 17 4 12"></polyline></svg></button><pre><code>    colima stop
+    colima start --cpu 4 --memory 8 --vm-type vz --mount-type virtiofs
+</code></pre></div>
+<p><strong>macOS with Docker Desktop:</strong> <em>Settings</em> (the gear icon) → <em>Resources</em> → <em>Advanced</em>, set <strong>Memory</strong> to 8 GB or more, then click <strong>Apply &amp; restart</strong>.</p>
+<p><strong>Windows (Rancher Desktop or Docker Desktop):</strong> both run their containers in WSL 2, which sets the limit. In PowerShell, write it to <code>.wslconfig</code> in your user folder, then restart WSL:</p>
+<div class="copy-frame copy-frame-code"><button aria-label="Copy to clipboard" class="copy-btn" type="button"><svg class="icon-copy" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="16"><rect height="13" rx="2" width="13" x="9" y="9"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg><svg class="icon-check" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="16"><polyline points="20 6 9 17 4 12"></polyline></svg></button><pre><code>    Set-Content -Path "$env:USERPROFILE\.wslconfig" -Value "[wsl2]`nmemory=8GB"
+    wsl --shutdown
+</code></pre></div>
+<p>If you already have a <code>.wslconfig</code>, open it in VS Code instead and set <code>memory=8GB</code> under <code>[wsl2]</code>. Then quit and start Rancher Desktop or Docker Desktop again.</p>
+<p><strong>Linux (Docker Engine):</strong> Docker uses your computer's memory directly, so this only fails if the computer has less than 8 GB. Make sure your user can run <code>docker</code> without <code>sudo</code> (<code>docker ps</code> works). If it can't, run <code>sudo usermod -aG docker $USER</code>, then log out and back in.</p>
+<ul>
 <li><strong>Option A, Linux only:</strong> Liferay's container runs as user ID 1000 and writes its log files readable by that user only. If <code>id -u</code> doesn't print <code>1000</code> (it does for the first user on most Linux installs), your agent can't read <code>bundles/logs</code>: use Option B. If you still want PostgreSQL in Docker, skip Option B's step 1 and run <code>docker compose up -d postgres</code> instead.</li>
 <li><strong>Option B: <code>Connection refused</code> to <code>localhost:5432</code> in the log:</strong> PostgreSQL isn't running. Start it (Windows: the <code>pg_ctl.exe … start</code> line; macOS: <code>brew services start postgresql@16</code>), then <code>blade server stop</code> and <code>blade server start --tail</code>.</li>
 <li><strong>Option B: <code>password authentication failed for user "liferay"</code>:</strong> the <code>liferay</code> user has another password. Run <code>ALTER ROLE liferay PASSWORD 'liferay';</code> with <code>psql</code>, as in Option B's step 1.</li>
-<li><strong>Option B: every API call answers 403, or you can't sign in as the Clarity admin:</strong> Liferay started once before Option B's step 3. Stop it, drop and create the <code>lportal</code> database again (<code>DROP DATABASE lportal;</code> then the <code>CREATE DATABASE</code> line), do step 3, then start it.</li>
+<li><strong>Option B: every API call answers 403, or you can't sign in as the Clarity admin:</strong> Liferay started once with the bundle's sample data. Stop it, delete <code>bundles/</code>, drop and create the <code>lportal</code> database again (<code>DROP DATABASE lportal;</code> then the <code>CREATE DATABASE</code> line), run step 2 again, then start it.</li>
 </ul>
 <p class="wb wb-why">📖 <strong>Why it matters:</strong> both options give you the same Liferay. With Option A, Liferay's container shares a few folders with your workspace under <code>bundles/</code> (created on the first start); with Option B, the Tomcat bundle <em>is</em> in <code>bundles/</code>. Either way your agent deploys client extensions into <code>bundles/osgi/client-extensions</code> and reads the log in <code>bundles/logs</code>, so it works the same way with both. Only how you start and stop Liferay differs.</p>
-<h2 id="s3-save-the-admin-credentials-for-the-agent">S.3 — Save the admin credentials for the agent<a aria-hidden="true" class="heading-anchor" href="#s3-save-the-admin-credentials-for-the-agent" tabindex="-1">#</a></h2>
-<p class="wb wb-goal">🎯 <strong>Goal:</strong> a credentials file every agent session finds on its own, so you never type a password into a chat.</p>
-<p class="wb wb-tags"><strong>Skills:</strong> none</p>
-<p class="wb wb-do-label">📋 <strong>Before the prompt:</strong></p>
-<ol class="wb-list wb-do">
-<li>Create <code>configs/local/admin.properties</code> yourself in VS Code (right-click <code>configs/local</code> in the Explorer → <em>New File…</em>, type <code>admin.properties</code>, press Enter), with these two lines, then save it (<em>File</em> → <em>Save</em>):<div class="copy-frame copy-frame-code"><button aria-label="Copy to clipboard" class="copy-btn" type="button"><svg class="icon-copy" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="16"><rect height="13" rx="2" width="13" x="9" y="9"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg><svg class="icon-check" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="16"><polyline points="20 6 9 17 4 12"></polyline></svg></button><pre><code>ADMIN_EMAIL=admin@clarityvisionsolutions.com
-ADMIN_PASSWORD=learn
-</code></pre></div>
-</li>
-</ol>
-<p class="wb wb-prompt-label">💬 <strong>Prompt:</strong></p>
-<div class="copy-frame copy-frame-code"><button aria-label="Copy to clipboard" class="copy-btn" type="button"><svg class="icon-copy" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="16"><rect height="13" rx="2" width="13" x="9" y="9"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg><svg class="icon-check" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="16"><polyline points="20 6 9 17 4 12"></polyline></svg></button><pre><code>Confirm configs/local/admin.properties exists and is listed in .gitignore.
-Read the admin email and password from it, never printing the password, and
-check they work: call GET /o/headless-admin-user/v1.0/my-user-account with
-Basic auth on Liferay's HTTP port (CLAUDE.md says how to find it). Show me the name and emailAddress from the
-response.
-</code></pre></div>
-<p class="wb wb-verify-label">✅ <strong>Verify</strong> (look, don't change anything):</p>
-<ol class="wb-list wb-verify">
-<li>The agent's answer: it shows <em>Clarity Admin</em> and <code>admin@clarityvisionsolutions.com</code>.</li>
-<li>The agent's messages: none of them contains the password.</li>
-</ol>
-<p class="wb wb-ac-label">🧪 <strong>Acceptance criteria</strong> (Level 1's Playwright bonus, 1.3, tests these):</p>
-<ul class="wb-list wb-ac">
-<li><strong>AC S.3-1</strong> · <em>Files:</em> <code>configs/local/admin.properties</code> exists, and git ignores it (<code>git check-ignore</code> matches it).</li>
-<li><strong>AC S.3-2</strong> · <em>API, as the admin:</em> <code>my-user-account</code> returns the email address <code>admin@clarityvisionsolutions.com</code>.</li>
-</ul>
-<h2 id="s4-turn-on-liferays-mcp-server">S.4 — Turn on Liferay's MCP server<a aria-hidden="true" class="heading-anchor" href="#s4-turn-on-liferays-mcp-server" tabindex="-1">#</a></h2>
-<p class="wb wb-goal">🎯 <strong>Goal:</strong> your agent connected to Liferay's MCP server at <code>http://localhost:8080/o/mcp</code>, so it can call Liferay's APIs as a tool instead of hand-writing <code>curl</code> commands.</p>
+<h2 id="s3-connect-your-agent-to-liferay">S.3 — Connect your agent to Liferay<a aria-hidden="true" class="heading-anchor" href="#s3-connect-your-agent-to-liferay" tabindex="-1">#</a></h2>
+<p class="wb wb-goal">🎯 <strong>Goal:</strong> your agent signing in to Liferay as the Clarity admin without you ever typing a password into a chat, and connected to Liferay's MCP server at <code>http://localhost:8080/o/mcp</code>, so it can call Liferay's APIs as a tool instead of hand-writing <code>curl</code> commands.</p>
 <p class="wb wb-tags"><strong>Skills:</strong> <code>mcp-server</code></p>
 <p class="wb wb-prompt-label">💬 <strong>Prompt:</strong></p>
-<div class="copy-frame copy-frame-code"><button aria-label="Copy to clipboard" class="copy-btn" type="button"><svg class="icon-copy" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="16"><rect height="13" rx="2" width="13" x="9" y="9"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg><svg class="icon-check" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="16"><polyline points="20 6 9 17 4 12"></polyline></svg></button><pre><code>Using the mcp-server skill, turn on and connect me to the Liferay MCP server
-of this workspace's running DXP.
+<div class="copy-frame copy-frame-code"><button aria-label="Copy to clipboard" class="copy-btn" type="button"><svg class="icon-copy" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="16"><rect height="13" rx="2" width="13" x="9" y="9"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg><svg class="icon-check" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="16"><polyline points="20 6 9 17 4 12"></polyline></svg></button><pre><code>Using the mcp-server skill, connect me to this workspace's running Liferay.
 
-1. Enable the MCP Server instance setting with its OSGi configuration file,
-   in both bundles/osgi/configs (applies live) and configs/local/osgi/configs
-   (copied in again at every Liferay start). Don't restart Liferay.
-2. Probe it: send a JSON-RPC initialize request to /o/mcp on Liferay's port,
-   with Basic auth from configs/local/admin.properties. Show me the
-   serverInfo it returns.
-3. Register it as an HTTP (Streamable HTTP, not SSE) MCP server named
+1. If configs/local/admin.properties doesn't exist, copy it from
+   configs/local/admin.properties.example (the training admin). Confirm
+   .gitignore lists admin.properties.
+2. Read the admin email and password from it, never printing the password,
+   and check them: GET /o/headless-admin-user/v1.0/my-user-account with Basic
+   auth on Liferay's HTTP port (CLAUDE.md says how to find it). Show me the
+   name and emailAddress from the response.
+3. Probe the MCP server: a JSON-RPC initialize request to /o/mcp, with the
+   same Basic auth. Show me the serverInfo. The workspace already turns the
+   server on (configs/local/osgi/configs); if /o/mcp answers 404, follow the
+   skill to turn it on, without restarting Liferay.
+4. Register it as an HTTP (Streamable HTTP, not SSE) MCP server named
    "liferay" in the configuration file of the agent I'm using right now:
    .mcp.json for Claude Code, .vscode/mcp.json for GitHub Copilot,
    .codex/config.toml for Codex. Authenticate with a Basic Authorization
    header built from configs/local/admin.properties.
-4. Add that configuration file to .gitignore: it contains a credential.
-5. Tell me exactly how to restart my session so the server loads.
+5. Make sure .gitignore lists that configuration file: it holds a credential.
+6. Tell me exactly how to restart my session so the server loads.
 </code></pre></div>
 <p class="wb wb-do-label">📋 <strong>After the prompt:</strong></p>
 <ol class="wb-list wb-do">
@@ -697,32 +637,36 @@ of this workspace's running DXP.
 </ol>
 <p class="wb wb-verify-label">✅ <strong>Verify</strong> (look, don't change anything):</p>
 <ol class="wb-list wb-verify">
+<li>The agent's answer: it shows <em>Clarity Admin</em> and <code>admin@clarityvisionsolutions.com</code>, and a <code>serverInfo</code>. None of its messages contains the password.</li>
+<li><code>configs/local/admin.properties</code> in VS Code: it has the admin's email and password. You didn't type them: the agent copied the course's template.</li>
+<li>Your agent's MCP server list, after the restart (Claude Code: type <code>/mcp</code>; Copilot: <em>MCP: List Servers</em> in the Command Palette; Codex: its MCP settings): <code>liferay</code> is listed as connected. Copilot starts it on first use, so it may show <em>Stopped</em>: select it, then <strong>Start Server</strong>.</li>
 <li><em>Global Menu</em> → <em>Control Panel</em> → <em>Instance Settings</em> → <em>Platform</em> → <em>MCP Server</em>: <strong>Enabled</strong> is checked. Don't change it.</li>
-<li>Your agent's MCP server list (Claude Code: type <code>/mcp</code>; Copilot: <em>MCP: List Servers</em> in the Command Palette; Codex: its MCP settings): <code>liferay</code> is listed as connected. Copilot starts it on first use, so it may show <em>Stopped</em>: select it, then <strong>Start Server</strong>.</li>
-<li>Ask the agent <em>"Using the liferay MCP server, list the tool sets it offers"</em>: it answers from the server, not from memory.</li>
 </ol>
-<p><img alt="Instance Settings → MCP Server, with Enabled checked. The notice that the configuration isn't saved is expected: the agent turned it on with a configuration file, not this form." src="../screenshots/s-4-mcp-server.png"/></p>
+<p><img alt="Instance Settings → MCP Server, with Enabled checked. The notice that the configuration isn't saved is expected: the workspace turns it on with a configuration file, not this form." src="../screenshots/s-4-mcp-server.png"/></p>
 <p class="wb wb-ac-label">🧪 <strong>Acceptance criteria</strong> (Level 1's Playwright bonus, 1.3, tests these):</p>
 <ul class="wb-list wb-ac">
-<li><strong>AC S.4-1</strong> · <em>API, as the admin:</em> a JSON-RPC <code>initialize</code> request to <code>/o/mcp</code> answers with a <code>serverInfo</code>.</li>
-<li><strong>AC S.4-2</strong> · <em>Files:</em> the agent's MCP configuration file (<code>.mcp.json</code>, <code>.vscode/mcp.json</code> or <code>.codex/config.toml</code>) exists, and git ignores it.</li>
+<li><strong>AC S.3-1</strong> · <em>Files:</em> <code>configs/local/admin.properties</code> exists, and git ignores it (<code>git check-ignore</code> matches it).</li>
+<li><strong>AC S.3-2</strong> · <em>API, as the admin:</em> <code>my-user-account</code> returns the email address <code>admin@clarityvisionsolutions.com</code>.</li>
+<li><strong>AC S.3-3</strong> · <em>API, as the admin:</em> a JSON-RPC <code>initialize</code> request to <code>/o/mcp</code> answers with a <code>serverInfo</code>.</li>
+<li><strong>AC S.3-4</strong> · <em>Files:</em> the agent's MCP configuration file (<code>.mcp.json</code>, <code>.vscode/mcp.json</code> or <code>.codex/config.toml</code>) exists, and git ignores it.</li>
 </ul>
 <p class="adm-block adm-warning">⚠️ <strong>If it doesn't match:</strong> if the server shows as connected but lists no tools, Liferay was restarted since your session started. Reconnect or restart the session.</p>
-<p class="wb wb-why">📖 <strong>Why it matters:</strong> Liferay DXP 2026.Q3's MCP server exposes every headless API (sites, pages, CMS, objects, commerce, users…) as tools, which the agent discovers at runtime and calls with the permissions of the user it authenticates as. On 2026.Q3 it has two switches: the feature flag <code>LPD-63311</code>, which the workspace already turns on in <code>configs/local/portal-ext.properties</code>, and the <em>MCP Server</em> instance setting. That setting is an ordinary OSGi configuration, so your agent can switch it on with a configuration file, live, without a restart.</p>
-<h2 id="s5-read-the-terrain">S.5 — Read the terrain<a aria-hidden="true" class="heading-anchor" href="#s5-read-the-terrain" tabindex="-1">#</a></h2>
-<p class="wb wb-goal">🎯 <strong>Goal:</strong> the agent confirms the facts every later prompt depends on, before anything is built.</p>
+<p class="wb wb-why">📖 <strong>Why it matters:</strong> Liferay DXP 2026.Q3's MCP server exposes every headless API (sites, pages, CMS, objects, commerce, users…) as tools, which the agent discovers at runtime and calls with the permissions of the user it authenticates as. On 2026.Q3 it has two switches: the feature flag <code>LPD-63311</code> in <code>configs/local/portal-ext.properties</code>, and the <em>MCP Server</em> instance setting, an ordinary OSGi configuration that the workspace ships in <code>configs/local/osgi/configs</code>. Both are on from Liferay's first start. The credentials file is how every later session signs in: your agent reads it for Basic auth and never prints the password.</p>
+<h2 id="s4-read-the-terrain">S.4 — Read the terrain<a aria-hidden="true" class="heading-anchor" href="#s4-read-the-terrain" tabindex="-1">#</a></h2>
+<p class="wb wb-goal">🎯 <strong>Goal:</strong> in your restarted session, the agent confirms the facts every later prompt depends on, before anything is built.</p>
 <p class="wb wb-tags"><strong>Skills:</strong> none</p>
 <p class="wb wb-prompt-label">💬 <strong>Prompt:</strong></p>
 <div class="copy-frame copy-frame-code"><button aria-label="Copy to clipboard" class="copy-btn" type="button"><svg class="icon-copy" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="16"><rect height="13" rx="2" width="13" x="9" y="9"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg><svg class="icon-check" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="16"><polyline points="20 6 9 17 4 12"></polyline></svg></button><pre><code>Read .claude/CLAUDE.md (or .agents/ if that's what you use) and tell me,
 without changing anything: the workspace root, the DXP version from
-gradle.properties, the database Liferay is using, whether Liferay runs in Docker or as a
-Tomcat bundle and on which port, how you
-authenticate, whether the liferay MCP server is available to you, and which
-sites already exist in the instance.
+gradle.properties, the database Liferay is using, whether Liferay runs in
+Docker or as a Tomcat bundle and on which port, how you authenticate,
+whether the liferay MCP server is available to you (call it to list its
+tool sets), and which sites already exist in the instance.
 </code></pre></div>
 <p class="wb wb-verify-label">✅ <strong>Verify</strong> (look, don't change anything):</p>
 <ol class="wb-list wb-verify">
 <li><code>gradle.properties</code> and <code>configs/local/portal-ext.properties</code> in VS Code: they match what the agent reported.</li>
+<li>The agent's answer: it listed the MCP server's tool sets by calling it, not from memory.</li>
 <li><em>Global Menu</em> → <em>Control Panel</em> → <em>Sites</em>: the only sites are Liferay's defaults. The Clarity sites don't exist yet.</li>
 </ol>
 <p class="wb wb-note">ℹ️ <strong>Note:</strong> from here on, start a new agent session when you move to an exercise that doesn't build directly on the previous one, as the workbook's <em>Working rules</em> describe. To start one in VS Code: <em>Claude Code:</em> type <code>/clear</code> in its chat; <em>OpenAI Codex:</em> click <strong>New chat</strong> (+) at the top of the Codex panel; <em>GitHub Copilot:</em> click <strong>New Chat</strong> (+) at the top of the Chat view, and check it's still in <em>Agent</em> mode.</p>
@@ -747,7 +691,7 @@ sites already exist in the instance.
 <li>Open your key file (<code>.xml</code>) in a text editor and paste its whole content as the value.</li>
 <li>Under <em>Repository access</em>, choose <code>Liferay-Community-APAC/liferay-course-building-enterprise-websites-ai</code>.</li>
 </ol>
-<p>The codespace writes it to <code>configs/local/deploy/</code>, which git ignores. Without the secret, drag the key file onto that folder in the Explorer later, as S.2 describes.</p>
+<p>The codespace writes it to <code>configs/local/deploy/</code>, which git ignores. Without the secret, drag the key file onto that folder in the Explorer later, as S.0 describes.</p>
 </li>
 <li>
 <p><strong>Create the codespace:</strong> open <a href="https://codespaces.new/Liferay-Community-APAC/liferay-course-building-enterprise-websites-ai?quickstart=1">codespaces.new/Liferay-Community-APAC/liferay-course-building-enterprise-websites-ai</a> and click <strong>Create codespace</strong>. The machine type is set to 4 cores and 16 GB for you.</p>
@@ -766,10 +710,10 @@ sites already exist in the instance.
 </ul>
 </li>
 <li>
-<p><strong>In S.2, use Option A</strong> and skip its step 1, the memory check: start Liferay with <code>docker compose up -d</code>. The first start takes about 4 minutes.</p>
+<p><strong>S.2 mostly does itself.</strong> When the codespace has your key (from the secret), it starts PostgreSQL and Liferay (Option A) every time it starts, and S.3's credentials file is already there. Run <code>docker compose up -d --wait</code>: it returns once Liferay answers, at once if it already does. If you dragged your key in yourself after the codespace was created, this is also the command that starts Liferay the first time. Then do S.2's <em>Verify</em>.</p>
 </li>
 </ol>
-<p class="adm-block adm-warning">⚠️ <strong>Keep the codespace until the course ends.</strong> Your work lives in it: deleting the codespace deletes your workspace and your Liferay. Stopping it, or GitHub stopping it when you're away, keeps both. After a restart, run <code>docker compose up -d</code> again if <code>docker compose ps</code> doesn't show Liferay running.</p>
+<p class="adm-block adm-warning">⚠️ <strong>Keep the codespace until the course ends.</strong> Your work lives in it: deleting the codespace deletes your workspace and your Liferay. Stopping it, or GitHub stopping it when you're away, keeps both. After a restart, the codespace starts Liferay again by itself; <code>docker compose up -d --wait</code> waits until it answers.</p>
 <p class="wb wb-why">📖 <strong>Why it matters:</strong> the codespace runs the same <code>docker-compose.yml</code> and workspace as everyone else, so every exercise, script and prompt works unchanged. Only where the computer is differs. The setup lives in <code>.devcontainer/</code> if you're curious.</p>
 <nav class="wb-pager" aria-label="Workbook pages"><a class="prev" href="index.html"><span>← Back to</span>Start here</a><a class="next" href="level-1.html"><span>Next →</span>Level 1 — Users and permissions</a></nav>
     </main>
