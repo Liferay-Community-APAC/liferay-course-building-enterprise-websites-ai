@@ -1,9 +1,6 @@
 {
 	"voice": "kokoro-v1.0/jf_alpha/1.1",
 	"clips": {
-		"0206c3a76352": {
-			"dur": 13.82
-		},
 		"05a658d37bda": {
 			"dur": 12.77
 		},
@@ -13,17 +10,17 @@
 		"1d7c702fa8af": {
 			"dur": 12.67
 		},
+		"31975020cc00": {
+			"dur": 19.22
+		},
+		"391412fb4e86": {
+			"dur": 11.57
+		},
 		"3a6141c64a6e": {
 			"dur": 12.17
 		},
-		"3c1f90c9042c": {
-			"dur": 14.11
-		},
-		"5c3ef729580f": {
-			"dur": 12.34
-		},
-		"5de0445da973": {
-			"dur": 12.14
+		"4edd37c0c3a6": {
+			"dur": 15.91
 		},
 		"6fd0785c2cc8": {
 			"dur": 13.9
@@ -31,35 +28,20 @@
 		"74f8b0c3fdcc": {
 			"dur": 9.53
 		},
-		"7951d21bffab": {
-			"dur": 11.11
-		},
-		"8500dc974fe2": {
-			"dur": 17.4
-		},
-		"8e0b91f645e2": {
-			"dur": 14.33
-		},
-		"b994482d9b6e": {
-			"dur": 12.43
+		"8f4f0a3c0af0": {
+			"dur": 14.52
 		},
 		"c75012ada1e1": {
 			"dur": 12.94
 		},
-		"cf8e176b07d8": {
-			"dur": 11.23
-		},
-		"e71521f12ec2": {
-			"dur": 12.43
+		"e84de28439a0": {
+			"dur": 17.5
 		},
 		"f3b91fe6f7dc": {
 			"dur": 14.45
 		},
 		"f90a648157b4": {
 			"dur": 12.46
-		},
-		"fa7a2d56657c": {
-			"dur": 15.0
 		}
 	},
 	"sources": {
@@ -67,21 +49,15 @@
 		"s0-folder": "454319baf08a",
 		"s0-clone": "738b888dbf13",
 		"s0-open": "ad14a3645c7b",
-		"s0-prompt": "af7fc22288cc",
+		"s0-prompt": "04a61679a5fb",
 		"s1-prompt": "f9a47d3ca692",
 		"s2-options": "167f99bd4891",
-		"s2-key": "dddde122fc69",
-		"s2-memory": "de117411083a",
-		"s2-up": "29320b42ba9b",
-		"s2-logs": "6013163b13fe",
-		"s2-ps": "dc833af64a49",
+		"s2-up": "264c8d4fc03e",
 		"s2-signin": "3f466b6b5973",
 		"s2-props": "3f466b6b5973",
-		"s3-file": "91e6f6e90799",
-		"s3-prompt": "7e8fadd35f4b",
-		"s4-prompt": "3915256bdef8",
-		"s4-check": "8b584e0a9cc0",
-		"s5-prompt": "bbc30859d3b8",
-		"s5-sites": "670234bf4336"
+		"s3-prompt": "21fe36fe547d",
+		"s3-check": "6840834cb9ba",
+		"s4-prompt": "53926b9456cb",
+		"s4-sites": "d5b173b03a40"
 	}
 }

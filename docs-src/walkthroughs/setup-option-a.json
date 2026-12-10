@@ -1,0 +1,138 @@
+{
+	"title": "Setup with Option A (Docker)",
+	"intro": "Setup's five parts, S.0 to S.4, with Liferay and PostgreSQL in Docker. Every screen, output and agent answer comes from a real run of the workbook's steps, with Claude Code as the agent.",
+	"workbook": "00-setup",
+	"chapters": [
+		["S.0", "intro"],
+		["S.1", "s1-prompt"],
+		["S.2", "s2-options"],
+		["S.3", "s3-prompt"],
+		["S.4", "s4-prompt"]
+	],
+	"scenes": [
+		{
+			"id": "intro",
+			"section": "S.0",
+			"chip": "Setup",
+			"title": "Your workspace, Liferay DXP and the MCP server",
+			"say": "Welcome to Setup. In about three minutes, you'll see every step: the course repository in VS Code, Liferay and Postgres running in Docker, and your agent connected to Liferay.",
+			"cap": "Welcome to Setup. In about three minutes, you'll see every step: the course repository in VS Code, Liferay and PostgreSQL running in Docker, and your agent connected to Liferay.",
+			"visual": {"type": "title", "items": ["S.0 · Get the course repository, check your computer", "S.1 · Seed the context files", "S.2 · Start PostgreSQL and Liferay (Option A)", "S.3 · Connect your agent to Liferay", "S.4 · Read the terrain"]}
+		},
+		{
+			"id": "s0-folder",
+			"section": "S.0",
+			"title": "A short folder for your courses",
+			"say": "First, pick a short folder for your courses. No spaces, and not inside OneDrive, iCloud or Dropbox, because sync tools lock the files the build writes.",
+			"visual": {"type": "term", "bar": "Terminal", "prompt": "~ $ ", "lines": [{"cmd": {"code": 1}}]},
+			"side": [["Use", "`~/courses` on macOS and Linux, `C:\\courses` on Windows"], ["Avoid", "Spaces, and folders synced by OneDrive, iCloud Drive or Dropbox", 1]]
+		},
+		{
+			"id": "s0-clone",
+			"section": "S.0",
+			"title": "Clone the repository",
+			"say": "Clone the course repository into a folder named, b e w l dash A I. You don't need a GitHub account. It takes about a minute.",
+			"cap": "Clone the course repository into a folder named bewl-ai. You don't need a GitHub account. It takes about a minute.",
+			"visual": {"type": "term", "bar": "Terminal", "prompt": "~/courses $ ", "lines": [{"cmd": {"code": 3}, "out": "Cloning into 'bewl-ai'...\nremote: Enumerating objects: 4881, done.\nReceiving objects: 100% (4881/4881), 119.99 MiB | 10.06 MiB/s, done.\nResolving deltas: 100% (2171/2171), done.", "hit": "Resolving deltas: 100% (2171/2171), done."}]},
+			"side": [["Ends with", "`Resolving deltas: 100%`"]]
+		},
+		{
+			"id": "s0-open",
+			"section": "S.0",
+			"title": "Open the folder in VS Code",
+			"say": "Open the folder in VS Code, not a file inside it, and trust its authors. Then open VS Code's terminal. git status says the working tree is clean.",
+			"visual": {"type": "term", "bar": "VS Code · Terminal", "prompt": "~/courses/bewl-ai $ ", "lines": [{"cmd": "git status", "out": "On branch main\nYour branch is up to date with 'origin/main'.\n\nnothing to commit, working tree clean", "hit": "nothing to commit, working tree clean"}]},
+			"side": [["Open", "*File* → *Open Folder…* → `courses/bewl-ai`"], ["Trust", "**Yes, I trust the authors**: in Restricted Mode, agents can't work"]]
+		},
+		{
+			"id": "s0-prompt",
+			"section": "S.0",
+			"title": "Your agent checks your computer",
+			"say": "Open your agent's chat and send the first prompt. The agent reads the workspace's instructions, then checks your computer: Java, Blade, the two ports, your activation key, and Docker's memory. It changes nothing, and ends with a table.",
+			"visual": {"type": "chat", "prompt": {"prompt": true}, "answer": "s0.md", "at": 0.35},
+			"side": ["verify:1,2", ["No key yet?", "The agent lists the keys in your Downloads folder and copies the one you pick into `configs/local/deploy/`"]]
+		},
+		{
+			"id": "s1-prompt",
+			"section": "S.1",
+			"title": "Seed the context files",
+			"say": "Next, seed the two context files: solution context, and solution index. Any new agent session picks the project up from them, so you never explain it twice.",
+			"cap": "Next, seed the two context files: solution-context.md and solution-index.yaml. Any new agent session picks the project up from them, so you never explain it twice.",
+			"visual": {"type": "chat", "prompt": {"prompt": true}, "answer": "s1.md", "at": 0.3},
+			"side": ["verify"]
+		},
+		{
+			"id": "s2-options",
+			"section": "S.2",
+			"title": "Option A or B",
+			"say": "S two starts Postgres and Liferay. There are two options, and both are fine. This walkthrough uses Option A: both run as containers in Docker.",
+			"cap": "S.2 starts PostgreSQL and Liferay. There are two options, and both are fine. This walkthrough uses Option A: both run as containers in Docker.",
+			"visual": {"type": "shot", "img": [["wb_table.webp", 0]], "hl": [0.288, 0.233, 0.6, 0.672], "at": 0.55, "tag": "The workbook, Setup S.2"},
+			"side": [["Option A", "Docker: `docker compose up -d --wait`"], ["Option B", "No Docker: a Tomcat bundle and PostgreSQL on your computer"]]
+		},
+		{
+			"id": "s2-up",
+			"section": "Option A: Docker",
+			"chip": "S.2 · A",
+			"title": "Start PostgreSQL and Liferay",
+			"say": "Start everything with docker compose up, with the wait option. It creates three containers: Postgres, an init container that prepares the bundles folder and exits, and Liferay. Then it waits until Liferay answers. The first start takes a few minutes.",
+			"cap": "Start everything with docker compose up -d --wait. It creates three containers: PostgreSQL, an init container that prepares the bundles folder and exits, and Liferay. Then it waits until Liferay answers. The first start takes a few minutes.",
+			"visual": {"type": "term", "bar": "VS Code · Terminal", "prompt": "~/courses/bewl-ai $ ", "lines": [{"cmd": {"code": 1}, "out": " Container clarity-postgres Created\n Container clarity-liferay-init Created\n Container clarity-liferay Created\n Container clarity-postgres Started\n Container clarity-liferay-init Started\n Container clarity-liferay-init Exited\n Container clarity-postgres Healthy\n Container clarity-liferay Started\n Container clarity-liferay Waiting\n Container clarity-liferay Healthy", "hit": "Container clarity-liferay Healthy"}]},
+			"side": [["Ends with", "`Container clarity-liferay Healthy`"], ["To watch it start", "`docker compose logs -f liferay` in a second terminal. `Ctrl+C` stops the log, not Liferay"], ["Stop and start", "`docker compose stop`, then `docker compose up -d --wait`. Your data stays in Docker volumes"]]
+		},
+		{
+			"id": "s2-signin",
+			"section": "Verify, for both options",
+			"chip": "S.2 · Verify",
+			"title": "Sign in",
+			"say": "Open localhost, eighty eighty, and sign in as the Clarity admin, with the password, learn. The first time, wait for the page to load, then close the Terms of Use notice with Done.",
+			"cap": "Open localhost:8080, and sign in as the Clarity admin, with the password learn. The first time, wait for the page to load, then close the Terms of Use notice with Done.",
+			"visual": {"type": "shot", "img": [["login.webp", 0], ["terms.webp", 0.55]], "hl": [0.768, 0.452, 0.836, 0.517], "hlImg": 1, "at": 0.8, "tag": "Liferay DXP 2026.Q3.10 · http://localhost:8080"},
+			"side": [["Admin", "`admin@clarityvisionsolutions.com`, password `learn`"], ["Until it's closed", "The notice covers every admin screen", 1]]
+		},
+		{
+			"id": "s2-props",
+			"section": "Verify, for both options",
+			"chip": "S.2 · Verify",
+			"title": "It runs on PostgreSQL",
+			"say": "Last check for S two. In Portal Properties, the J D B C URL contains postgres. In Docker it names the Postgres container.",
+			"cap": "Last check for S.2. In Portal Properties, jdbc.default.url contains postgresql. In Docker it names the postgres container.",
+			"visual": {"type": "shot", "img": [["props.webp", 0]], "hl": [0.255, 0.612, 0.993, 0.703], "at": 0.45, "zoom": [0.62, 0.66], "tag": "Control Panel → Server Administration → Properties → Portal Properties"},
+			"side": [["Look for", "`jdbc:postgresql://postgres:5432/lportal`"]]
+		},
+		{
+			"id": "s3-prompt",
+			"section": "S.3",
+			"title": "Connect your agent to Liferay",
+			"say": "S three connects your agent to Liferay, in one prompt. The agent copies the course's admin credentials file, checks it without printing the password, probes the MCP server, which the workspace already turns on, and registers it in your agent's settings.",
+			"cap": "S.3 connects your agent to Liferay, in one prompt. The agent copies the course's admin credentials file, checks it without printing the password, probes the MCP server, which the workspace already turns on, and registers it in your agent's settings.",
+			"visual": {"type": "chat", "prompt": {"prompt": true}, "answer": "s3.md", "at": 0.3},
+			"side": ["verify:1", ["It writes", "`configs/local/admin.properties`, and `.mcp.json` (Claude Code). Both are git-ignored"], ["Approve", "Read what each command does, then allow it"]]
+		},
+		{
+			"id": "s3-check",
+			"section": "S.3",
+			"title": "Restart your session, then check",
+			"say": "Restart your agent session, so it loads the server, and approve it if asked. In Instance Settings, MCP Server is enabled. Don't change it there.",
+			"visual": {"type": "shot", "img": [["mcp.webp", 0]], "hl": [0.465, 0.415, 0.545, 0.47], "at": 0.6, "tag": "Control Panel → Instance Settings → Platform → MCP Server"},
+			"side": [["Claude Code", "Type `/mcp`: **liferay** is connected"], ["The notice", "\"Not saved yet\" is expected: the workspace turns it on with a configuration file"]]
+		},
+		{
+			"id": "s4-prompt",
+			"section": "S.4",
+			"title": "Read the terrain",
+			"say": "Last, S four. In the restarted session, ask the agent to read the terrain: the version, the database, how Liferay runs, how it signs in, and which sites exist. It uses the MCP server to list them.",
+			"cap": "Last, S.4. In the restarted session, ask the agent to read the terrain: the version, the database, how Liferay runs, how it signs in, and which sites exist. It uses the MCP server to list them.",
+			"visual": {"type": "chat", "prompt": {"prompt": true}, "answer": "s4.md", "at": 0.3},
+			"side": ["verify:1,2"]
+		},
+		{
+			"id": "s4-sites",
+			"section": "S.4",
+			"title": "Only the default sites",
+			"say": "In Control Panel, Sites, only Liferay's defaults exist. The Clarity sites come in Level 2. That's Setup done. Start a new agent session for the next exercise.",
+			"visual": {"type": "shot", "img": [["sites.webp", 0]], "hl": [0.26, 0.255, 0.99, 0.49], "at": 0.1, "tag": "Control Panel → Sites"},
+			"side": [["Next", "Level 1: users and permissions"], ["New session", "Claude Code: `/clear` · Codex: **New chat** · Copilot: **New Chat**"]]
+		}
+	]
+}
