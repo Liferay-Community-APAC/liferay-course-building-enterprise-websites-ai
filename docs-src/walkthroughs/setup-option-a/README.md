@@ -1,9 +1,15 @@
-# Setup walkthrough (retired for now)
+# Setup walkthrough (Option A, Docker)
 
-`spec.before-2026-12-setup.json` is the Option A walkthrough of the Setup chapter as it was
-before December 2026 (S.0 to S.5, admin.properties by hand, MCP turned on by a prompt).
-The chapter changed, and the walkthrough quotes its prompts and code blocks, so it is out
-of the build until it is recorded again. To bring it back: record a new run of S.0 to S.4,
-update the scenes, answers and media here, move the spec back to
-`docs-src/walkthroughs/setup-option-a.json`, narrate it (`scripts/narrate_walkthroughs.py`)
-and restore the links in the Setup chapter and `docs/index.html`.
+The spec is `../setup-option-a.json` (and `ja.json` here for Japanese). It follows the Setup
+chapter as rewritten in December 2026: S.0 to S.4, with the readiness check in S.0,
+`docker compose up -d --wait` in S.2, and one connect prompt in S.3.
+
+The answers in `answers/` and the outputs in the spec come from a real run on 2026-12-10:
+Claude Code, a fresh clone at `~/courses/bewl-ai`, and a fresh Option A instance on
+DXP 2026.Q3.10. The home folder is shown as `/Users/learner`. The activation key was placed in
+`configs/local/deploy/` before S.0, so the S.0 answer doesn't list the Downloads folder.
+Only the Markdown of the answers was adjusted (blank lines and list levels), so that they
+render; their words are the agent's.
+
+When the chapter changes again, record the changed sections again, update the scenes,
+answers and media, then narrate (`scripts/narrate_walkthroughs.py`) and rebuild.
