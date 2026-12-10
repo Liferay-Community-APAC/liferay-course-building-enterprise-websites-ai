@@ -31,6 +31,12 @@
   --mono: ui-monospace, Menlo, Consolas, "Liberation Mono", monospace;
 }
 
+/* The Japanese decks (day-N.ja.html): Japanese fonts after Source Sans 3, which has no kana or kanji. */
+html:lang(ja) {
+  --font: 'Source Sans 3', "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic UI", "Yu Gothic", Meiryo, "Noto Sans JP", system-ui, sans-serif;
+}
+html:lang(ja) body { line-break: strict; }
+
 * { box-sizing: border-box; }
 
 html, body { margin: 0; padding: 0; }

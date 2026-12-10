@@ -12,6 +12,9 @@
 
   var root = document.documentElement;
   var deckTitle = deck.getAttribute('data-title') || document.title;
+  // The Japanese decks (<html lang="ja">) get the player's own labels in Japanese.
+  var JA = root.lang === 'ja';
+  function L(en, ja) { return JA ? ja : en; }
   var slides = Array.prototype.slice.call(deck.querySelectorAll('section.slide'));
   var pages = [];
   var total = slides.length;
@@ -42,7 +45,7 @@
     var notes = slide.querySelector('aside.notes');
     var printNotes = document.createElement('div');
     printNotes.className = 'print-notes';
-    printNotes.innerHTML = '<h2>Speaker notes, slide ' + (i + 1) + '</h2>' + (notes ? notes.innerHTML : '<p>No notes.</p>');
+    printNotes.innerHTML = '<h2>' + L('Speaker notes, slide ', 'スピーカーノート、スライド ') + (i + 1) + '</h2>' + (notes ? notes.innerHTML : L('<p>No notes.</p>', '<p>ノートはありません。</p>'));
     page.appendChild(printNotes);
     pages.push(page);
   });
@@ -50,16 +53,16 @@
   // Toolbar
   var bar = document.createElement('nav');
   bar.className = 'toolbar';
-  bar.setAttribute('aria-label', 'Slide navigation');
+  bar.setAttribute('aria-label', L('Slide navigation', 'スライドの操作'));
   bar.innerHTML =
     '<span class="deck-title"><a href="../index.html"></a></span>' +
-    '<button type="button" data-act="thumbs" aria-pressed="false" title="Slide thumbnails (T)">▦ Slides</button>' +
-    '<button type="button" data-act="prev" aria-label="Previous slide">‹</button>' +
+    '<button type="button" data-act="thumbs" aria-pressed="false" title="' + L('Slide thumbnails (T)', 'スライドの一覧 (T)') + '">' + L('▦ Slides', '▦ スライド') + '</button>' +
+    '<button type="button" data-act="prev" aria-label="' + L('Previous slide', '前のスライド') + '">‹</button>' +
     '<span class="counter" aria-live="polite"></span>' +
-    '<button type="button" data-act="next" aria-label="Next slide">›</button>' +
-    '<button type="button" data-act="notes" aria-pressed="false" title="Speaker notes (N)">Notes</button>' +
-    '<button type="button" data-act="present" class="present" title="Present: full screen, with speaker notes in a new window (P)">▶ Present</button>' +
-    '<button type="button" data-act="help" aria-label="Keyboard shortcuts" title="Shortcuts (?)">?</button>';
+    '<button type="button" data-act="next" aria-label="' + L('Next slide', '次のスライド') + '">›</button>' +
+    '<button type="button" data-act="notes" aria-pressed="false" title="' + L('Speaker notes (N)', 'スピーカーノート (N)') + '">' + L('Notes', 'ノート') + '</button>' +
+    '<button type="button" data-act="present" class="present" title="' + L('Present: full screen, with speaker notes in a new window (P)', '発表: 全画面表示、スピーカーノートは新しいウィンドウに (P)') + '">' + L('▶ Present', '▶ 発表') + '</button>' +
+    '<button type="button" data-act="help" aria-label="' + L('Keyboard shortcuts', 'キーボードショートカット') + '" title="' + L('Shortcuts (?)', 'ショートカット (?)') + '">?</button>';
   bar.querySelector('.deck-title a').textContent = deckTitle;
   document.body.appendChild(bar);
   var counter = bar.querySelector('.counter');
@@ -69,32 +72,32 @@
   // Thumbnail pane: built the first time it opens.
   var thumbs = document.createElement('nav');
   thumbs.className = 'thumbs';
-  thumbs.setAttribute('aria-label', 'Slides');
+  thumbs.setAttribute('aria-label', L('Slides', 'スライド'));
   document.body.appendChild(thumbs);
   var thumbItems = [];
 
   // Notes panel
   var panel = document.createElement('section');
   panel.className = 'notes-panel';
-  panel.setAttribute('aria-label', 'Speaker notes');
+  panel.setAttribute('aria-label', L('Speaker notes', 'スピーカーノート'));
   document.body.appendChild(panel);
 
   // Help overlay
   var help = document.createElement('div');
   help.className = 'help';
   help.setAttribute('role', 'dialog');
-  help.setAttribute('aria-label', 'Keyboard shortcuts');
+  help.setAttribute('aria-label', L('Keyboard shortcuts', 'キーボードショートカット'));
   help.innerHTML =
-    '<div class="card"><h2>Keyboard shortcuts</h2><table>' +
-    '<tr><td><kbd>→</kbd> <kbd>Space</kbd> <kbd>PgDn</kbd></td><td>Next slide</td></tr>' +
-    '<tr><td><kbd>←</kbd> <kbd>Shift</kbd>+<kbd>Space</kbd> <kbd>PgUp</kbd></td><td>Previous slide</td></tr>' +
-    '<tr><td><kbd>Home</kbd> / <kbd>End</kbd></td><td>First / last slide</td></tr>' +
-    '<tr><td><kbd>N</kbd></td><td>Show or hide speaker notes</td></tr>' +
-    '<tr><td><kbd>T</kbd></td><td>Show or hide the slide thumbnails</td></tr>' +
-    '<tr><td><kbd>P</kbd></td><td>Present: full screen, and the presenter view in a new window</td></tr>' +
-    '<tr><td><kbd>?</kbd></td><td>Show or hide this help</td></tr>' +
-    '<tr><td><kbd>Esc</kbd></td><td>Close this help</td></tr>' +
-    '<tr><td>Click / tap</td><td>Left third: back. Elsewhere: forward.</td></tr>' +
+    '<div class="card"><h2>' + L('Keyboard shortcuts', 'キーボードショートカット') + '</h2><table>' +
+    '<tr><td><kbd>→</kbd> <kbd>Space</kbd> <kbd>PgDn</kbd></td><td>' + L('Next slide', '次のスライド') + '</td></tr>' +
+    '<tr><td><kbd>←</kbd> <kbd>Shift</kbd>+<kbd>Space</kbd> <kbd>PgUp</kbd></td><td>' + L('Previous slide', '前のスライド') + '</td></tr>' +
+    '<tr><td><kbd>Home</kbd> / <kbd>End</kbd></td><td>' + L('First / last slide', '最初 / 最後のスライド') + '</td></tr>' +
+    '<tr><td><kbd>N</kbd></td><td>' + L('Show or hide speaker notes', 'スピーカーノートの表示 / 非表示') + '</td></tr>' +
+    '<tr><td><kbd>T</kbd></td><td>' + L('Show or hide the slide thumbnails', 'スライド一覧の表示 / 非表示') + '</td></tr>' +
+    '<tr><td><kbd>P</kbd></td><td>' + L('Present: full screen, and the presenter view in a new window', '発表: 全画面表示と、新しいウィンドウに発表者ビュー') + '</td></tr>' +
+    '<tr><td><kbd>?</kbd></td><td>' + L('Show or hide this help', 'このヘルプの表示 / 非表示') + '</td></tr>' +
+    '<tr><td><kbd>Esc</kbd></td><td>' + L('Close this help', 'このヘルプを閉じる') + '</td></tr>' +
+    '<tr><td>' + L('Click / tap', 'クリック / タップ') + '</td><td>' + L('Left third: back. Elsewhere: forward.', '左側 3 分の 1: 戻る。それ以外: 進む。') + '</td></tr>' +
     '</table><p class="close-hint">Add <code>#12</code> to the URL to open slide 12. Print (Ctrl/Cmd+P) gives one slide per page with notes.</p></div>';
   document.body.appendChild(help);
 
@@ -120,7 +123,7 @@
     pages.forEach(function (p, i) { p.classList.toggle('active', i === current); });
     counter.textContent = (current + 1) + ' / ' + total;
     var notes = slides[current].querySelector('aside.notes');
-    panel.innerHTML = '<h2>Speaker notes, slide ' + (current + 1) + '</h2>' + (notes ? notes.innerHTML : '<p>No notes.</p>');
+    panel.innerHTML = '<h2>' + L('Speaker notes, slide ', 'スピーカーノート、スライド ') + (current + 1) + '</h2>' + (notes ? notes.innerHTML : L('<p>No notes.</p>', '<p>ノートはありません。</p>'));
     panel.scrollTop = 0;
     var title = slides[current].querySelector('h1, h2');
     document.title = deckTitle + ' (' + (current + 1) + ')' + (title ? ': ' + title.textContent.trim() : '');
@@ -136,7 +139,7 @@
       var item = document.createElement('button');
       item.type = 'button';
       item.className = 'thumb';
-      item.setAttribute('aria-label', 'Slide ' + (i + 1));
+      item.setAttribute('aria-label', L('Slide ', 'スライド ') + (i + 1));
       var num = document.createElement('span');
       num.className = 'thumb-num';
       num.textContent = i + 1;
@@ -311,7 +314,7 @@
     var t = presenter.document.querySelector('.pv-time');
     var b = presenter.document.querySelector('[data-pv="pause"]');
     if (t) t.textContent = fmt(timerNow());
-    if (b) b.textContent = timer.running ? 'Pause' : 'Resume';
+    if (b) b.textContent = timer.running ? L('Pause', '一時停止') : L('Resume', '再開');
   }
 
   // Put a scaled copy of a slide (or "End of the deck") in a frame that fits the box.
@@ -326,7 +329,7 @@
       frame.appendChild(doc.importNode(slides[index], true));
     } else {
       frame.classList.add('pv-end');
-      frame.textContent = 'End of the deck';
+      frame.textContent = L('End of the deck', 'スライドの終わり');
     }
     box.innerHTML = '';
     box.appendChild(frame);
@@ -338,12 +341,12 @@
     if (!doc.querySelector('.pv-main')) return;
     doc.querySelector('.pv-count').textContent = (current + 1) + ' / ' + total;
     var title = slides[current].querySelector('h1, h2');
-    doc.title = 'Presenter view: ' + (current + 1) + (title ? ' · ' + title.textContent.trim() : '');
+    doc.title = L('Presenter view', '発表者ビュー') + ': ' + (current + 1) + (title ? ' · ' + title.textContent.trim() : '');
     fill(doc.querySelector('.pv-current-box'), current);
     fill(doc.querySelector('.pv-next-box'), current + 1);
     var notes = slides[current].querySelector('aside.notes');
     var body = doc.querySelector('.pv-notes-body');
-    body.innerHTML = notes ? notes.innerHTML : '<p>No notes.</p>';
+    body.innerHTML = notes ? notes.innerHTML : L('<p>No notes.</p>', '<p>ノートはありません。</p>');
     body.style.fontSize = notesSize + 'px';
     body.scrollTop = 0;
     showTime();
@@ -354,19 +357,19 @@
     var base = window.location.href.split('#')[0];
     var fonts = document.querySelector('link[href*="fonts.googleapis"]');
     doc.open();
-    doc.write('<!doctype html><html lang="en"><head><meta charset="utf-8"><base href="' + base + '">' +
-      '<title>Presenter view</title>' +
+    doc.write('<!doctype html><html lang="' + (JA ? 'ja' : 'en') + '"><head><meta charset="utf-8"><base href="' + base + '">' +
+      '<title>' + L('Presenter view', '発表者ビュー') + '</title>' +
       (fonts ? '<link rel="stylesheet" href="' + fonts.href + '">' : '') +
       '<link rel="stylesheet" href="slides.css"><style>' + PRESENTER_CSS + '</style></head><body>' +
       '<div class="pv-bar"><span class="pv-title"></span>' +
-      '<span class="pv-time">0:00</span><button type="button" data-pv="pause">Pause</button><button type="button" data-pv="reset">Reset</button>' +
-      '<button type="button" class="pv-nav" data-pv="prev">‹ Previous</button><span class="pv-count"></span>' +
-      '<button type="button" class="pv-nav" data-pv="next">Next ›</button></div>' +
+      '<span class="pv-time">0:00</span><button type="button" data-pv="pause">' + L('Pause', '一時停止') + '</button><button type="button" data-pv="reset">' + L('Reset', 'リセット') + '</button>' +
+      '<button type="button" class="pv-nav" data-pv="prev">' + L('‹ Previous', '‹ 前へ') + '</button><span class="pv-count"></span>' +
+      '<button type="button" class="pv-nav" data-pv="next">' + L('Next ›', '次へ ›') + '</button></div>' +
       '<div class="pv-main">' +
-      '<div class="pv-current"><p class="pv-label">Current slide</p><div class="pv-current-box" style="flex:1;min-height:0;"></div></div>' +
-      '<div class="pv-side"><p class="pv-label">Next</p><div class="pv-next-box" style="height:22vh;"></div></div>' +
-      '<div class="pv-notes"><div class="pv-notes-head"><p class="pv-label">Speaker notes</p>' +
-      '<span class="pv-size"><button type="button" data-pv="smaller" title="Smaller notes">A−</button><button type="button" data-pv="bigger" title="Bigger notes">A+</button></span></div>' +
+      '<div class="pv-current"><p class="pv-label">' + L('Current slide', '現在のスライド') + '</p><div class="pv-current-box" style="flex:1;min-height:0;"></div></div>' +
+      '<div class="pv-side"><p class="pv-label">' + L('Next', '次') + '</p><div class="pv-next-box" style="height:22vh;"></div></div>' +
+      '<div class="pv-notes"><div class="pv-notes-head"><p class="pv-label">' + L('Speaker notes', 'スピーカーノート') + '</p>' +
+      '<span class="pv-size"><button type="button" data-pv="smaller" title="' + L('Smaller notes', 'ノートを小さく') + '">A−</button><button type="button" data-pv="bigger" title="' + L('Bigger notes', 'ノートを大きく') + '">A+</button></span></div>' +
       '<div class="pv-notes-body"></div></div>' +
       '</div></body></html>');
     doc.close();
