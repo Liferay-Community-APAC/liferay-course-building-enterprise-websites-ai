@@ -19,8 +19,8 @@
 2. If you'd rather not restart, show the log of your dry run instead (Option A: `docker compose logs liferay`; Option B: `bundles/tomcat/logs/catalina.out`).
 
 📋 **Steps:**
-1. In VS Code's terminal, start Liferay with your option. Option A: `docker compose up -d` → **expect:** three containers: the database, a one-off `clarity-liferay-init` that prepares `bundles/`, and Liferay. Option B: make sure PostgreSQL is running, then `blade server start --tail`.
-2. Option A: `docker compose logs -f liferay`. Option B: the log is already following. → **expect:** `Server startup in [...] milliseconds`. Press `Ctrl+C` (it stops following, not Liferay). With Option A, `docker compose ps` now shows both as *healthy*. Tell learners their first start also creates the database, so it takes a few minutes longer, and show the other option's start command on slide 10, so both groups see theirs.
+1. In VS Code's terminal, start Liferay with your option. Option A: `docker compose up -d --wait` → **expect:** three containers: the database, a one-off `clarity-liferay-init` that prepares `bundles/`, and Liferay; the command returns with `Container clarity-liferay Healthy` once Liferay answers. Option B: make sure PostgreSQL is running, then `blade server start --tail`.
+2. Option A: while it waits, show `docker compose logs -f liferay` in a second terminal. Option B: the log is already following. → **expect:** `Server startup in [...] milliseconds`. Press `Ctrl+C` (it stops following, not Liferay). Tell learners their first start also creates the database, so it takes a few minutes longer, and show the other option's start command on slide 10, so both groups see theirs.
 3. Open `http://localhost:8080` and sign in as `admin@clarityvisionsolutions.com` → **expect:** you're signed in. Tell learners that on their first sign-in they see a *Terms of Use* notice: they read it and close it with *Done*.
 
 ### D1.3 — The agent connected to Liferay's MCP server

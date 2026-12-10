@@ -14,7 +14,7 @@ It's the solution from a clean run of the workbook on DXP 2026.Q3.10. Your instr
 
 ## Steps
 
-1. Do the Setup chapter's S.2 to S.4 if you haven't: PostgreSQL and DXP running, `configs/local/admin.properties` created, MCP turned on.
+1. Do the Setup chapter's S.2 and S.3 if you haven't: PostgreSQL and DXP running, and your agent connected (`configs/local/admin.properties` and the MCP server).
 2. Copy the files in the table into your workspace (replace what's there).
 3. Ask your agent:
 

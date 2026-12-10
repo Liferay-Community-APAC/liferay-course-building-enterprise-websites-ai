@@ -4,7 +4,7 @@
 
 **What you'll build:** the course repository open in VS Code, Liferay DXP running on PostgreSQL, your AI agent connected to Liferay's MCP server, and the two context files every later session reads. Do this once, on the first morning.
 
-▶ **Watch first:** [Setup with Option A (Docker)](../walkthroughs/setup-option-a.html) ([日本語](../walkthroughs/setup-option-a.ja.html)), a 4-minute narrated walkthrough of S.0 to S.5.
+▶ **Watch first:** [Setup with Option A (Docker)](../walkthroughs/setup-option-a.html) ([日本語](../walkthroughs/setup-option-a.ja.html)), a 4-minute narrated walkthrough. It was recorded before Setup was shortened: there you create `admin.properties` by hand and turn on MCP in a separate step, both of which S.3 now does in one prompt.
 
 **Key terms**
 - **Workspace root:** the `bewl-ai` folder you open in VS Code. Its terminal opens there, and every command runs there unless a step says otherwise.
@@ -14,13 +14,13 @@
 - **Blade:** Liferay's command-line tool. Your agent uses it to build and deploy client extensions.
 - **MCP server:** Liferay's Model Context Protocol server at `/o/mcp`. It lets your agent call Liferay's APIs as tools instead of hand-writing `curl` commands.
 
-ℹ️ **Note:** before you start, finish the [prerequisites](https://liferay-community-apac.github.io/resources/bewl-ai-prerequisites/): Git, JDK 21 and Blade (they build your client extensions), VS Code and your AI agent installed and signed in, and what your option for running Liferay needs: for Option A, Docker running with 8 GB of memory and the Liferay DXP and PostgreSQL images pulled; for Option B, PostgreSQL 16 installed and the Liferay DXP bundle downloaded. Have your DXP activation key file at hand: the free key from the [Liferay DXP Free Tier](https://one.liferay.com/p/liferay-dxp-free-tier), or a developer key issued to you on one.liferay.com. The free key has one limitation in this course: no Search Blueprints (see S.2).
+ℹ️ **Note:** before you start, finish the [prerequisites](https://liferay-community-apac.github.io/resources/bewl-ai-prerequisites/): Git, JDK 21 and Blade (they build your client extensions), VS Code and your AI agent installed and signed in, and what your option for running Liferay needs: for Option A, Docker running with 8 GB of memory and the Liferay DXP and PostgreSQL images pulled; for Option B, PostgreSQL 16 installed and the Liferay DXP bundle downloaded. Have your DXP activation key file at hand: the free key from the [Liferay DXP Free Tier](https://one.liferay.com/p/liferay-dxp-free-tier), or a developer key issued to you on one.liferay.com. The free key has one limitation in this course: no Search Blueprints (see S.2). S.0's prompt checks all of this for you.
 
 ### S.0 — Get the course repository and open it in VS Code
 
-🎯 **Goal:** the course repository on your computer, open as a folder in VS Code, with a terminal and your agent's chat ready, and your agent reading the course's instructions.
+🎯 **Goal:** the course repository on your computer, open as a folder in VS Code, and your agent confirming that it reads the course's instructions and that your computer is ready to start Liferay.
 
-**Skills:** none, you do this yourself
+**Skills:** none, the prompt is self-contained
 
 💡 **Can't install or run Docker, Java or Blade on your computer, or does it have less than 16 GB of memory?** Run the course in **GitHub Codespaces** instead, a cloud machine with everything installed: follow [*Running the course in GitHub Codespaces*](#running-the-course-in-github-codespaces) at the end of this chapter instead of steps 1 to 5, then come back for step 6.
 
@@ -50,36 +50,45 @@
 
    If you've installed VS Code's `code` command, `cd bewl-ai` then `code .` does the same.
 5. **Trust the folder.** VS Code asks *Do you trust the authors of the files in this folder?* Click **Yes, I trust the authors**. In Restricted Mode, agents and the terminal can't work in the folder.
-6. **Look around.** In the *Explorer* (the top icon in the left bar) you see `.agents`, `.claude`, `catch-up`, `client-extensions`, `configs`, `context-source`, `docs`, `AGENTS.md`, `docker-compose.yml` and `gradle.properties`. `client-extensions` is empty: your agent builds the site there.
-7. **Open VS Code's terminal**: *Terminal* → *New Terminal*. It opens at the folder's root, which the workbook calls the **workspace root**. Run:
-   ```bash
-   git status
-   ```
-   It answers `On branch main` and `nothing to commit, working tree clean`. From now on, run every command in this terminal unless a step says otherwise.
-8. **Open your agent's chat**, as you did for the prerequisites check:
+6. **Open VS Code's terminal**: *Terminal* → *New Terminal*. It opens at the folder's root, which the workbook calls the **workspace root**. From now on, run every command in this terminal unless a step says otherwise.
+7. **Open your agent's chat**, as you did for the prerequisites check:
    - *Claude Code:* click the Claude icon, or run *Claude Code: Open* from the Command Palette (*View* → *Command Palette…*).
    - *OpenAI Codex:* click the Codex icon in the left bar.
    - *GitHub Copilot:* open the Chat view (*View* → *Chat*), switch the mode to **Agent**, and pick the newest **Claude Sonnet** (or newest GPT) model instead of *Auto*. On the free Copilot plan the other models need an upgrade, and the picker offers only *Auto* (shown as *Copilot Fusion*): keep it, Setup works with it. The workbook's *Making GitHub Copilot faster* has the rest.
 
    Sign in if it asks.
-9. Send the prompt below. When your agent asks for permission to read files or run a command, read what it wants to do, then allow it. By default your agent asks before it changes files or runs commands; keep it that way for this course.
+8. Send the prompt below. When your agent asks for permission to read files or run a command, read what it wants to do, then allow it. By default your agent asks before it changes files or runs commands; keep it that way for this course.
 
 💬 **Prompt:**
 ```
 Read this workspace's instructions (.claude/CLAUDE.md, or AGENTS.md if
-that's the file you read) and answer in four short lines, without changing
-anything: what this workspace is for, the Liferay DXP version named in
-gradle.properties, the folder your skills come from, and the absolute path
-of the workspace root.
+that's the file you read). Don't install, start, stop or change anything.
+
+1. Answer in four short lines: what this workspace is for, the Liferay DXP
+   version named in gradle.properties, the folder your skills come from, and
+   the absolute path of the workspace root.
+2. Check that this computer is ready to start Liferay (workbook Setup S.2):
+   my operating system; Java 21 and Blade on the PATH; whether ports 8080
+   and 5432 are free; an activation key (.xml) in configs/local/deploy/;
+   if Docker is running, how much memory it has (Liferay needs 8 GB); if
+   it isn't, whether PostgreSQL's psql is installed. If there's no key,
+   list the activation key files (.xml) in my Downloads folder and offer to
+   copy the one I pick.
+3. Finish with a table: each check, its result, and for each one that
+   failed, the fix for my operating system.
 ```
 
+📋 **After the prompt:** if your key isn't in `configs/local/deploy/` yet, tell the agent which file to copy, or drag your key file from your Downloads folder onto that folder in VS Code's Explorer yourself. It's the free key (`Liferay Free Activation Key.xml`) or a developer key you downloaded from one.liferay.com; the [prerequisites](https://liferay-community-apac.github.io/resources/bewl-ai-prerequisites/#bw-key) show how to get either. Every `.xml` file in that folder is git-ignored: it never leaves your computer.
+
 ✅ **Verify** (look, don't change anything):
-1. The agent's answer: it names a Liferay Workspace for Clarity Vision Solutions, `dxp-2026.q3.10`, and `.claude/skills` (Claude Code) or `.agents/skills` (other agents).
-2. The workspace root in the answer: it's the `bewl-ai` folder you opened.
+1. The agent's answer: it names a Liferay Workspace for Clarity Vision Solutions, `dxp-2026.q3.10`, and `.claude/skills` (Claude Code) or `.agents/skills` (other agents). The workspace root is the `bewl-ai` folder you opened.
+2. The agent's table: every check passes, or the failed ones come with a fix. Fix them before S.2. For Option B (S.2), Docker doesn't need to run, but PostgreSQL does.
 3. VS Code's status bar (bottom left): it shows the branch **main**.
 
 ⚠️ **If it doesn't match:**
 - The agent says it can't find these files: VS Code has a file open instead of the folder, or a different folder. Repeat step 4.
+- Docker has less than 8 GB of memory: S.2, Option A, *If it doesn't match*, has the setting for your system.
+- Port 8080 or 5432 is in use: another Liferay or PostgreSQL is running. Stop it first, or use it for Option B if it's a PostgreSQL 16 you installed for the course.
 - The agent offers to start Liferay or install something at this point: say no. You do that yourself in S.2.
 
 ### S.1 — Seed the context files
@@ -127,70 +136,35 @@ Don't create or change anything else. Read both files back to me.
 
 **Skills:** none, you do this yourself
 
-There are two ways to run them. **Both are fine:** pick the one that suits your computer. It's the same Liferay, reading the same `configs/local/portal-ext.properties` and the same `bundles/` folders, so every later exercise, script and prompt works the same with either, and your agent finds out which one you use by itself (S.5).
+There are two ways to run them. **Both are fine:** pick the one that suits your computer. It's the same Liferay, reading the same `configs/local/portal-ext.properties` and the same `bundles/` folders, so every later exercise, script and prompt works the same with either, and your agent finds out which one you use by itself (S.4).
 
 | | Option A: Docker | Option B: without Docker |
 | --- | --- | --- |
 | PostgreSQL | A container | Installed on your computer |
 | Liferay | A container | A Tomcat bundle, unpacked by Blade into `bundles/` |
-| You start and stop it with | `docker compose up -d` / `docker compose stop` | `blade server start --tail` / `blade server stop` |
+| You start and stop it with | `docker compose up -d --wait` / `docker compose stop` | `blade server start --tail` / `blade server stop` |
 | Needs | Docker, with 8 GB of memory for it | PostgreSQL 16, and the Liferay DXP bundle (downloaded in the prerequisites) |
 | Choose it when | You have Docker, or can install it | You can't or don't want to run Docker (a managed laptop, for example), or Docker can't give Liferay enough memory |
 
+Both options need your activation key in `configs/local/deploy/` first (S.0 checked it). The free key is issued for `localhost`, so open Liferay at `http://localhost:8080`, as the workbook does.
+
 ⚠️ **Before you start:** you start and stop Liferay, not the agent. Never ask the agent to run `docker compose up`, `stop`, `restart` or `down`, or `blade server start` or `stop`: restarting Liferay drops the agent's MCP connection, and a server started inside an agent session stops when that session ends.
 
-#### First, for both options: your activation key
-
-📋 **Copy your activation key** file into `configs/local/deploy/`: drag it from your Downloads folder onto that folder in VS Code's Explorer. It's the free key (`Liferay Free Activation Key.xml`) or a developer key you downloaded from one.liferay.com; the [prerequisites](https://liferay-community-apac.github.io/resources/bewl-ai-prerequisites/#bw-key) show how to get either. Every `.xml` file in that folder is git-ignored: it never leaves your computer. The free key is issued for `localhost`, so open Liferay at `http://localhost:8080`, as the workbook does.
-
-⚠️ **The free key's limitation:** the DXP Free Tier doesn't include **Liferay Enterprise Search** (Search Blueprints, search elements, the Blueprints Options widget, semantic search, Learning to Rank), nor search tuning's Result Rankings and Synonym Sets. This is how Liferay licenses the Free Tier, not a bug, and it can't be added to a free key: Liferay Enterprise Search needs a DXP Enterprise Subscription (a developer key includes it). In this course it affects only Level 11 and one bonus:
-
-| Exercise | With the free key |
-| --- | --- |
-| 11.2 Boost Associate job listings | Use its **free-key path**: two Custom Filter widgets instead of a blueprint. Same result on Open Positions. |
-| 11.3 Upcoming events | Use its **free-key path**: expiration dates and a collection instead of a blueprint. Same Events page; past events are expired explicitly, not filtered by date at search time. |
-| ⭐ 14.6 Search through a blueprint | Skip it. |
-| Everything else | Works as written. |
-
-To check your key once Liferay is up: *Global Menu* → *Applications*. If there's no **Blueprints**, your key doesn't include them. A developer key runs everything as written.
+🔑 **On the free key?** The DXP Free Tier doesn't include **Liferay Enterprise Search** (Search Blueprints, search elements, semantic search and search tuning), and it can't be added to a free key. In this course that affects only Level 11, which has a free-key path for each exercise it affects, and bonus 14.6, which you skip. To check your key once Liferay is up: *Global Menu* → *Applications*. If there's no **Blueprints**, follow Level 11's free-key paths. A developer key runs everything as written.
 
 #### Option A: Docker
 
 📋 **Steps** (there's no prompt in this exercise):
-1. **Check that Docker has at least 8 GB of memory.** Liferay and its search engine need about 6 GB, and PostgreSQL needs some too. You set it in the prerequisites; check it:
+1. **Make sure Docker is running** (Colima: `colima start`; Rancher Desktop or Docker Desktop: the app is open), with the 8 GB of memory S.0 checked.
+2. **Start PostgreSQL and Liferay**, in VS Code's terminal, at the workspace root:
    ```bash
-   docker info --format "{{.MemTotal}}"
+   docker compose up -d --wait
    ```
-   About 8 GB or more (a number like `8307101696`) is right. If it's less, fix it for the Docker you installed in the prerequisites:
+   It creates three containers: `clarity-postgres`, `clarity-liferay-init` (it prepares the `bundles/` folders, then exits) and `clarity-liferay`. Then it waits until Liferay answers. The first start creates the database and takes several minutes (more if it downloads the images, a few GB, because you didn't pull them before the course). It ends with `Container clarity-liferay Healthy`.
 
-   **macOS with Colima:** restart Colima with 8 GB:
-   ```bash
-   colima stop
-   colima start --cpu 4 --memory 8 --vm-type vz --mount-type virtiofs
-   ```
+   To watch Liferay start meanwhile, run `docker compose logs -f liferay` in a second terminal (*Terminal* → *New Terminal*). `Ctrl+C` stops following the log, not Liferay.
 
-   **macOS with Docker Desktop:** *Settings* (the gear icon) → *Resources* → *Advanced*, set **Memory** to 8 GB or more, then click **Apply & restart**.
-
-   **Windows (Rancher Desktop or Docker Desktop):** both run their containers in WSL 2, which sets the limit. In PowerShell, write it to `.wslconfig` in your user folder, then restart WSL:
-   ```powershell
-   Set-Content -Path "$env:USERPROFILE\.wslconfig" -Value "[wsl2]`nmemory=8GB"
-   wsl --shutdown
-   ```
-   If you already have a `.wslconfig`, open it in VS Code instead and set `memory=8GB` under `[wsl2]`. Then quit and start Rancher Desktop or Docker Desktop again.
-
-   **Linux (Docker Engine):** Docker uses your computer's memory directly, so this only fails if the computer has less than 8 GB. Make sure your user can run `docker` without `sudo` (`docker ps` works). If it can't, run `sudo usermod -aG docker $USER`, then log out and back in.
-2. **Start PostgreSQL and Liferay.** Make sure Docker is running (Colima: `colima start`; Rancher Desktop or Docker Desktop: the app is open), then in VS Code's terminal, at the workspace root:
-   ```bash
-   docker compose up -d
-   ```
-   It creates three containers: `clarity-postgres`, `clarity-liferay-init` (it prepares the `bundles/` folders, then exits) and `clarity-liferay`. If you didn't pull the images before the course, the first run downloads them (a few GB).
-3. **Watch Liferay start:**
-   ```bash
-   docker compose logs -f liferay
-   ```
-   The first start creates the database and takes several minutes. Wait for `Server startup in [...] milliseconds`, then press `Ctrl+C`: that stops following the log, not Liferay.
-
-Then go to *Verify* below. Stop Liferay and PostgreSQL with `docker compose stop`, and start them again with `docker compose up -d`. Your data stays in Docker volumes when you stop them or restart your computer; only `docker compose down -v` deletes it.
+Then go to *Verify* below. Stop Liferay and PostgreSQL with `docker compose stop`, and start them again with `docker compose up -d --wait`. Your data stays in Docker volumes when you stop them or restart your computer; only `docker compose down -v` deletes it.
 
 #### Option B: without Docker
 
@@ -221,32 +195,30 @@ Then go to *Verify* below. Stop Liferay and PostgreSQL with `docker compose stop
    `apt` installs your distribution's PostgreSQL, which may be older than 16 (Ubuntu 22.04 has 14). Check with `psql --version`; if it's older, install `postgresql-16` from [PostgreSQL's own apt repository](https://www.postgresql.org/download/linux/ubuntu/) instead.
 
    Each `psql` line answers `CREATE ROLE` and `CREATE DATABASE`. If it says *already exists*, it was done before: carry on.
-2. **Unpack the bundle**, at the workspace root (after you copied your activation key):
+2. **Prepare the bundle**, at the workspace root. On macOS and Linux:
    ```bash
-   blade server init
-   ```
-   It unpacks DXP 2026.Q3.10 into `bundles/`, then copies `configs/common` and `configs/local` (your `portal-ext.properties`, activation key and OSGi configuration) into it. It uses the bundle you downloaded to `~/.liferay/bundles` in the prerequisites; without one, it downloads it first (over 1 GB).
-3. **Remove the bundle's sample data, before the first start only.** A downloaded bundle comes with a sample database and search index. Left in place, Liferay starts with Liferay's sample admin instead of Clarity's, and every API call your agent makes is refused. On macOS and Linux:
-   ```bash
-   rm -rf bundles/data bundles/osgi/state
+   bash scripts/setup_bundle.sh
    ```
    On Windows (PowerShell):
    ```powershell
-   Remove-Item -Recurse -Force bundles\data, bundles\osgi\state
+   powershell -ExecutionPolicy Bypass -File scripts\setup_bundle.ps1
    ```
-   Never do this once Liferay has started: it deletes Liferay's files (and, with Hypersonic below, its database).
-4. **Start Liferay:**
+   The script runs `blade server init`, which unpacks DXP 2026.Q3.10 into `bundles/` and copies `configs/common` and `configs/local` (your `portal-ext.properties`, activation key and OSGi configuration) into it. It uses the bundle you downloaded to `~/.liferay/bundles` in the prerequisites; without one, it downloads it first (over 1 GB). Then it removes the bundle's sample database and search index: left in place, Liferay would start with Liferay's sample admin instead of Clarity's. It ends with `Done. Start Liferay yourself with: blade server start --tail`.
+
+   The script runs only once: if `bundles/` already has a Tomcat bundle, it stops without changing anything, so it can't delete a Liferay that has started.
+3. **Start Liferay:**
    ```bash
    blade server start --tail
    ```
    The first start creates the database and takes several minutes. Wait for `Server startup in [...] milliseconds`, then press `Ctrl+C`: that stops following the log, not Liferay.
 
-**If Blade or Gradle is blocked on your computer**, do steps 2 and 4 by hand. Instead of step 2, download and unpack the bundle, then copy the workspace's settings into it. On macOS and Linux:
+**If Blade or Gradle is blocked on your computer**, do step 2 by hand: download and unpack the bundle, copy the workspace's settings into it, and remove the sample data. On macOS and Linux:
 ```bash
 curl -fLO https://releases-cdn.liferay.com/dxp/2026.q3.10/liferay-dxp-tomcat-2026.q3.10-1793707249.tar.gz
 mkdir -p bundles
 tar -xzf liferay-dxp-tomcat-2026.q3.10-1793707249.tar.gz -C bundles --strip-components 1
 cp -R configs/common/. configs/local/. bundles/
+rm -rf bundles/data bundles/osgi/state
 ```
 On Windows (PowerShell):
 ```powershell
@@ -255,8 +227,9 @@ New-Item -ItemType Directory -Force bundles
 tar -xf liferay-dxp-tomcat-2026.q3.10-1793707249.zip -C bundles --strip-components 1
 robocopy configs\common bundles /E
 robocopy configs\local bundles /E
+Remove-Item -Recurse -Force bundles\data, bundles\osgi\state
 ```
-If the download is blocked too, get the file from your instructor (on a USB stick, for example) and run the rest from where it is. Then do step 3, and instead of step 4 start Liferay with `bundles/tomcat/bin/catalina.sh run` (Windows: `bundles\tomcat\bin\catalina.bat run`). Leave that terminal open: `Ctrl+C` in it stops Liferay. Deploys don't need Gradle either: the agent uses `scripts/build_cx.py` (the workbook's *Working rules*).
+If the download is blocked too, get the file from your instructor (on a USB stick, for example) and run the rest from where it is. Never run the last line once Liferay has started: it deletes Liferay's files. Instead of step 3, start Liferay with `bundles/tomcat/bin/catalina.sh run` (Windows: `bundles\tomcat\bin\catalina.bat run`). Leave that terminal open: `Ctrl+C` in it stops Liferay. Deploys don't need Gradle either: the agent uses `scripts/build_cx.py` (the workbook's *Working rules*).
 
 Then go to *Verify* below. Stop Liferay with `blade server stop`, and start it again with `blade server start --tail`. Start PostgreSQL first if it isn't running (on Windows with the zip, after every restart of your computer).
 
@@ -264,23 +237,18 @@ Then go to *Verify* below. Stop Liferay with `blade server stop`, and start it a
 
 If you can't run PostgreSQL either, Liferay can use **Hypersonic**, the small database built into the bundle, as the original BEWL course did. Liferay doesn't recommend it beyond trying things out, and two problems are known on this release in parts of this course: **deleting a CMS structure can hang** (Level 6), and **two notification actions on the same trigger can deadlock Liferay** (Level 12). Either one needs a restart (`blade server stop`, then `blade server start --tail`). Use PostgreSQL if you can.
 
-After Option B's steps 2 and 3, and before its step 4, copy the Hypersonic settings into the bundle. On macOS and Linux:
+Skip Option B's step 1, and in step 2 add `--hypersonic` (Windows: `-Hypersonic`):
 ```bash
-cp configs/hypersonic/portal-setup-wizard.properties bundles/
+bash scripts/setup_bundle.sh --hypersonic
 ```
-On Windows (PowerShell):
-```powershell
-Copy-Item configs\hypersonic\portal-setup-wizard.properties bundles\
-```
-Then start Liferay (Option B's step 4). In *Portal Properties*, `jdbc.default.url` now starts with `jdbc:hsqldb:`. The database is in `bundles/data/hypersonic`. Running `blade server init` again overwrites the copied file: copy it again afterwards, before you start Liferay.
+The script also copies `configs/hypersonic/portal-setup-wizard.properties` into `bundles/`. Then start Liferay (step 3). In *Portal Properties*, `jdbc.default.url` now starts with `jdbc:hsqldb:`, and the database is in `bundles/data/hypersonic`. If you ever run `blade server init` yourself, it overwrites that file: copy it again (`cp configs/hypersonic/portal-setup-wizard.properties bundles/`) before you start Liferay.
 
 #### Verify, for both options
 
 ✅ **Verify** (look, don't change anything):
-1. **Option A only:** run `docker compose ps` in the terminal: `clarity-postgres` and `clarity-liferay` are `running (healthy)`. Liferay reads `health: starting` until it answers.
-2. Open `http://localhost:8080`: the Liferay home page shows.
-3. Sign in as `admin@clarityvisionsolutions.com` with password `learn`. The first sign-in shows a *Terms of Use* notice about Liferay Enterprise Search: read it and close it with **Done**, after the page has finished loading. Until it's closed it covers every admin screen, and the Playwright bonus tests that read admin screens fail.
-4. *Global Menu* → *Control Panel* → *Server Administration* → *Properties* → *Portal Properties*: `jdbc.default.url` contains `postgresql` (`jdbc:hsqldb:` on Hypersonic).
+1. Open `http://localhost:8080`: the Liferay home page shows.
+2. Sign in as `admin@clarityvisionsolutions.com` with password `learn`. The first sign-in shows a *Terms of Use* notice about Liferay Enterprise Search: read it and close it with **Done**, after the page has finished loading. Until it's closed it covers every admin screen, and the Playwright bonus tests that read admin screens fail.
+3. *Global Menu* → *Control Panel* → *Server Administration* → *Properties* → *Portal Properties*: `jdbc.default.url` contains `postgresql` (`jdbc:hsqldb:` on Hypersonic).
 
 🧪 **Acceptance criteria** (Level 1's Playwright bonus, 1.3, tests these):
 
@@ -289,69 +257,59 @@ Then start Liferay (Option B's step 4). In *Portal Properties*, `jdbc.default.ur
 
 ⚠️ **If it doesn't match:**
 - **Port 8080 or 5432 is already in use:** stop the other program first. Never run Options A and B at the same time: both use port 8080, and their PostgreSQL both use 5432.
-- **Option A: Liferay restarts in a loop, or stops with exit code 137:** Docker doesn't have enough memory. Redo Option A's step 1.
+- **Option A: `docker compose up -d --wait` ends with `clarity-liferay is unhealthy`, or Liferay restarts in a loop or stops with exit code 137:** Docker doesn't have enough memory, most often. Read the end of `docker compose logs liferay`, then give Docker 8 GB and run `docker compose up -d --wait` again:
+
+  **macOS with Colima:** restart Colima with 8 GB:
+  ```bash
+  colima stop
+  colima start --cpu 4 --memory 8 --vm-type vz --mount-type virtiofs
+  ```
+
+  **macOS with Docker Desktop:** *Settings* (the gear icon) → *Resources* → *Advanced*, set **Memory** to 8 GB or more, then click **Apply & restart**.
+
+  **Windows (Rancher Desktop or Docker Desktop):** both run their containers in WSL 2, which sets the limit. In PowerShell, write it to `.wslconfig` in your user folder, then restart WSL:
+  ```powershell
+  Set-Content -Path "$env:USERPROFILE\.wslconfig" -Value "[wsl2]`nmemory=8GB"
+  wsl --shutdown
+  ```
+  If you already have a `.wslconfig`, open it in VS Code instead and set `memory=8GB` under `[wsl2]`. Then quit and start Rancher Desktop or Docker Desktop again.
+
+  **Linux (Docker Engine):** Docker uses your computer's memory directly, so this only fails if the computer has less than 8 GB. Make sure your user can run `docker` without `sudo` (`docker ps` works). If it can't, run `sudo usermod -aG docker $USER`, then log out and back in.
 - **Option A, Linux only:** Liferay's container runs as user ID 1000 and writes its log files readable by that user only. If `id -u` doesn't print `1000` (it does for the first user on most Linux installs), your agent can't read `bundles/logs`: use Option B. If you still want PostgreSQL in Docker, skip Option B's step 1 and run `docker compose up -d postgres` instead.
 - **Option B: `Connection refused` to `localhost:5432` in the log:** PostgreSQL isn't running. Start it (Windows: the `pg_ctl.exe … start` line; macOS: `brew services start postgresql@16`), then `blade server stop` and `blade server start --tail`.
 - **Option B: `password authentication failed for user "liferay"`:** the `liferay` user has another password. Run `ALTER ROLE liferay PASSWORD 'liferay';` with `psql`, as in Option B's step 1.
-- **Option B: every API call answers 403, or you can't sign in as the Clarity admin:** Liferay started once before Option B's step 3. Stop it, drop and create the `lportal` database again (`DROP DATABASE lportal;` then the `CREATE DATABASE` line), do step 3, then start it.
+- **Option B: every API call answers 403, or you can't sign in as the Clarity admin:** Liferay started once with the bundle's sample data. Stop it, delete `bundles/`, drop and create the `lportal` database again (`DROP DATABASE lportal;` then the `CREATE DATABASE` line), run step 2 again, then start it.
 
 📖 **Why it matters:** both options give you the same Liferay. With Option A, Liferay's container shares a few folders with your workspace under `bundles/` (created on the first start); with Option B, the Tomcat bundle *is* in `bundles/`. Either way your agent deploys client extensions into `bundles/osgi/client-extensions` and reads the log in `bundles/logs`, so it works the same way with both. Only how you start and stop Liferay differs.
 
-### S.3 — Save the admin credentials for the agent
+### S.3 — Connect your agent to Liferay
 
-🎯 **Goal:** a credentials file every agent session finds on its own, so you never type a password into a chat.
-
-**Skills:** none
-
-📋 **Before the prompt:**
-1. Create `configs/local/admin.properties` yourself in VS Code (right-click `configs/local` in the Explorer → *New File…*, type `admin.properties`, press Enter), with these two lines, then save it (*File* → *Save*):
-   ```properties
-   ADMIN_EMAIL=admin@clarityvisionsolutions.com
-   ADMIN_PASSWORD=learn
-   ```
-
-💬 **Prompt:**
-```
-Confirm configs/local/admin.properties exists and is listed in .gitignore.
-Read the admin email and password from it, never printing the password, and
-check they work: call GET /o/headless-admin-user/v1.0/my-user-account with
-Basic auth on Liferay's HTTP port (CLAUDE.md says how to find it). Show me the name and emailAddress from the
-response.
-```
-
-✅ **Verify** (look, don't change anything):
-1. The agent's answer: it shows *Clarity Admin* and `admin@clarityvisionsolutions.com`.
-2. The agent's messages: none of them contains the password.
-
-🧪 **Acceptance criteria** (Level 1's Playwright bonus, 1.3, tests these):
-
-- **AC S.3-1** · *Files:* `configs/local/admin.properties` exists, and git ignores it (`git check-ignore` matches it).
-- **AC S.3-2** · *API, as the admin:* `my-user-account` returns the email address `admin@clarityvisionsolutions.com`.
-
-### S.4 — Turn on Liferay's MCP server
-
-🎯 **Goal:** your agent connected to Liferay's MCP server at `http://localhost:8080/o/mcp`, so it can call Liferay's APIs as a tool instead of hand-writing `curl` commands.
+🎯 **Goal:** your agent signing in to Liferay as the Clarity admin without you ever typing a password into a chat, and connected to Liferay's MCP server at `http://localhost:8080/o/mcp`, so it can call Liferay's APIs as a tool instead of hand-writing `curl` commands.
 
 **Skills:** `mcp-server`
 
 💬 **Prompt:**
 ```
-Using the mcp-server skill, turn on and connect me to the Liferay MCP server
-of this workspace's running DXP.
+Using the mcp-server skill, connect me to this workspace's running Liferay.
 
-1. Enable the MCP Server instance setting with its OSGi configuration file,
-   in both bundles/osgi/configs (applies live) and configs/local/osgi/configs
-   (copied in again at every Liferay start). Don't restart Liferay.
-2. Probe it: send a JSON-RPC initialize request to /o/mcp on Liferay's port,
-   with Basic auth from configs/local/admin.properties. Show me the
-   serverInfo it returns.
-3. Register it as an HTTP (Streamable HTTP, not SSE) MCP server named
+1. If configs/local/admin.properties doesn't exist, copy it from
+   configs/local/admin.properties.example (the training admin). Confirm
+   .gitignore lists admin.properties.
+2. Read the admin email and password from it, never printing the password,
+   and check them: GET /o/headless-admin-user/v1.0/my-user-account with Basic
+   auth on Liferay's HTTP port (CLAUDE.md says how to find it). Show me the
+   name and emailAddress from the response.
+3. Probe the MCP server: a JSON-RPC initialize request to /o/mcp, with the
+   same Basic auth. Show me the serverInfo. The workspace already turns the
+   server on (configs/local/osgi/configs); if /o/mcp answers 404, follow the
+   skill to turn it on, without restarting Liferay.
+4. Register it as an HTTP (Streamable HTTP, not SSE) MCP server named
    "liferay" in the configuration file of the agent I'm using right now:
    .mcp.json for Claude Code, .vscode/mcp.json for GitHub Copilot,
    .codex/config.toml for Codex. Authenticate with a Basic Authorization
    header built from configs/local/admin.properties.
-4. Add that configuration file to .gitignore: it contains a credential.
-5. Tell me exactly how to restart my session so the server loads.
+5. Make sure .gitignore lists that configuration file: it holds a credential.
+6. Tell me exactly how to restart my session so the server loads.
 ```
 
 📋 **After the prompt:**
@@ -360,24 +318,27 @@ of this workspace's running DXP.
 3. **GitHub Copilot:** if the chat later shows *1 workspace customization needs an update to keep working*, click **Review Migrations**, then **Migrate…** and **Migrate**. Copilot's new agent runtime reads MCP servers from `.mcp.json`, so it moves `liferay` there from `.vscode/mcp.json`. The server keeps working, and `.mcp.json` is git-ignored too.
 
 ✅ **Verify** (look, don't change anything):
-1. *Global Menu* → *Control Panel* → *Instance Settings* → *Platform* → *MCP Server*: **Enabled** is checked. Don't change it.
-2. Your agent's MCP server list (Claude Code: type `/mcp`; Copilot: *MCP: List Servers* in the Command Palette; Codex: its MCP settings): `liferay` is listed as connected. Copilot starts it on first use, so it may show *Stopped*: select it, then **Start Server**.
-3. Ask the agent *"Using the liferay MCP server, list the tool sets it offers"*: it answers from the server, not from memory.
+1. The agent's answer: it shows *Clarity Admin* and `admin@clarityvisionsolutions.com`, and a `serverInfo`. None of its messages contains the password.
+2. `configs/local/admin.properties` in VS Code: it has the admin's email and password. You didn't type them: the agent copied the course's template.
+3. Your agent's MCP server list, after the restart (Claude Code: type `/mcp`; Copilot: *MCP: List Servers* in the Command Palette; Codex: its MCP settings): `liferay` is listed as connected. Copilot starts it on first use, so it may show *Stopped*: select it, then **Start Server**.
+4. *Global Menu* → *Control Panel* → *Instance Settings* → *Platform* → *MCP Server*: **Enabled** is checked. Don't change it.
 
-![Instance Settings → MCP Server, with Enabled checked. The notice that the configuration isn't saved is expected: the agent turned it on with a configuration file, not this form.](screenshots/s-4-mcp-server.png)
+![Instance Settings → MCP Server, with Enabled checked. The notice that the configuration isn't saved is expected: the workspace turns it on with a configuration file, not this form.](screenshots/s-4-mcp-server.png)
 
 🧪 **Acceptance criteria** (Level 1's Playwright bonus, 1.3, tests these):
 
-- **AC S.4-1** · *API, as the admin:* a JSON-RPC `initialize` request to `/o/mcp` answers with a `serverInfo`.
-- **AC S.4-2** · *Files:* the agent's MCP configuration file (`.mcp.json`, `.vscode/mcp.json` or `.codex/config.toml`) exists, and git ignores it.
+- **AC S.3-1** · *Files:* `configs/local/admin.properties` exists, and git ignores it (`git check-ignore` matches it).
+- **AC S.3-2** · *API, as the admin:* `my-user-account` returns the email address `admin@clarityvisionsolutions.com`.
+- **AC S.3-3** · *API, as the admin:* a JSON-RPC `initialize` request to `/o/mcp` answers with a `serverInfo`.
+- **AC S.3-4** · *Files:* the agent's MCP configuration file (`.mcp.json`, `.vscode/mcp.json` or `.codex/config.toml`) exists, and git ignores it.
 
 ⚠️ **If it doesn't match:** if the server shows as connected but lists no tools, Liferay was restarted since your session started. Reconnect or restart the session.
 
-📖 **Why it matters:** Liferay DXP 2026.Q3's MCP server exposes every headless API (sites, pages, CMS, objects, commerce, users…) as tools, which the agent discovers at runtime and calls with the permissions of the user it authenticates as. On 2026.Q3 it has two switches: the feature flag `LPD-63311`, which the workspace already turns on in `configs/local/portal-ext.properties`, and the *MCP Server* instance setting. That setting is an ordinary OSGi configuration, so your agent can switch it on with a configuration file, live, without a restart.
+📖 **Why it matters:** Liferay DXP 2026.Q3's MCP server exposes every headless API (sites, pages, CMS, objects, commerce, users…) as tools, which the agent discovers at runtime and calls with the permissions of the user it authenticates as. On 2026.Q3 it has two switches: the feature flag `LPD-63311` in `configs/local/portal-ext.properties`, and the *MCP Server* instance setting, an ordinary OSGi configuration that the workspace ships in `configs/local/osgi/configs`. Both are on from Liferay's first start. The credentials file is how every later session signs in: your agent reads it for Basic auth and never prints the password.
 
-### S.5 — Read the terrain
+### S.4 — Read the terrain
 
-🎯 **Goal:** the agent confirms the facts every later prompt depends on, before anything is built.
+🎯 **Goal:** in your restarted session, the agent confirms the facts every later prompt depends on, before anything is built.
 
 **Skills:** none
 
@@ -385,15 +346,16 @@ of this workspace's running DXP.
 ```
 Read .claude/CLAUDE.md (or .agents/ if that's what you use) and tell me,
 without changing anything: the workspace root, the DXP version from
-gradle.properties, the database Liferay is using, whether Liferay runs in Docker or as a
-Tomcat bundle and on which port, how you
-authenticate, whether the liferay MCP server is available to you, and which
-sites already exist in the instance.
+gradle.properties, the database Liferay is using, whether Liferay runs in
+Docker or as a Tomcat bundle and on which port, how you authenticate,
+whether the liferay MCP server is available to you (call it to list its
+tool sets), and which sites already exist in the instance.
 ```
 
 ✅ **Verify** (look, don't change anything):
 1. `gradle.properties` and `configs/local/portal-ext.properties` in VS Code: they match what the agent reported.
-2. *Global Menu* → *Control Panel* → *Sites*: the only sites are Liferay's defaults. The Clarity sites don't exist yet.
+2. The agent's answer: it listed the MCP server's tool sets by calling it, not from memory.
+3. *Global Menu* → *Control Panel* → *Sites*: the only sites are Liferay's defaults. The Clarity sites don't exist yet.
 
 ℹ️ **Note:** from here on, start a new agent session when you move to an exercise that doesn't build directly on the previous one, as the workbook's *Working rules* describe. To start one in VS Code: *Claude Code:* type `/clear` in its chat; *OpenAI Codex:* click **New chat** (+) at the top of the Codex panel; *GitHub Copilot:* click **New Chat** (+) at the top of the Chat view, and check it's still in *Agent* mode.
 
@@ -417,7 +379,7 @@ sites already exist in the instance.
    3. Open your key file (`.xml`) in a text editor and paste its whole content as the value.
    4. Under *Repository access*, choose `Liferay-Community-APAC/liferay-course-building-enterprise-websites-ai`.
 
-   The codespace writes it to `configs/local/deploy/`, which git ignores. Without the secret, drag the key file onto that folder in the Explorer later, as S.2 describes.
+   The codespace writes it to `configs/local/deploy/`, which git ignores. Without the secret, drag the key file onto that folder in the Explorer later, as S.0 describes.
 2. **Create the codespace:** open [codespaces.new/Liferay-Community-APAC/liferay-course-building-enterprise-websites-ai](https://codespaces.new/Liferay-Community-APAC/liferay-course-building-enterprise-websites-ai?quickstart=1) and click **Create codespace**. The machine type is set to 4 cores and 16 GB for you.
 
    The first creation takes about 10 minutes: it installs Blade and Chrome and downloads Liferay (a few GB). Later starts take a minute.
@@ -428,8 +390,8 @@ sites already exist in the instance.
    - Your workspace root is `/workspaces/liferay-course-building-enterprise-websites-ai`, not `bewl-ai`.
    - The Claude Code, Codex and GitHub Copilot Chat extensions are already installed. Sign in to yours.
    - In the browser, VS Code can open the folder in **Restricted Mode** without asking (*Restricted Mode* at the left of the status bar). Click it, then **Trust**, as in S.0's step 5.
-5. **In S.2, use Option A** and skip its step 1, the memory check: start Liferay with `docker compose up -d`. The first start takes about 4 minutes.
+5. **S.2 mostly does itself.** When the codespace has your key (from the secret), it starts PostgreSQL and Liferay (Option A) every time it starts, and S.3's credentials file is already there. Run `docker compose up -d --wait`: it returns once Liferay answers, at once if it already does. If you dragged your key in yourself after the codespace was created, this is also the command that starts Liferay the first time. Then do S.2's *Verify*.
 
-⚠️ **Keep the codespace until the course ends.** Your work lives in it: deleting the codespace deletes your workspace and your Liferay. Stopping it, or GitHub stopping it when you're away, keeps both. After a restart, run `docker compose up -d` again if `docker compose ps` doesn't show Liferay running.
+⚠️ **Keep the codespace until the course ends.** Your work lives in it: deleting the codespace deletes your workspace and your Liferay. Stopping it, or GitHub stopping it when you're away, keeps both. After a restart, the codespace starts Liferay again by itself; `docker compose up -d --wait` waits until it answers.
 
 📖 **Why it matters:** the codespace runs the same `docker-compose.yml` and workspace as everyone else, so every exercise, script and prompt works unchanged. Only where the computer is differs. The setup lives in `.devcontainer/` if you're curious.

@@ -54,7 +54,7 @@ test('AC S.3-2 · my-user-account is the Clarity admin', async () => {
 	await api.dispose();
 });
 
-test('AC S.4-1 · /o/mcp answers initialize with a serverInfo', async () => {
+test('AC S.3-3 · /o/mcp answers initialize with a serverInfo', async () => {
 	const api = await adminApi();
 	const response = await api.post('/o/mcp', {
 		data: {id: 1, jsonrpc: '2.0', method: 'initialize', params: {capabilities: {}, clientInfo: {name: 'reference-tests', version: '1'}, protocolVersion: '2025-06-18'}},
@@ -70,7 +70,7 @@ test('AC S.4-1 · /o/mcp answers initialize with a serverInfo', async () => {
 	await api.dispose();
 });
 
-test("AC S.4-2 · the agent's MCP configuration exists, and git ignores it", () => {
+test("AC S.3-4 · the agent's MCP configuration exists, and git ignores it", () => {
 	const configs = ['.mcp.json', '.vscode/mcp.json', '.codex/config.toml'].filter(exists);
 
 	expect(configs.length, 'one of .mcp.json, .vscode/mcp.json, .codex/config.toml').toBeGreaterThan(0);
