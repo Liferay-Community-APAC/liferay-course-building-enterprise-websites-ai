@@ -1,4 +1,4 @@
-<!-- source-sha: 141281e54b9f -->
+<!-- source-sha: 93f61739705b -->
 # レベル 4 — フラグメントとページコンポジション
 
 ⏱ **約 50 分**（講義とナレッジチェックを含む）· **前提:** レベル 3
@@ -36,6 +36,8 @@ resolving it.
 🎯 **目標:** *Clarity Components* セットの 5 つのカスタムフラグメント: **Search Button**、**Login and User Menu**、**Clarity Button**、**Clarity Card**、**FAQ Question and Answer Pair**。
 
 **要件:** R4 · **スキル:** `scaffold-fragment`
+
+🛠️ **AI を使わない場合:** プロンプトの代わりに `python3 no-ai/solve.py 4.1` を実行し、そのあとは以下の手順をいつもどおり行います（no-ai/README.md）。
 
 💬 **プロンプト:**
 ```
@@ -84,6 +86,8 @@ addFragmentEntries ran and none of the fragments failed to compile.
 
 **スキル:** `scaffold-fragment`、`manage-pages`
 
+🛠️ **AI を使わない場合:** プロンプトの代わりに `python3 no-ai/solve.py 4.2` を実行し、そのあとは以下の手順をいつもどおり行います（no-ai/README.md）。
+
 💬 **プロンプト:**
 ```
 Use the scaffold-fragment and manage-pages skills.
@@ -111,6 +115,8 @@ confirm on a rendered page as Guest that both appear.
 🎯 **目標:** Clarity の以前のサイトのようにレイアウトした Home ページと FAQ ページ。レベル 7 でコンテンツを入れる準備ができています。
 
 **要件:** R4 · **スキル:** `manage-pages`、`scaffold-fragment`
+
+🛠️ **AI を使わない場合:** プロンプトの代わりに `python3 no-ai/solve.py 4.3` を実行し、そのあとは以下の手順をいつもどおり行います（no-ai/README.md）。
 
 💬 **プロンプト:**
 ```

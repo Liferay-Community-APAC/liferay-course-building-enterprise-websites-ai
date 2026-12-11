@@ -37,6 +37,8 @@ Then start a new agent session (the workbook's *Working rules* say how for your 
 
 **Requirement:** R3 · **Skills:** `scaffold-client-extension`, `manage-pages`, `deploy-and-verify`
 
+🛠️ **Without AI:** instead of the prompt, run `python3 no-ai/solve.py 3.1`, then do the steps below as usual (no-ai/README.md).
+
 💬 **Prompt:**
 ```
 Using the scaffold-client-extension, manage-pages and deploy-and-verify
@@ -84,6 +86,8 @@ solution-index.yaml (R3).
 🎯 **Goal:** two master pages wireframed as in section 4 of the brief, applied to the pages, with the allowed fragments limited on the primary one.
 
 **Requirement:** R3 · **Skills:** `theme-and-design`, `manage-pages`
+
+🛠️ **Without AI:** instead of the prompt, run `python3 no-ai/solve.py 3.2`, then do the steps below as usual (no-ai/README.md).
 
 💬 **Prompt:**
 ```
@@ -138,6 +142,8 @@ that both masters exist and each page uses the primary one.
 🎯 **Goal:** the four menus from section 4 of the brief, with the header and footer Menu Display fragments pointing at them.
 
 **Requirement:** R3 · **Skills:** `manage-pages`
+
+🛠️ **Without AI:** instead of the prompt, run `python3 no-ai/solve.py 3.3`, then do the steps below as usual (no-ai/README.md).
 
 💬 **Prompt:**
 ```

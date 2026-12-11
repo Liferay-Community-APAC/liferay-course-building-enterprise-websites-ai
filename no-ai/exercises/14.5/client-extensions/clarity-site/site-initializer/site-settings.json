@@ -1,0 +1,11 @@
+[
+	{
+		"pid": "com.liferay.click.to.chat.web.internal.configuration.ClickToChatConfiguration",
+		"properties": {
+			"chatProviderAccountId": "CLARITY_ASSISTANT",
+			"chatProviderId": "aihub",
+			"enabled": true,
+			"guestUsersAllowed": true
+		}
+	}
+]

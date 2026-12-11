@@ -58,6 +58,8 @@ Then start a new agent session (the workbook's *Working rules* say how for your 
 
 **Requirement:** none (bonus) · **Skills:** none named: the agent reads `rules/guest-access.md` and the mock's README
 
+🛠️ **Without AI:** instead of the prompt, run `python3 no-ai/solve.py 14.2`, then do the steps below as usual (no-ai/README.md).
+
 💬 **Prompt:**
 ```
 The AI Hub mock in bonus/ai-hub runs at http://localhost:3010; its API
@@ -88,6 +90,8 @@ Then tell the agent it's done.
 🎯 **Goal:** a **Clarity Content Search** agent that searches your Liferay, and a **Clarity Answer Builder** agent that writes the answer.
 
 **Requirement:** none (bonus) · **Skills:** none named: the agent reads the mock's README
+
+🛠️ **Without AI:** instead of the prompt, run `python3 no-ai/solve.py 14.3`, then do the steps below as usual (no-ai/README.md).
 
 💬 **Prompt:**
 ```
@@ -123,6 +127,8 @@ Then show me both agents as the API stored them.
 
 **Requirement:** none (bonus) · **Skills:** none named: the agent reads the mock's README
 
+🛠️ **Without AI:** instead of the prompt, run `python3 no-ai/solve.py 14.4`, then do the steps below as usual (no-ai/README.md).
+
 💬 **Prompt:**
 ```
 Using the AI Hub mock's API, create an enabled chatbot "Clarity
@@ -152,6 +158,8 @@ answer, its sources and its run log.
 🎯 **Goal:** the chat bubble on every page of the public site, for anyone, Guest included, added the way you add an AI Hub chatbot: with Liferay's **Click to Chat** and its **AI Hub** provider, set in code.
 
 **Requirement:** none (bonus) · **Skills:** `manage-sites`, `browser-verify`
+
+🛠️ **Without AI:** instead of the prompt, run `python3 no-ai/solve.py 14.5`, then do the steps below as usual (no-ai/README.md).
 
 💬 **Prompt:**
 ```

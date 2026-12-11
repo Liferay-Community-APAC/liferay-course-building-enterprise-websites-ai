@@ -1,4 +1,4 @@
-<!-- source-sha: a7b57614d3d9 -->
+<!-- source-sha: 5886c2ef2dcb -->
 # レベル 2 — サイト
 
 ⏱ **約 65 分**（講義とナレッジチェックを含む）· **前提:** レベル 1
@@ -37,6 +37,8 @@ resolving it.
 
 **要件:** R2 · **スキル:** `manage-sites`
 
+🛠️ **AI を使わない場合:** プロンプトの代わりに `python3 no-ai/solve.py 2.1` を実行し、そのあとは以下の手順をいつもどおり行います（no-ai/README.md）。
+
 💬 **プロンプト:**
 ```
 Use the manage-sites skill.
@@ -69,6 +71,8 @@ code, name and friendly URL. Add both to solution-index.yaml under R2.
 🎯 **目標:** パブリックサイトを作る人とコンテンツを提供する人が、適切なサイトロールを持つメンバーになっている。
 
 **要件:** R1, R2 · **スキル:** `manage-sites`、`manage-roles-permissions`
+
+🛠️ **AI を使わない場合:** プロンプトの代わりに `python3 no-ai/solve.py 2.2` を実行し、そのあとは以下の手順をいつもどおり行います（no-ai/README.md）。
 
 💬 **プロンプト:**
 ```
@@ -105,6 +109,8 @@ the API on this release.
 🎯 **目標:** パブリックサイトが利用者を迎える準備ができている。説明、オープンなメンバーシップ、英語とスペイン語だけ、Liferay のアクセシビリティメニュー、そして仮想ホスト。
 
 **要件:** R2 · **スキル:** `manage-sites`
+
+🛠️ **AI を使わない場合:** プロンプトの代わりに `python3 no-ai/solve.py 2.3` を実行し、そのあとは以下の手順をいつもどおり行います（no-ai/README.md）。
 
 💬 **プロンプト:**
 ```
@@ -154,6 +160,8 @@ check the accessibility menu is NOT on for the Clarity Distributor Portal.
 🎯 **目標:** **Marketing Coordinator** ロールが、そのロールを持つ人が作業するサイトでコレクションとカテゴリーを管理でき、それ以上のことはできない。前後で Christian Carter として代理ログインして、効果を確かめます。
 
 **要件:** R1 · **スキル:** `manage-roles-permissions`
+
+🛠️ **AI を使わない場合:** プロンプトの代わりに `python3 no-ai/solve.py 2.4` を実行し、そのあとは以下の手順をいつもどおり行います（no-ai/README.md）。
 
 📋 **プロンプトの前に:**
 1. Clarity Admin として *Global Menu* → *Control Panel* → *Users and Organizations* に行き、**Christian Carter** の横の Actions メニュー（⋮）をクリックして **Impersonate User** を選びます。

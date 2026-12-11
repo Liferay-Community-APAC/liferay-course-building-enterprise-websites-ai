@@ -55,7 +55,7 @@ Copilot runs the same prompts and skills as Claude Code and Codex, but it picks 
    exercise. Deploy with python3 scripts/build_cx.py if Gradle fails. Stop and ask me
    if something fails twice.
    ```
-6. **Behind on time?** Use the catch-up kit your instructor names (`catch-up/`), rather than letting Copilot rebuild missed levels.
+6. **Behind on time?** Use the catch-up kit your instructor names (`catch-up/`), rather than letting Copilot rebuild missed levels. To build one exercise without an agent, run the 🛠️ **Without AI** command under its goal (`no-ai/README.md` explains it).
 
 The workspace's `.vscode/settings.json` also stops Copilot from reading the course's instructions and skills twice: the course keeps one copy for each agent, and Copilot reads all of them by default.
 

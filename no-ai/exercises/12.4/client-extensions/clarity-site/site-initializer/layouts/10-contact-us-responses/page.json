@@ -1,0 +1,32 @@
+{
+	"friendlyURL": "/contact-us-responses",
+	"hidden": true,
+	"name": "Contact Us Responses",
+	"name_i18n": {
+		"en_US": "Contact Us Responses"
+	},
+	"permissions": [
+		{
+			"actionIds": [
+				"VIEW"
+			],
+			"roleName": "Distributor Representative",
+			"scope": 4
+		},
+		{
+			"actionIds": [
+				"VIEW"
+			],
+			"roleName": "Site Member",
+			"scope": 4
+		},
+		{
+			"actionIds": [],
+			"roleName": "Guest",
+			"scope": 4
+		}
+	],
+	"private": false,
+	"system": false,
+	"type": "Content"
+}

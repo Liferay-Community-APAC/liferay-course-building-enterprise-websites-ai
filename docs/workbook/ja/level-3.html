@@ -354,6 +354,7 @@ resolving it.
 <h2 id="31-scaffold-the-site-initializer-and-the-page-hierarchy">3.1 — サイトイニシャライザーとページ階層のひな形を作る<a aria-hidden="true" class="heading-anchor" href="#31-scaffold-the-site-initializer-and-the-page-hierarchy" tabindex="-1">#</a></h2>
 <p class="wb wb-goal">🎯 <strong>目標:</strong> 既存のサイト <code>clarity-public</code> に結び付いた <code>clarity-site</code> サイトイニシャライザー。Clarity のページ階層を空のコンテンツページとして作ります。</p>
 <p class="wb wb-tags"><strong>要件:</strong> R3 · <strong>スキル:</strong> <code>scaffold-client-extension</code>、<code>manage-pages</code>、<code>deploy-and-verify</code></p>
+<p>🛠️ <strong>AI を使わない場合:</strong> プロンプトの代わりに <code>python3 no-ai/solve.py 3.1</code> を実行し、そのあとは以下の手順をいつもどおり行います（no-ai/README.md）。</p>
 <p class="wb wb-prompt-label">💬 <strong>プロンプト:</strong></p>
 <div class="copy-frame copy-frame-code"><button aria-label="クリップボードにコピー" class="copy-btn" type="button"><svg class="icon-copy" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="16"><rect height="13" rx="2" width="13" x="9" y="9"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg><svg class="icon-check" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="16"><polyline points="20 6 9 17 4 12"></polyline></svg></button><pre><code>Using the scaffold-client-extension, manage-pages and deploy-and-verify
 skills, create a site initializer client extension in
@@ -397,6 +398,7 @@ solution-index.yaml (R3).
 <h2 id="32-build-the-primary-and-secondary-master-pages">3.2 — Primary と Secondary のマスターページを作る<a aria-hidden="true" class="heading-anchor" href="#32-build-the-primary-and-secondary-master-pages" tabindex="-1">#</a></h2>
 <p class="wb wb-goal">🎯 <strong>目標:</strong> ブリーフのセクション 4 のとおりにワイヤーフレームを組んだ 2 つのマスターページ。ページに適用し、Primary では使えるフラグメントを制限します。</p>
 <p class="wb wb-tags"><strong>要件:</strong> R3 · <strong>スキル:</strong> <code>theme-and-design</code>、<code>manage-pages</code></p>
+<p>🛠️ <strong>AI を使わない場合:</strong> プロンプトの代わりに <code>python3 no-ai/solve.py 3.2</code> を実行し、そのあとは以下の手順をいつもどおり行います（no-ai/README.md）。</p>
 <p class="wb wb-prompt-label">💬 <strong>プロンプト:</strong></p>
 <div class="copy-frame copy-frame-code"><button aria-label="クリップボードにコピー" class="copy-btn" type="button"><svg class="icon-copy" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="16"><rect height="13" rx="2" width="13" x="9" y="9"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg><svg class="icon-check" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="16"><polyline points="20 6 9 17 4 12"></polyline></svg></button><pre><code>Using the theme-and-design and manage-pages skills, add two master pages to
 client-extensions/clarity-site, wireframed with Liferay's built-in Container,
@@ -446,6 +448,7 @@ that both masters exist and each page uses the primary one.
 <h2 id="33-create-the-navigation-menus-and-wire-them-in">3.3 — ナビゲーションメニューを作り、つなぐ<a aria-hidden="true" class="heading-anchor" href="#33-create-the-navigation-menus-and-wire-them-in" tabindex="-1">#</a></h2>
 <p class="wb wb-goal">🎯 <strong>目標:</strong> ブリーフのセクション 4 の 4 つのメニュー。ヘッダーとフッターの Menu Display フラグメントがそれらを指します。</p>
 <p class="wb wb-tags"><strong>要件:</strong> R3 · <strong>スキル:</strong> <code>manage-pages</code></p>
+<p>🛠️ <strong>AI を使わない場合:</strong> プロンプトの代わりに <code>python3 no-ai/solve.py 3.3</code> を実行し、そのあとは以下の手順をいつもどおり行います（no-ai/README.md）。</p>
 <p class="wb wb-prompt-label">💬 <strong>プロンプト:</strong></p>
 <div class="copy-frame copy-frame-code"><button aria-label="クリップボードにコピー" class="copy-btn" type="button"><svg class="icon-copy" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="16"><rect height="13" rx="2" width="13" x="9" y="9"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg><svg class="icon-check" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="16"><polyline points="20 6 9 17 4 12"></polyline></svg></button><pre><code>Using the manage-pages skill, add the four navigation menus from section 4
 of context-source/clarity-brief.md to client-extensions/clarity-site, each

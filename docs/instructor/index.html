@@ -426,7 +426,7 @@ git clone https://github.com/Liferay-Community-APAC/liferay-course-building-ente
 <li><strong>Verification is read-only.</strong> Encourage learners to open the editors to look, then leave without saving or publishing. The places where they act (approving a workflow task as Daniel in 12.4, and the few settings with no API) are marked 📋.</li>
 </ul>
 <h2 id="catching-up">Catching up<a aria-hidden="true" class="heading-anchor" href="#catching-up" tabindex="-1">#</a></h2>
-<p>The levels are chained: a learner who can't finish Level 6 can't do Level 7. Three safety nets:</p>
+<p>The levels are chained: a learner who can't finish Level 6 can't do Level 7. Four safety nets:</p>
 <ol>
 <li><strong>Rerun the prompts.</strong> Every prompt is written to be idempotent (upsert by external reference code), so rerunning an earlier one is safe.</li>
 <li>
@@ -482,8 +482,9 @@ git clone https://github.com/Liferay-Community-APAC/liferay-course-building-ente
 <p>Applying a kit replaces the learner's own work for the levels it covers, so offer it when they are more than one level behind, not to fix one exercise. Each README lists what the learner still does by hand: the 📋 steps of Levels 2.3 and 2.5 (virtual host, and the instance's home, landing and logout pages), which have no API. The kits come from a clean run on DXP 2026.Q3.10: re-prove them when you move the course to a new release.</p>
 </li>
 <li>
-<p><strong>Check where a learner stands.</strong> The <a href="https://github.com/Liferay-Community-APAC/liferay-course-building-enterprise-websites-ai/tree/main/instructor/tests/e2e">reference tests</a> have one test per acceptance criterion. Run them against a learner's workspace up to their level (<code>npx playwright test specs/level-6.spec.ts</code>) to see exactly which criteria fail, or against your own demo build before the course.</p>
+<p><strong>One exercise without AI.</strong> <code>python3 no-ai/solve.py &lt;exercise&gt;</code> builds a single exercise with a script instead of the agent: it copies that exercise's finished files, runs its scripts, and deploys. Each exercise in the workbook shows its command under 🛠️ <strong>Without AI</strong>. Use it when a learner's agent is stuck on one exercise, or for a learner who works without an agent. <code>--through &lt;exercise&gt;</code> catches up to any exercise, not only the kits' starting points. It backs up every file it replaces to <code>.no-ai-backup/</code>. See <code>no-ai/README.md</code>.</p>
 </li>
+<li><strong>Check where a learner stands.</strong> The <a href="https://github.com/Liferay-Community-APAC/liferay-course-building-enterprise-websites-ai/tree/main/instructor/tests/e2e">reference tests</a> have one test per acceptance criterion. Run them against a learner's workspace up to their level (<code>npx playwright test specs/level-6.spec.ts</code>) to see exactly which criteria fail, or against your own demo build before the course.</li>
 </ol>
 <h2 id="the-bonus-level-liferay-ai-hub">The bonus level: Liferay AI Hub<a aria-hidden="true" class="heading-anchor" href="#the-bonus-level-liferay-ai-hub" tabindex="-1">#</a></h2>
 <p><a href="../workbook/level-14.html">Level 14</a> has its own block on Day 3, after lunch, but stays a bonus level: learners who can't run it use the block for bonuses or catching up. It's the course's showcase for <strong>Liferay AI Hub</strong>: learners build an AI chatbot with AI Hub's setup (a Liferay Search agent, an LLM agent, a chatbot, then Liferay's own Click to Chat with the AI Hub provider), in a <strong>course mock</strong> of AI Hub that runs on their computer (<code>bonus/ai-hub/</code>, Node.js 20, no install). It answers from the site's content, searched as Guest, and the answers are written by the learner's own agent CLI (Claude Code, Codex, Copilot or Gemini), so no AI Hub access or API key is needed.</p>

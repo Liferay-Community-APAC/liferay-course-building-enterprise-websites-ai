@@ -34,6 +34,8 @@ Then start a new agent session (the workbook's *Working rules* say how for your 
 
 **Requirement:** R2 · **Skills:** `manage-sites`
 
+🛠️ **Without AI:** instead of the prompt, run `python3 no-ai/solve.py 2.1`, then do the steps below as usual (no-ai/README.md).
+
 💬 **Prompt:**
 ```
 Use the manage-sites skill.
@@ -66,6 +68,8 @@ code, name and friendly URL. Add both to solution-index.yaml under R2.
 🎯 **Goal:** the people who build and contribute to the public site are its members, with the right site roles.
 
 **Requirement:** R1, R2 · **Skills:** `manage-sites`, `manage-roles-permissions`
+
+🛠️ **Without AI:** instead of the prompt, run `python3 no-ai/solve.py 2.2`, then do the steps below as usual (no-ai/README.md).
 
 💬 **Prompt:**
 ```
@@ -102,6 +106,8 @@ the API on this release.
 🎯 **Goal:** the public site is ready for its audience: a description, open membership, English and Spanish only, Liferay's accessibility menu, and a virtual host.
 
 **Requirement:** R2 · **Skills:** `manage-sites`
+
+🛠️ **Without AI:** instead of the prompt, run `python3 no-ai/solve.py 2.3`, then do the steps below as usual (no-ai/README.md).
 
 💬 **Prompt:**
 ```
@@ -151,6 +157,8 @@ check the accessibility menu is NOT on for the Clarity Distributor Portal.
 🎯 **Goal:** the **Marketing Coordinator** role can manage collections and categories in the sites its holders work in, and nothing more. You'll see the effect by impersonating Christian Carter before and after.
 
 **Requirement:** R1 · **Skills:** `manage-roles-permissions`
+
+🛠️ **Without AI:** instead of the prompt, run `python3 no-ai/solve.py 2.4`, then do the steps below as usual (no-ai/README.md).
 
 📋 **Before the prompt:**
 1. As the Clarity Admin, go to *Global Menu* → *Control Panel* → *Users and Organizations*, click the Actions menu (⋮) next to **Christian Carter**, and choose **Impersonate User**.

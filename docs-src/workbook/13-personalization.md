@@ -35,6 +35,8 @@ Then start a new agent session (the workbook's *Working rules* say how for your 
 
 **Requirement:** R13 · **Skills:** `scaffold-fragment`
 
+🛠️ **Without AI:** instead of the prompt, run `python3 no-ai/solve.py 13.1`, then do the steps below as usual (no-ai/README.md).
+
 💬 **Prompt:**
 ```
 Using the scaffold-fragment skill, add a "Clarity Audience Container"
@@ -64,6 +66,8 @@ fragment compiled.
 🎯 **Goal:** signed-in distributors see *Welcome Back! Elevate Your Inventory with Premium Eyewear.* and no distributor promotion; everyone else sees the usual Home.
 
 **Requirement:** R13 · **Skills:** `manage-pages`, `scaffold-fragment`
+
+🛠️ **Without AI:** instead of the prompt, run `python3 no-ai/solve.py 13.2`, then do the steps below as usual (no-ai/README.md).
 
 💬 **Prompt:**
 ```

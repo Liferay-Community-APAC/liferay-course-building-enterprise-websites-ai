@@ -351,6 +351,7 @@ resolving it.
 <h2 id="81-the-clarity-eyewear-catalog-and-its-specifications">8.1 — Clarity Eyewear カタログとその仕様<a aria-hidden="true" class="heading-anchor" href="#81-the-clarity-eyewear-catalog-and-its-specifications" tabindex="-1">#</a></h2>
 <p class="wb wb-goal">🎯 <strong>目標:</strong> <strong>Clarity Eyewear</strong> カタログ、<strong>Frame Description</strong> 仕様グループ、そして 3 つの仕様（Frame Material、Frame Color、Frame Size）。</p>
 <p class="wb wb-tags"><strong>要件:</strong> R8 · <strong>スキル:</strong> <code>commerce-catalogs</code></p>
+<p>🛠️ <strong>AI を使わない場合:</strong> プロンプトの代わりに <code>python3 no-ai/solve.py 8.1</code> を実行し、そのあとは以下の手順をいつもどおり行います（no-ai/README.md）。</p>
 <p class="wb wb-prompt-label">💬 <strong>プロンプト:</strong></p>
 <div class="copy-frame copy-frame-code"><button aria-label="クリップボードにコピー" class="copy-btn" type="button"><svg class="icon-copy" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="16"><rect height="13" rx="2" width="13" x="9" y="9"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg><svg class="icon-check" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="16"><polyline points="20 6 9 17 4 12"></polyline></svg></button><pre><code>Using the commerce-catalogs skill, create the "Clarity Eyewear" catalog
 (currency USD, language en_US, with an ERC), a specification group "Frame
@@ -375,6 +376,7 @@ ERC. Read them back.
 <h2 id="82-create-the-products">8.2 — 商品を作る<a aria-hidden="true" class="heading-anchor" href="#82-create-the-products" tabindex="-1">#</a></h2>
 <p class="wb wb-goal">🎯 <strong>目標:</strong> <code>context-source/data/products.csv</code> にある 3 つの商品を、カテゴリー、仕様、画像、AI が書いた説明付きで作ります。</p>
 <p class="wb wb-tags"><strong>要件:</strong> R8 · <strong>スキル:</strong> <code>commerce-catalogs</code></p>
+<p>🛠️ <strong>AI を使わない場合:</strong> プロンプトの代わりに <code>python3 no-ai/solve.py 8.2</code> を実行し、そのあとは以下の手順をいつもどおり行います（no-ai/README.md）。</p>
 <p class="wb wb-prompt-label">💬 <strong>プロンプト:</strong></p>
 <div class="copy-frame copy-frame-code"><button aria-label="クリップボードにコピー" class="copy-btn" type="button"><svg class="icon-copy" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="16"><rect height="13" rx="2" width="13" x="9" y="9"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg><svg class="icon-check" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="16"><polyline points="20 6 9 17 4 12"></polyline></svg></button><pre><code>Using the commerce-catalogs skill, create the products in
 context-source/data/products.csv in the Clarity Eyewear catalog as simple
@@ -402,6 +404,7 @@ back with their categories, specifications and image count.
 <h2 id="83-a-channel-for-the-public-site">8.3 — 公開サイトのチャネル<a aria-hidden="true" class="heading-anchor" href="#83-a-channel-for-the-public-site" tabindex="-1">#</a></h2>
 <p class="wb wb-goal">🎯 <strong>目標:</strong> 公開サイトにリンクされた <strong>Clarity Public</strong> チャネル（サイトタイプ B2B）。</p>
 <p class="wb wb-tags"><strong>スキル:</strong> <code>commerce-catalogs</code></p>
+<p>🛠️ <strong>AI を使わない場合:</strong> プロンプトの代わりに <code>python3 no-ai/solve.py 8.3</code> を実行し、そのあとは以下の手順をいつもどおり行います（no-ai/README.md）。</p>
 <p class="wb wb-prompt-label">💬 <strong>プロンプト:</strong></p>
 <div class="copy-frame copy-frame-code"><button aria-label="クリップボードにコピー" class="copy-btn" type="button"><svg class="icon-copy" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="16"><rect height="13" rx="2" width="13" x="9" y="9"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg><svg class="icon-check" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="16"><polyline points="20 6 9 17 4 12"></polyline></svg></button><pre><code>Using the commerce-catalogs skill, create a channel "Clarity Public" (type
 site, currency USD) linked to the site clarity-public, with the Commerce
@@ -420,6 +423,7 @@ site type B2B. Read it back, with the linked site.
 <h2 id="84-category-cards-on-the-products-page">8.4 — Products ページのカテゴリーカード<a aria-hidden="true" class="heading-anchor" href="#84-category-cards-on-the-products-page" tabindex="-1">#</a></h2>
 <p class="wb wb-goal">🎯 <strong>目標:</strong> Products ページに、4 つの商品カテゴリーを、ウィジェットテンプレートを使ってカードとして表示します。</p>
 <p class="wb wb-tags"><strong>要件:</strong> R8 · <strong>スキル:</strong> <code>manage-pages</code></p>
+<p>🛠️ <strong>AI を使わない場合:</strong> プロンプトの代わりに <code>python3 no-ai/solve.py 8.4</code> を実行し、そのあとは以下の手順をいつもどおり行います（no-ai/README.md）。</p>
 <p class="wb wb-prompt-label">💬 <strong>プロンプト:</strong></p>
 <div class="copy-frame copy-frame-code"><button aria-label="クリップボードにコピー" class="copy-btn" type="button"><svg class="icon-copy" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="16"><rect height="13" rx="2" width="13" x="9" y="9"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg><svg class="icon-check" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="16"><polyline points="20 6 9 17 4 12"></polyline></svg></button><pre><code>Use the manage-pages skill.
 In client-extensions/clarity-site, on the Products page, add a fixed-width
@@ -449,6 +453,7 @@ widget template. Deploy and check the page as Guest.
 <h2 id="85-the-product-list-page-and-a-product-display-page">8.5 — Product List ページと商品の表示ページ<a aria-hidden="true" class="heading-anchor" href="#85-the-product-list-page-and-a-product-display-page" tabindex="-1">#</a></h2>
 <p class="wb wb-goal">🎯 <strong>目標:</strong> <strong>Explore</strong> をクリックすると、そのカテゴリーの商品がカードとして一覧され、各商品には <strong>Product Details</strong> 表示ページテンプレートから作られたページがあります。</p>
 <p class="wb wb-tags"><strong>要件:</strong> R8 · <strong>スキル:</strong> <code>manage-pages</code></p>
+<p>🛠️ <strong>AI を使わない場合:</strong> プロンプトの代わりに <code>python3 no-ai/solve.py 8.5</code> を実行し、そのあとは以下の手順をいつもどおり行います（no-ai/README.md）。</p>
 <p class="wb wb-prompt-label">💬 <strong>プロンプト:</strong></p>
 <div class="copy-frame copy-frame-code"><button aria-label="クリップボードにコピー" class="copy-btn" type="button"><svg class="icon-copy" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="16"><rect height="13" rx="2" width="13" x="9" y="9"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg><svg class="icon-check" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="16"><polyline points="20 6 9 17 4 12"></polyline></svg></button><pre><code>Use the manage-pages skill.
 In client-extensions/clarity-site:

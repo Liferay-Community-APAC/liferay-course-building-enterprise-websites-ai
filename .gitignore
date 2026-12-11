@@ -61,3 +61,6 @@ instructor/tests/e2e/.auth/
 
 # AI Hub mock (bonus Level 14): what you build in its console
 bonus/ai-hub/data/
+
+# Files no-ai/solve.py replaced
+.no-ai-backup/

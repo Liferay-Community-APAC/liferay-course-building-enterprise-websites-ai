@@ -36,6 +36,8 @@ Then start a new agent session (the workbook's *Working rules* say how for your 
 
 **Requirement:** R11 · **Skills:** `manage-search`, `manage-pages`
 
+🛠️ **Without AI:** instead of the prompt, run `python3 no-ai/solve.py 11.1`, then do the steps below as usual (no-ai/README.md).
+
 💬 **Prompt:**
 ```
 Use the manage-search and manage-pages skills.
@@ -72,6 +74,8 @@ what the results show.
 🎯 **Goal:** a **Boost Associate Job Listings** blueprint: only Job Listing entries, with *Associate* positions first, applied to Open Positions.
 
 **Requirement:** R11 · **Skills:** `manage-search`, `manage-pages`
+
+🛠️ **Without AI:** instead of the prompt, run `python3 no-ai/solve.py 11.2`, then do the steps below as usual (no-ai/README.md).
 
 💬 **Prompt:**
 ```
@@ -117,6 +121,8 @@ and run an empty search as Guest, and show the order of results.
 🎯 **Goal:** an **Events** page whose *Upcoming Events* list comes from a **Future Events** blueprint used as a collection provider: only events that haven't started, soonest first.
 
 **Requirement:** R11 · **Skills:** `manage-search`, `manage-cms`, `manage-pages`
+
+🛠️ **Without AI:** instead of the prompt, run `python3 no-ai/solve.py 11.3`, then do the steps below as usual (no-ai/README.md).
 
 💬 **Prompt:**
 ```

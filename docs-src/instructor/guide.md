@@ -72,7 +72,7 @@ Most setup problems show up in the first half hour. Before the first slide, put 
 
 ## Catching up
 
-The levels are chained: a learner who can't finish Level 6 can't do Level 7. Three safety nets:
+The levels are chained: a learner who can't finish Level 6 can't do Level 7. Four safety nets:
 
 1. **Rerun the prompts.** Every prompt is written to be idempotent (upsert by external reference code), so rerunning an earlier one is safe.
 2. **A catch-up kit.** Each one holds the solution up to a level: the site initializer (and, from Level 5, the theme), re-runnable scripts that create the data, and a README with a prompt for the learner's agent. Each was proven on an empty database with the reference tests below.
@@ -87,7 +87,8 @@ The levels are chained: a learner who can't finish Level 6 can't do Level 7. Thr
    | `catch-up/level-12-start/` | Level 12 | Day 3, morning break | 15 minutes |
 
    Applying a kit replaces the learner's own work for the levels it covers, so offer it when they are more than one level behind, not to fix one exercise. Each README lists what the learner still does by hand: the 📋 steps of Levels 2.3 and 2.5 (virtual host, and the instance's home, landing and logout pages), which have no API. The kits come from a clean run on DXP 2026.Q3.10: re-prove them when you move the course to a new release.
-3. **Check where a learner stands.** The [reference tests](https://github.com/Liferay-Community-APAC/liferay-course-building-enterprise-websites-ai/tree/main/instructor/tests/e2e) have one test per acceptance criterion. Run them against a learner's workspace up to their level (`npx playwright test specs/level-6.spec.ts`) to see exactly which criteria fail, or against your own demo build before the course.
+3. **One exercise without AI.** `python3 no-ai/solve.py <exercise>` builds a single exercise with a script instead of the agent: it copies that exercise's finished files, runs its scripts, and deploys. Each exercise in the workbook shows its command under 🛠️ **Without AI**. Use it when a learner's agent is stuck on one exercise, or for a learner who works without an agent. `--through <exercise>` catches up to any exercise, not only the kits' starting points. It backs up every file it replaces to `.no-ai-backup/`. See `no-ai/README.md`.
+4. **Check where a learner stands.** The [reference tests](https://github.com/Liferay-Community-APAC/liferay-course-building-enterprise-websites-ai/tree/main/instructor/tests/e2e) have one test per acceptance criterion. Run them against a learner's workspace up to their level (`npx playwright test specs/level-6.spec.ts`) to see exactly which criteria fail, or against your own demo build before the course.
 
 ## The bonus level: Liferay AI Hub
 

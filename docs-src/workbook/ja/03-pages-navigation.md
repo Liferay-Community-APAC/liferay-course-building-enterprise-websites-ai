@@ -1,4 +1,4 @@
-<!-- source-sha: 4c06ff1ee7da -->
+<!-- source-sha: f01c621f30f2 -->
 # レベル 3 — ページ、マスターページ、ナビゲーション
 
 ⏱ **約 70 分**（講義とナレッジチェックを含む）· **前提:** レベル 2
@@ -39,6 +39,8 @@ resolving it.
 🎯 **目標:** 既存のサイト `clarity-public` に結び付いた `clarity-site` サイトイニシャライザー。Clarity のページ階層を空のコンテンツページとして作ります。
 
 **要件:** R3 · **スキル:** `scaffold-client-extension`、`manage-pages`、`deploy-and-verify`
+
+🛠️ **AI を使わない場合:** プロンプトの代わりに `python3 no-ai/solve.py 3.1` を実行し、そのあとは以下の手順をいつもどおり行います（no-ai/README.md）。
 
 💬 **プロンプト:**
 ```
@@ -87,6 +89,8 @@ solution-index.yaml (R3).
 🎯 **目標:** ブリーフのセクション 4 のとおりにワイヤーフレームを組んだ 2 つのマスターページ。ページに適用し、Primary では使えるフラグメントを制限します。
 
 **要件:** R3 · **スキル:** `theme-and-design`、`manage-pages`
+
+🛠️ **AI を使わない場合:** プロンプトの代わりに `python3 no-ai/solve.py 3.2` を実行し、そのあとは以下の手順をいつもどおり行います（no-ai/README.md）。
 
 💬 **プロンプト:**
 ```
@@ -141,6 +145,8 @@ that both masters exist and each page uses the primary one.
 🎯 **目標:** ブリーフのセクション 4 の 4 つのメニュー。ヘッダーとフッターの Menu Display フラグメントがそれらを指します。
 
 **要件:** R3 · **スキル:** `manage-pages`
+
+🛠️ **AI を使わない場合:** プロンプトの代わりに `python3 no-ai/solve.py 3.3` を実行し、そのあとは以下の手順をいつもどおり行います（no-ai/README.md）。
 
 💬 **プロンプト:**
 ```

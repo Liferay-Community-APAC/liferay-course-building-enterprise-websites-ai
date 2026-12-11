@@ -1,4 +1,4 @@
-<!-- source-sha: 291e550de12f -->
+<!-- source-sha: 55ffa2ad5d88 -->
 # レベル 11 — 検索: 求人、ブループリント、イベント
 
 ⏱ **約 55 分**（講義とナレッジチェックを含む）· **前提:** レベル 6、7
@@ -39,6 +39,8 @@ resolving it.
 
 **要件:** R11 · **スキル:** `manage-search`、`manage-pages`
 
+🛠️ **AI を使わない場合:** プロンプトの代わりに `python3 no-ai/solve.py 11.1` を実行し、そのあとは以下の手順をいつもどおり行います（no-ai/README.md）。
+
 💬 **プロンプト:**
 ```
 Use the manage-search and manage-pages skills.
@@ -75,6 +77,8 @@ what the results show.
 🎯 **目標:** **Boost Associate Job Listings** ブループリントです。Job Listing エントリだけを残し、*Associate* の職種を先頭にして、Open Positions に適用します。
 
 **要件:** R11 · **スキル:** `manage-search`、`manage-pages`
+
+🛠️ **AI を使わない場合:** プロンプトの代わりに `python3 no-ai/solve.py 11.2` を実行し、そのあとは以下の手順をいつもどおり行います（no-ai/README.md）。
 
 💬 **プロンプト:**
 ```
@@ -120,6 +124,8 @@ and run an empty search as Guest, and show the order of results.
 🎯 **目標:** **Events** ページです。その *Upcoming Events* の一覧は、コレクションプロバイダーとして使う **Future Events** ブループリントから来ます。まだ始まっていないイベントだけを、近い順に表示します。
 
 **要件:** R11 · **スキル:** `manage-search`、`manage-cms`、`manage-pages`
+
+🛠️ **AI を使わない場合:** プロンプトの代わりに `python3 no-ai/solve.py 11.3` を実行し、そのあとは以下の手順をいつもどおり行います（no-ai/README.md）。
 
 💬 **プロンプト:**
 ```

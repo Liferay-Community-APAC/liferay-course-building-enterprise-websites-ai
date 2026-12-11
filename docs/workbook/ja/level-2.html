@@ -352,6 +352,7 @@ resolving it.
 <h2 id="21-create-claritys-two-sites">2.1 — Clarity の 2 つのサイトを作る<a aria-hidden="true" class="heading-anchor" href="#21-create-claritys-two-sites" tabindex="-1">#</a></h2>
 <p class="wb wb-goal">🎯 <strong>目標:</strong> <strong>Clarity Public Enterprise Website</strong> と <strong>Clarity Distributor Portal</strong>。どちらも空のサイトで、後のどのプロンプトからも指定できるよう、固定の外部参照コードを持ちます。</p>
 <p class="wb wb-tags"><strong>要件:</strong> R2 · <strong>スキル:</strong> <code>manage-sites</code></p>
+<p>🛠️ <strong>AI を使わない場合:</strong> プロンプトの代わりに <code>python3 no-ai/solve.py 2.1</code> を実行し、そのあとは以下の手順をいつもどおり行います（no-ai/README.md）。</p>
 <p class="wb wb-prompt-label">💬 <strong>プロンプト:</strong></p>
 <div class="copy-frame copy-frame-code"><button aria-label="クリップボードにコピー" class="copy-btn" type="button"><svg class="icon-copy" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="16"><rect height="13" rx="2" width="13" x="9" y="9"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg><svg class="icon-check" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="16"><polyline points="20 6 9 17 4 12"></polyline></svg></button><pre><code>Use the manage-sites skill.
 Create Clarity's two sites as blank sites (no template, no initializer),
@@ -380,6 +381,7 @@ code, name and friendly URL. Add both to solution-index.yaml under R2.
 <h2 id="22-add-members-and-assign-site-roles">2.2 — メンバーを追加し、サイトロールを割り当てる<a aria-hidden="true" class="heading-anchor" href="#22-add-members-and-assign-site-roles" tabindex="-1">#</a></h2>
 <p class="wb wb-goal">🎯 <strong>目標:</strong> パブリックサイトを作る人とコンテンツを提供する人が、適切なサイトロールを持つメンバーになっている。</p>
 <p class="wb wb-tags"><strong>要件:</strong> R1, R2 · <strong>スキル:</strong> <code>manage-sites</code>、<code>manage-roles-permissions</code></p>
+<p>🛠️ <strong>AI を使わない場合:</strong> プロンプトの代わりに <code>python3 no-ai/solve.py 2.2</code> を実行し、そのあとは以下の手順をいつもどおり行います（no-ai/README.md）。</p>
 <p class="wb wb-prompt-label">💬 <strong>プロンプト:</strong></p>
 <div class="copy-frame copy-frame-code"><button aria-label="クリップボードにコピー" class="copy-btn" type="button"><svg class="icon-copy" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="16"><rect height="13" rx="2" width="13" x="9" y="9"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg><svg class="icon-check" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="16"><polyline points="20 6 9 17 4 12"></polyline></svg></button><pre><code>Using the manage-sites and manage-roles-permissions skills, set the members
 of the site clarity-public:
@@ -410,6 +412,7 @@ the API on this release.
 <h2 id="23-configure-the-public-site">2.3 — パブリックサイトを設定する<a aria-hidden="true" class="heading-anchor" href="#23-configure-the-public-site" tabindex="-1">#</a></h2>
 <p class="wb wb-goal">🎯 <strong>目標:</strong> パブリックサイトが利用者を迎える準備ができている。説明、オープンなメンバーシップ、英語とスペイン語だけ、Liferay のアクセシビリティメニュー、そして仮想ホスト。</p>
 <p class="wb wb-tags"><strong>要件:</strong> R2 · <strong>スキル:</strong> <code>manage-sites</code></p>
+<p>🛠️ <strong>AI を使わない場合:</strong> プロンプトの代わりに <code>python3 no-ai/solve.py 2.3</code> を実行し、そのあとは以下の手順をいつもどおり行います（no-ai/README.md）。</p>
 <p class="wb wb-prompt-label">💬 <strong>プロンプト:</strong></p>
 <div class="copy-frame copy-frame-code"><button aria-label="クリップボードにコピー" class="copy-btn" type="button"><svg class="icon-copy" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="16"><rect height="13" rx="2" width="13" x="9" y="9"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg><svg class="icon-check" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="16"><polyline points="20 6 9 17 4 12"></polyline></svg></button><pre><code>Use the manage-sites skill.
 Configure the site clarity-public as described in section 3 of
@@ -454,6 +457,7 @@ check the accessibility menu is NOT on for the Clarity Distributor Portal.
 <h2 id="24-give-the-marketing-coordinator-role-its-permissions">2.4 — Marketing Coordinator ロールに権限を与える<a aria-hidden="true" class="heading-anchor" href="#24-give-the-marketing-coordinator-role-its-permissions" tabindex="-1">#</a></h2>
 <p class="wb wb-goal">🎯 <strong>目標:</strong> <strong>Marketing Coordinator</strong> ロールが、そのロールを持つ人が作業するサイトでコレクションとカテゴリーを管理でき、それ以上のことはできない。前後で Christian Carter として代理ログインして、効果を確かめます。</p>
 <p class="wb wb-tags"><strong>要件:</strong> R1 · <strong>スキル:</strong> <code>manage-roles-permissions</code></p>
+<p>🛠️ <strong>AI を使わない場合:</strong> プロンプトの代わりに <code>python3 no-ai/solve.py 2.4</code> を実行し、そのあとは以下の手順をいつもどおり行います（no-ai/README.md）。</p>
 <p class="wb wb-do-label">📋 <strong>プロンプトの前に:</strong></p>
 <ol class="wb-list wb-do">
 <li>Clarity Admin として <em>Global Menu</em> → <em>Control Panel</em> → <em>Users and Organizations</em> に行き、<strong>Christian Carter</strong> の横の Actions メニュー（⋮）をクリックして <strong>Impersonate User</strong> を選びます。</li>

@@ -1,0 +1,32 @@
+[#-- Decides on the server who sees the drop zone: hidden content is never rendered. --]
+[#assign audienceGroup = (configuration.userGroup!"")?trim]
+[#assign audienceMode = (configuration.mode?has_content)?then(configuration.mode, "members")]
+[#assign audienceEditMode = ((layoutMode!"view") == "edit")]
+[#assign audienceIsMember = false]
+[#if themeDisplay.isSignedIn() && audienceGroup?has_content]
+	[#list themeDisplay.getUser().getUserGroups() as audienceUserGroup]
+		[#if audienceUserGroup.getName()?lower_case == audienceGroup?lower_case]
+			[#assign audienceIsMember = true]
+			[#break]
+		[/#if]
+	[/#list]
+[/#if]
+[#if audienceMode == "others"]
+	[#assign audienceShow = audienceEditMode || !audienceIsMember]
+[#else]
+	[#assign audienceShow = audienceEditMode || audienceIsMember]
+[/#if]
+<div class="clarity-audience-container" data-audience-mode="${audienceMode}">
+	[#if audienceEditMode]
+		<span class="clarity-audience-container__label">
+			[#if audienceMode == "others"]
+				Shown to everyone except members of ${(audienceGroup?has_content)?then(audienceGroup, "(no user group set)")}
+			[#else]
+				Shown only to signed-in members of ${(audienceGroup?has_content)?then(audienceGroup, "(no user group set)")}
+			[/#if]
+		</span>
+	[/#if]
+	[#if audienceShow]
+		<lfr-drop-zone id="audience-content"></lfr-drop-zone>
+	[/#if]
+</div>

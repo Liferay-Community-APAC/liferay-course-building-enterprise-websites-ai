@@ -1,4 +1,4 @@
-<!-- source-sha: 218703905c05 -->
+<!-- source-sha: 01452356c4ea -->
 # レベル 13 — パーソナライゼーション: ディストリビューター向けの Home ページ
 
 ⏱ **約 35 分**（講義とナレッジチェックを含む）· **前提:** レベル 1 と 4
@@ -38,6 +38,8 @@ resolving it.
 
 **要件:** R13 · **スキル:** `scaffold-fragment`
 
+🛠️ **AI を使わない場合:** プロンプトの代わりに `python3 no-ai/solve.py 13.1` を実行し、そのあとは以下の手順をいつもどおり行います（no-ai/README.md）。
+
 💬 **プロンプト:**
 ```
 Using the scaffold-fragment skill, add a "Clarity Audience Container"
@@ -67,6 +69,8 @@ fragment compiled.
 🎯 **目標:** サインインしたディストリビューターには *Welcome Back! Elevate Your Inventory with Premium Eyewear.* と表示され、ディストリビューターの勧誘は表示されません。それ以外の人には、いつもの Home が表示されます。
 
 **要件:** R13 · **スキル:** `manage-pages`、`scaffold-fragment`
+
+🛠️ **AI を使わない場合:** プロンプトの代わりに `python3 no-ai/solve.py 13.2` を実行し、そのあとは以下の手順をいつもどおり行います（no-ai/README.md）。
 
 💬 **プロンプト:**
 ```

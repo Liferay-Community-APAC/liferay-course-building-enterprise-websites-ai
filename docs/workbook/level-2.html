@@ -351,6 +351,7 @@ resolving it.
 <h2 id="21-create-claritys-two-sites">2.1 — Create Clarity's two sites<a aria-hidden="true" class="heading-anchor" href="#21-create-claritys-two-sites" tabindex="-1">#</a></h2>
 <p class="wb wb-goal">🎯 <strong>Goal:</strong> <strong>Clarity Public Enterprise Website</strong> and <strong>Clarity Distributor Portal</strong>, both blank sites, with stable external reference codes so every later prompt can address them.</p>
 <p class="wb wb-tags"><strong>Requirement:</strong> R2 · <strong>Skills:</strong> <code>manage-sites</code></p>
+<p>🛠️ <strong>Without AI:</strong> instead of the prompt, run <code>python3 no-ai/solve.py 2.1</code>, then do the steps below as usual (no-ai/README.md).</p>
 <p class="wb wb-prompt-label">💬 <strong>Prompt:</strong></p>
 <div class="copy-frame copy-frame-code"><button aria-label="Copy to clipboard" class="copy-btn" type="button"><svg class="icon-copy" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="16"><rect height="13" rx="2" width="13" x="9" y="9"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg><svg class="icon-check" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="16"><polyline points="20 6 9 17 4 12"></polyline></svg></button><pre><code>Use the manage-sites skill.
 Create Clarity's two sites as blank sites (no template, no initializer),
@@ -379,6 +380,7 @@ code, name and friendly URL. Add both to solution-index.yaml under R2.
 <h2 id="22-add-members-and-assign-site-roles">2.2 — Add members and assign site roles<a aria-hidden="true" class="heading-anchor" href="#22-add-members-and-assign-site-roles" tabindex="-1">#</a></h2>
 <p class="wb wb-goal">🎯 <strong>Goal:</strong> the people who build and contribute to the public site are its members, with the right site roles.</p>
 <p class="wb wb-tags"><strong>Requirement:</strong> R1, R2 · <strong>Skills:</strong> <code>manage-sites</code>, <code>manage-roles-permissions</code></p>
+<p>🛠️ <strong>Without AI:</strong> instead of the prompt, run <code>python3 no-ai/solve.py 2.2</code>, then do the steps below as usual (no-ai/README.md).</p>
 <p class="wb wb-prompt-label">💬 <strong>Prompt:</strong></p>
 <div class="copy-frame copy-frame-code"><button aria-label="Copy to clipboard" class="copy-btn" type="button"><svg class="icon-copy" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="16"><rect height="13" rx="2" width="13" x="9" y="9"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg><svg class="icon-check" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="16"><polyline points="20 6 9 17 4 12"></polyline></svg></button><pre><code>Using the manage-sites and manage-roles-permissions skills, set the members
 of the site clarity-public:
@@ -409,6 +411,7 @@ the API on this release.
 <h2 id="23-configure-the-public-site">2.3 — Configure the public site<a aria-hidden="true" class="heading-anchor" href="#23-configure-the-public-site" tabindex="-1">#</a></h2>
 <p class="wb wb-goal">🎯 <strong>Goal:</strong> the public site is ready for its audience: a description, open membership, English and Spanish only, Liferay's accessibility menu, and a virtual host.</p>
 <p class="wb wb-tags"><strong>Requirement:</strong> R2 · <strong>Skills:</strong> <code>manage-sites</code></p>
+<p>🛠️ <strong>Without AI:</strong> instead of the prompt, run <code>python3 no-ai/solve.py 2.3</code>, then do the steps below as usual (no-ai/README.md).</p>
 <p class="wb wb-prompt-label">💬 <strong>Prompt:</strong></p>
 <div class="copy-frame copy-frame-code"><button aria-label="Copy to clipboard" class="copy-btn" type="button"><svg class="icon-copy" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="16"><rect height="13" rx="2" width="13" x="9" y="9"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg><svg class="icon-check" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="16"><polyline points="20 6 9 17 4 12"></polyline></svg></button><pre><code>Use the manage-sites skill.
 Configure the site clarity-public as described in section 3 of
@@ -453,6 +456,7 @@ check the accessibility menu is NOT on for the Clarity Distributor Portal.
 <h2 id="24-give-the-marketing-coordinator-role-its-permissions">2.4 — Give the Marketing Coordinator role its permissions<a aria-hidden="true" class="heading-anchor" href="#24-give-the-marketing-coordinator-role-its-permissions" tabindex="-1">#</a></h2>
 <p class="wb wb-goal">🎯 <strong>Goal:</strong> the <strong>Marketing Coordinator</strong> role can manage collections and categories in the sites its holders work in, and nothing more. You'll see the effect by impersonating Christian Carter before and after.</p>
 <p class="wb wb-tags"><strong>Requirement:</strong> R1 · <strong>Skills:</strong> <code>manage-roles-permissions</code></p>
+<p>🛠️ <strong>Without AI:</strong> instead of the prompt, run <code>python3 no-ai/solve.py 2.4</code>, then do the steps below as usual (no-ai/README.md).</p>
 <p class="wb wb-do-label">📋 <strong>Before the prompt:</strong></p>
 <ol class="wb-list wb-do">
 <li>As the Clarity Admin, go to <em>Global Menu</em> → <em>Control Panel</em> → <em>Users and Organizations</em>, click the Actions menu (⋮) next to <strong>Christian Carter</strong>, and choose <strong>Impersonate User</strong>.</li>

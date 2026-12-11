@@ -352,6 +352,7 @@ resolving it.
 <h2 id="101-approval-workflow-for-marketing-articles">10.1 — Marketing の記事の承認ワークフロー<a aria-hidden="true" class="heading-anchor" href="#101-approval-workflow-for-marketing-articles" tabindex="-1">#</a></h2>
 <p class="wb wb-goal">🎯 <strong>目標:</strong> <strong>Article</strong> エントリの新規作成と編集が、公開前に Content Manager の承認を必要とするようにします。</p>
 <p class="wb wb-tags"><strong>要件:</strong> R10 · <strong>スキル:</strong> <code>manage-object-logic</code>、<code>manage-cms</code></p>
+<p>🛠️ <strong>AI を使わない場合:</strong> プロンプトの代わりに <code>python3 no-ai/solve.py 10.1</code> を実行し、そのあとは以下の手順をいつもどおり行います（no-ai/README.md）。</p>
 <p class="wb wb-prompt-label">💬 <strong>プロンプト:</strong></p>
 <div class="copy-frame copy-frame-code"><button aria-label="クリップボードにコピー" class="copy-btn" type="button"><svg class="icon-copy" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="16"><rect height="13" rx="2" width="13" x="9" y="9"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg><svg class="icon-check" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="16"><polyline points="20 6 9 17 4 12"></polyline></svg></button><pre><code>Using the manage-object-logic and manage-cms skills, make the Article CMS
 structure go through the Single Approver workflow in the Marketing Space,
@@ -373,6 +374,7 @@ now linked to Article in the Marketing Space.
 </ul>
 <h2 id="102-christian-submits-an-article-clara-approves-it">10.2 — Christian が記事を提出し、Clara が承認する<a aria-hidden="true" class="heading-anchor" href="#102-christian-submits-an-article-clara-approves-it" tabindex="-1">#</a></h2>
 <p class="wb wb-goal">🎯 <strong>目標:</strong> 記事が、Christian の下書きから Clara の承認を経て、公開サイトに出ます。</p>
+<p>🛠️ <strong>AI を使わない場合:</strong> プロンプトの代わりに <code>python3 no-ai/solve.py 10.2</code> を実行し、そのあとは以下の手順をいつもどおり行います（no-ai/README.md）。</p>
 <h3 id="part-1-christian-submits">パート 1 — Christian が提出する<a aria-hidden="true" class="heading-anchor" href="#part-1-christian-submits" tabindex="-1">#</a></h3>
 <p class="wb wb-prompt-label">💬 <strong>プロンプト:</strong></p>
 <div class="copy-frame copy-frame-code"><button aria-label="クリップボードにコピー" class="copy-btn" type="button"><svg class="icon-copy" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="16"><rect height="13" rx="2" width="13" x="9" y="9"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg><svg class="icon-check" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="16"><polyline points="20 6 9 17 4 12"></polyline></svg></button><pre><code>Authenticating as Christian Carter (christian.carter@clarityvisionsolutions.com,
@@ -412,6 +414,7 @@ completed each with which transition and comment, and the entry's status.
 <h2 id="103-publish-a-site-wide-change-through-workflow">10.3 — サイト全体の変更をワークフローで公開する<a aria-hidden="true" class="heading-anchor" href="#103-publish-a-site-wide-change-through-workflow" tabindex="-1">#</a></h2>
 <p class="wb wb-goal">🎯 <strong>目標:</strong> すべてのページのお知らせバーが、Clara が新しいお知らせを承認したあとにだけ変わるようにします。Christian が準備し、承認まで訪問者には何も表示されず、承認されると全ページで一度に公開されます。</p>
 <p class="wb wb-tags"><strong>要件:</strong> R10 · <strong>スキル:</strong> <code>manage-object-logic</code>、<code>manage-cms</code></p>
+<p>🛠️ <strong>AI を使わない場合:</strong> プロンプトの代わりに <code>python3 no-ai/solve.py 10.3</code> を実行し、そのあとは以下の手順をいつもどおり行います（no-ai/README.md）。</p>
 <h3 id="part-1-workflow-on-announcements">パート 1 — お知らせにワークフローを設定する<a aria-hidden="true" class="heading-anchor" href="#part-1-workflow-on-announcements" tabindex="-1">#</a></h3>
 <p class="wb wb-prompt-label">💬 <strong>プロンプト:</strong></p>
 <div class="copy-frame copy-frame-code"><button aria-label="クリップボードにコピー" class="copy-btn" type="button"><svg class="icon-copy" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="16"><rect height="13" rx="2" width="13" x="9" y="9"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg><svg class="icon-check" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="16"><polyline points="20 6 9 17 4 12"></polyline></svg></button><pre><code>Use the manage-object-logic and manage-cms skills.

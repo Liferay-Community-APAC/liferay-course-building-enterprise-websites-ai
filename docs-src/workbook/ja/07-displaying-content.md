@@ -1,4 +1,4 @@
-<!-- source-sha: d6d2095edd37 -->
+<!-- source-sha: 7705df079594 -->
 # レベル 7 — コンテンツの表示: マッピング、表示ページ、コレクション
 
 ⏱ **約 90 分**（講義とナレッジチェックを含む）· **前提:** レベル 3、4、6
@@ -35,6 +35,8 @@ resolving it.
 🎯 **目標:** Home ページの画像とマスターページのロゴが、ページ上のコピーではなく、スペースのファイルから来るようにします。
 
 **要件:** R7 · **スキル:** `manage-pages`、`manage-cms`
+
+🛠️ **AI を使わない場合:** プロンプトの代わりに `python3 no-ai/solve.py 7.1` を実行し、そのあとは以下の手順をいつもどおり行います（no-ai/README.md）。
 
 💬 **プロンプト:**
 ```
@@ -78,6 +80,8 @@ Deploy, then fetch Home as Guest and list the image URLs it renders.
 
 **要件:** R3、R7 · **スキル:** `manage-pages`
 
+🛠️ **AI を使わない場合:** プロンプトの代わりに `python3 no-ai/solve.py 7.2` を実行し、そのあとは以下の手順をいつもどおり行います（no-ai/README.md）。
+
 💬 **プロンプト:**
 ```
 Using manage-pages, add two display page templates to
@@ -115,6 +119,8 @@ Guest and confirm they render their own fields. Give me both URLs.
 
 **要件:** R7 · **スキル:** `manage-pages`、`scaffold-fragment`
 
+🛠️ **AI を使わない場合:** プロンプトの代わりに `python3 no-ai/solve.py 7.3` を実行し、そのあとは以下の手順をいつもどおり行います（no-ai/README.md）。
+
 💬 **プロンプト:**
 ```
 Use the manage-pages and scaffold-fragment skills.
@@ -144,6 +150,8 @@ three cards render with their links.
 🎯 **目標:** 4 つのダイナミックコレクション（FAQ カテゴリーごとに 1 つ）を FAQ ページに描画し、その下に Helpful Articles を表示します。
 
 **要件:** R7 · **スキル:** `manage-pages`、`scaffold-fragment`
+
+🛠️ **AI を使わない場合:** プロンプトの代わりに `python3 no-ai/solve.py 7.4` を実行し、そのあとは以下の手順をいつもどおり行います（no-ai/README.md）。
 
 💬 **プロンプト:**
 ```
@@ -183,6 +191,8 @@ Deploy and check as Guest that every question appears under its category.
 🎯 **目標:** Primary Master Page のお知らせバーが、最新のお知らせを、Clarity のブランドカラーの上で、すべてのページに表示します。
 
 **要件:** R7 · **スキル:** `manage-pages`、`theme-and-design`
+
+🛠️ **AI を使わない場合:** プロンプトの代わりに `python3 no-ai/solve.py 7.5` を実行し、そのあとは以下の手順をいつもどおり行います（no-ai/README.md）。
 
 💬 **プロンプト:**
 ```

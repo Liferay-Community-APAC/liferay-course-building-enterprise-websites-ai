@@ -70,6 +70,8 @@ I'd find the operation in the API Explorer. Don't call any of them yet.
 
 **Requirement:** R9 · **Skills:** `manage-cms`, `manage-pages`
 
+🛠️ **Without AI:** instead of the prompt, run `python3 no-ai/solve.py 9.2`, then do the steps below as usual (no-ai/README.md).
+
 💬 **Prompt:**
 ```
 Use the manage-cms and manage-pages skills.
@@ -118,6 +120,8 @@ created, and fetch the Blog page and the post's display page as Guest.
 🎯 **Goal:** eight legacy products in the catalog, and twelve new office locations in the HR Space's **Location** vocabulary, each through a batch request.
 
 **Requirement:** R9 · **Skills:** `commerce-catalogs`, `manage-cms`
+
+🛠️ **Without AI:** instead of the prompt, run `python3 no-ai/solve.py 9.3`, then do the steps below as usual (no-ai/README.md).
 
 💬 **Prompt:**
 ```

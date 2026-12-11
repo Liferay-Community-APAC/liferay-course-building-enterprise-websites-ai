@@ -33,6 +33,8 @@ Then start a new agent session (the workbook's *Working rules* say how for your 
 
 **Requirement:** R7 · **Skills:** `manage-pages`, `manage-cms`
 
+🛠️ **Without AI:** instead of the prompt, run `python3 no-ai/solve.py 7.1`, then do the steps below as usual (no-ai/README.md).
+
 💬 **Prompt:**
 ```
 Using manage-pages and manage-cms, map the Home page's images in
@@ -75,6 +77,8 @@ Deploy, then fetch Home as Guest and list the image URLs it renders.
 
 **Requirement:** R3, R7 · **Skills:** `manage-pages`
 
+🛠️ **Without AI:** instead of the prompt, run `python3 no-ai/solve.py 7.2`, then do the steps below as usual (no-ai/README.md).
+
 💬 **Prompt:**
 ```
 Using manage-pages, add two display page templates to
@@ -112,6 +116,8 @@ Guest and confirm they render their own fields. Give me both URLs.
 
 **Requirement:** R7 · **Skills:** `manage-pages`, `scaffold-fragment`
 
+🛠️ **Without AI:** instead of the prompt, run `python3 no-ai/solve.py 7.3`, then do the steps below as usual (no-ai/README.md).
+
 💬 **Prompt:**
 ```
 Use the manage-pages and scaffold-fragment skills.
@@ -141,6 +147,8 @@ three cards render with their links.
 🎯 **Goal:** four dynamic collections (one per FAQ category) rendered on the FAQ page, plus the Helpful Articles under them.
 
 **Requirement:** R7 · **Skills:** `manage-pages`, `scaffold-fragment`
+
+🛠️ **Without AI:** instead of the prompt, run `python3 no-ai/solve.py 7.4`, then do the steps below as usual (no-ai/README.md).
 
 💬 **Prompt:**
 ```
@@ -180,6 +188,8 @@ Deploy and check as Guest that every question appears under its category.
 🎯 **Goal:** the Primary Master Page's announcement bar shows the latest announcement, on Clarity's brand color, on every page.
 
 **Requirement:** R7 · **Skills:** `manage-pages`, `theme-and-design`
+
+🛠️ **Without AI:** instead of the prompt, run `python3 no-ai/solve.py 7.5`, then do the steps below as usual (no-ai/README.md).
 
 💬 **Prompt:**
 ```

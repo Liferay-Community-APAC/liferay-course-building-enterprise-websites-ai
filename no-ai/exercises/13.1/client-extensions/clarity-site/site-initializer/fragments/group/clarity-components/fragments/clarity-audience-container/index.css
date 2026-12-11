@@ -1,0 +1,15 @@
+#wrapper .clarity-audience-container {
+	position: relative;
+}
+
+#wrapper .clarity-audience-container__label {
+	background-color: var(--color-brand-primary, var(--primary));
+	border-radius: 0.25rem;
+	color: var(--color-neutral-0, var(--white));
+	display: inline-block;
+	font-size: 0.75rem;
+	font-weight: 600;
+	line-height: 1.4;
+	margin-bottom: 0.25rem;
+	padding: 0.125rem 0.5rem;
+}
