@@ -22,6 +22,20 @@ count() {
 before=$(count)
 start_line=$(wc -l < "${LOG}" 2>/dev/null || echo 0)
 
+# The master pages bind the Clarity Theme CSS client extension. If the site initializer runs
+# before Liferay has registered it ("No CET found for external reference code
+# LXC:clarity-theme-css" in the log), every page renders without the brand until the next
+# deploy. Deploying the theme just before this script isn't enough: Liferay can pick both zips
+# up in the same scan and start the site first. So when the theme is deployed, wait until
+# Liferay serves its CSS.
+if [[ -f bundles/osgi/client-extensions/clarity-theme.zip ]]; then
+	port=$(cd scripts && python3 -c "import liferay_client; print(liferay_client.read_port())" 2>/dev/null || echo 8080)
+	for _ in $(seq 1 60); do
+		[[ $(curl --silent --output /dev/null --write-out '%{http_code}' "http://localhost:${port}/o/clarity-theme/css/main.css" || true) == 200 ]] && break
+		sleep 2
+	done
+fi
+
 deploy_started=$(date -u +%s)
 
 rm -f bundles/osgi/client-extensions/clarity-site.zip
