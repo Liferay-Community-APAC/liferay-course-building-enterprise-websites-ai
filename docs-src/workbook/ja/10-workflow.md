@@ -1,4 +1,4 @@
-<!-- source-sha: 03d51c43bed1 -->
+<!-- source-sha: b8da6b8209b2 -->
 # レベル 10 — ワークフローと公開
 
 ⏱ **約 50 分**（講義とナレッジチェックを含む）· **前提:** レベル 1、6、7
@@ -38,6 +38,8 @@ resolving it.
 
 **要件:** R10 · **スキル:** `manage-object-logic`、`manage-cms`
 
+🛠️ **AI を使わない場合:** プロンプトの代わりに `python3 no-ai/solve.py 10.1` を実行し、そのあとは以下の手順をいつもどおり行います（no-ai/README.md）。
+
 💬 **プロンプト:**
 ```
 Using the manage-object-logic and manage-cms skills, make the Article CMS
@@ -62,6 +64,8 @@ now linked to Article in the Marketing Space.
 ### 10.2 — Christian が記事を提出し、Clara が承認する
 
 🎯 **目標:** 記事が、Christian の下書きから Clara の承認を経て、公開サイトに出ます。
+
+🛠️ **AI を使わない場合:** プロンプトの代わりに `python3 no-ai/solve.py 10.2` を実行し、そのあとは以下の手順をいつもどおり行います（no-ai/README.md）。
 
 **パート 1 — Christian が提出する**
 
@@ -109,6 +113,8 @@ completed each with which transition and comment, and the entry's status.
 🎯 **目標:** すべてのページのお知らせバーが、Clara が新しいお知らせを承認したあとにだけ変わるようにします。Christian が準備し、承認まで訪問者には何も表示されず、承認されると全ページで一度に公開されます。
 
 **要件:** R10 · **スキル:** `manage-object-logic`、`manage-cms`
+
+🛠️ **AI を使わない場合:** プロンプトの代わりに `python3 no-ai/solve.py 10.3` を実行し、そのあとは以下の手順をいつもどおり行います（no-ai/README.md）。
 
 **パート 1 — お知らせにワークフローを設定する**
 

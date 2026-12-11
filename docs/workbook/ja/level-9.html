@@ -384,6 +384,7 @@ I'd find the operation in the API Explorer. Don't call any of them yet.
 <h2 id="92-import-the-legacy-blog-post-and-articles">9.2 — レガシーのブログ記事と記事をインポートする<a aria-hidden="true" class="heading-anchor" href="#92-import-the-legacy-blog-post-and-articles" tabindex="-1">#</a></h2>
 <p class="wb wb-goal">🎯 <strong>目標:</strong> レガシーのブログ記事が Marketing スペースの <strong>Blog</strong> エントリになり、Blog ページに表示されます。また、3 つのレガシー記事が API を通して Marketing スペースにインポートされます。</p>
 <p class="wb wb-tags"><strong>要件:</strong> R9 · <strong>スキル:</strong> <code>manage-cms</code>、<code>manage-pages</code></p>
+<p>🛠️ <strong>AI を使わない場合:</strong> プロンプトの代わりに <code>python3 no-ai/solve.py 9.2</code> を実行し、そのあとは以下の手順をいつもどおり行います（no-ai/README.md）。</p>
 <p class="wb wb-prompt-label">💬 <strong>プロンプト:</strong></p>
 <div class="copy-frame copy-frame-code"><button aria-label="クリップボードにコピー" class="copy-btn" type="button"><svg class="icon-copy" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="16"><rect height="13" rx="2" width="13" x="9" y="9"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg><svg class="icon-check" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="16"><polyline points="20 6 9 17 4 12"></polyline></svg></button><pre><code>Use the manage-cms and manage-pages skills.
 Import Clarity's legacy content from context-source/legacy-import/:
@@ -427,6 +428,7 @@ created, and fetch the Blog page and the post's display page as Guest.
 <h2 id="93-import-legacy-products-and-office-locations">9.3 — レガシーの商品とオフィスの所在地をインポートする<a aria-hidden="true" class="heading-anchor" href="#93-import-legacy-products-and-office-locations" tabindex="-1">#</a></h2>
 <p class="wb wb-goal">🎯 <strong>目標:</strong> 8 つのレガシー商品がカタログに入り、12 の新しいオフィスの所在地が HR スペースの <strong>Location</strong> ボキャブラリーに入ります。どちらもバッチリクエストで行います。</p>
 <p class="wb wb-tags"><strong>要件:</strong> R9 · <strong>スキル:</strong> <code>commerce-catalogs</code>、<code>manage-cms</code></p>
+<p>🛠️ <strong>AI を使わない場合:</strong> プロンプトの代わりに <code>python3 no-ai/solve.py 9.3</code> を実行し、そのあとは以下の手順をいつもどおり行います（no-ai/README.md）。</p>
 <p class="wb wb-prompt-label">💬 <strong>プロンプト:</strong></p>
 <div class="copy-frame copy-frame-code"><button aria-label="クリップボードにコピー" class="copy-btn" type="button"><svg class="icon-copy" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="16"><rect height="13" rx="2" width="13" x="9" y="9"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg><svg class="icon-check" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="16"><polyline points="20 6 9 17 4 12"></polyline></svg></button><pre><code>Use the commerce-catalogs and manage-cms skills.
 From context-source/legacy-import/:

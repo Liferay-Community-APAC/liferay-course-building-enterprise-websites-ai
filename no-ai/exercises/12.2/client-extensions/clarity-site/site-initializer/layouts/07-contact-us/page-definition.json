@@ -1,0 +1,166 @@
+{
+	"pageElement": {
+		"pageElements": [
+			{
+				"definition": {
+					"fragmentStyle": {
+						"backgroundColor": "bodyBgColor",
+						"borderRadius": "15px",
+						"paddingBottom": "4",
+						"paddingLeft": "4",
+						"paddingRight": "4",
+						"paddingTop": "4"
+					},
+					"name": "Contact Form"
+				},
+				"pageElements": [
+					{
+						"definition": {
+							"formConfig": {
+								"formReference": {
+									"className": "[$OBJECT_DEFINITION_CLASS_NAME:ContactUs$]"
+								},
+								"formType": "simple"
+							}
+						},
+						"pageElements": [
+							{
+								"definition": {
+									"fragment": {
+										"key": "localization-select"
+									},
+									"fragmentConfig": {
+										"hideLanguageLabel": true,
+										"size": "small"
+									}
+								},
+								"type": "Fragment"
+							},
+							{
+								"definition": {
+									"fragment": {
+										"key": "INPUTS-text-input"
+									},
+									"fragmentConfig": {
+										"inputFieldId": "ObjectField_fullName"
+									},
+									"fragmentStyle": {
+										"paddingBottom": "3"
+									}
+								},
+								"type": "Fragment"
+							},
+							{
+								"definition": {
+									"fragment": {
+										"key": "INPUTS-text-input"
+									},
+									"fragmentConfig": {
+										"inputFieldId": "ObjectField_emailAddress"
+									},
+									"fragmentStyle": {
+										"paddingBottom": "3"
+									}
+								},
+								"type": "Fragment"
+							},
+							{
+								"definition": {
+									"fragment": {
+										"key": "INPUTS-text-input"
+									},
+									"fragmentConfig": {
+										"inputFieldId": "ObjectField_phone"
+									},
+									"fragmentStyle": {
+										"paddingBottom": "3"
+									}
+								},
+								"type": "Fragment"
+							},
+							{
+								"definition": {
+									"fragment": {
+										"key": "INPUTS-select-from-list"
+									},
+									"fragmentConfig": {
+										"inputFieldId": "ObjectField_inquiryType"
+									},
+									"fragmentStyle": {
+										"paddingBottom": "3"
+									}
+								},
+								"type": "Fragment"
+							},
+							{
+								"definition": {
+									"fragment": {
+										"key": "INPUTS-text-input"
+									},
+									"fragmentConfig": {
+										"inputFieldId": "ObjectField_stateOrProvince"
+									},
+									"fragmentStyle": {
+										"paddingBottom": "3"
+									}
+								},
+								"type": "Fragment"
+							},
+							{
+								"definition": {
+									"fragment": {
+										"key": "INPUTS-text-input"
+									},
+									"fragmentConfig": {
+										"inputFieldId": "ObjectField_city"
+									},
+									"fragmentStyle": {
+										"paddingBottom": "3"
+									}
+								},
+								"type": "Fragment"
+							},
+							{
+								"definition": {
+									"fragment": {
+										"key": "INPUTS-textarea"
+									},
+									"fragmentConfig": {
+										"inputFieldId": "ObjectField_comment",
+										"numberOfLines": 5
+									},
+									"fragmentStyle": {
+										"paddingBottom": "3"
+									}
+								},
+								"type": "Fragment"
+							},
+							{
+								"definition": {
+									"fragment": {
+										"key": "INPUTS-submit-button"
+									},
+									"fragmentConfig": {
+										"buttonSize": "nm",
+										"buttonType": "primary",
+										"type": "submit"
+									}
+								},
+								"type": "Fragment"
+							}
+						],
+						"type": "Form"
+					}
+				],
+				"type": "Section"
+			}
+		],
+		"type": "Root"
+	},
+	"settings": {
+		"masterPage": {
+			"key": "primary-master-page"
+		}
+	},
+	"version": 1.1
+}

@@ -1,4 +1,4 @@
-<!-- source-sha: 9c476e0ddb56 -->
+<!-- source-sha: 2596cf0325e3 -->
 # レベル 14 — Liferay AI Hub: Web サイトの AI チャットボット（ボーナス）
 
 ⏱ **約 45 分**（3日目のレベル 14 のブロックで、またはコースの後に）· **前提:** レベル 6 と 7（回答の元になるコンテンツ）、そして Clarity サイトとそのマスターページ
@@ -61,6 +61,8 @@ resolving it.
 
 **要件:** なし（ボーナス）· **スキル:** 指定なし。エージェントは `rules/guest-access.md` とモックの README を読みます
 
+🛠️ **AI を使わない場合:** プロンプトの代わりに `python3 no-ai/solve.py 14.2` を実行し、そのあとは以下の手順をいつもどおり行います（no-ai/README.md）。
+
 💬 **プロンプト:**
 ```
 The AI Hub mock in bonus/ai-hub runs at http://localhost:3010; its API
@@ -91,6 +93,8 @@ titles.
 🎯 **目標:** あなたの Liferay を検索する **Clarity Content Search** エージェントと、回答を書く **Clarity Answer Builder** エージェントです。
 
 **要件:** なし（ボーナス）· **スキル:** 指定なし。エージェントはモックの README を読みます
+
+🛠️ **AI を使わない場合:** プロンプトの代わりに `python3 no-ai/solve.py 14.3` を実行し、そのあとは以下の手順をいつもどおり行います（no-ai/README.md）。
 
 💬 **プロンプト:**
 ```
@@ -126,6 +130,8 @@ Then show me both agents as the API stored them.
 
 **要件:** なし（ボーナス）· **スキル:** 指定なし。エージェントはモックの README を読みます
 
+🛠️ **AI を使わない場合:** プロンプトの代わりに `python3 no-ai/solve.py 14.4` を実行し、そのあとは以下の手順をいつもどおり行います（no-ai/README.md）。
+
 💬 **プロンプト:**
 ```
 Using the AI Hub mock's API, create an enabled chatbot "Clarity
@@ -155,6 +161,8 @@ answer, its sources and its run log.
 🎯 **目標:** 公開サイトのすべてのページに、Guest を含む誰にでもチャットのバブルを表示します。AI Hub のチャットボットを追加するのと同じ方法、つまり Liferay の **Click to Chat** とその **AI Hub** プロバイダーで、コードで設定します。
 
 **要件:** なし（ボーナス）· **スキル:** `manage-sites`、`browser-verify`
+
+🛠️ **AI を使わない場合:** プロンプトの代わりに `python3 no-ai/solve.py 14.5` を実行し、そのあとは以下の手順をいつもどおり行います（no-ai/README.md）。
 
 💬 **プロンプト:**
 ```

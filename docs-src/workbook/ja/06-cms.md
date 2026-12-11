@@ -1,4 +1,4 @@
-<!-- source-sha: 2bb529acbd6d -->
+<!-- source-sha: 457baf3b49c1 -->
 # レベル 6 — Liferay CMS のコンテンツ
 
 ⏱ **約 70 分**（講義とナレッジチェックを含む）· **前提:** レベル 2 と 5
@@ -39,6 +39,8 @@ resolving it.
 🎯 **目標:** 5 つのスペース（Marketing、Branding、HR、Events、Products）。それぞれ公開サイトに接続し、適切な人をメンバーにします。
 
 **要件:** R6 · **スキル:** `manage-cms`、`manage-roles-permissions`
+
+🛠️ **AI を使わない場合:** プロンプトの代わりに `python3 no-ai/solve.py 6.1` を実行し、そのあとは以下の手順をいつもどおり行います（no-ai/README.md）。
 
 💬 **プロンプト:**
 ```
@@ -85,6 +87,8 @@ clarity-public who isn't a member of a Space can do in it.
 🎯 **目標:** 7 つのストラクチャー。**Article**、**FAQ**、**Announcement**、**Leadership Profile**、**Job Listing**、**Event Information**（コンテンツ）と **Event Image**（ファイル）で、それぞれ使うスペースに限定します。
 
 **要件:** R6 · **スキル:** `manage-cms`、`manage-objects`
+
+🛠️ **AI を使わない場合:** プロンプトの代わりに `python3 no-ai/solve.py 6.2` を実行し、そのあとは以下の手順をいつもどおり行います（no-ai/README.md）。
 
 💬 **プロンプト:**
 ```
@@ -138,6 +142,8 @@ must succeed and the delete must be refused.
 
 **要件:** R6 · **スキル:** `manage-cms`
 
+🛠️ **AI を使わない場合:** プロンプトの代わりに `python3 no-ai/solve.py 6.3` を実行し、そのあとは以下の手順をいつもどおり行います（no-ai/README.md）。
+
 💬 **プロンプト:**
 ```
 Using the manage-cms skill, create these vocabularies, each with an ERC,
@@ -176,6 +182,8 @@ vocabularies, but its group has Liferay's categories admin, at
 🎯 **目標:** すべてのスペースに、Clarity の実際のコンテンツが、分類され、フォルダーに入り、画像付きで入っています。
 
 **要件:** R6 · **スキル:** `manage-cms`
+
+🛠️ **AI を使わない場合:** プロンプトの代わりに `python3 no-ai/solve.py 6.4` を実行し、そのあとは以下の手順をいつもどおり行います（no-ai/README.md）。
 
 💬 **プロンプト:**
 ```

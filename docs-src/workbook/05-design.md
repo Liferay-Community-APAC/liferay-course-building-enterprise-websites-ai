@@ -34,6 +34,8 @@ Then start a new agent session (the workbook's *Working rules* say how for your 
 
 **Requirement:** R5 · **Skills:** `theme-and-design`
 
+🛠️ **Without AI:** instead of the prompt, run `python3 no-ai/solve.py 5.1`, then do the steps below as usual (no-ai/README.md).
+
 💬 **Prompt:**
 ```
 Using the theme-and-design skill, add a style book named "Clarity Style
@@ -59,6 +61,8 @@ and is the default.
 🎯 **Goal:** two frontend client extensions: **Clarity Theme CSS**, carrying Clarity's full brand from section 5 of the brief and declaring its color tokens for the page editor, and **Clarity Favicon**.
 
 **Requirement:** R5 · **Skills:** `theme-and-design`, `scaffold-client-extension`, `deploy-and-verify`
+
+🛠️ **Without AI:** instead of the prompt, run `python3 no-ai/solve.py 5.2`, then do the steps below as usual (no-ai/README.md).
 
 💬 **Prompt:**
 ```
@@ -96,6 +100,8 @@ registered and the CSS URL answers 200.
 🎯 **Goal:** both master pages use Clarity Theme CSS; the site has Clarity's favicon and logo.
 
 **Skills:** `theme-and-design`, `manage-pages`
+
+🛠️ **Without AI:** instead of the prompt, run `python3 no-ai/solve.py 5.3`, then do the steps below as usual (no-ai/README.md).
 
 💬 **Prompt:**
 ```

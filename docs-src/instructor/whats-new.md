@@ -25,6 +25,7 @@
 - It works with Claude Code, OpenAI Codex, GitHub Copilot, or any agent that reads Agent Skills.
 - 22 Liferay skills and 8 reference cards ship in the repository, so the agent knows Liferay's traps.
 - The agent calls Liferay through its MCP server and the headless APIs.
+- No agent? Every exercise can also be built by a script: `python3 no-ai/solve.py <exercise>` copies the exercise's finished files, runs its scripts and deploys, and the learner does the same checks.
 
 Learners cover the whole product in three days, with time on each level to read the verify steps, and learn where each capability lives rather than which buttons to press.
 

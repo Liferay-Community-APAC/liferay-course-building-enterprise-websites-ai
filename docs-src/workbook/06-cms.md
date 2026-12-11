@@ -37,6 +37,8 @@ Then start a new agent session (the workbook's *Working rules* say how for your 
 
 **Requirement:** R6 · **Skills:** `manage-cms`, `manage-roles-permissions`
 
+🛠️ **Without AI:** instead of the prompt, run `python3 no-ai/solve.py 6.1`, then do the steps below as usual (no-ai/README.md).
+
 💬 **Prompt:**
 ```
 Using the manage-cms and manage-roles-permissions skills, create the five
@@ -82,6 +84,8 @@ clarity-public who isn't a member of a Space can do in it.
 🎯 **Goal:** seven structures: **Article**, **FAQ**, **Announcement**, **Leadership Profile**, **Job Listing**, **Event Information** (content) and **Event Image** (file), each limited to the Space that uses it.
 
 **Requirement:** R6 · **Skills:** `manage-cms`, `manage-objects`
+
+🛠️ **Without AI:** instead of the prompt, run `python3 no-ai/solve.py 6.2`, then do the steps below as usual (no-ai/README.md).
 
 💬 **Prompt:**
 ```
@@ -135,6 +139,8 @@ must succeed and the delete must be refused.
 
 **Requirement:** R6 · **Skills:** `manage-cms`
 
+🛠️ **Without AI:** instead of the prompt, run `python3 no-ai/solve.py 6.3`, then do the steps below as usual (no-ai/README.md).
+
 💬 **Prompt:**
 ```
 Using the manage-cms skill, create these vocabularies, each with an ERC,
@@ -173,6 +179,8 @@ vocabularies, but its group has Liferay's categories admin, at
 🎯 **Goal:** every Space holds Clarity's real content, categorized, in folders, with its images.
 
 **Requirement:** R6 · **Skills:** `manage-cms`
+
+🛠️ **Without AI:** instead of the prompt, run `python3 no-ai/solve.py 6.4`, then do the steps below as usual (no-ai/README.md).
 
 💬 **Prompt:**
 ```

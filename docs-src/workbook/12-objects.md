@@ -33,6 +33,8 @@ Then start a new agent session (the workbook's *Working rules* say how for your 
 
 **Requirement:** R12 · **Skills:** `manage-objects`
 
+🛠️ **Without AI:** instead of the prompt, run `python3 no-ai/solve.py 12.1`, then do the steps below as usual (no-ai/README.md).
+
 💬 **Prompt:**
 ```
 Using the manage-objects skill:
@@ -75,6 +77,8 @@ Read the object back with its fields and REST path.
 
 **Requirement:** R12 · **Skills:** `manage-form-containers`, `manage-pages`
 
+🛠️ **Without AI:** instead of the prompt, run `python3 no-ai/solve.py 12.2`, then do the steps below as usual (no-ai/README.md).
+
 💬 **Prompt:**
 ```
 Using the manage-form-containers skill, add a Form Container for Contact Us
@@ -107,6 +111,8 @@ endpoint and show me it was created.
 
 **Requirement:** R12 · **Skills:** `manage-object-logic`
 
+🛠️ **Without AI:** instead of the prompt, run `python3 no-ai/solve.py 12.3`, then do the steps below as usual (no-ai/README.md).
+
 💬 **Prompt:**
 ```
 Using the manage-object-logic skill, create and publish a workflow "Contact
@@ -137,6 +143,8 @@ object on the site clarity-public. Read the link back.
 🎯 **Goal:** a **Contact Us Responses** data set of pending requests (list view, filters, sorting, view and delete actions) on a hidden **Contact Us Responses** page.
 
 **Requirement:** R12 · **Skills:** `manage-data-sets`, `manage-pages`
+
+🛠️ **Without AI:** instead of the prompt, run `python3 no-ai/solve.py 12.4`, then do the steps below as usual (no-ai/README.md).
 
 💬 **Prompt:**
 ```

@@ -36,6 +36,8 @@ Then start a new agent session (the workbook's *Working rules* say how for your 
 
 **Requirement:** R1 · **Skills:** `manage-roles-permissions`
 
+🛠️ **Without AI:** instead of the prompt, run `python3 no-ai/solve.py 1.1`, then do the steps below as usual (no-ai/README.md).
+
 💬 **Prompt:**
 ```
 Using the manage-roles-permissions skill, set up Clarity's people from

@@ -34,6 +34,8 @@ Then start a new agent session (the workbook's *Working rules* say how for your 
 
 **Requirement:** R4 · **Skills:** `scaffold-fragment`
 
+🛠️ **Without AI:** instead of the prompt, run `python3 no-ai/solve.py 4.1`, then do the steps below as usual (no-ai/README.md).
+
 💬 **Prompt:**
 ```
 Using the scaffold-fragment skill, add a "Clarity Components" fragment set
@@ -81,6 +83,8 @@ addFragmentEntries ran and none of the fragments failed to compile.
 
 **Skills:** `scaffold-fragment`, `manage-pages`
 
+🛠️ **Without AI:** instead of the prompt, run `python3 no-ai/solve.py 4.2`, then do the steps below as usual (no-ai/README.md).
+
 💬 **Prompt:**
 ```
 Use the scaffold-fragment and manage-pages skills.
@@ -108,6 +112,8 @@ confirm on a rendered page as Guest that both appear.
 🎯 **Goal:** the Home and FAQ pages laid out like Clarity's previous site, ready for content in Level 7.
 
 **Requirement:** R4 · **Skills:** `manage-pages`, `scaffold-fragment`
+
+🛠️ **Without AI:** instead of the prompt, run `python3 no-ai/solve.py 4.3`, then do the steps below as usual (no-ai/README.md).
 
 💬 **Prompt:**
 ```

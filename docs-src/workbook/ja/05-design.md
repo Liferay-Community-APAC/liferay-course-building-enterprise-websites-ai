@@ -1,4 +1,4 @@
-<!-- source-sha: 939b3269003c -->
+<!-- source-sha: 32f5d9288ce7 -->
 # レベル 5 — デザイン: スタイルブック、Theme CSS、ファビコン、ロゴ
 
 ⏱ **約 45 分**（講義とナレッジチェックを含む）· **前提:** レベル 3 と 4
@@ -37,6 +37,8 @@ resolving it.
 
 **要件:** R5 · **スキル:** `theme-and-design`
 
+🛠️ **AI を使わない場合:** プロンプトの代わりに `python3 no-ai/solve.py 5.1` を実行し、そのあとは以下の手順をいつもどおり行います（no-ai/README.md）。
+
 💬 **プロンプト:**
 ```
 Using the theme-and-design skill, add a style book named "Clarity Style
@@ -62,6 +64,8 @@ and is the default.
 🎯 **目標:** 2 つのフロントエンドのクライアントエクステンションです。ブリーフのセクション 5 にある Clarity のブランドすべてを持ち、ページエディター用に色のトークンを宣言する **Clarity Theme CSS** と、**Clarity Favicon** です。
 
 **要件:** R5 · **スキル:** `theme-and-design`、`scaffold-client-extension`、`deploy-and-verify`
+
+🛠️ **AI を使わない場合:** プロンプトの代わりに `python3 no-ai/solve.py 5.2` を実行し、そのあとは以下の手順をいつもどおり行います（no-ai/README.md）。
 
 💬 **プロンプト:**
 ```
@@ -99,6 +103,8 @@ registered and the CSS URL answers 200.
 🎯 **目標:** 両方のマスターページが Clarity Theme CSS を使い、サイトに Clarity のファビコンとロゴが付いています。
 
 **スキル:** `theme-and-design`、`manage-pages`
+
+🛠️ **AI を使わない場合:** プロンプトの代わりに `python3 no-ai/solve.py 5.3` を実行し、そのあとは以下の手順をいつもどおり行います（no-ai/README.md）。
 
 💬 **プロンプト:**
 ```

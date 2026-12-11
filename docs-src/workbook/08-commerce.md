@@ -33,6 +33,8 @@ Then start a new agent session (the workbook's *Working rules* say how for your 
 
 **Requirement:** R8 · **Skills:** `commerce-catalogs`
 
+🛠️ **Without AI:** instead of the prompt, run `python3 no-ai/solve.py 8.1`, then do the steps below as usual (no-ai/README.md).
+
 💬 **Prompt:**
 ```
 Using the commerce-catalogs skill, create the "Clarity Eyewear" catalog
@@ -61,6 +63,8 @@ ERC. Read them back.
 🎯 **Goal:** the three products in `context-source/data/products.csv`, categorized, with specifications, images and an AI-written description.
 
 **Requirement:** R8 · **Skills:** `commerce-catalogs`
+
+🛠️ **Without AI:** instead of the prompt, run `python3 no-ai/solve.py 8.2`, then do the steps below as usual (no-ai/README.md).
 
 💬 **Prompt:**
 ```
@@ -94,6 +98,8 @@ back with their categories, specifications and image count.
 
 **Skills:** `commerce-catalogs`
 
+🛠️ **Without AI:** instead of the prompt, run `python3 no-ai/solve.py 8.3`, then do the steps below as usual (no-ai/README.md).
+
 💬 **Prompt:**
 ```
 Using the commerce-catalogs skill, create a channel "Clarity Public" (type
@@ -116,6 +122,8 @@ site type B2B. Read it back, with the linked site.
 🎯 **Goal:** the Products page shows the four product categories as cards, using a widget template.
 
 **Requirement:** R8 · **Skills:** `manage-pages`
+
+🛠️ **Without AI:** instead of the prompt, run `python3 no-ai/solve.py 8.4`, then do the steps below as usual (no-ai/README.md).
 
 💬 **Prompt:**
 ```
@@ -150,6 +158,8 @@ widget template. Deploy and check the page as Guest.
 🎯 **Goal:** clicking **Explore** lists the category's products as cards, and each product has a page built from a **Product Details** display page template.
 
 **Requirement:** R8 · **Skills:** `manage-pages`
+
+🛠️ **Without AI:** instead of the prompt, run `python3 no-ai/solve.py 8.5`, then do the steps below as usual (no-ai/README.md).
 
 💬 **Prompt:**
 ```

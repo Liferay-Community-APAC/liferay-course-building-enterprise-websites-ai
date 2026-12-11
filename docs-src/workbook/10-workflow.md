@@ -35,6 +35,8 @@ Then start a new agent session (the workbook's *Working rules* say how for your 
 
 **Requirement:** R10 · **Skills:** `manage-object-logic`, `manage-cms`
 
+🛠️ **Without AI:** instead of the prompt, run `python3 no-ai/solve.py 10.1`, then do the steps below as usual (no-ai/README.md).
+
 💬 **Prompt:**
 ```
 Using the manage-object-logic and manage-cms skills, make the Article CMS
@@ -59,6 +61,8 @@ now linked to Article in the Marketing Space.
 ### 10.2 — Christian submits an article, Clara approves it
 
 🎯 **Goal:** an article goes from Christian's draft to Clara's approval to the live site.
+
+🛠️ **Without AI:** instead of the prompt, run `python3 no-ai/solve.py 10.2`, then do the steps below as usual (no-ai/README.md).
 
 **Part 1 — Christian submits**
 
@@ -106,6 +110,8 @@ completed each with which transition and comment, and the entry's status.
 🎯 **Goal:** the announcement bar on every page changes only after Clara approves the new announcement: Christian prepares it, nothing reaches visitors until approval, then it goes live everywhere at once.
 
 **Requirement:** R10 · **Skills:** `manage-object-logic`, `manage-cms`
+
+🛠️ **Without AI:** instead of the prompt, run `python3 no-ai/solve.py 10.3`, then do the steps below as usual (no-ai/README.md).
 
 **Part 1 — Workflow on announcements**
 

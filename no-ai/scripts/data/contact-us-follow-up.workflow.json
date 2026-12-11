@@ -1,0 +1,248 @@
+{
+	"#tag-name": "workflow-definition",
+	"#child-nodes": [
+		{
+			"#tag-name": "name",
+			"#value": "Contact Us Follow Up"
+		},
+		{
+			"#tag-name": "description",
+			"#value": "Contact Us submissions are verified by a Distributor Representative."
+		},
+		{
+			"#tag-name": "version",
+			"#value": "1"
+		},
+		{
+			"#tag-name": "state",
+			"#child-nodes": [
+				{
+					"#tag-name": "name",
+					"#value": "start"
+				},
+				{
+					"#tag-name": "initial",
+					"#value": "true"
+				},
+				{
+					"#tag-name": "labels",
+					"#child-nodes": [
+						{
+							"#tag-name": "label",
+							"#value": "Start",
+							"language-id": "en_US"
+						}
+					]
+				},
+				{
+					"#tag-name": "transitions",
+					"#child-nodes": [
+						{
+							"#tag-name": "transition",
+							"#child-nodes": [
+								{
+									"#tag-name": "labels",
+									"#child-nodes": [
+										{
+											"#tag-name": "label",
+											"#value": "Review",
+											"language-id": "en_US"
+										}
+									]
+								},
+								{
+									"#tag-name": "name",
+									"#value": "review_contact_us_entry"
+								},
+								{
+									"#tag-name": "target",
+									"#value": "followUp"
+								},
+								{
+									"#tag-name": "default",
+									"#value": "true"
+								}
+							]
+						}
+					]
+				}
+			]
+		},
+		{
+			"#tag-name": "task",
+			"#child-nodes": [
+				{
+					"#tag-name": "name",
+					"#value": "followUp"
+				},
+				{
+					"#tag-name": "description",
+					"#value": "Ask a Distributor Representative to verify a new Contact Us submission."
+				},
+				{
+					"#tag-name": "actions",
+					"#child-nodes": [
+						{
+							"#tag-name": "notification",
+							"#child-nodes": [
+								{
+									"#tag-name": "name",
+									"#value": "Follow Up Notification"
+								},
+								{
+									"#tag-name": "template",
+									"#value": "There is a new ${entryType} request for you to follow up with."
+								},
+								{
+									"#tag-name": "template-language",
+									"#value": "freemarker"
+								},
+								{
+									"#tag-name": "notification-type",
+									"#value": "user-notification"
+								},
+								{
+									"#tag-name": "recipients",
+									"#child-nodes": [
+										{
+											"#tag-name": "roles",
+											"#child-nodes": [
+												{
+													"#tag-name": "role",
+													"#child-nodes": [
+														{
+															"#tag-name": "role-type",
+															"#value": "regular"
+														},
+														{
+															"#tag-name": "name",
+															"#value": "Distributor Representative"
+														}
+													]
+												}
+											]
+										}
+									],
+									"receptionType": "to"
+								},
+								{
+									"#tag-name": "execution-type",
+									"#value": "onEntry"
+								}
+							]
+						}
+					]
+				},
+				{
+					"#tag-name": "assignments",
+					"#child-nodes": [
+						{
+							"#tag-name": "roles",
+							"#child-nodes": [
+								{
+									"#tag-name": "role",
+									"#child-nodes": [
+										{
+											"#tag-name": "role-type",
+											"#value": "regular"
+										},
+										{
+											"#tag-name": "name",
+											"#value": "Distributor Representative"
+										}
+									]
+								}
+							]
+						}
+					]
+				},
+				{
+					"#tag-name": "labels",
+					"#child-nodes": [
+						{
+							"#tag-name": "label",
+							"#value": "Follow Up",
+							"language-id": "en_US"
+						}
+					]
+				},
+				{
+					"#tag-name": "transitions",
+					"#child-nodes": [
+						{
+							"#tag-name": "transition",
+							"#child-nodes": [
+								{
+									"#tag-name": "labels",
+									"#child-nodes": [
+										{
+											"#tag-name": "label",
+											"#value": "Approve",
+											"language-id": "en_US"
+										}
+									]
+								},
+								{
+									"#tag-name": "name",
+									"#value": "approve_contact_us_entry"
+								},
+								{
+									"#tag-name": "target",
+									"#value": "end"
+								},
+								{
+									"#tag-name": "default",
+									"#value": "true"
+								}
+							]
+						}
+					]
+				}
+			]
+		},
+		{
+			"#tag-name": "state",
+			"#child-nodes": [
+				{
+					"#tag-name": "name",
+					"#value": "end"
+				},
+				{
+					"#tag-name": "actions",
+					"#child-nodes": [
+						{
+							"#tag-name": "action",
+							"#child-nodes": [
+								{
+									"#tag-name": "name",
+									"#value": "approve"
+								},
+								{
+									"#tag-name": "status",
+									"#value": "0"
+								},
+								{
+									"#tag-name": "execution-type",
+									"#value": "onEntry"
+								}
+							]
+						}
+					]
+				},
+				{
+					"#tag-name": "labels",
+					"#child-nodes": [
+						{
+							"#tag-name": "label",
+							"#value": "End",
+							"language-id": "en_US"
+						}
+					]
+				}
+			]
+		}
+	],
+	"xmlns": "urn:liferay.com:liferay-workflow_7.4.0",
+	"xsi:schemaLocation": "urn:liferay.com:liferay-workflow_7.4.0 http://www.liferay.com/dtd/liferay-workflow-definition_7_4_0.xsd",
+	"xmlns:xsi": "http://www.w3.org/2001/XMLSchema-instance"
+}

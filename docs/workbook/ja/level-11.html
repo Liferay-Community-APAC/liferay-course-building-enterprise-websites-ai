@@ -353,6 +353,7 @@ resolving it.
 <h2 id="111-the-open-positions-job-search">11.1 — Open Positions の求人検索<a aria-hidden="true" class="heading-anchor" href="#111-the-open-positions-job-search" tabindex="-1">#</a></h2>
 <p class="wb wb-goal">🎯 <strong>目標:</strong> Open Positions を、実際に使える求人検索にします。検索バー、ボキャブラリーごとにグループ化したカテゴリーファセット、結果があり、空の検索も許可します。Careers ページからリンクします。</p>
 <p class="wb wb-tags"><strong>要件:</strong> R11 · <strong>スキル:</strong> <code>manage-search</code>、<code>manage-pages</code></p>
+<p>🛠️ <strong>AI を使わない場合:</strong> プロンプトの代わりに <code>python3 no-ai/solve.py 11.1</code> を実行し、そのあとは以下の手順をいつもどおり行います（no-ai/README.md）。</p>
 <p class="wb wb-prompt-label">💬 <strong>プロンプト:</strong></p>
 <div class="copy-frame copy-frame-code"><button aria-label="クリップボードにコピー" class="copy-btn" type="button"><svg class="icon-copy" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="16"><rect height="13" rx="2" width="13" x="9" y="9"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg><svg class="icon-check" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="16"><polyline points="20 6 9 17 4 12"></polyline></svg></button><pre><code>Use the manage-search and manage-pages skills.
 In client-extensions/clarity-site, build the Open Positions page as a job
@@ -385,6 +386,7 @@ what the results show.
 <h2 id="112-a-blueprint-that-keeps-only-job-listings-and-boosts-associates">11.2 — 求人だけを残し、アソシエイトを上位にするブループリント<a aria-hidden="true" class="heading-anchor" href="#112-a-blueprint-that-keeps-only-job-listings-and-boosts-associates" tabindex="-1">#</a></h2>
 <p class="wb wb-goal">🎯 <strong>目標:</strong> <strong>Boost Associate Job Listings</strong> ブループリントです。Job Listing エントリだけを残し、<em>Associate</em> の職種を先頭にして、Open Positions に適用します。</p>
 <p class="wb wb-tags"><strong>要件:</strong> R11 · <strong>スキル:</strong> <code>manage-search</code>、<code>manage-pages</code></p>
+<p>🛠️ <strong>AI を使わない場合:</strong> プロンプトの代わりに <code>python3 no-ai/solve.py 11.2</code> を実行し、そのあとは以下の手順をいつもどおり行います（no-ai/README.md）。</p>
 <p class="wb wb-prompt-label">💬 <strong>プロンプト:</strong></p>
 <div class="copy-frame copy-frame-code"><button aria-label="クリップボードにコピー" class="copy-btn" type="button"><svg class="icon-copy" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="16"><rect height="13" rx="2" width="13" x="9" y="9"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg><svg class="icon-check" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="16"><polyline points="20 6 9 17 4 12"></polyline></svg></button><pre><code>Use the manage-search and manage-pages skills.
 Create a Search Blueprint "Boost Associate Job Listings" (ERC
@@ -423,6 +425,7 @@ and run an empty search as Guest, and show the order of results.
 <h2 id="113-the-events-page-of-upcoming-hiring-events">11.3 — 今後の採用イベントを表示する Events ページ<a aria-hidden="true" class="heading-anchor" href="#113-the-events-page-of-upcoming-hiring-events" tabindex="-1">#</a></h2>
 <p class="wb wb-goal">🎯 <strong>目標:</strong> <strong>Events</strong> ページです。その <em>Upcoming Events</em> の一覧は、コレクションプロバイダーとして使う <strong>Future Events</strong> ブループリントから来ます。まだ始まっていないイベントだけを、近い順に表示します。</p>
 <p class="wb wb-tags"><strong>要件:</strong> R11 · <strong>スキル:</strong> <code>manage-search</code>、<code>manage-cms</code>、<code>manage-pages</code></p>
+<p>🛠️ <strong>AI を使わない場合:</strong> プロンプトの代わりに <code>python3 no-ai/solve.py 11.3</code> を実行し、そのあとは以下の手順をいつもどおり行います（no-ai/README.md）。</p>
 <p class="wb wb-prompt-label">💬 <strong>プロンプト:</strong></p>
 <div class="copy-frame copy-frame-code"><button aria-label="クリップボードにコピー" class="copy-btn" type="button"><svg class="icon-copy" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="16"><rect height="13" rx="2" width="13" x="9" y="9"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg><svg class="icon-check" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="16"><polyline points="20 6 9 17 4 12"></polyline></svg></button><pre><code>Use the manage-search, manage-cms and manage-pages skills.
 1. Create the hiring events in context-source/content/hiring-events.json

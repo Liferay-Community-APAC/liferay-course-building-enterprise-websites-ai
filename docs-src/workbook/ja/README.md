@@ -1,4 +1,4 @@
-<!-- source-sha: 92389aaa6c64 -->
+<!-- source-sha: 0570c233456d -->
 # Liferay と AI でエンタープライズ Web サイトを構築する — ワークブック
 
 3 日間で、Liferay DXP 2026.Q3 上に **Clarity Vision Solutions の公開エンタープライズ Web サイト**を構築します。どの演習も、AI コーディングエージェントに渡す**プロンプト**と、Liferay で自分で行う**確認**の組み合わせです。入力はエージェントが行い、あなたは画面で結果を確かめてから次に進みます。
@@ -58,7 +58,7 @@ Copilot は Claude Code や Codex と同じプロンプトとスキルを実行�
    exercise. Deploy with python3 scripts/build_cx.py if Gradle fails. Stop and ask me
    if something fails twice.
    ```
-6. **時間が足りませんか？** 見逃したレベルを Copilot に作り直させるのではなく、講師が指定するキャッチアップキット（`catch-up/`）を使います。
+6. **時間が足りませんか？** 見逃したレベルを Copilot に作り直させるのではなく、講師が指定するキャッチアップキット（`catch-up/`）を使います。エージェントを使わずに演習を 1 つ作るには、その目標の下にある 🛠️ **AI を使わない場合** のコマンドを実行します（説明は `no-ai/README.md`）。
 
 ワークスペースの `.vscode/settings.json` は、Copilot がコースの指示とスキルを 2 回読むのも防ぎます。コースはエージェントごとに 1 部ずつ持っていて、Copilot は既定ですべてを読むためです。
 

@@ -1,4 +1,4 @@
-<!-- source-sha: e02c1ee998a5 -->
+<!-- source-sha: 8328b71f8df4 -->
 # レベル 8 — Commerce: カタログ、商品、商品ページ
 
 ⏱ **約 60 分**（講義とナレッジチェックを含む）· **前提:** レベル 4 と 6
@@ -36,6 +36,8 @@ resolving it.
 
 **要件:** R8 · **スキル:** `commerce-catalogs`
 
+🛠️ **AI を使わない場合:** プロンプトの代わりに `python3 no-ai/solve.py 8.1` を実行し、そのあとは以下の手順をいつもどおり行います（no-ai/README.md）。
+
 💬 **プロンプト:**
 ```
 Using the commerce-catalogs skill, create the "Clarity Eyewear" catalog
@@ -64,6 +66,8 @@ ERC. Read them back.
 🎯 **目標:** `context-source/data/products.csv` にある 3 つの商品を、カテゴリー、仕様、画像、AI が書いた説明付きで作ります。
 
 **要件:** R8 · **スキル:** `commerce-catalogs`
+
+🛠️ **AI を使わない場合:** プロンプトの代わりに `python3 no-ai/solve.py 8.2` を実行し、そのあとは以下の手順をいつもどおり行います（no-ai/README.md）。
 
 💬 **プロンプト:**
 ```
@@ -97,6 +101,8 @@ back with their categories, specifications and image count.
 
 **スキル:** `commerce-catalogs`
 
+🛠️ **AI を使わない場合:** プロンプトの代わりに `python3 no-ai/solve.py 8.3` を実行し、そのあとは以下の手順をいつもどおり行います（no-ai/README.md）。
+
 💬 **プロンプト:**
 ```
 Using the commerce-catalogs skill, create a channel "Clarity Public" (type
@@ -119,6 +125,8 @@ site type B2B. Read it back, with the linked site.
 🎯 **目標:** Products ページに、4 つの商品カテゴリーを、ウィジェットテンプレートを使ってカードとして表示します。
 
 **要件:** R8 · **スキル:** `manage-pages`
+
+🛠️ **AI を使わない場合:** プロンプトの代わりに `python3 no-ai/solve.py 8.4` を実行し、そのあとは以下の手順をいつもどおり行います（no-ai/README.md）。
 
 💬 **プロンプト:**
 ```
@@ -153,6 +161,8 @@ widget template. Deploy and check the page as Guest.
 🎯 **目標:** **Explore** をクリックすると、そのカテゴリーの商品がカードとして一覧され、各商品には **Product Details** 表示ページテンプレートから作られたページがあります。
 
 **要件:** R8 · **スキル:** `manage-pages`
+
+🛠️ **AI を使わない場合:** プロンプトの代わりに `python3 no-ai/solve.py 8.5` を実行し、そのあとは以下の手順をいつもどおり行います（no-ai/README.md）。
 
 💬 **プロンプト:**
 ```

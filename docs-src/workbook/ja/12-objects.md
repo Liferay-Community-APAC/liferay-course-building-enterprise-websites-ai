@@ -1,4 +1,4 @@
-<!-- source-sha: bf2bfd088302 -->
+<!-- source-sha: b80e7d6143b0 -->
 # レベル 12 — オブジェクト: Contact Us フォームとそのフォローアップ
 
 ⏱ **約 60 分**（講義とナレッジチェックを含む）· **前提:** レベル 1、3
@@ -35,6 +35,8 @@ resolving it.
 🎯 **目標:** 英語とスペイン語の **Inquiry Types** ピックリストと、7 つのフィールドを持つサイトスコープの **Contact Us** オブジェクトを作り、公開します。
 
 **要件:** R12 · **スキル:** `manage-objects`
+
+🛠️ **AI を使わない場合:** プロンプトの代わりに `python3 no-ai/solve.py 12.1` を実行し、そのあとは以下の手順をいつもどおり行います（no-ai/README.md）。
 
 💬 **プロンプト:**
 ```
@@ -78,6 +80,8 @@ Read the object back with its fields and REST path.
 
 **要件:** R12 · **スキル:** `manage-form-containers`、`manage-pages`
 
+🛠️ **AI を使わない場合:** プロンプトの代わりに `python3 no-ai/solve.py 12.2` を実行し、そのあとは以下の手順をいつもどおり行います（no-ai/README.md）。
+
 💬 **プロンプト:**
 ```
 Using the manage-form-containers skill, add a Form Container for Contact Us
@@ -110,6 +114,8 @@ endpoint and show me it was created.
 
 **要件:** R12 · **スキル:** `manage-object-logic`
 
+🛠️ **AI を使わない場合:** プロンプトの代わりに `python3 no-ai/solve.py 12.3` を実行し、そのあとは以下の手順をいつもどおり行います（no-ai/README.md）。
+
 💬 **プロンプト:**
 ```
 Using the manage-object-logic skill, create and publish a workflow "Contact
@@ -140,6 +146,8 @@ object on the site clarity-public. Read the link back.
 🎯 **目標:** 保留中の問い合わせを表示する **Contact Us Responses** Data Set（一覧ビュー、フィルター、並べ替え、表示と削除のアクション）を、非表示の **Contact Us Responses** ページに置きます。
 
 **要件:** R12 · **スキル:** `manage-data-sets`、`manage-pages`
+
+🛠️ **AI を使わない場合:** プロンプトの代わりに `python3 no-ai/solve.py 12.4` を実行し、そのあとは以下の手順をいつもどおり行います（no-ai/README.md）。
 
 💬 **プロンプト:**
 ```

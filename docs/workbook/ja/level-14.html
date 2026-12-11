@@ -376,6 +376,7 @@ resolving it.
 <h2 id="142-connect-the-mock-and-let-anonymous-visitors-search">14.2 — モックをつなぎ、匿名の訪問者に検索を許可する<a aria-hidden="true" class="heading-anchor" href="#142-connect-the-mock-and-let-anonymous-visitors-search" tabindex="-1">#</a></h2>
 <p class="wb wb-goal">🎯 <strong>目標:</strong> モックがあなたの Liferay を指し、Guest が Liferay のヘッドレス検索 API を呼べるようにします。これで、チャットボットはどの訪問者にも見えるものを検索でき、それ以上は検索できません。</p>
 <p class="wb wb-tags"><strong>要件:</strong> なし（ボーナス）· <strong>スキル:</strong> 指定なし。エージェントは <code>rules/guest-access.md</code> とモックの README を読みます</p>
+<p>🛠️ <strong>AI を使わない場合:</strong> プロンプトの代わりに <code>python3 no-ai/solve.py 14.2</code> を実行し、そのあとは以下の手順をいつもどおり行います（no-ai/README.md）。</p>
 <p class="wb wb-prompt-label">💬 <strong>プロンプト:</strong></p>
 <div class="copy-frame copy-frame-code"><button aria-label="クリップボードにコピー" class="copy-btn" type="button"><svg class="icon-copy" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="16"><rect height="13" rx="2" width="13" x="9" y="9"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg><svg class="icon-check" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="16"><polyline points="20 6 9 17 4 12"></polyline></svg></button><pre><code>The AI Hub mock in bonus/ai-hub runs at http://localhost:3010; its API
 is in bonus/ai-hub/README.md. Point its configuration at my Liferay and
@@ -402,6 +403,7 @@ titles.
 <h2 id="143-build-the-two-agents">14.3 — 2 つのエージェントを作る<a aria-hidden="true" class="heading-anchor" href="#143-build-the-two-agents" tabindex="-1">#</a></h2>
 <p class="wb wb-goal">🎯 <strong>目標:</strong> あなたの Liferay を検索する <strong>Clarity Content Search</strong> エージェントと、回答を書く <strong>Clarity Answer Builder</strong> エージェントです。</p>
 <p class="wb wb-tags"><strong>要件:</strong> なし（ボーナス）· <strong>スキル:</strong> 指定なし。エージェントはモックの README を読みます</p>
+<p>🛠️ <strong>AI を使わない場合:</strong> プロンプトの代わりに <code>python3 no-ai/solve.py 14.3</code> を実行し、そのあとは以下の手順をいつもどおり行います（no-ai/README.md）。</p>
 <p class="wb wb-prompt-label">💬 <strong>プロンプト:</strong></p>
 <div class="copy-frame copy-frame-code"><button aria-label="クリップボードにコピー" class="copy-btn" type="button"><svg class="icon-copy" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="16"><rect height="13" rx="2" width="13" x="9" y="9"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg><svg class="icon-check" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="16"><polyline points="20 6 9 17 4 12"></polyline></svg></button><pre><code>Using the AI Hub mock's API (bonus/ai-hub/README.md), create two enabled
 agents, keeping AI Hub's default user messages:
@@ -430,6 +432,7 @@ Then show me both agents as the API stored them.
 <h2 id="144-create-the-chatbot-and-try-it">14.4 — チャットボットを作って試す<a aria-hidden="true" class="heading-anchor" href="#144-create-the-chatbot-and-try-it" tabindex="-1">#</a></h2>
 <p class="wb wb-goal">🎯 <strong>目標:</strong> 両方のエージェントを使う <strong>Clarity Assistant</strong> チャットボットを作り、コンソールで試します。</p>
 <p class="wb wb-tags"><strong>要件:</strong> なし（ボーナス）· <strong>スキル:</strong> 指定なし。エージェントはモックの README を読みます</p>
+<p>🛠️ <strong>AI を使わない場合:</strong> プロンプトの代わりに <code>python3 no-ai/solve.py 14.4</code> を実行し、そのあとは以下の手順をいつもどおり行います（no-ai/README.md）。</p>
 <p class="wb wb-prompt-label">💬 <strong>プロンプト:</strong></p>
 <div class="copy-frame copy-frame-code"><button aria-label="クリップボードにコピー" class="copy-btn" type="button"><svg class="icon-copy" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="16"><rect height="13" rx="2" width="13" x="9" y="9"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg><svg class="icon-check" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="16"><polyline points="20 6 9 17 4 12"></polyline></svg></button><pre><code>Using the AI Hub mock's API, create an enabled chatbot "Clarity
 Assistant", ERC CLARITY_ASSISTANT, with both Clarity agents assigned, the
@@ -456,6 +459,7 @@ answer, its sources and its run log.
 <h2 id="145-put-the-chatbot-on-every-page-with-click-to-chat">14.5 — Click to Chat で、すべてのページにチャットボットを置く<a aria-hidden="true" class="heading-anchor" href="#145-put-the-chatbot-on-every-page-with-click-to-chat" tabindex="-1">#</a></h2>
 <p class="wb wb-goal">🎯 <strong>目標:</strong> 公開サイトのすべてのページに、Guest を含む誰にでもチャットのバブルを表示します。AI Hub のチャットボットを追加するのと同じ方法、つまり Liferay の <strong>Click to Chat</strong> とその <strong>AI Hub</strong> プロバイダーで、コードで設定します。</p>
 <p class="wb wb-tags"><strong>要件:</strong> なし（ボーナス）· <strong>スキル:</strong> <code>manage-sites</code>、<code>browser-verify</code></p>
+<p>🛠️ <strong>AI を使わない場合:</strong> プロンプトの代わりに <code>python3 no-ai/solve.py 14.5</code> を実行し、そのあとは以下の手順をいつもどおり行います（no-ai/README.md）。</p>
 <p class="wb wb-prompt-label">💬 <strong>プロンプト:</strong></p>
 <div class="copy-frame copy-frame-code"><button aria-label="クリップボードにコピー" class="copy-btn" type="button"><svg class="icon-copy" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="16"><rect height="13" rx="2" width="13" x="9" y="9"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg><svg class="icon-check" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="16"><polyline points="20 6 9 17 4 12"></polyline></svg></button><pre><code>Using the manage-sites skill, put the Clarity Assistant on every page of
 the Clarity site with Liferay's Click to Chat and its AI Hub provider,

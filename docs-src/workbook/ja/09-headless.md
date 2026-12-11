@@ -1,4 +1,4 @@
-<!-- source-sha: a085c8ac6589 -->
+<!-- source-sha: 9b7988a64411 -->
 # レベル 9 — ヘッドレス API: レガシーデータのインポート
 
 ⏱ **約 55 分**（講義とナレッジチェックを含む）· **前提:** レベル 6、7、8
@@ -73,6 +73,8 @@ I'd find the operation in the API Explorer. Don't call any of them yet.
 
 **要件:** R9 · **スキル:** `manage-cms`、`manage-pages`
 
+🛠️ **AI を使わない場合:** プロンプトの代わりに `python3 no-ai/solve.py 9.2` を実行し、そのあとは以下の手順をいつもどおり行います（no-ai/README.md）。
+
 💬 **プロンプト:**
 ```
 Use the manage-cms and manage-pages skills.
@@ -121,6 +123,8 @@ created, and fetch the Blog page and the post's display page as Guest.
 🎯 **目標:** 8 つのレガシー商品がカタログに入り、12 の新しいオフィスの所在地が HR スペースの **Location** ボキャブラリーに入ります。どちらもバッチリクエストで行います。
 
 **要件:** R9 · **スキル:** `commerce-catalogs`、`manage-cms`
+
+🛠️ **AI を使わない場合:** プロンプトの代わりに `python3 no-ai/solve.py 9.3` を実行し、そのあとは以下の手順をいつもどおり行います（no-ai/README.md）。
 
 💬 **プロンプト:**
 ```

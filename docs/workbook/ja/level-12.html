@@ -351,6 +351,7 @@ resolving it.
 <h2 id="121-the-inquiry-types-picklist-and-the-contact-us-object">12.1 — Inquiry Types ピックリストと Contact Us オブジェクト<a aria-hidden="true" class="heading-anchor" href="#121-the-inquiry-types-picklist-and-the-contact-us-object" tabindex="-1">#</a></h2>
 <p class="wb wb-goal">🎯 <strong>目標:</strong> 英語とスペイン語の <strong>Inquiry Types</strong> ピックリストと、7 つのフィールドを持つサイトスコープの <strong>Contact Us</strong> オブジェクトを作り、公開します。</p>
 <p class="wb wb-tags"><strong>要件:</strong> R12 · <strong>スキル:</strong> <code>manage-objects</code></p>
+<p>🛠️ <strong>AI を使わない場合:</strong> プロンプトの代わりに <code>python3 no-ai/solve.py 12.1</code> を実行し、そのあとは以下の手順をいつもどおり行います（no-ai/README.md）。</p>
 <p class="wb wb-prompt-label">💬 <strong>プロンプト:</strong></p>
 <div class="copy-frame copy-frame-code"><button aria-label="クリップボードにコピー" class="copy-btn" type="button"><svg class="icon-copy" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="16"><rect height="13" rx="2" width="13" x="9" y="9"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg><svg class="icon-check" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="16"><polyline points="20 6 9 17 4 12"></polyline></svg></button><pre><code>Using the manage-objects skill:
 
@@ -388,6 +389,7 @@ Read the object back with its fields and REST path.
 <h2 id="122-the-contact-us-form">12.2 — Contact Us フォーム<a aria-hidden="true" class="heading-anchor" href="#122-the-contact-us-form" tabindex="-1">#</a></h2>
 <p class="wb wb-goal">🎯 <strong>目標:</strong> Contact Us ページに、サインインしていない訪問者のための、Contact Us エントリを作成するスタイル付きのフォームを置きます。</p>
 <p class="wb wb-tags"><strong>要件:</strong> R12 · <strong>スキル:</strong> <code>manage-form-containers</code>、<code>manage-pages</code></p>
+<p>🛠️ <strong>AI を使わない場合:</strong> プロンプトの代わりに <code>python3 no-ai/solve.py 12.2</code> を実行し、そのあとは以下の手順をいつもどおり行います（no-ai/README.md）。</p>
 <p class="wb wb-prompt-label">💬 <strong>プロンプト:</strong></p>
 <div class="copy-frame copy-frame-code"><button aria-label="クリップボードにコピー" class="copy-btn" type="button"><svg class="icon-copy" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="16"><rect height="13" rx="2" width="13" x="9" y="9"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg><svg class="icon-check" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="16"><polyline points="20 6 9 17 4 12"></polyline></svg></button><pre><code>Using the manage-form-containers skill, add a Form Container for Contact Us
 to a "Contact Form" container on the Contact Us page in
@@ -416,6 +418,7 @@ endpoint and show me it was created.
 <h2 id="123-a-follow-up-workflow-for-new-requests">12.3 — 新しい問い合わせのフォローアップワークフロー<a aria-hidden="true" class="heading-anchor" href="#123-a-follow-up-workflow-for-new-requests" tabindex="-1">#</a></h2>
 <p class="wb wb-goal">🎯 <strong>目標:</strong> 新しい Contact Us エントリごとに、Distributor Representative ロールへの <strong>Follow Up</strong> タスクが作られ、そのロールに通知が届きます。タスクを承認すると、エントリが承認されます。</p>
 <p class="wb wb-tags"><strong>要件:</strong> R12 · <strong>スキル:</strong> <code>manage-object-logic</code></p>
+<p>🛠️ <strong>AI を使わない場合:</strong> プロンプトの代わりに <code>python3 no-ai/solve.py 12.3</code> を実行し、そのあとは以下の手順をいつもどおり行います（no-ai/README.md）。</p>
 <p class="wb wb-prompt-label">💬 <strong>プロンプト:</strong></p>
 <div class="copy-frame copy-frame-code"><button aria-label="クリップボードにコピー" class="copy-btn" type="button"><svg class="icon-copy" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="16"><rect height="13" rx="2" width="13" x="9" y="9"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg><svg class="icon-check" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="16"><polyline points="20 6 9 17 4 12"></polyline></svg></button><pre><code>Using the manage-object-logic skill, create and publish a workflow "Contact
 Us Follow Up" (with an ERC): start → a task "Follow Up" (node name
@@ -442,6 +445,7 @@ object on the site clarity-public. Read the link back.
 <h2 id="124-the-contact-us-responses-dashboard">12.4 — Contact Us Responses ダッシュボード<a aria-hidden="true" class="heading-anchor" href="#124-the-contact-us-responses-dashboard" tabindex="-1">#</a></h2>
 <p class="wb wb-goal">🎯 <strong>目標:</strong> 保留中の問い合わせを表示する <strong>Contact Us Responses</strong> Data Set（一覧ビュー、フィルター、並べ替え、表示と削除のアクション）を、非表示の <strong>Contact Us Responses</strong> ページに置きます。</p>
 <p class="wb wb-tags"><strong>要件:</strong> R12 · <strong>スキル:</strong> <code>manage-data-sets</code>、<code>manage-pages</code></p>
+<p>🛠️ <strong>AI を使わない場合:</strong> プロンプトの代わりに <code>python3 no-ai/solve.py 12.4</code> を実行し、そのあとは以下の手順をいつもどおり行います（no-ai/README.md）。</p>
 <p class="wb wb-prompt-label">💬 <strong>プロンプト:</strong></p>
 <div class="copy-frame copy-frame-code"><button aria-label="クリップボードにコピー" class="copy-btn" type="button"><svg class="icon-copy" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="16"><rect height="13" rx="2" width="13" x="9" y="9"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg><svg class="icon-check" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="16"><polyline points="20 6 9 17 4 12"></polyline></svg></button><pre><code>Using the manage-data-sets skill, create a data set "Contact Us Responses"
 (ERC CONTACT_US_RESPONSES) on the Contact Us object's site-scoped REST

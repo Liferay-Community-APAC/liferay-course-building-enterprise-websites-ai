@@ -1,0 +1,165 @@
+{
+	"externalReferenceCode": "CONTACT_US_RESPONSES",
+	"defaultItemsPerPage": 20,
+	"propsTransformer": "",
+	"restApplication": "/c/contactuses",
+	"dataSetToDataSetSelectionFilters": [
+		{
+			"externalReferenceCode": "CONTACT_US_RESPONSES_FILTER_INQUIRY_TYPE",
+			"include": true,
+			"label_i18n": {
+				"en_US": "Inquiry Type"
+			},
+			"restSchema": "",
+			"restApplication": "",
+			"fieldName": "inquiryType",
+			"multiple": true,
+			"active": true,
+			"label": "Inquiry Type",
+			"source": "INQUIRY_TYPES",
+			"itemLabel": "",
+			"itemKey": "",
+			"preselectedValues": "[]",
+			"sourceType": "OBJECT_PICKLIST",
+			"entityFieldType": "",
+			"restEndpoint": ""
+		}
+	],
+	"tableSectionsOrder": "",
+	"description": "",
+	"dataSetToDataSetDateFilters": [
+		{
+			"externalReferenceCode": "CONTACT_US_RESPONSES_FILTER_CREATE_DATE",
+			"label_i18n": {
+				"en_US": "Create Date"
+			},
+			"fieldName": "dateCreated",
+			"active": true,
+			"label": "Create Date",
+			"type": "date"
+		}
+	],
+	"itemActionsOrder": "",
+	"showSearch": true,
+	"restSchema": "ContactUs",
+	"additionalAPIURLParameters": "filter=status eq 1",
+	"active": true,
+	"dataSetToDataSetListSections": [
+		{
+			"externalReferenceCode": "CONTACT_US_RESPONSES_LIST_TITLE",
+			"fieldName": "fullName",
+			"name": "title",
+			"active": true,
+			"rendererName": ""
+		},
+		{
+			"externalReferenceCode": "CONTACT_US_RESPONSES_LIST_DESCRIPTION",
+			"fieldName": "comment",
+			"name": "description",
+			"active": true,
+			"rendererName": ""
+		}
+	],
+	"label": "Contact Us Responses",
+	"filtersOrder": "",
+	"dataSetToDataSetActions": [
+		{
+			"externalReferenceCode": "CONTACT_US_RESPONSES_ACTION_VIEW",
+			"confirmationMessage_i18n": {},
+			"label_i18n": {
+				"en_US": "View"
+			},
+			"successMessage_i18n": {},
+			"title_i18n": {},
+			"method": "",
+			"errorMessage": "",
+			"icon": "view",
+			"active": true,
+			"label": "View",
+			"title": "",
+			"type": "item",
+			"successMessage": "",
+			"url": "/group/clarity/~/control_panel/manage?p_p_id=com_liferay_object_web_internal_object_definitions_portlet_ObjectDefinitionsPortlet_{OBJECT_CODE}&_com_liferay_object_web_internal_object_definitions_portlet_ObjectDefinitionsPortlet_{OBJECT_CODE}_mvcRenderCommandName=%2Fobject_entries%2Fedit_object_entry&_com_liferay_object_web_internal_object_definitions_portlet_ObjectDefinitionsPortlet_{OBJECT_CODE}_externalReferenceCode={externalReferenceCode}",
+			"target": "link",
+			"errorMessage_i18n": {},
+			"confirmationMessageType": "",
+			"requestBody": "",
+			"permissionKey": "get",
+			"modalSize": "",
+			"confirmationMessage": ""
+		},
+		{
+			"externalReferenceCode": "CONTACT_US_RESPONSES_ACTION_DELETE",
+			"confirmationMessage_i18n": {
+				"en_US": "Delete this Contact Us request? This cannot be undone."
+			},
+			"label_i18n": {
+				"en_US": "Delete"
+			},
+			"successMessage_i18n": {
+				"en_US": "The request was deleted."
+			},
+			"title_i18n": {},
+			"method": "delete",
+			"errorMessage": "The request could not be deleted.",
+			"icon": "trash",
+			"active": true,
+			"label": "Delete",
+			"title": "",
+			"type": "item",
+			"successMessage": "The request was deleted.",
+			"url": "/o/c/contactuses/{id}",
+			"target": "async",
+			"errorMessage_i18n": {
+				"en_US": "The request could not be deleted."
+			},
+			"confirmationMessageType": "danger",
+			"requestBody": "",
+			"permissionKey": "delete",
+			"modalSize": "",
+			"confirmationMessage": "Delete this Contact Us request? This cannot be undone."
+		}
+	],
+	"defaultVisualizationMode": "list",
+	"listOfItemsPerPage": "10, 20, 50",
+	"sortsOrder": "",
+	"hideManagementBarInEmptyState": false,
+	"snapshotsEnabled": false,
+	"dataSetToDataSetSorts": [
+		{
+			"externalReferenceCode": "CONTACT_US_RESPONSES_SORT_NAME",
+			"label_i18n": {
+				"en_US": "Name"
+			},
+			"orderType": "asc",
+			"default": true,
+			"fieldName": "fullName",
+			"active": true,
+			"label": "Name"
+		},
+		{
+			"externalReferenceCode": "CONTACT_US_RESPONSES_SORT_CREATE_DATE",
+			"label_i18n": {
+				"en_US": "Create Date"
+			},
+			"orderType": "desc",
+			"default": false,
+			"fieldName": "dateCreated",
+			"active": true,
+			"label": "Create Date"
+		},
+		{
+			"externalReferenceCode": "CONTACT_US_RESPONSES_SORT_CITY",
+			"label_i18n": {
+				"en_US": "City"
+			},
+			"orderType": "asc",
+			"default": false,
+			"fieldName": "city",
+			"active": true,
+			"label": "City"
+		}
+	],
+	"restEndpoint": "/scopes/clarity-public",
+	"creationActionsOrder": ""
+}
