@@ -100,7 +100,7 @@ that's the file you read). Don't install, start, stop or change anything.
 💬 **Prompt:**
 ```
 We're building Clarity Vision Solutions' public enterprise website on Liferay
-DXP during a two-day course. Seed two files at the workspace root:
+DXP during a three-day course. Seed two files at the workspace root:
 solution-context.md and solution-index.yaml.
 
 First confirm that context-source/clarity-brief.md and context-source/README.md
@@ -369,7 +369,7 @@ tool sets), and which sites already exist in the instance.
 - A **GitHub account** (a free one is fine), and either a browser or VS Code with the **GitHub Codespaces** extension.
 - A network that reaches `github.com`, `*.github.dev` and `*.app.github.dev`. Your computer only shows the screen: downloads, builds and Liferay all run in GitHub's cloud.
 - **Usage:**
-  - The codespace has 4 cores and 16 GB. A free personal account includes 120 core-hours a month, about 30 hours on this machine, which covers the two days.
+  - The codespace has 4 cores and 16 GB. A free personal account includes 120 core-hours a month, about 30 hours on this machine, which covers the three days.
   - The codespace stops after 30 minutes without activity. Stop it yourself at the end of each day: on [github.com/codespaces](https://github.com/codespaces), open its **⋯** menu and choose **Stop codespace**.
 
 📋 **Steps:**

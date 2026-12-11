@@ -1,14 +1,14 @@
 # Level 11 — Search: job openings, blueprints and events
 
-⏱ **55-minute block** · **Slides:** [Day 2, 24–28](slides/day-2.html#24) · **Learners:** [Level 11](../workbook/level-11.html)
+⏱ **75-minute block** · **Slides:** [Day 3, 4–8](slides/day-3.html#4) · **Learners:** [Level 11](../workbook/level-11.html)
 
 **In this block:** Learners build the job search page with facets, Search Blueprints and the upcoming events list.
 
-**Demos:** D2.10 (8 min)
+**Demos:** D3.1 (8 min)
 
-### D2.10 — Search, facets and a blueprint
+### D3.1 — Search, facets and a blueprint
 
-🕒 **8 minutes** · Day 2, slides 25 to 27 · with search and Search Blueprints
+🕒 **8 minutes** · Day 3, slides 5 to 7 · with search and Search Blueprints
 
 🎯 **Show:** site search, facets, and blueprints that shape results without code.
 

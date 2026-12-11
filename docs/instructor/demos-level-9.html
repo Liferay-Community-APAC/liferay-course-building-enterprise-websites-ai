@@ -317,19 +317,19 @@ em { color: inherit; }
 </header>
 <div class="layout">
   <nav class="sidebar" aria-label="Table of contents">
-    <details class="wb-levels"><summary><span class="wb-levels-title">Demo workbook</span> <span class="wb-pos">Level 9 of 13</span></summary><a href="demos.html">Start here</a><p class="day">Day 1</p><a href="demos-kickoff.html">Kickoff</a><a href="demos-setup.html">Setup</a><a href="demos-platform.html">Capabilities</a><a href="demos-level-1.html">1 · Users and permissions</a><a href="demos-level-2.html">2 · Sites</a><a href="demos-level-3.html">3 · Pages, master pages and navigation</a><a href="demos-level-4.html">4 · Fragments and page compositions</a><a href="demos-level-5.html">5 · Design</a><a href="demos-level-6.html">6 · Content in Liferay CMS</a><p class="day">Day 2</p><a href="demos-level-7.html">7 · Displaying content</a><a href="demos-level-8.html">8 · Commerce</a><a href="demos-level-9.html" class="current">9 · Headless APIs</a><a href="demos-level-10.html">10 · Workflow and publishing</a><a href="demos-level-11.html">11 · Search</a><a href="demos-level-12.html">12 · Objects</a><a href="demos-level-13.html">13 · Personalization</a><a href="demos-operations.html">Performance tuning and maintenance</a><p class="day">Bonus</p><a href="demos-level-14.html">14 · Liferay AI Hub</a></details>
+    <details class="wb-levels"><summary><span class="wb-levels-title">Demo workbook</span> <span class="wb-pos">Level 9 of 13</span></summary><a href="demos.html">Start here</a><p class="day">Day 1</p><a href="demos-kickoff.html">Kickoff</a><a href="demos-setup.html">Setup</a><a href="demos-platform.html">Capabilities</a><a href="demos-level-1.html">1 · Users and permissions</a><a href="demos-level-2.html">2 · Sites</a><a href="demos-level-3.html">3 · Pages, master pages and navigation</a><a href="demos-level-4.html">4 · Fragments and page compositions</a><a href="demos-level-5.html">5 · Design</a><p class="day">Day 2</p><a href="demos-level-6.html">6 · Content in Liferay CMS</a><a href="demos-level-7.html">7 · Displaying content</a><a href="demos-level-8.html">8 · Commerce</a><a href="demos-level-9.html" class="current">9 · Headless APIs</a><a href="demos-level-10.html">10 · Workflow and publishing</a><p class="day">Day 3</p><a href="demos-level-11.html">11 · Search</a><a href="demos-level-12.html">12 · Objects</a><a href="demos-level-13.html">13 · Personalization</a><a href="demos-level-14.html">14 · Liferay AI Hub</a><a href="demos-operations.html">Performance tuning and maintenance</a></details>
     <input class="toc-filter" type="search" placeholder="Filter this guide&hellip;" aria-label="Filter table of contents">
-    <div class="toc"><ul><li class="toc-level-2"><a href="#d27-the-api-explorer">D2.7 — The API Explorer</a></li><li class="toc-level-2"><a href="#d28-a-batch-import-task">D2.8 — A batch import task</a></li><li class="toc-level-2"><a href="#knowledge-check-answers">Knowledge check answers</a></li></ul></div>
+    <div class="toc"><ul><li class="toc-level-2"><a href="#d28-the-api-explorer">D2.8 — The API Explorer</a></li><li class="toc-level-2"><a href="#d29-a-batch-import-task">D2.9 — A batch import task</a></li><li class="toc-level-2"><a href="#knowledge-check-answers">Knowledge check answers</a></li></ul></div>
   </nav>
   <div class="content-wrap">
     <main class="doc-content">
 <p class="wb-crumb"><a href="demos.html">Demo workbook</a> › Day 2</p>
 <h1 id="level-9-headless-apis-importing-legacy-data">Level 9 — Headless APIs: importing legacy data</h1>
-<p class="wb wb-meta">⏱ <strong>55-minute block</strong> · <strong>Slides:</strong> <a href="slides/day-2.html#16">Day 2, 16–19</a> · <strong>Learners:</strong> <a href="../workbook/level-9.html">Level 9</a></p>
+<p class="wb wb-meta">⏱ <strong>70-minute block</strong> · <strong>Slides:</strong> <a href="slides/day-2.html#22">Day 2, 22–25</a> · <strong>Learners:</strong> <a href="../workbook/level-9.html">Level 9</a></p>
 <p><strong>In this block:</strong> Learners use the API Explorer and import legacy content and products in batches.</p>
-<p><strong>Demos:</strong> D2.7 (5 min), D2.8 (4 min)</p>
-<h2 id="d27-the-api-explorer">D2.7 — The API Explorer<a aria-hidden="true" class="heading-anchor" href="#d27-the-api-explorer" tabindex="-1">#</a></h2>
-<p class="wb wb-meta">🕒 <strong>5 minutes</strong> · Day 2, slide 17 · with <em>Everything your agent did went through these</em></p>
+<p><strong>Demos:</strong> D2.8 (5 min), D2.9 (4 min)</p>
+<h2 id="d28-the-api-explorer">D2.8 — The API Explorer<a aria-hidden="true" class="heading-anchor" href="#d28-the-api-explorer" tabindex="-1">#</a></h2>
+<p class="wb wb-meta">🕒 <strong>5 minutes</strong> · Day 2, slide 23 · with <em>Everything your agent did went through these</em></p>
 <p class="wb wb-goal">🎯 <strong>Show:</strong> the headless API behind the agent's work, called by hand and by the agent.</p>
 <p class="wb wb-say">💡 <strong>Say:</strong> it's the same call the agent made in Setup S.3. The MCP server exposes these APIs; it doesn't add new ones.</p>
 <p class="wb wb-do-label">📋 <strong>Steps:</strong></p>
@@ -343,8 +343,8 @@ em { color: inherit; }
 account, and show me the operation name and the name and emailAddress it
 returns. Don't call anything else.
 </code></pre></div>
-<h2 id="d28-a-batch-import-task">D2.8 — A batch import task<a aria-hidden="true" class="heading-anchor" href="#d28-a-batch-import-task" tabindex="-1">#</a></h2>
-<p class="wb wb-meta">🕒 <strong>4 minutes</strong> · Day 2, slide 18 · with <em>Batch imports of legacy data</em></p>
+<h2 id="d29-a-batch-import-task">D2.9 — A batch import task<a aria-hidden="true" class="heading-anchor" href="#d29-a-batch-import-task" tabindex="-1">#</a></h2>
+<p class="wb wb-meta">🕒 <strong>4 minutes</strong> · Day 2, slide 24 · with <em>Batch imports of legacy data</em></p>
 <p class="wb wb-goal">🎯 <strong>Show:</strong> a Level 9 batch import, checked as one task.</p>
 <p class="wb wb-say">💡 <strong>Say:</strong> hundreds of items are one call and one task to check.</p>
 <p class="wb wb-do-label">📋 <strong>Steps:</strong></p>

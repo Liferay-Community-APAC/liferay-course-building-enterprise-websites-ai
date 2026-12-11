@@ -1,14 +1,14 @@
 # Level 9 — Headless APIs: importing legacy data
 
-⏱ **55-minute block** · **Slides:** [Day 2, 16–19](slides/day-2.html#16) · **Learners:** [Level 9](../workbook/level-9.html)
+⏱ **70-minute block** · **Slides:** [Day 2, 22–25](slides/day-2.html#22) · **Learners:** [Level 9](../workbook/level-9.html)
 
 **In this block:** Learners use the API Explorer and import legacy content and products in batches.
 
-**Demos:** D2.7 (5 min), D2.8 (4 min)
+**Demos:** D2.8 (5 min), D2.9 (4 min)
 
-### D2.7 — The API Explorer
+### D2.8 — The API Explorer
 
-🕒 **5 minutes** · Day 2, slide 17 · with *Everything your agent did went through these*
+🕒 **5 minutes** · Day 2, slide 23 · with *Everything your agent did went through these*
 
 🎯 **Show:** the headless API behind the agent's work, called by hand and by the agent.
 
@@ -26,9 +26,9 @@ account, and show me the operation name and the name and emailAddress it
 returns. Don't call anything else.
 ```
 
-### D2.8 — A batch import task
+### D2.9 — A batch import task
 
-🕒 **4 minutes** · Day 2, slide 18 · with *Batch imports of legacy data*
+🕒 **4 minutes** · Day 2, slide 24 · with *Batch imports of legacy data*
 
 🎯 **Show:** a Level 9 batch import, checked as one task.
 

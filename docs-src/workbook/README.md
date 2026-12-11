@@ -1,6 +1,6 @@
 # Building Enterprise Websites with Liferay and AI — Workbook
 
-Over two days you build **Clarity Vision Solutions' public enterprise website** on Liferay DXP 2026.Q3. Every exercise is a **prompt** you give your AI coding agent, followed by a **check** you do yourself in Liferay: the agent does the typing, and you confirm the result on screen before you build on it.
+Over three days you build **Clarity Vision Solutions' public enterprise website** on Liferay DXP 2026.Q3. Every exercise is a **prompt** you give your AI coding agent, followed by a **check** you do yourself in Liferay: the agent does the typing, and you confirm the result on screen before you build on it.
 
 🔑 **Which activation key?** The course runs on Liferay DXP with either key: the free key from the [Liferay DXP Free Tier](https://one.liferay.com/p/liferay-dxp-free-tier), or a developer key issued to you on one.liferay.com. One limitation: the **free key doesn't include Liferay Enterprise Search**, so it has no **Search Blueprints**. Levels 11.2 and 11.3 use blueprints; each has a **free-key path** that reaches the same result another way, and you lose only the blueprint itself. The bonus ⭐ 14.6 needs blueprints and has no free-key path. With a developer key, everything runs as written. Details: *Setup*, S.2.
 

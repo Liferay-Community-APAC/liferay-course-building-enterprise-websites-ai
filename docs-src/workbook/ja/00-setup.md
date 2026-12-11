@@ -1,4 +1,4 @@
-<!-- source-sha: 87e30a0a64cb -->
+<!-- source-sha: 1d678e3cb5d9 -->
 # セットアップ — ワークスペース、Liferay DXP、MCP サーバー
 
 ⏱ **約 60 分**（講義を含む）· **前提:** 事前準備
@@ -103,7 +103,7 @@ that's the file you read). Don't install, start, stop or change anything.
 💬 **プロンプト:**
 ```
 We're building Clarity Vision Solutions' public enterprise website on Liferay
-DXP during a two-day course. Seed two files at the workspace root:
+DXP during a three-day course. Seed two files at the workspace root:
 solution-context.md and solution-index.yaml.
 
 First confirm that context-source/clarity-brief.md and context-source/README.md
@@ -372,7 +372,7 @@ tool sets), and which sites already exist in the instance.
 - **GitHub アカウント**（無料のもので構いません）と、ブラウザーか、**GitHub Codespaces** 拡張機能を入れた VS Code。
 - `github.com`、`*.github.dev`、`*.app.github.dev` に届くネットワーク。あなたのコンピューターは画面を表示するだけで、ダウンロード、ビルド、Liferay はすべて GitHub のクラウドで動きます。
 - **使用量:**
-  - Codespace は 4 コアと 16 GB です。無料の個人アカウントには月 120 コア時間が含まれ、このマシンで約 30 時間になります。2 日間には十分です。
+  - Codespace は 4 コアと 16 GB です。無料の個人アカウントには月 120 コア時間が含まれ、このマシンで約 30 時間になります。3 日間には十分です。
   - Codespace は、操作がないまま 30 分たつと停止します。各日の終わりには自分で停止します。[github.com/codespaces](https://github.com/codespaces) で、その Codespace の **⋯** メニューを開き、**Stop codespace** を選びます。
 
 📋 **手順:**

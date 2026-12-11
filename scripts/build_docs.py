@@ -10,7 +10,7 @@ Writes:
     docs/workbook/setup.html, level-1.html … level-14.html  one page per level (14 is the bonus)
     docs/workbook/ja/             the Japanese workbook, from docs-src/workbook/ja/ (see TRANSLATING.md there)
     docs/instructor/index.html    the instructor guide
-    docs/instructor/schedule.html the two-day schedule
+    docs/instructor/schedule.html the three-day schedule
     docs/instructor/whats-new.html what's new compared to the original course
     docs/instructor/run-this-course.html  where a new trainer starts
     docs/instructor/demos.html    the instructor demo workbook's start page
@@ -41,9 +41,9 @@ ROOT = Path(__file__).resolve().parent.parent
 SRC = ROOT / "docs-src"
 OUT = ROOT / "docs"
 
-DAY_1 = ["00-setup", "01-users-permissions", "02-sites", "03-pages-navigation", "04-fragments", "05-design", "06-cms"]
-DAY_2 = ["07-displaying-content", "08-commerce", "09-headless", "10-workflow", "11-search", "12-objects", "13-personalization"]
-BONUS = ["14-bonus-ai-chatbot"]  # optional, after the course; listed under "Bonus"
+DAY_1 = ["00-setup", "01-users-permissions", "02-sites", "03-pages-navigation", "04-fragments", "05-design"]
+DAY_2 = ["06-cms", "07-displaying-content", "08-commerce", "09-headless", "10-workflow"]
+DAY_3 = ["11-search", "12-objects", "13-personalization", "14-bonus-ai-chatbot"]  # Level 14 is still a bonus level, with a Day 3 block
 
 
 # The workbook's own words, per language. The demo workbook is English only.
@@ -61,7 +61,7 @@ NAMES = {"en": "English", "ja": "日本語"}
 
 def day_label(day: int, lang: str = "en") -> str:
     words = LABELS[lang]
-    return words["bonus"] if day == 3 else words["day"].format(day)
+    return words["day"].format(day)
 
 
 def page_name(source: str) -> str:
@@ -155,21 +155,21 @@ def collect_ids(page_html: str) -> set[str]:
 # demo workbook (one page per teaching block). Each source folder has a
 # README.md for the start page and one numbered Markdown file per page.
 STUDENT = {"name": "Workbook", "src": SRC / "workbook", "out": OUT / "workbook", "index": "index.html",
-           "pages": [(n, 1) for n in DAY_1] + [(n, 2) for n in DAY_2] + [(n, 3) for n in BONUS], "file": page_name}
+           "pages": [(n, 1) for n in DAY_1] + [(n, 2) for n in DAY_2] + [(n, 3) for n in DAY_3], "file": page_name}
 # The Japanese workbook: the same pages, translated in docs-src/workbook/ja/.
 STUDENT_JA = dict(STUDENT, name="ワークブック", src=SRC / "workbook" / "ja", out=OUT / "workbook" / "ja", lang="ja",
                   original=STUDENT)
 INSTRUCTOR = {"name": "Demo workbook", "src": SRC / "instructor" / "demos", "out": OUT / "instructor", "index": "demos.html",
               "pages": None, "file": lambda source: "demos-" + source.split("-", 1)[1] + ".html"}
-INSTRUCTOR_DAY_2_FROM = "09-"  # demo pages from 09-level-7 on are Day 2
-BONUS_DEMOS = {"level-14"}  # the bonus level's demo page, labelled like the workbook's
+INSTRUCTOR_DAY_2_FROM = "08-"  # demo pages from 08-level-6 on are Day 2
+INSTRUCTOR_DAY_3_FROM = "13-"  # and from 13-level-11 on, Day 3
 
 
 def book_pages(book: dict) -> list[tuple[str, int]]:
     if book["pages"] is not None:
         return book["pages"]
     names = sorted(p.stem for p in book["src"].glob("[0-9][0-9]-*.md"))
-    return [(n, 3 if n.split("-", 1)[1] in BONUS_DEMOS else 2 if n >= INSTRUCTOR_DAY_2_FROM else 1) for n in names]
+    return [(n, 3 if n >= INSTRUCTOR_DAY_3_FROM else 2 if n >= INSTRUCTOR_DAY_2_FROM else 1) for n in names]
 
 
 def build_book(book: dict) -> tuple[dict[str, str], callable]:

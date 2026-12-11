@@ -1,6 +1,6 @@
 # Building Enterprise Websites with Liferay and AI
 
-A two-day, hands-on course in which you build **Clarity Vision Solutions' public enterprise website** on **Liferay DXP 2026.Q3** with an **AI coding agent**. It's the *Building Enterprise Websites with Liferay* (BEWL) course, rebuilt so that every exercise is a prompt for your agent followed by a check you do yourself in Liferay.
+A three-day, hands-on course in which you build **Clarity Vision Solutions' public enterprise website** on **Liferay DXP 2026.Q3** with an **AI coding agent**. It's the *Building Enterprise Websites with Liferay* (BEWL) course, rebuilt so that every exercise is a prompt for your agent followed by a check you do yourself in Liferay.
 
 - **Students:** start with the [workbook](https://liferay-community-apac.github.io/liferay-course-building-enterprise-websites-ai/workbook/). Before the course, complete the [prerequisites](https://liferay-community-apac.github.io/resources/bewl-ai-prerequisites/).
 - **Instructors:** see the [instructor guide](https://liferay-community-apac.github.io/liferay-course-building-enterprise-websites-ai/instructor/), the [schedule](https://liferay-community-apac.github.io/liferay-course-building-enterprise-websites-ai/instructor/schedule.html) and the slides.

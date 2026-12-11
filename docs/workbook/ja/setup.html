@@ -317,7 +317,7 @@ em { color: inherit; }
 </header>
 <div class="layout">
   <nav class="sidebar" aria-label="目次">
-    <details class="wb-levels"><summary><span class="wb-levels-title">ワークブック</span> <span class="wb-pos">セットアップ</span></summary><a href="index.html">はじめに</a><p class="day">1日目</p><a href="setup.html" class="current">セットアップ</a><a href="level-1.html">1 · ユーザーと権限</a><a href="level-2.html">2 · サイト</a><a href="level-3.html">3 · ページ、マスターページ、ナビゲーション</a><a href="level-4.html">4 · フラグメントとページコンポジション</a><a href="level-5.html">5 · デザイン</a><a href="level-6.html">6 · Liferay CMS のコンテンツ</a><p class="day">2日目</p><a href="level-7.html">7 · コンテンツの表示</a><a href="level-8.html">8 · Commerce</a><a href="level-9.html">9 · ヘッドレス API</a><a href="level-10.html">10 · ワークフローと公開</a><a href="level-11.html">11 · 検索</a><a href="level-12.html">12 · オブジェクト</a><a href="level-13.html">13 · パーソナライゼーション</a><p class="day">ボーナス</p><a href="level-14.html">14 · Liferay AI Hub</a></details>
+    <details class="wb-levels"><summary><span class="wb-levels-title">ワークブック</span> <span class="wb-pos">セットアップ</span></summary><a href="index.html">はじめに</a><p class="day">1日目</p><a href="setup.html" class="current">セットアップ</a><a href="level-1.html">1 · ユーザーと権限</a><a href="level-2.html">2 · サイト</a><a href="level-3.html">3 · ページ、マスターページ、ナビゲーション</a><a href="level-4.html">4 · フラグメントとページコンポジション</a><a href="level-5.html">5 · デザイン</a><p class="day">2日目</p><a href="level-6.html">6 · Liferay CMS のコンテンツ</a><a href="level-7.html">7 · コンテンツの表示</a><a href="level-8.html">8 · Commerce</a><a href="level-9.html">9 · ヘッドレス API</a><a href="level-10.html">10 · ワークフローと公開</a><p class="day">3日目</p><a href="level-11.html">11 · 検索</a><a href="level-12.html">12 · オブジェクト</a><a href="level-13.html">13 · パーソナライゼーション</a><a href="level-14.html">14 · Liferay AI Hub</a></details>
     <input class="toc-filter" type="search" placeholder="このページを絞り込む&hellip;" aria-label="目次を絞り込む">
     <div class="toc"><ul><li class="toc-level-2"><a href="#s0-get-the-course-repository-and-open-it-in-vs-code">S.0 — コースリポジトリを取得して VS Code で開く</a></li><li class="toc-level-2"><a href="#s1-seed-the-context-files">S.1 — コンテキストファイルを用意する</a></li><li class="toc-level-2"><a href="#s2-start-postgresql-and-liferay-dxp">S.2 — PostgreSQL と Liferay DXP を起動する</a><ul><li class="toc-level-3"><a href="#option-a-docker">Option A: Docker</a></li><li class="toc-level-3"><a href="#option-b-without-docker">Option B: Docker なし</a></li><li class="toc-level-3"><a href="#verify-for-both-options">確認（両方の Option 共通）</a></li></ul></li><li class="toc-level-2"><a href="#s3-connect-your-agent-to-liferay">S.3 — エージェントを Liferay につなぐ</a></li><li class="toc-level-2"><a href="#s4-read-the-terrain">S.4 — 環境を読み取る</a></li><li class="toc-level-2"><a href="#running-the-course-in-github-codespaces">GitHub Codespaces でコースを実行する</a></li></ul></div>
   </nav>
@@ -422,7 +422,7 @@ that's the file you read). Don't install, start, stop or change anything.
 <p class="wb wb-tags"><strong>スキル:</strong> なし。プロンプトだけで完結します</p>
 <p class="wb wb-prompt-label">💬 <strong>プロンプト:</strong></p>
 <div class="copy-frame copy-frame-code"><button aria-label="クリップボードにコピー" class="copy-btn" type="button"><svg class="icon-copy" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="16"><rect height="13" rx="2" width="13" x="9" y="9"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg><svg class="icon-check" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="16"><polyline points="20 6 9 17 4 12"></polyline></svg></button><pre><code>We're building Clarity Vision Solutions' public enterprise website on Liferay
-DXP during a two-day course. Seed two files at the workspace root:
+DXP during a three-day course. Seed two files at the workspace root:
 solution-context.md and solution-index.yaml.
 
 First confirm that context-source/clarity-brief.md and context-source/README.md
@@ -680,7 +680,7 @@ tool sets), and which sites already exist in the instance.
 <li><strong>GitHub アカウント</strong>（無料のもので構いません）と、ブラウザーか、<strong>GitHub Codespaces</strong> 拡張機能を入れた VS Code。</li>
 <li><code>github.com</code>、<code>*.github.dev</code>、<code>*.app.github.dev</code> に届くネットワーク。あなたのコンピューターは画面を表示するだけで、ダウンロード、ビルド、Liferay はすべて GitHub のクラウドで動きます。</li>
 <li><strong>使用量:</strong></li>
-<li>Codespace は 4 コアと 16 GB です。無料の個人アカウントには月 120 コア時間が含まれ、このマシンで約 30 時間になります。2 日間には十分です。</li>
+<li>Codespace は 4 コアと 16 GB です。無料の個人アカウントには月 120 コア時間が含まれ、このマシンで約 30 時間になります。3 日間には十分です。</li>
 <li>Codespace は、操作がないまま 30 分たつと停止します。各日の終わりには自分で停止します。<a href="https://github.com/codespaces">github.com/codespaces</a> で、その Codespace の <strong>⋯</strong> メニューを開き、<strong>Stop codespace</strong> を選びます。</li>
 </ul>
 <p class="wb wb-do-label">📋 <strong>手順:</strong></p>

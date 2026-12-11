@@ -1,14 +1,14 @@
 # Level 13 — Personalization: a Home page for distributors
 
-⏱ **35-minute block** · **Slides:** [Day 2, 34–36](slides/day-2.html#34) · **Learners:** [Level 13](../workbook/level-13.html)
+⏱ **50-minute block** · **Slides:** [Day 3, 14–16](slides/day-3.html#14) · **Learners:** [Level 13](../workbook/level-13.html)
 
 **In this block:** Learners build the audience container fragment and the distributor variant of Home.
 
-**Demos:** D2.12 (6 min)
+**Demos:** D3.3 (6 min)
 
-### D2.12 — Personalization by audience
+### D3.3 — Personalization by audience
 
-🕒 **6 minutes** · Day 2, slides 35 and 36 · with *Segments and experiences* (instructor only), then at the Level 13 challenge
+🕒 **6 minutes** · Day 3, slides 15 and 16 · with *Segments and experiences* (instructor only), then at the Level 13 challenge
 
 🎯 **Show:** one Home page that shows a different banner to signed-in distributors.
 

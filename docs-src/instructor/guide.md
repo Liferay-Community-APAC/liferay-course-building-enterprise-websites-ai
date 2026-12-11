@@ -4,7 +4,7 @@ This guide is for the person running *Building Enterprise Websites with Liferay 
 
 ## What the course is, and isn't
 
-It's the *Building Enterprise Websites with Liferay* (BEWL) course in two days instead of three, rebuilt so that **an AI coding agent does the building and the learner does the checking**. The learning goal hasn't changed: learners leave knowing how Liferay builds enterprise websites (users and permissions, sites, pages, fragments, design, CMS, collections, commerce, APIs, workflow, search, objects, personalization). The agent is the tool that lets them cover all of it in two days, and the verify steps are where they learn the product: each one sends them to the screen where that capability lives.
+It's the *Building Enterprise Websites with Liferay* (BEWL) course in three days, rebuilt so that **an AI coding agent does the building and the learner does the checking**. The learning goal hasn't changed: learners leave knowing how Liferay builds enterprise websites (users and permissions, sites, pages, fragments, design, CMS, collections, commerce, APIs, workflow, search, objects, personalization). The agent is the tool that lets them cover all of it in three days, with time left to read and explore, and the verify steps are where they learn the product: each one sends them to the screen where that capability lives.
 
 Hold that line in class. When a learner says "the agent did it, it works", ask them to show you where in Liferay they checked it.
 
@@ -22,7 +22,7 @@ For a one-page summary to share with colleagues who know the original course, se
 
 ## Before the course
 
-- **Two weeks before:** send learners the [prerequisites page](https://liferay-community-apac.github.io/resources/bewl-ai-prerequisites/). It covers Git, JDK 21, Blade, VS Code and their AI agent, and one of two ways to run Liferay, both fine: **Option A**, Docker with 8 GB of memory and the Liferay DXP and PostgreSQL images; or **Option B**, without Docker, PostgreSQL 16 installed on their computer (on Windows, a zip that needs no admin rights) and the DXP bundle downloaded to `~/.liferay/bundles`. Managed laptops often can't run Docker: those learners take Option B. They bring their own agent subscription. Ask each learner which option they'll use, so you know who runs which in the room. Learners who can't install or run any of it, or whose computer has less than 16 GB, can run the course in **GitHub Codespaces** instead (Setup's *Running the course in GitHub Codespaces*): a free GitHub account covers the two days. Ask the customer's IT to check that `github.com`, `*.github.dev` and `*.app.github.dev` are reachable on their network. Hypersonic is Option B's last resort, for someone who can't run PostgreSQL either: it has two known hangs in Levels 6 and 12.
+- **Two weeks before:** send learners the [prerequisites page](https://liferay-community-apac.github.io/resources/bewl-ai-prerequisites/). It covers Git, JDK 21, Blade, VS Code and their AI agent, and one of two ways to run Liferay, both fine: **Option A**, Docker with 8 GB of memory and the Liferay DXP and PostgreSQL images; or **Option B**, without Docker, PostgreSQL 16 installed on their computer (on Windows, a zip that needs no admin rights) and the DXP bundle downloaded to `~/.liferay/bundles`. Managed laptops often can't run Docker: those learners take Option B. They bring their own agent subscription. Ask each learner which option they'll use, so you know who runs which in the room. Learners who can't install or run any of it, or whose computer has less than 16 GB, can run the course in **GitHub Codespaces** instead (Setup's *Running the course in GitHub Codespaces*): a free GitHub account covers the three days. Ask the customer's IT to check that `github.com`, `*.github.dev` and `*.app.github.dev` are reachable on their network. Hypersonic is Option B's last resort, for someone who can't run PostgreSQL either: it has two known hangs in Levels 6 and 12.
 - **One week before:** remind learners to get their **DXP activation key** (the prerequisites page shows how): the free key from the [Liferay DXP Free Tier](https://one.liferay.com/p/liferay-dxp-free-tier), or a developer key issued to them on one.liferay.com. Each learner uses their own key; never put a key in the repository. Tell them the free key's one limitation: it has no Search Blueprints (Liferay Enterprise Search isn't in the Free Tier), so Levels 11.2 and 11.3 have **free-key paths** (Custom Filter widgets; expiration dates and a collection) and ⭐ 14.6 is skipped. Everything else is the same on both keys.
 - **The day before:** run the whole workbook on your own machine from a clean clone, with the agent you'll demo with (see *Set up your own machine* below). Note anything that changed with agent or DXP updates.
 - **On the morning of day 1:** share the repository URL (it's not on the prerequisites page) and walk the room through Setup S.0 (see *The first 30 minutes* below). The workbook is also published on the repository's GitHub Pages.
@@ -75,21 +75,23 @@ Most setup problems show up in the first half hour. Before the first slide, put 
 The levels are chained: a learner who can't finish Level 6 can't do Level 7. Three safety nets:
 
 1. **Rerun the prompts.** Every prompt is written to be idempotent (upsert by external reference code), so rerunning an earlier one is safe.
-2. **A catch-up kit.** Each one holds the solution up to a level: the site initializer (and, from Day 2, the theme), re-runnable scripts that create the data, and a README with a prompt for the learner's agent. Each was proven on an empty database with the reference tests below.
+2. **A catch-up kit.** Each one holds the solution up to a level: the site initializer (and, from Level 5, the theme), re-runnable scripts that create the data, and a README with a prompt for the learner's agent. Each was proven on an empty database with the reference tests below.
 
    | Kit | Leaves the learner ready for | Use it | Takes about |
    | --- | --- | --- | --- |
-   | `catch-up/level-4-start/` | Level 4 | Day 1 at 14:20, for anyone still stuck in Level 3 | 5 minutes |
-   | `catch-up/day-2-start/` | Level 7 | Start of Day 2 | 10 minutes |
-   | `catch-up/level-10-start/` | Level 10 | Day 2, after lunch | 15 minutes |
-   | `catch-up/level-12-start/` | Level 12 | Day 2, after the afternoon break | 15 minutes |
+   | `catch-up/level-4-start/` | Level 4 | Day 1, afternoon break, for anyone still stuck in Level 3 | 5 minutes |
+   | `catch-up/level-6-start/` | Level 6 | Start of Day 2 | 10 minutes |
+   | `catch-up/level-7-start/` | Level 7 | Day 2, morning break | 10 minutes |
+   | `catch-up/level-10-start/` | Level 10 | Day 2, afternoon break | 15 minutes |
+   | `catch-up/level-11-start/` | Level 11 | Start of Day 3 | 15 minutes |
+   | `catch-up/level-12-start/` | Level 12 | Day 3, morning break | 15 minutes |
 
    Applying a kit replaces the learner's own work for the levels it covers, so offer it when they are more than one level behind, not to fix one exercise. Each README lists what the learner still does by hand: the 📋 steps of Levels 2.3 and 2.5 (virtual host, and the instance's home, landing and logout pages), which have no API. The kits come from a clean run on DXP 2026.Q3.10: re-prove them when you move the course to a new release.
 3. **Check where a learner stands.** The [reference tests](https://github.com/Liferay-Community-APAC/liferay-course-building-enterprise-websites-ai/tree/main/instructor/tests/e2e) have one test per acceptance criterion. Run them against a learner's workspace up to their level (`npx playwright test specs/level-6.spec.ts`) to see exactly which criteria fail, or against your own demo build before the course.
 
 ## The bonus level: Liferay AI Hub
 
-[Level 14](../workbook/level-14.html) is optional, for learners who finish early or want more after the course. It's the course's showcase for **Liferay AI Hub**: learners build an AI chatbot with AI Hub's setup (a Liferay Search agent, an LLM agent, a chatbot, then Liferay's own Click to Chat with the AI Hub provider), in a **course mock** of AI Hub that runs on their computer (`bonus/ai-hub/`, Node.js 20, no install). It answers from the site's content, searched as Guest, and the answers are written by the learner's own agent CLI (Claude Code, Codex, Copilot or Gemini), so no AI Hub access or API key is needed.
+[Level 14](../workbook/level-14.html) has its own block on Day 3, after lunch, but stays a bonus level: learners who can't run it use the block for bonuses or catching up. It's the course's showcase for **Liferay AI Hub**: learners build an AI chatbot with AI Hub's setup (a Liferay Search agent, an LLM agent, a chatbot, then Liferay's own Click to Chat with the AI Hub provider), in a **course mock** of AI Hub that runs on their computer (`bonus/ai-hub/`, Node.js 20, no install). It answers from the site's content, searched as Guest, and the answers are written by the learner's own agent CLI (Claude Code, Codex, Copilot or Gemini), so no AI Hub access or API key is needed.
 
 - **Try it on your machine first:** about 45 minutes. Each answer takes 5 to 30 seconds and uses the learner's agent subscription. It was tested with Claude Code; tell learners on other agents it's a bonus, not a promise.
 - **It needs a finished build up to Level 7** (content to answer from, and the master pages). A `level-10-start` or later catch-up kit is enough.
@@ -108,18 +110,18 @@ These original BEWL topics have no exercise. Present them with the slides marked
 | Touring Clarity's finished site | Challenge 1 | Learners build it instead; show `clarityvisionsolutions.com` in the kickoff. |
 | Liferay Data Platform | Day 1 section | Needs an LDP workspace; show the dashboards and how segments now come from LDP (ties into Level 13). |
 | AI Creator and auto-tagging | Challenge 13, bonus | The agent writes content in Level 8; demo AI Creator in the product editor and CKEditor's AI actions. |
-| Performance tuning and maintenance | Day 3 module | Talk only, as in the original course. |
+| Performance tuning and maintenance | Day 3 module | Talk only, as in the original course, at the end of Day 3. |
 | Publications | Challenge 18 | Maintenance mode on 2026.Q1 with no replacement; 10.3 publishes through workflow instead. Mention it for existing customers. |
 | DXP segments and experiences | Challenge 22 | Deprecated on 2026.Q1 in favor of Liferay Data Platform segmentation, which needs an LDP workspace connected to each instance. Show it in the slides; Level 13 uses a user-group audience fragment instead. |
 
 ## Course feedback
 
-Collect feedback before learners leave, on the last slide of Day 2. Set up a form in your organization's form tool (Microsoft Forms, Google Forms or your LMS) with the questions below, and share its link in the class chat or as a QR code on the closing slide. The first three are the ones that improve the next run of the course; keep them even if you drop the rest.
+Collect feedback before learners leave, on the last slide of Day 3. Set up a form in your organization's form tool (Microsoft Forms, Google Forms or your LMS) with the questions below, and share its link in the class chat or as a QR code on the closing slide. The first three are the ones that improve the next run of the course; keep them even if you drop the rest.
 
 1. **Which level was hardest, and why?** (Level 1 to 13, plus a comment)
 2. **Where did your AI agent get stuck or go wrong?** Which agent and model did you use? (comment)
 3. **Did the ✅ Verify steps help you learn where each feature lives in Liferay?** (1 = not at all, 5 = a lot, plus a comment)
-4. **How was the pace?** Day 1 and Day 2 each: too slow, about right, too fast.
+4. **How was the pace?** Day 1, Day 2 and Day 3 each: too slow, about right, too fast.
 5. **Did you finish the prerequisites before Day 1?** (yes, partly, no) What got in the way?
 6. **How likely are you to recommend this course to a colleague?** (0 to 10)
 

@@ -1,14 +1,14 @@
 # Level 8 — Commerce: catalog, products and product pages
 
-⏱ **60-minute block** · **Slides:** [Day 2, 11–15](slides/day-2.html#11) · **Learners:** [Level 8](../workbook/level-8.html)
+⏱ **75-minute block** · **Slides:** [Day 2, 17–21](slides/day-2.html#17) · **Learners:** [Level 8](../workbook/level-8.html)
 
 **In this block:** Learners build the catalog, specifications, products, channel and product pages.
 
-**Demos:** D2.6 (5 min)
+**Demos:** D2.7 (5 min)
 
-### D2.6 — The product journey
+### D2.7 — The product journey
 
-🕒 **5 minutes** · Day 2, slides 13 and 15 · with the product pages, then at the Level 8 challenge
+🕒 **5 minutes** · Day 2, slides 19 and 21 · with the product pages, then at the Level 8 challenge
 
 🎯 **Show:** a product from the visitor's journey back to the catalog and channel behind it.
 

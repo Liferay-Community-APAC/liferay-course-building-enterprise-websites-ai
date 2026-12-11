@@ -1,6 +1,6 @@
 # Level 4 — Fragments and page compositions
 
-⏱ **50-minute block** · **Slides:** [Day 1, 31–34](slides/day-1.html#31) · **Learners:** [Level 4](../workbook/level-4.html)
+⏱ **60-minute block** · **Slides:** [Day 1, 31–34](slides/day-1.html#31) · **Learners:** [Level 4](../workbook/level-4.html)
 
 **In this block:** Learners create the Clarity Components fragments and wireframe Home and FAQ.
 

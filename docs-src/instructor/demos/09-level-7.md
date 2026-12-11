@@ -1,14 +1,14 @@
 # Level 7 — Displaying content: mapping, display pages and collections
 
-⏱ **90-minute block** · **Slides:** [Day 2, 4–10](slides/day-2.html#4) · **Learners:** [Level 7](../workbook/level-7.html)
+⏱ **105-minute block** · **Slides:** [Day 2, 10–16](slides/day-2.html#10) · **Learners:** [Level 7](../workbook/level-7.html)
 
 **In this block:** Learners map content onto pages, build display page templates and collections. The block also covers the AI content tools in the slides.
 
-**Demos:** D2.1 (4 min), D2.2 (3 min), D2.3 (6 min), D2.4 (4 min), D2.5 (5 min)
+**Demos:** D2.2 (4 min), D2.3 (3 min), D2.4 (6 min), D2.5 (4 min), D2.6 (5 min)
 
-### D2.1 — Mapping, not copying
+### D2.2 — Mapping, not copying
 
-🕒 **4 minutes** · Day 2, slide 5 · with *Map content, don't copy it*
+🕒 **4 minutes** · Day 2, slide 11 · with *Map content, don't copy it*
 
 🎯 **Show:** a page that maps content from a Space instead of holding a copy.
 
@@ -20,9 +20,9 @@
 3. Select a Clarity Card inside the Helpful Articles collection display → **expect:** its fields are mapped to the Article structure.
 4. Leave without publishing.
 
-### D2.2 — A display page as a visitor
+### D2.3 — A display page as a visitor
 
-🕒 **3 minutes** · Day 2, slide 6 · with *Display page templates*
+🕒 **3 minutes** · Day 2, slide 12 · with *Display page templates*
 
 🎯 **Show:** display pages as a visitor sees them, and the templates behind them.
 
@@ -33,9 +33,9 @@
 2. Open a Leadership Profile entry's display page (ask the agent for one profile's URL, as in 7.2) → **expect:** a different template, on the Secondary master.
 3. As admin: *Site Menu* → *Design* → *Page Templates* → *Display Page Templates* → **expect:** the **Article** and **Leadership Profile** templates.
 
-### D2.3 — Generative AI in DXP: AI Creator
+### D2.4 — Generative AI in DXP: AI Creator
 
-🕒 **6 minutes** · Day 2, slide 8 · with *Generative AI built into DXP* (instructor only)
+🕒 **6 minutes** · Day 2, slide 14 · with *Generative AI built into DXP* (instructor only)
 
 🎯 **Show:** authors writing and illustrating content with AI inside Liferay.
 
@@ -51,9 +51,9 @@
 
 🧹 **After the demo:** remove the key and save.
 
-### D2.4 — Auto-tagging, and where AI Hub fits
+### D2.5 — Auto-tagging, and where AI Hub fits
 
-🕒 **4 minutes** · Day 2, slide 9 · with *Auto-tagging and AI Hub* (instructor only)
+🕒 **4 minutes** · Day 2, slide 15 · with *Auto-tagging and AI Hub* (instructor only)
 
 🎯 **Show:** the auto-tagging settings in DXP, and where AI Hub sits beside them.
 
@@ -63,9 +63,9 @@
 1. *Global Menu* → *Control Panel* → *Instance Settings* → *Content and Data* → **Assets** → **expect:** *Asset Auto Tagging*, *OpenNLP Text Auto Tagging*, and the image auto-tagging providers (Google Cloud Vision, Microsoft Cognitive Services, TensorFlow).
 2. Open *OpenNLP Text Auto Tagging* → **expect:** its settings. Don't save.
 
-### D2.5 — Collections, from Home to Site Builder
+### D2.6 — Collections, from Home to Site Builder
 
-🕒 **5 minutes** · Day 2, slide 10 · at the Level 7 challenge
+🕒 **5 minutes** · Day 2, slide 16 · at the Level 7 challenge
 
 🎯 **Show:** the collections behind Home and FAQ, from the visitor's view to their definition.
 

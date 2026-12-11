@@ -1,6 +1,6 @@
 # Level 2 — Sites
 
-⏱ **65-minute block** · **Slides:** [Day 1, 21–24](slides/day-1.html#21) · **Learners:** [Level 2](../workbook/level-2.html)
+⏱ **70-minute block** · **Slides:** [Day 1, 21–24](slides/day-1.html#21) · **Learners:** [Level 2](../workbook/level-2.html)
 
 **In this block:** Learners create the two sites, set membership and site settings, and give the Marketing Coordinator role its permissions.
 

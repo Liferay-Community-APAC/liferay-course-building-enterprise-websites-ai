@@ -327,7 +327,7 @@ em { color: inherit; }
 <h1 id="instructor-guide">Instructor guide</h1>
 <p>This guide is for the person running <em>Building Enterprise Websites with Liferay and AI</em>. Read it with the <a href="schedule.html">schedule</a>, the <a href="demos.html">instructor demo workbook</a> and the day slides open. Teaching it for the first time? Start with <a href="run-this-course.html">Run this course</a>.</p>
 <h2 id="what-the-course-is-and-isnt">What the course is, and isn't<a aria-hidden="true" class="heading-anchor" href="#what-the-course-is-and-isnt" tabindex="-1">#</a></h2>
-<p>It's the <em>Building Enterprise Websites with Liferay</em> (BEWL) course in two days instead of three, rebuilt so that <strong>an AI coding agent does the building and the learner does the checking</strong>. The learning goal hasn't changed: learners leave knowing how Liferay builds enterprise websites (users and permissions, sites, pages, fragments, design, CMS, collections, commerce, APIs, workflow, search, objects, personalization). The agent is the tool that lets them cover all of it in two days, and the verify steps are where they learn the product: each one sends them to the screen where that capability lives.</p>
+<p>It's the <em>Building Enterprise Websites with Liferay</em> (BEWL) course in three days, rebuilt so that <strong>an AI coding agent does the building and the learner does the checking</strong>. The learning goal hasn't changed: learners leave knowing how Liferay builds enterprise websites (users and permissions, sites, pages, fragments, design, CMS, collections, commerce, APIs, workflow, search, objects, personalization). The agent is the tool that lets them cover all of it in three days, with time left to read and explore, and the verify steps are where they learn the product: each one sends them to the screen where that capability lives.</p>
 <p>Hold that line in class. When a learner says "the agent did it, it works", ask them to show you where in Liferay they checked it.</p>
 <div class="table-wrap"><table>
 <thead>
@@ -370,7 +370,7 @@ em { color: inherit; }
 <p>For a one-page summary to share with colleagues who know the original course, see <a href="whats-new.html">What's new</a>.</p>
 <h2 id="before-the-course">Before the course<a aria-hidden="true" class="heading-anchor" href="#before-the-course" tabindex="-1">#</a></h2>
 <ul>
-<li><strong>Two weeks before:</strong> send learners the <a href="https://liferay-community-apac.github.io/resources/bewl-ai-prerequisites/">prerequisites page</a>. It covers Git, JDK 21, Blade, VS Code and their AI agent, and one of two ways to run Liferay, both fine: <strong>Option A</strong>, Docker with 8 GB of memory and the Liferay DXP and PostgreSQL images; or <strong>Option B</strong>, without Docker, PostgreSQL 16 installed on their computer (on Windows, a zip that needs no admin rights) and the DXP bundle downloaded to <code>~/.liferay/bundles</code>. Managed laptops often can't run Docker: those learners take Option B. They bring their own agent subscription. Ask each learner which option they'll use, so you know who runs which in the room. Learners who can't install or run any of it, or whose computer has less than 16 GB, can run the course in <strong>GitHub Codespaces</strong> instead (Setup's <em>Running the course in GitHub Codespaces</em>): a free GitHub account covers the two days. Ask the customer's IT to check that <code>github.com</code>, <code>*.github.dev</code> and <code>*.app.github.dev</code> are reachable on their network. Hypersonic is Option B's last resort, for someone who can't run PostgreSQL either: it has two known hangs in Levels 6 and 12.</li>
+<li><strong>Two weeks before:</strong> send learners the <a href="https://liferay-community-apac.github.io/resources/bewl-ai-prerequisites/">prerequisites page</a>. It covers Git, JDK 21, Blade, VS Code and their AI agent, and one of two ways to run Liferay, both fine: <strong>Option A</strong>, Docker with 8 GB of memory and the Liferay DXP and PostgreSQL images; or <strong>Option B</strong>, without Docker, PostgreSQL 16 installed on their computer (on Windows, a zip that needs no admin rights) and the DXP bundle downloaded to <code>~/.liferay/bundles</code>. Managed laptops often can't run Docker: those learners take Option B. They bring their own agent subscription. Ask each learner which option they'll use, so you know who runs which in the room. Learners who can't install or run any of it, or whose computer has less than 16 GB, can run the course in <strong>GitHub Codespaces</strong> instead (Setup's <em>Running the course in GitHub Codespaces</em>): a free GitHub account covers the three days. Ask the customer's IT to check that <code>github.com</code>, <code>*.github.dev</code> and <code>*.app.github.dev</code> are reachable on their network. Hypersonic is Option B's last resort, for someone who can't run PostgreSQL either: it has two known hangs in Levels 6 and 12.</li>
 <li><strong>One week before:</strong> remind learners to get their <strong>DXP activation key</strong> (the prerequisites page shows how): the free key from the <a href="https://one.liferay.com/p/liferay-dxp-free-tier">Liferay DXP Free Tier</a>, or a developer key issued to them on one.liferay.com. Each learner uses their own key; never put a key in the repository. Tell them the free key's one limitation: it has no Search Blueprints (Liferay Enterprise Search isn't in the Free Tier), so Levels 11.2 and 11.3 have <strong>free-key paths</strong> (Custom Filter widgets; expiration dates and a collection) and ⭐ 14.6 is skipped. Everything else is the same on both keys.</li>
 <li><strong>The day before:</strong> run the whole workbook on your own machine from a clean clone, with the agent you'll demo with (see <em>Set up your own machine</em> below). Note anything that changed with agent or DXP updates.</li>
 <li><strong>On the morning of day 1:</strong> share the repository URL (it's not on the prerequisites page) and walk the room through Setup S.0 (see <em>The first 30 minutes</em> below). The workbook is also published on the repository's GitHub Pages.</li>
@@ -430,7 +430,7 @@ git clone https://github.com/Liferay-Community-APAC/liferay-course-building-ente
 <ol>
 <li><strong>Rerun the prompts.</strong> Every prompt is written to be idempotent (upsert by external reference code), so rerunning an earlier one is safe.</li>
 <li>
-<p><strong>A catch-up kit.</strong> Each one holds the solution up to a level: the site initializer (and, from Day 2, the theme), re-runnable scripts that create the data, and a README with a prompt for the learner's agent. Each was proven on an empty database with the reference tests below.</p>
+<p><strong>A catch-up kit.</strong> Each one holds the solution up to a level: the site initializer (and, from Level 5, the theme), re-runnable scripts that create the data, and a README with a prompt for the learner's agent. Each was proven on an empty database with the reference tests below.</p>
 <div class="table-wrap"><table>
 <thead>
 <tr>
@@ -444,25 +444,37 @@ git clone https://github.com/Liferay-Community-APAC/liferay-course-building-ente
 <tr>
 <td><code>catch-up/level-4-start/</code></td>
 <td>Level 4</td>
-<td>Day 1 at 14:20, for anyone still stuck in Level 3</td>
+<td>Day 1, afternoon break, for anyone still stuck in Level 3</td>
 <td>5 minutes</td>
 </tr>
 <tr>
-<td><code>catch-up/day-2-start/</code></td>
-<td>Level 7</td>
+<td><code>catch-up/level-6-start/</code></td>
+<td>Level 6</td>
 <td>Start of Day 2</td>
+<td>10 minutes</td>
+</tr>
+<tr>
+<td><code>catch-up/level-7-start/</code></td>
+<td>Level 7</td>
+<td>Day 2, morning break</td>
 <td>10 minutes</td>
 </tr>
 <tr>
 <td><code>catch-up/level-10-start/</code></td>
 <td>Level 10</td>
-<td>Day 2, after lunch</td>
+<td>Day 2, afternoon break</td>
+<td>15 minutes</td>
+</tr>
+<tr>
+<td><code>catch-up/level-11-start/</code></td>
+<td>Level 11</td>
+<td>Start of Day 3</td>
 <td>15 minutes</td>
 </tr>
 <tr>
 <td><code>catch-up/level-12-start/</code></td>
 <td>Level 12</td>
-<td>Day 2, after the afternoon break</td>
+<td>Day 3, morning break</td>
 <td>15 minutes</td>
 </tr>
 </tbody>
@@ -474,7 +486,7 @@ git clone https://github.com/Liferay-Community-APAC/liferay-course-building-ente
 </li>
 </ol>
 <h2 id="the-bonus-level-liferay-ai-hub">The bonus level: Liferay AI Hub<a aria-hidden="true" class="heading-anchor" href="#the-bonus-level-liferay-ai-hub" tabindex="-1">#</a></h2>
-<p><a href="../workbook/level-14.html">Level 14</a> is optional, for learners who finish early or want more after the course. It's the course's showcase for <strong>Liferay AI Hub</strong>: learners build an AI chatbot with AI Hub's setup (a Liferay Search agent, an LLM agent, a chatbot, then Liferay's own Click to Chat with the AI Hub provider), in a <strong>course mock</strong> of AI Hub that runs on their computer (<code>bonus/ai-hub/</code>, Node.js 20, no install). It answers from the site's content, searched as Guest, and the answers are written by the learner's own agent CLI (Claude Code, Codex, Copilot or Gemini), so no AI Hub access or API key is needed.</p>
+<p><a href="../workbook/level-14.html">Level 14</a> has its own block on Day 3, after lunch, but stays a bonus level: learners who can't run it use the block for bonuses or catching up. It's the course's showcase for <strong>Liferay AI Hub</strong>: learners build an AI chatbot with AI Hub's setup (a Liferay Search agent, an LLM agent, a chatbot, then Liferay's own Click to Chat with the AI Hub provider), in a <strong>course mock</strong> of AI Hub that runs on their computer (<code>bonus/ai-hub/</code>, Node.js 20, no install). It answers from the site's content, searched as Guest, and the answers are written by the learner's own agent CLI (Claude Code, Codex, Copilot or Gemini), so no AI Hub access or API key is needed.</p>
 <ul>
 <li><strong>Try it on your machine first:</strong> about 45 minutes. Each answer takes 5 to 30 seconds and uses the learner's agent subscription. It was tested with Claude Code; tell learners on other agents it's a bonus, not a promise.</li>
 <li><strong>It needs a finished build up to Level 7</strong> (content to answer from, and the master pages). A <code>level-10-start</code> or later catch-up kit is enough.</li>
@@ -513,7 +525,7 @@ git clone https://github.com/Liferay-Community-APAC/liferay-course-building-ente
 <tr>
 <td>Performance tuning and maintenance</td>
 <td>Day 3 module</td>
-<td>Talk only, as in the original course.</td>
+<td>Talk only, as in the original course, at the end of Day 3.</td>
 </tr>
 <tr>
 <td>Publications</td>
@@ -528,12 +540,12 @@ git clone https://github.com/Liferay-Community-APAC/liferay-course-building-ente
 </tbody>
 </table></div>
 <h2 id="course-feedback">Course feedback<a aria-hidden="true" class="heading-anchor" href="#course-feedback" tabindex="-1">#</a></h2>
-<p>Collect feedback before learners leave, on the last slide of Day 2. Set up a form in your organization's form tool (Microsoft Forms, Google Forms or your LMS) with the questions below, and share its link in the class chat or as a QR code on the closing slide. The first three are the ones that improve the next run of the course; keep them even if you drop the rest.</p>
+<p>Collect feedback before learners leave, on the last slide of Day 3. Set up a form in your organization's form tool (Microsoft Forms, Google Forms or your LMS) with the questions below, and share its link in the class chat or as a QR code on the closing slide. The first three are the ones that improve the next run of the course; keep them even if you drop the rest.</p>
 <ol>
 <li><strong>Which level was hardest, and why?</strong> (Level 1 to 13, plus a comment)</li>
 <li><strong>Where did your AI agent get stuck or go wrong?</strong> Which agent and model did you use? (comment)</li>
 <li><strong>Did the ✅ Verify steps help you learn where each feature lives in Liferay?</strong> (1 = not at all, 5 = a lot, plus a comment)</li>
-<li><strong>How was the pace?</strong> Day 1 and Day 2 each: too slow, about right, too fast.</li>
+<li><strong>How was the pace?</strong> Day 1, Day 2 and Day 3 each: too slow, about right, too fast.</li>
 <li><strong>Did you finish the prerequisites before Day 1?</strong> (yes, partly, no) What got in the way?</li>
 <li><strong>How likely are you to recommend this course to a colleague?</strong> (0 to 10)</li>
 </ol>

@@ -21,7 +21,7 @@
   <p class="subtitle">Day 1: foundations to content</p>
   <p class="meta"><span>Liferay DXP 2026.Q3.10</span><span>Docker or no Docker</span><span>Your own AI coding agent</span></p>
   <aside class="notes">
-    <p>Welcome everyone and introduce yourself. This is the Building Enterprise Websites with Liferay course in two days instead of three, rebuilt so an AI coding agent does the building and each learner does the checking. Share the repository URL now: it isn't on the prerequisites page, and the workbook is also on the repository's GitHub Pages. A common question is whether they need a specific agent: Claude Code, Codex and Copilot in agent mode all work, with their own subscription.</p>
+    <p>Welcome everyone and introduce yourself. This is the Building Enterprise Websites with Liferay course in three days, rebuilt so an AI coding agent does the building and each learner does the checking. Share the repository URL now: it isn't on the prerequisites page, and the workbook is also on the repository's GitHub Pages. A common question is whether they need a specific agent: Claude Code, Codex and Copilot in agent mode all work, with their own subscription.</p>
   </aside>
 </section>
 
@@ -33,22 +33,21 @@
       <li>You come from many roles: developers, architects, sales and support engineers</li>
       <li>Some of you are new to Liferay, some have used it for years</li>
       <li>Everyone leaves with the same solid foundation</li>
-      <li>Two full days, one customer, one website built end to end</li>
+      <li>Three full days, one customer, one website built end to end</li>
       <li>Ask questions any time: the verify steps are where the learning happens</li>
     </ul>
     <ol class="agenda">
       <li><span class="time">8:30</span><span class="what"><b>Kickoff</b> <span>· the Clarity case</span></span><span class="tag talk">Talk</span></li>
       <li><span class="time">9:00</span><span class="what"><b>Setup</b> <span>· DXP, MCP, context files</span></span><span class="tag">Hands-on</span></li>
-      <li><span class="time">10:00</span><span class="what"><b>Capabilities</b> <span>· deployment, Data Platform</span></span><span class="tag talk">Talk</span></li>
       <li class="pause"><span class="time">10:15</span><span class="what">Break</span><span></span></li>
-      <li><span class="time">10:30</span><span class="what"><b>Level 1</b> <span>· users and permissions</span></span><span class="tag">Hands-on</span></li>
-      <li><span class="time">11:05</span><span class="what"><b>Level 2</b> <span>· sites</span></span><span class="tag">Hands-on</span></li>
-      <li class="pause"><span class="time">12:10</span><span class="what">Lunch</span><span></span></li>
-      <li><span class="time">13:10</span><span class="what"><b>Level 3</b> <span>· pages and navigation</span></span><span class="tag">Hands-on</span></li>
-      <li><span class="time">14:20</span><span class="what"><b>Level 4</b> <span>· fragments</span></span><span class="tag">Hands-on</span></li>
-      <li class="pause"><span class="time">15:10</span><span class="what">Break</span><span></span></li>
-      <li><span class="time">15:25</span><span class="what"><b>Level 5</b> <span>· design</span></span><span class="tag">Hands-on</span></li>
-      <li><span class="time">16:10</span><span class="what"><b>Level 6</b> <span>· Liferay CMS</span></span><span class="tag">Hands-on</span></li>
+      <li><span class="time">10:30</span><span class="what"><b>Capabilities</b> <span>· deployment, Data Platform</span></span><span class="tag talk">Talk</span></li>
+      <li><span class="time">10:45</span><span class="what"><b>Level 1</b> <span>· users and permissions</span></span><span class="tag">Hands-on</span></li>
+      <li><span class="time">11:35</span><span class="what"><b>Level 2</b> <span>· sites</span></span><span class="tag">Hands-on</span></li>
+      <li class="pause"><span class="time">12:45</span><span class="what">Lunch</span><span></span></li>
+      <li><span class="time">13:45</span><span class="what"><b>Level 3</b> <span>· pages and navigation</span></span><span class="tag">Hands-on</span></li>
+      <li class="pause"><span class="time">15:15</span><span class="what">Break</span><span></span></li>
+      <li><span class="time">15:30</span><span class="what"><b>Level 4</b> <span>· fragments</span></span><span class="tag">Hands-on</span></li>
+      <li><span class="time">16:30</span><span class="what"><b>Level 5</b> <span>· design</span></span><span class="tag">Hands-on</span></li>
       <li><span class="time">17:20</span><span class="what"><b>Wrap-up</b> <span>· questions</span></span><span class="tag talk">Talk</span></li>
     </ol>
   </div>
@@ -135,7 +134,7 @@
     <figure><img src="assets/photos/cat-lenses.jpg" alt="Contact lenses and their case"><figcaption>Contact lenses</figcaption></figure>
   </div>
   <aside class="notes">
-    <p>Clarity is the running case: every exercise on both days adds to its public enterprise website. Its success factors decide ours: non-technical staff must be able to contribute, and the site must be simple to maintain. Point learners to context-source/clarity-brief.md, which holds the goals, personas, site map, brand and requirements R1 to R13. A common question is whether the brief is the spec the agent follows; yes, most prompts tell the agent to read a section of it.</p>
+    <p>Clarity is the running case: every exercise on all three days adds to its public enterprise website. Its success factors decide ours: non-technical staff must be able to contribute, and the site must be simple to maintain. Point learners to context-source/clarity-brief.md, which holds the goals, personas, site map, brand and requirements R1 to R13. A common question is whether the brief is the spec the agent follows; yes, most prompts tell the agent to read a section of it.</p>
   </aside>
 </section>
 
@@ -148,12 +147,12 @@
       <li>Announcement bar, menus, search and sign-in</li>
       <li>Content comes from collections, not copies</li>
       <li>A distributor sees a different Home page</li>
-      <li>By tomorrow afternoon, your instance looks like this</li>
+      <li>By the end of day 3, your instance looks like this</li>
     </ul>
     <figure class="shot"><div class="frame"><img src="../../screenshots/7-1-home.png" alt="The finished Clarity Home page: teal announcement bar, Clarity logo, menu, search, Sign In and the hero banner"></div><figcaption>The finished Clarity Home page, as a visitor sees it</figcaption></figure>
   </div>
   <aside class="notes">
-    <p>There's no exercise for this: learners build the site instead of touring a half-built one. The screenshot is the target: point at the announcement bar, menu, search and Sign In. Demo: open clarityvisionsolutions.com and click through Home, Products, FAQ, Careers and Contact Us, then sign in as a distributor persona to show the personalized Home page if your environment has it. Name the personas as you go (Walter the web developer, Clara the marketing manager, Christian the coordinator) so learners recognize them in Level 1. Learners usually ask how long the full build takes; with the agent, about the two days of this course.</p>
+    <p>There's no exercise for this: learners build the site instead of touring a half-built one. The screenshot is the target: point at the announcement bar, menu, search and Sign In. Demo: open clarityvisionsolutions.com and click through Home, Products, FAQ, Careers and Contact Us, then sign in as a distributor persona to show the personalized Home page if your environment has it. Name the personas as you go (Walter the web developer, Clara the marketing manager, Christian the coordinator) so learners recognize them in Level 1. Learners usually ask how long the full build takes; with the agent, about the three days of this course.</p>
   </aside>
 </section>
 
@@ -426,7 +425,7 @@
   </aside>
 </section>
 
-<!-- ===== Block: Level 1 (slides 16–19) ===== -->
+<!-- ===== Block: Level 1 (slides 16–20) ===== -->
 
 <section id="16" class="slide context clarity">
   <p class="kicker">Level 1 · The business case</p>
@@ -569,7 +568,7 @@
   </aside>
 </section>
 
-<!-- ===== Block: Level 2 (slides 20–22) ===== -->
+<!-- ===== Block: Level 2 (slides 21–24) ===== -->
 
 <section id="21" class="slide context clarity">
   <p class="kicker">Level 2 · The business case</p>
@@ -692,7 +691,7 @@
   </aside>
 </section>
 
-<!-- ===== Block: Level 3 (slides 23–27) ===== -->
+<!-- ===== Block: Level 3 (slides 25–30) ===== -->
 
 <section id="25" class="slide context clarity">
   <p class="kicker">Level 3 · The business case</p>
@@ -885,7 +884,7 @@
   </aside>
 </section>
 
-<!-- ===== Block: Level 4 (slides 28–30) ===== -->
+<!-- ===== Block: Level 4 (slides 31–34) ===== -->
 
 <section id="31" class="slide context clarity">
   <p class="kicker">Level 4 · The business case</p>
@@ -975,7 +974,7 @@
   </aside>
 </section>
 
-<!-- ===== Block: Level 5 (slides 31–33) ===== -->
+<!-- ===== Block: Level 5 (slides 35–38) ===== -->
 
 <section id="35" class="slide context clarity">
   <p class="kicker">Level 5 · The business case</p>
@@ -1096,215 +1095,32 @@
   </aside>
 </section>
 
-<!-- ===== Block: Level 6 (slides 34–38) ===== -->
-
-<section id="39" class="slide context clarity">
-  <p class="kicker">Level 6 · The business case</p>
-  <h2>Write content once, use it anywhere</h2>
-  <div class="cols">
-    <div class="col">
-      <div class="banner"><img src="assets/photos/l6-content.jpg" alt="Tortoiseshell glasses resting on an open book"></div>
-      <h3>What Clarity needs</h3>
-      <ul>
-        <li>Articles, FAQs, announcements, leadership profiles, job listings and events</li>
-        <li>Each team owns its own content: Marketing, HR, Events</li>
-        <li>Content organized by topic, and reusable on more than one site</li>
-      </ul>
-    </div>
-    <div class="col alt">
-      <h3>How Liferay answers</h3>
-      <ul>
-        <li>Liferay CMS Spaces, one per team, with their own members</li>
-        <li>Content and file structures that define each type of content</li>
-        <li>Vocabularies and categories, and Spaces connected to sites</li>
-      </ul>
-    </div>
-  </div>
-  <div class="biz-foot">
-    <span class="req">R6</span>
-    <p><b>Who it's for:</b> Clara Murphy and Christian Carter (Marketing), Harper Roberts (HR)</p>
-    <p><b>Done when:</b> HR manages job listings in its own Space, and the public site shows them.</p>
-  </div>
-  <aside class="notes">
-    <p>Clarity's content was scattered: copied onto pages, owned by nobody in particular. This level gives each team a Space it owns, with structures that keep content consistent, and categories that let the site group it. Ask learners who owns the FAQ content in their organization. Point out that content in a Space is written once and can appear on the public site today and the distributor portal tomorrow.</p>
-  </aside>
-</section>
-
-<section id="40" class="slide compare">
-  <p class="kicker">Liferay CMS</p>
-  <h2>Two content management systems</h2>
-  <div class="split even">
-    <div class="cols one">
-      <div class="col">
-        <h3>Liferay CMS</h3>
-        <ul>
-          <li>Content lives in Spaces, independent of any site</li>
-          <li>One Space can feed many sites and channels</li>
-          <li>Built for non-technical authors and marketing</li>
-        </ul>
-      </div>
-      <div class="col alt">
-        <h3>Classic CMS</h3>
-        <ul>
-          <li>Content lives in the site or asset library that made it</li>
-          <li>Web content structures and templates</li>
-          <li>Built for power users and site administrators</li>
-        </ul>
-      </div>
-    </div>
-    <figure class="shot"><div class="frame"><img src="assets/shots/cms-home.png" alt="Liferay CMS home: Welcome, Clarity, with quick actions for each content structure and the five Spaces in the sidebar"></div><figcaption>Liferay CMS home: quick actions per structure, Spaces in the sidebar</figcaption></figure>
-  </div>
-  <p class="vs-note">Both ship and run side by side. This course uses Liferay CMS throughout: Spaces replace asset libraries, content structures replace web content structures.</p>
-  <aside class="notes">
-    <p>These are two systems, not one rebranded, and which one you build on is a decision, not a default. Clarity's content team is non-technical, works across more than one property and answers to a review process, which fits Liferay CMS. Liferay moved Web Content, Blogs, Documents and Media and Asset Libraries to maintenance mode on 2026.Q1 in favor of Liferay CMS, so this course builds on Liferay CMS only. If learners ask whether Classic CMS is going away, keep to what ships today: it still runs side by side, but in maintenance mode, so new projects start in Liferay CMS.</p>
-  </aside>
-</section>
-
-<section id="41" class="slide bullets clarity">
-  <p class="kicker">Liferay CMS</p>
-  <h2>Spaces</h2>
-  <div class="split even">
-    <ul class="bullets">
-      <li>A Space is a content repository that belongs to no site</li>
-      <li>Connect a Space to a site to show its content there</li>
-      <li>Each Space has its own members, folders, structures and categories</li>
-      <li>Space roles add permissions on top of site roles</li>
-      <li>Clarity: Marketing, Branding, HR, Events and Products</li>
-    </ul>
-    <div class="diagram">
-      <svg viewBox="0 0 520 400" role="img" aria-label="Spaces such as Marketing, HR and Events each hold their own members, folders and structures, and are connected to the Clarity public site; a Space can also connect to another site or channel.">
-        <defs><marker id="ah35" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0B5FFF"/></marker></defs>
-        <rect class="box cyan" x="10" y="10" width="200" height="74" rx="10"/>
-        <text class="t" x="110" y="40" text-anchor="middle">Marketing</text>
-        <text class="s" x="110" y="62" text-anchor="middle">members, folders, structures</text>
-        <path class="edge" d="M210,47 L298,150" marker-end="url(#ah35)"/>
-        <rect class="box cyan" x="10" y="100" width="200" height="74" rx="10"/>
-        <text class="t" x="110" y="130" text-anchor="middle">HR</text>
-        <text class="s" x="110" y="152" text-anchor="middle">members, folders, structures</text>
-        <path class="edge" d="M210,137 L298,147" marker-end="url(#ah35)"/>
-        <rect class="box cyan" x="10" y="190" width="200" height="74" rx="10"/>
-        <text class="t" x="110" y="220" text-anchor="middle">Events</text>
-        <text class="s" x="110" y="242" text-anchor="middle">members, folders, structures</text>
-        <path class="edge" d="M210,227 L298,150" marker-end="url(#ah35)"/>
-        <rect class="box dashed" x="10" y="280" width="200" height="56" rx="10"/>
-        <text class="t" x="110" y="304" text-anchor="middle">Branding, Products</text>
-        <text class="s" x="110" y="324" text-anchor="middle">the same pattern</text>
-        <rect class="box clarity" x="300" y="100" width="210" height="96" rx="10"/>
-        <text class="t" x="405" y="132" text-anchor="middle">Clarity Public</text>
-        <text class="t" x="405" y="152" text-anchor="middle">Enterprise Website</text>
-        <text class="s" x="405" y="176" text-anchor="middle">shows the Spaces' content</text>
-        <text class="lbl" x="238" y="163" text-anchor="middle">connected</text>
-        <rect class="box dashed" x="300" y="280" width="210" height="56" rx="10"/>
-        <text class="t" x="405" y="304" text-anchor="middle">Another site</text>
-        <text class="s" x="405" y="324" text-anchor="middle">or channel, later</text>
-        <path class="edge muted" d="M210,240 L298,300" marker-end="url(#ah35)"/>
-        <text class="s" x="10" y="376">Spaces are many-to-many with sites</text>
-      </svg>
-    </div>
-  </div>
-  <aside class="notes">
-    <p>One Space can connect to many sites and one site to many Spaces, so content isn't tied to where it was created. In 6.1 the agent lists the Space roles Liferay provides on this release and tells you which it chose for administrator and member. Demo the Global Menu, CMS, then a Space's settings showing Members and Connected Sites. A common issue later: a page shows content to the admin but not to Guest, because the Space isn't connected to the site or Guest can't view the content.</p>
-  </aside>
-</section>
-
-<section id="42" class="slide bullets">
-  <p class="kicker">Liferay CMS</p>
-  <h2>Content and file structures</h2>
-  <div class="split">
-    <ul class="bullets">
-      <li>A structure is the schema for one kind of content</li>
-      <li>Content structures: fields, validation, relationships</li>
-      <li>File structures add a required file and its metadata</li>
-      <li>Limit each structure to the Spaces that use it</li>
-      <li>Publishing one generates its REST and GraphQL APIs</li>
-    </ul>
-    <figure class="shot"><div class="frame"><img src="../../screenshots/6-2-structures.png" alt="Liferay CMS, Content Structures: Article, FAQ, Announcement and Leadership Profile in Marketing, Job Listing in HR, next to the built-in structures"></div><figcaption>CMS → Content Structures after 6.2: each limited to its Space</figcaption></figure>
-  </div>
-  <aside class="notes">
-    <p>Clarity needs seven structures: Article, FAQ, Announcement, Leadership Profile, Job Listing, Event Information, and the Event Image file structure. Every field gets an external reference code and the prompt asks for its REST path, so learners see the generated API right away. Demo CMS, Structures, Event Information, showing its fields and that only Events can use it. Learners ask why the structure needs a title field; it's the entry's display title in lists and collections.</p>
-  </aside>
-</section>
-
-<section id="43" class="slide compare">
-  <p class="kicker">Liferay CMS</p>
-  <h2>Categories or tags</h2>
-  <div class="cols">
-    <div class="col">
-      <h3>Categories</h3>
-      <ul>
-        <li>Grouped in vocabularies, can nest</li>
-        <li>Defined by administrators, applied by authors</li>
-        <li>Drive navigation, facets and dynamic collections</li>
-      </ul>
-    </div>
-    <div class="col alt">
-      <h3>Tags</h3>
-      <ul>
-        <li>Created on the fly by authors</li>
-        <li>Informal, crowd-sourced labels</li>
-        <li>Help search and discovery</li>
-      </ul>
-    </div>
-  </div>
-  <div class="chip-groups">
-    <div><h4>FAQ · Marketing</h4><div class="chips"><span class="chip">Pricing and Ordering</span><span class="chip">Products and Services</span><span class="chip">Retail Partners</span><span class="chip">Returns and Exchanges</span></div></div>
-    <div><h4>Articles · Marketing</h4><div class="chips"><span class="chip">Innovation</span><span class="chip">Industry</span><span class="chip">Style</span></div></div>
-    <div><h4>Region · HR</h4><div class="chips"><span class="chip">Asia Pacific</span><span class="chip">Europe</span><span class="chip">Latin America</span><span class="chip">North America</span></div></div>
-    <div><h4>Location · HR</h4><div class="chips"><span class="chip">Brazil, Recife</span><span class="chip">Ireland, Dublin</span><span class="chip">Japan, Tokyo</span><span class="chip">Spain, Madrid</span><span class="chip">Remote</span><span class="chip sub">+ 9 more</span></div></div>
-    <div><h4>Job Positions · HR</h4><div class="chips"><span class="chip">Customer Service</span><span class="chip">Optical Engineers</span><span class="chip">Product Designers</span><span class="chip sub">+ 8 more</span></div></div>
-  </div>
-  <aside class="notes">
-    <p>Browsing wants categories and search wants tags; most sites need both. The FAQ vocabulary drives the four FAQ collections on day 2, and the HR vocabularies drive the job search facets. Demo the HR Space's Categories, with the Location vocabulary's 14 categories. Learners ask whether vocabularies live in the site; here they live in the Space that uses them.</p>
-  </aside>
-</section>
-
-<section id="44" class="slide challenge">
-  <p class="kicker">Challenge time</p>
-  <h2>Level 6: content in Liferay CMS</h2>
-  <p class="source">Workbook: Level 6 · Original BEWL challenges 9, 10, 11 and 14 · Requirement R6</p>
-  <div class="split">
-    <ol class="exercises">
-      <li><span class="id">6.1</span><span>Create the Spaces and their members</span></li>
-      <li><span class="id">6.2</span><span>Model Clarity's content structures</span></li>
-      <li><span class="id">6.3</span><span>Create the vocabularies</span></li>
-      <li><span class="id">6.4</span><span>Load Clarity's content and files with a re-runnable script</span></li>
-      <li class="check"><span class="id">🧠</span><span>Knowledge check: three questions on your own, then we go over the answers</span></li>
-      <li class="bonus"><span class="id">6.5</span><span>Bonus: relate events to their images</span></li>
-    </ol>
-    <figure class="shot"><div class="frame"><img src="../../screenshots/6-4-contents.png" alt="Liferay CMS, Contents, with folders for Events, Job Listings, Leadership, Announcements, FAQ and Articles"></div><figcaption>CMS → Contents after 6.4: one folder per kind of content</figcaption></figure>
-  </div>
-  <p class="verify"><b>Verify habit:</b> in CMS, check each Space's members and connected site, impersonate Christian (Marketing and Events only), then count FAQs, job listings and files against the brief.</p>
-  <aside class="notes">
-    <p>Demo 6.1 and the impersonation check: Christian sees Marketing and Events, not HR. In 6.4 the agent writes a small script in scripts/ instead of issuing hundreds of calls by hand, and it upserts by external reference code so it can run again. This is the last level of day 1, and day 2 depends on it: anyone who doesn't finish can use the day-2 starting point tomorrow morning. Learners ask how to check categorization; open an FAQ entry and read the Categorization side panel, then close without saving. Close the block with the knowledge check: learners answer while their last prompt runs, then take about five minutes on the answers. The answers, why each other option is wrong and a follow-up question are at the end of the <a href="../demos-level-6.html#knowledge-check-answers">Level 6 demo page</a>.</p>
-  </aside>
-</section>
-
 <!-- ===== Block: Wrap-up (slides 39–40) ===== -->
 
-<section id="45" class="slide takeaways">
+<section id="39" class="slide takeaways">
   <p class="kicker">Day 1 wrap-up</p>
   <h2>Key takeaways</h2>
-  <ul class="tiles">
+  <ul class="tiles five">
     <li><b>You verify, the agent builds</b>Every result is checked where it lives in Liferay</li>
     <li><b>Roles to groups, least privilege</b>Scope decides where a permission applies</li>
     <li><b>The site is code</b>A site initializer makes it versioned and rebuildable</li>
     <li><b>Master, then page</b>The master sets the frame, fragments fill the page</li>
     <li><b>Design through layers</b>Style books for tokens, Theme CSS for the brand</li>
-    <li><b>Content lives in Spaces</b>A structure is a schema, and publishing it creates APIs</li>
   </ul>
   <aside class="notes">
-    <p>Ask two or three learners to name one thing they verified today and where they looked. Recap each takeaway in one sentence and connect it to tomorrow: Spaces and structures feed the displays, collections and search on day 2. Check who hasn't finished Level 6 so you can plan catch-up first thing tomorrow. A common question is whether to leave Liferay running overnight; they can stop it and start it again tomorrow themselves.</p>
+    <p>Ask two or three learners to name one thing they verified today and where they looked. Recap each takeaway in one sentence and connect it to tomorrow: Level 6 puts Clarity's content in Liferay CMS, and the rest of day 2 displays, sells and governs it. Check who hasn't finished Level 5 so you can plan catch-up first thing tomorrow. A common question is whether to leave Liferay running overnight; they can stop it and start it again tomorrow themselves.</p>
   </aside>
 </section>
 
-<section id="46" class="slide divider">
+<section id="40" class="slide divider">
   <p class="kicker">Day 1 close</p>
   <h1>Questions?</h1>
-  <p>Tomorrow: displaying content, commerce, headless APIs, workflow and publishing, search, objects and personalization.</p>
+  <p>Tomorrow: Liferay CMS, displaying content, commerce, headless APIs, workflow and publishing.</p>
   <aside class="notes">
-    <p>Open the floor for questions for the last few minutes. Remind learners that the levels are chained: Level 7 needs Level 6 done. Anyone behind can start tomorrow from catch-up/day-2-start, which takes about ten minutes. Ask them to restart their agent session tomorrow, since the MCP connection drops when Liferay restarts.</p>
+    <p>Open the floor for questions for the last few minutes. Remind learners that the levels are chained: Level 6 needs Level 5 done. Anyone behind can start tomorrow from catch-up/level-6-start, which takes about ten minutes. Ask them to restart their agent session tomorrow, since the MCP connection drops when Liferay restarts.</p>
   </aside>
 </section>
+
 
 </main>
 </div>

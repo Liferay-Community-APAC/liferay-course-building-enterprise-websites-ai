@@ -51,7 +51,7 @@ Use these exactly (the build styles paragraphs by them):
 | ### ⭐ 1.2 — Bonus: … | ### ⭐ 1.2 — ボーナス: … |
 | **Part 2 — Clara approves** | **パート 2 — Clara が承認する** |
 | Ask next: | 次に聞く: |
-| Day 1 / Day 2 | 1日目 / 2日目 |
+| Day 1 / Day 2 / Day 3 | 1日目 / 2日目 / 3日目 |
 
 ## The walkthrough line
 

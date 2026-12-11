@@ -1,6 +1,6 @@
 # Level 14 — Liferay AI Hub: an AI chatbot for your website (bonus)
 
-⏱ **About 45 minutes**, on your own, after the course or when you finish early · **Builds on:** Levels 6 and 7 (content to answer from), and the Clarity site and its master pages
+⏱ **About 45 minutes**, in Day 3's Level 14 block, or after the course · **Builds on:** Levels 6 and 7 (content to answer from), and the Clarity site and its master pages
 
 **What you'll build:** with **Liferay AI Hub**, a **Clarity Assistant** chatbot on every page of the public site. A visitor asks a question; the chatbot searches the site's content, and an AI writes a short answer from what it found, with its sources. You build it exactly as you would in AI Hub: a search agent, an answer agent, a chatbot that uses both, then Liferay's *Click to Chat* to put it on the site. As in the rest of the course, your agent does the setup from your prompts, and you check each step on AI Hub's screens and in Liferay.
 

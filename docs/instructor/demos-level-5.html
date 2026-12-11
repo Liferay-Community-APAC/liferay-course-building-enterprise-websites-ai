@@ -317,7 +317,7 @@ em { color: inherit; }
 </header>
 <div class="layout">
   <nav class="sidebar" aria-label="Table of contents">
-    <details class="wb-levels"><summary><span class="wb-levels-title">Demo workbook</span> <span class="wb-pos">Level 5 of 13</span></summary><a href="demos.html">Start here</a><p class="day">Day 1</p><a href="demos-kickoff.html">Kickoff</a><a href="demos-setup.html">Setup</a><a href="demos-platform.html">Capabilities</a><a href="demos-level-1.html">1 · Users and permissions</a><a href="demos-level-2.html">2 · Sites</a><a href="demos-level-3.html">3 · Pages, master pages and navigation</a><a href="demos-level-4.html">4 · Fragments and page compositions</a><a href="demos-level-5.html" class="current">5 · Design</a><a href="demos-level-6.html">6 · Content in Liferay CMS</a><p class="day">Day 2</p><a href="demos-level-7.html">7 · Displaying content</a><a href="demos-level-8.html">8 · Commerce</a><a href="demos-level-9.html">9 · Headless APIs</a><a href="demos-level-10.html">10 · Workflow and publishing</a><a href="demos-level-11.html">11 · Search</a><a href="demos-level-12.html">12 · Objects</a><a href="demos-level-13.html">13 · Personalization</a><a href="demos-operations.html">Performance tuning and maintenance</a><p class="day">Bonus</p><a href="demos-level-14.html">14 · Liferay AI Hub</a></details>
+    <details class="wb-levels"><summary><span class="wb-levels-title">Demo workbook</span> <span class="wb-pos">Level 5 of 13</span></summary><a href="demos.html">Start here</a><p class="day">Day 1</p><a href="demos-kickoff.html">Kickoff</a><a href="demos-setup.html">Setup</a><a href="demos-platform.html">Capabilities</a><a href="demos-level-1.html">1 · Users and permissions</a><a href="demos-level-2.html">2 · Sites</a><a href="demos-level-3.html">3 · Pages, master pages and navigation</a><a href="demos-level-4.html">4 · Fragments and page compositions</a><a href="demos-level-5.html" class="current">5 · Design</a><p class="day">Day 2</p><a href="demos-level-6.html">6 · Content in Liferay CMS</a><a href="demos-level-7.html">7 · Displaying content</a><a href="demos-level-8.html">8 · Commerce</a><a href="demos-level-9.html">9 · Headless APIs</a><a href="demos-level-10.html">10 · Workflow and publishing</a><p class="day">Day 3</p><a href="demos-level-11.html">11 · Search</a><a href="demos-level-12.html">12 · Objects</a><a href="demos-level-13.html">13 · Personalization</a><a href="demos-level-14.html">14 · Liferay AI Hub</a><a href="demos-operations.html">Performance tuning and maintenance</a></details>
     <input class="toc-filter" type="search" placeholder="Filter this guide&hellip;" aria-label="Filter table of contents">
     <div class="toc"><ul><li class="toc-level-2"><a href="#d112-brand-tokens-in-the-page-editor">D1.12 — Brand tokens in the page editor</a></li><li class="toc-level-2"><a href="#knowledge-check-answers">Knowledge check answers</a></li></ul></div>
   </nav>
@@ -325,7 +325,7 @@ em { color: inherit; }
     <main class="doc-content">
 <p class="wb-crumb"><a href="demos.html">Demo workbook</a> › Day 1</p>
 <h1 id="level-5-design-style-book-theme-css-favicon-and-logo">Level 5 — Design: style book, Theme CSS, favicon and logo</h1>
-<p class="wb wb-meta">⏱ <strong>45-minute block</strong> · <strong>Slides:</strong> <a href="slides/day-1.html#35">Day 1, 35–38</a> · <strong>Learners:</strong> <a href="../workbook/level-5.html">Level 5</a></p>
+<p class="wb wb-meta">⏱ <strong>50-minute block</strong> · <strong>Slides:</strong> <a href="slides/day-1.html#35">Day 1, 35–38</a> · <strong>Learners:</strong> <a href="../workbook/level-5.html">Level 5</a></p>
 <p><strong>In this block:</strong> Learners apply Clarity's brand with a style book, a Theme CSS client extension, a favicon and the logo.</p>
 <p><strong>Demos:</strong> D1.12 (3 min)</p>
 <h2 id="d112-brand-tokens-in-the-page-editor">D1.12 — Brand tokens in the page editor<a aria-hidden="true" class="heading-anchor" href="#d112-brand-tokens-in-the-page-editor" tabindex="-1">#</a></h2>
@@ -356,7 +356,7 @@ em { color: inherit; }
 <li><strong>C:</strong> Speed isn't the reason; the build refuses the mix.</li>
 <li><strong>D:</strong> The favicon is frontend too, so it shares the theme's project.</li>
 </ul>
-<p class="wb wb-ask"><strong>Ask next:</strong> How many projects will Clarity end up with by Day 2? (At least the site initializer and the theme, plus any microservice.)</p>
+<p class="wb wb-ask"><strong>Ask next:</strong> How many projects will Clarity end up with by Day 3? (At least the site initializer and the theme, plus any microservice.)</p>
 <p class="wb wb-quiz-q"><strong>Question 3.</strong> On a fresh environment, <code>clarity-site</code> is deployed before <code>clarity-theme</code>. Every page shows Classic's default look. What's the cause, and the fix?</p>
 <p class="wb wb-answer">✔ <strong>Answer: C.</strong> The binding was skipped. Deploy the theme, then the site again. The initializer binds the Theme CSS to the masters by its ERC. If that client extension isn't registered yet, the binding is skipped with only a log line, and pages fall back to the base theme. 5.3's prompt warns about this order.</p>
 <ul class="wb-list wb-quiz-why">
