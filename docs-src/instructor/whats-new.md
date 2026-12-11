@@ -8,7 +8,7 @@
 
 | Topic | Original BEWL | BEWL with AI |
 | --- | --- | --- |
-| Length | 3 days, the third a half day | 2 full days, 8:30 to 17:30 |
+| Length | 3 days, the third a half day | 3 full days, 8:30 to 17:30 |
 | How learners work | GUI steps, one click at a time | One prompt per exercise to their own AI agent, then a read-only check in Liferay's UI |
 | Platform | DXP 2026.Q1 LTS | DXP 2026.Q3.10 |
 | Starting point | Seeded Hypersonic database with a half-built site | PostgreSQL and Liferay in Docker, or without Docker as a Tomcat bundle and a local PostgreSQL; an empty instance: the agent builds everything from a business brief |

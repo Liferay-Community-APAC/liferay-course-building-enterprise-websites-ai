@@ -10,7 +10,7 @@ Hold that line in class. When a learner says "the agent did it, it works", ask t
 
 | Original BEWL | This course |
 | --- | --- |
-| 3 days (the third is a half day) | 2 full days |
+| 3 days (the third is a half day) | 3 full days |
 | GUI steps, one click at a time | One prompt per exercise, then a read-only check in the UI |
 | Seeded Hypersonic database with half-built site | PostgreSQL, in Docker or installed locally; empty instance; the agent builds everything from `context-source/` |
 | Classic Web Content and asset libraries | Liferay CMS: Spaces, content and file structures |
