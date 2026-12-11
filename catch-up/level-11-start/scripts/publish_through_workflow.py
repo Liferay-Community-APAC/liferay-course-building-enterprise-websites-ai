@@ -24,7 +24,6 @@ Usage: python3 -I scripts/publish_through_workflow.py
 import os
 import sys
 import time
-import urllib.parse
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
@@ -73,8 +72,9 @@ def normalize(text):
 
 
 def find(lr, rest, title):
-	query = urllib.parse.quote(f"title eq '{title}'", safe="")
-	matches = list(lr.items(f"{rest}/scopes/{SPACE}?filter={query}"))
+	# Match the title here rather than with ?filter=title eq '...': on a new instance that filter
+	# can find nothing for an entry the list shows, and the script would submit a second copy.
+	matches = [e for e in lr.items(f"{rest}/scopes/{SPACE}") if e.get("title") == title]
 
 	if len(matches) > 1:
 		raise SystemExit(f"  {len(matches)} entries titled {title!r}: delete the extra ones first")
@@ -183,12 +183,17 @@ def main():
 		for _ in range(20):
 			# Read it back from the Space's list, as the CMS shows it (GET by id reports the last
 			# person who acted on the entry as its creator).
+			# Right after the transition the entry can be missing from the list for a moment,
+			# while it's reindexed: that counts as not approved yet.
 			entry = find(admin, item["rest"], title)
 
-			if entry["status"]["code"] == 0:
+			if entry and entry["status"]["code"] == 0:
 				break
 
 			time.sleep(2)
+
+		if entry is None:
+			raise SystemExit("  the entry isn't in the Space's list after the transition")
 
 		print(f"  now: status {entry['status']['label']}, created by {entry['creator']['name']}")
 
