@@ -1,6 +1,6 @@
 # Setup — Your workspace, Liferay DXP and the MCP server
 
-⏱ **60-minute block** · **Slides:** [Day 1, 9–12](slides/day-1.html#9) · **Learners:** [Setup](../workbook/setup.html)
+⏱ **75-minute block** · **Slides:** [Day 1, 9–12](slides/day-1.html#9) · **Learners:** [Setup](../workbook/setup.html)
 
 **In this block:** Learners clone the course, start Liferay (Option A, Docker, or Option B, without Docker), save the admin credentials and connect their agent to the MCP server.
 

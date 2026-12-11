@@ -39,25 +39,28 @@ It follows the course, like the learners' workbook: a page per teaching block, i
 
 ## Before Day 2
 
-- [D2.3](#d23-generative-ai-in-dxp-ai-creator): an OpenAI API key you're allowed to use for demos.
-- [D2.9](#d29-a-pending-workflow-task): create the pending demo article with the prompt.
-- [D2.13](#d213-page-audit): a Google PageSpeed Insights API key and a demo environment with a public URL.
-- [D2.14](#d214-an-ai-hub-chatbot-on-the-clarity-site) (optional, bonus Level 14): Level 14 done on your demo build, and the AI Hub mock ready to start.
+- [D2.4](#d24-generative-ai-in-dxp-ai-creator): an OpenAI API key you're allowed to use for demos.
+- [D2.10](#d210-a-pending-workflow-task): create the pending demo article with the prompt.
+
+## Before Day 3
+
+- [D3.4](#d34-an-ai-hub-chatbot-on-the-clarity-site): Level 14 done on your demo build, and the AI Hub mock ready to start.
+- [D3.5](#d35-page-audit): a Google PageSpeed Insights API key and a demo environment with a public URL.
 
 ## After class
 
 - [D1.4](#d14-setup-s1-on-the-projector): put your copies of `solution-context.md` and `solution-index.yaml` back (right after the demo).
-- [D2.3](#d23-generative-ai-in-dxp-ai-creator): remove the OpenAI API key and save (right after the demo).
-- [D2.9](#d29-a-pending-workflow-task): delete the demo entry, or ask the agent to.
-- [D2.11](#d211-an-object-its-picklist-and-its-form): delete your test Contact Us entry.
-- [D2.13](#d213-page-audit): remove the PageSpeed API key and save (right after the demo).
-- [D2.14](#d214-an-ai-hub-chatbot-on-the-clarity-site): stop the AI Hub mock (`Ctrl+C` in its terminal).
+- [D2.4](#d24-generative-ai-in-dxp-ai-creator): remove the OpenAI API key and save (right after the demo).
+- [D2.10](#d210-a-pending-workflow-task): delete the demo entry, or ask the agent to.
+- [D3.2](#d32-an-object-its-picklist-and-its-form): delete your test Contact Us entry.
+- [D3.4](#d34-an-ai-hub-chatbot-on-the-clarity-site): stop the AI Hub mock (`Ctrl+C` in its terminal).
+- [D3.5](#d35-page-audit): remove the PageSpeed API key and save (right after the demo).
 
 ## Roadmap
 
 Every demo in course order. **Demo** jumps to its steps below, **Slides** opens the deck at that slide, and **Level** opens the workbook chapter learners do next (*Slides only* means a topic with no exercise, from the slides marked *Instructor only*). **Prepare** names anything to set up in the break before. Cleanup is in the [After class](#after-class) checklist.
 
-**Day 1** · 13 demos, about 68 minutes
+**Day 1** · 12 demos, about 62 minutes
 
 | Demo | Slides | Level | Minutes | Prepare |
 | --- | --- | --- | --- | --- |
@@ -73,23 +76,28 @@ Every demo in course order. **Demo** jumps to its steps below, **Slides** opens 
 | [D1.10 — Inside a master page](#d110-inside-a-master-page) | [28](slides/day-1.html#28) | [Level 3](../workbook/#level-3-pages-master-pages-and-navigation) | 4 | — |
 | [D1.11 — A fragment's configuration and code](#d111-a-fragments-configuration-and-code) | [32](slides/day-1.html#32) | [Level 4](../workbook/#level-4-fragments-and-page-compositions) | 4 | — |
 | [D1.12 — Brand tokens in the page editor](#d112-brand-tokens-in-the-page-editor) | [37](slides/day-1.html#37) | [Level 5](../workbook/#level-5-design-style-book-theme-css-favicon-and-logo) | 3 | — |
-| [D1.13 — A Space, its members and its connected site](#d113-a-space-its-members-and-its-connected-site) | [41–43](slides/day-1.html#41) | [Level 6](../workbook/#level-6-content-in-liferay-cms) | 6 | — |
 
-**Day 2** · 13 demos, about 68 minutes
+**Day 2** · 10 demos, about 48 minutes
 
 | Demo | Slides | Level | Minutes | Prepare |
 | --- | --- | --- | --- | --- |
-| [D2.1 — Mapping, not copying](#d21-mapping-not-copying) | [5](slides/day-2.html#5) | [Level 7](../workbook/#level-7-displaying-content-mapping-display-pages-and-collections) | 4 | — |
-| [D2.2 — A display page as a visitor](#d22-a-display-page-as-a-visitor) | [6](slides/day-2.html#6) | [Level 7](../workbook/#level-7-displaying-content-mapping-display-pages-and-collections) | 3 | — |
-| [D2.3 — Generative AI in DXP: AI Creator](#d23-generative-ai-in-dxp-ai-creator) | [8](slides/day-2.html#8) | Slides&nbsp;only | 6 | An OpenAI API key |
-| [D2.4 — Auto-tagging, and where AI Hub fits](#d24-auto-tagging-and-where-ai-hub-fits) | [9](slides/day-2.html#9) | Slides&nbsp;only | 4 | — |
-| [D2.5 — Collections, from Home to Site Builder](#d25-collections-from-home-to-site-builder) | [10](slides/day-2.html#10) | [Level 7](../workbook/#level-7-displaying-content-mapping-display-pages-and-collections) | 5 | — |
-| [D2.6 — The product journey](#d26-the-product-journey) | [13](slides/day-2.html#13), [15](slides/day-2.html#15) | [Level 8](../workbook/#level-8-commerce-catalog-products-and-product-pages) | 5 | — |
-| [D2.7 — The API Explorer](#d27-the-api-explorer) | [17](slides/day-2.html#17) | [Level 9](../workbook/#level-9-headless-apis-importing-legacy-data) | 5 | — |
-| [D2.8 — A batch import task](#d28-a-batch-import-task) | [18](slides/day-2.html#18) | [Level 9](../workbook/#level-9-headless-apis-importing-legacy-data) | 4 | — |
-| [D2.9 — A pending workflow task](#d29-a-pending-workflow-task) | [23](slides/day-2.html#23) | [Level 10](../workbook/#level-10-workflow-and-publishing) | 6 | A prompt that creates a pending article |
-| [D2.10 — Search, facets and a blueprint](#d210-search-facets-and-a-blueprint) | [25–27](slides/day-2.html#25) | [Level 11](../workbook/#level-11-search-job-openings-blueprints-and-events) | 8 | — |
-| [D2.11 — An object, its picklist and its form](#d211-an-object-its-picklist-and-its-form) | [31](slides/day-2.html#31), [33](slides/day-2.html#33) | [Level 12](../workbook/#level-12-objects-the-contact-us-form-and-its-follow-up) | 8 | — |
-| [D2.12 — Personalization by audience](#d212-personalization-by-audience) | [35](slides/day-2.html#35), [36](slides/day-2.html#36) | [Level 13](../workbook/#level-13-personalization-a-home-page-for-distributors) | 6 | — |
-| [D2.13 — Page Audit](#d213-page-audit) | [38](slides/day-2.html#38) | Slides&nbsp;only | 4 | A PageSpeed key and a public URL |
-| [D2.14 — An AI Hub chatbot on the Clarity site](#d214-an-ai-hub-chatbot-on-the-clarity-site) (optional) | [42–44](slides/day-2.html#42) | [Level 14](../workbook/level-14.html) (bonus) | 8 | Level 14 done, the AI Hub mock |
+| [D2.1 — A Space, its members and its connected site](#d21-a-space-its-members-and-its-connected-site) | [6–8](slides/day-2.html#6) | [Level 6](../workbook/#level-6-content-in-liferay-cms) | 6 | — |
+| [D2.2 — Mapping, not copying](#d22-mapping-not-copying) | [11](slides/day-2.html#11) | [Level 7](../workbook/#level-7-displaying-content-mapping-display-pages-and-collections) | 4 | — |
+| [D2.3 — A display page as a visitor](#d23-a-display-page-as-a-visitor) | [12](slides/day-2.html#12) | [Level 7](../workbook/#level-7-displaying-content-mapping-display-pages-and-collections) | 3 | — |
+| [D2.4 — Generative AI in DXP: AI Creator](#d24-generative-ai-in-dxp-ai-creator) | [14](slides/day-2.html#14) | Slides&nbsp;only | 6 | An OpenAI API key |
+| [D2.5 — Auto-tagging, and where AI Hub fits](#d25-auto-tagging-and-where-ai-hub-fits) | [15](slides/day-2.html#15) | Slides&nbsp;only | 4 | — |
+| [D2.6 — Collections, from Home to Site Builder](#d26-collections-from-home-to-site-builder) | [16](slides/day-2.html#16) | [Level 7](../workbook/#level-7-displaying-content-mapping-display-pages-and-collections) | 5 | — |
+| [D2.7 — The product journey](#d27-the-product-journey) | [19](slides/day-2.html#19), [21](slides/day-2.html#21) | [Level 8](../workbook/#level-8-commerce-catalog-products-and-product-pages) | 5 | — |
+| [D2.8 — The API Explorer](#d28-the-api-explorer) | [23](slides/day-2.html#23) | [Level 9](../workbook/#level-9-headless-apis-importing-legacy-data) | 5 | — |
+| [D2.9 — A batch import task](#d29-a-batch-import-task) | [24](slides/day-2.html#24) | [Level 9](../workbook/#level-9-headless-apis-importing-legacy-data) | 4 | — |
+| [D2.10 — A pending workflow task](#d210-a-pending-workflow-task) | [29](slides/day-2.html#29) | [Level 10](../workbook/#level-10-workflow-and-publishing) | 6 | A prompt that creates a pending article |
+
+**Day 3** · 5 demos, about 34 minutes
+
+| Demo | Slides | Level | Minutes | Prepare |
+| --- | --- | --- | --- | --- |
+| [D3.1 — Search, facets and a blueprint](#d31-search-facets-and-a-blueprint) | [5–7](slides/day-3.html#5) | [Level 11](../workbook/#level-11-search-job-openings-blueprints-and-events) | 8 | — |
+| [D3.2 — An object, its picklist and its form](#d32-an-object-its-picklist-and-its-form) | [11](slides/day-3.html#11), [13](slides/day-3.html#13) | [Level 12](../workbook/#level-12-objects-the-contact-us-form-and-its-follow-up) | 8 | — |
+| [D3.3 — Personalization by audience](#d33-personalization-by-audience) | [15](slides/day-3.html#15), [16](slides/day-3.html#16) | [Level 13](../workbook/#level-13-personalization-a-home-page-for-distributors) | 6 | — |
+| [D3.4 — An AI Hub chatbot on the Clarity site](#d34-an-ai-hub-chatbot-on-the-clarity-site) | [17–19](slides/day-3.html#17) | [Level 14](../workbook/level-14.html) (bonus) | 8 | Level 14 done, the AI Hub mock |
+| [D3.5 — Page Audit](#d35-page-audit) | [21](slides/day-3.html#21) | Slides&nbsp;only | 4 | A PageSpeed key and a public URL |

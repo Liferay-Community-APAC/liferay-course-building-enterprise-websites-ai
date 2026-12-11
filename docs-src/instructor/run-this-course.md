@@ -7,10 +7,10 @@
 | Material | What it's for | Where |
 | --- | --- | --- |
 | Workbook | What learners follow: Setup, 13 levels and a bonus, each exercise a prompt with acceptance criteria | [Workbook](../workbook/) |
-| Instructor guide | How to run the two days: the first 30 minutes, the hands-on blocks, catching up, troubleshooting | [Instructor guide](index.html) |
-| Schedule | Both days block by block, linked to the workbook, slides and demos | [Schedule](schedule.html) |
-| Slides | Two decks with speaker notes and a presenter view | [Day 1](slides/day-1.html), [Day 2](slides/day-2.html) |
-| Demo workbook | The 26 demos to run on the projector, with knowledge check answers | [Demos](demos.html) |
+| Instructor guide | How to run the three days: the first 30 minutes, the hands-on blocks, catching up, troubleshooting | [Instructor guide](index.html) |
+| Schedule | All three days block by block, linked to the workbook, slides and demos | [Schedule](schedule.html) |
+| Slides | Three decks, one per day, with speaker notes and a presenter view | [Day 1](slides/day-1.html), [Day 2](slides/day-2.html), [Day 3](slides/day-3.html) |
+| Demo workbook | The 27 demos to run on the projector, with knowledge check answers | [Demos](demos.html) |
 | Catch-up kits | The solution up to Levels 4, 7, 10 and 12, for learners who fall behind | `catch-up/` in the repository |
 | Reference tests | One Playwright test per acceptance criterion, to check your build or a learner's | `instructor/tests/e2e/` in the repository |
 | What's new | A one-page comparison with the original BEWL, for colleagues and managers | [What's new](whats-new.html) |

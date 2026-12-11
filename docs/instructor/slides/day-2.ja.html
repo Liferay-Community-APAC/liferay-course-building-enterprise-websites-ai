@@ -18,26 +18,25 @@
 <section id="1" class="slide title">
   <p class="kicker">Liferay イネーブルメント · 講師用スライド</p>
   <h1>Liferay と AI で構築するエンタープライズ Web サイト</h1>
-  <p class="subtitle">2日目：表示、販売、ガバナンス、パーソナライゼーション</p>
-  <p class="meta"><span>Liferay DXP 2026.Q3.10</span><span>レベル 7〜13</span></p>
+  <p class="subtitle">2日目：コンテンツ、表示、販売、ガバナンス</p>
+  <p class="meta"><span>Liferay DXP 2026.Q3.10</span><span>レベル 6〜10</span></p>
   <aside class="notes">
-    <p>皆さん、おかえりなさい。まず最初に、受講者に自分で Liferay を起動し、新しいエージェントセッションを開いてもらいます。これで MCP サーバーが起動中のインスタンスに接続されます。昨日レベル 6 を終えた人を確認してください。終えていない人は、次のスライドにあるキャッチアップの開始地点に進みます。よくある質問は、昨日のエージェントセッションを再利用できるかというものです。新しいセッションを開始してください。プロジェクトの内容はコンテキストファイルが引き継ぎます。</p>
+    <p>皆さん、おかえりなさい。まず最初に、受講者に自分で Liferay を起動し、新しいエージェントセッションを開いてもらいます。これで MCP サーバーが起動中のインスタンスに接続されます。昨日レベル 5 を終えた人を確認してください。終えていない人は、次のスライドにあるキャッチアップの開始地点に進みます。よくある質問は、昨日のエージェントセッションを再利用できるかというものです。新しいセッションを開始してください。プロジェクトの内容はコンテキストファイルが引き継ぎます。</p>
   </aside>
 </section>
 
 <section id="2" class="slide takeaways">
   <p class="kicker">振り返り</p>
   <h2>1日目を終えた Clarity の現状</h2>
-  <ul class="tiles">
+  <ul class="tiles five">
     <li><b>人</b>7 つのペルソナ、5 つのユーザーグループ、6 つのロール</li>
     <li><b>サイト</b>設定済みの公開サイトと、空の代理店ポータル</li>
     <li><b>コードで管理する構成</b>サイトイニシャライザー内のページ、2 つのマスター、4 つのメニュー</li>
     <li><b>コンポーネント</b>Clarity Components フラグメント、Home と FAQ のワイヤーフレーム</li>
     <li><b>ブランド</b>全ページに Clarity Theme の CSS、ファビコン、ロゴ</li>
-    <li><b>コンテンツ</b>5 つのスペース、7 つのストラクチャー、ボキャブラリー、実際のコンテンツ</li>
   </ul>
   <aside class="notes">
-    <p>現在できあがっているものを順に説明し、受講者の 1 人に Guest として Home ページをプロジェクターに映してもらいます。まだ空のもの、つまり Home ページの画像と Helpful Articles、FAQ の質問、アナウンスバーを指摘してください。これらはレベル 7 で埋めます。受講者に solution-index.yaml を開いてもらいます。R1〜R6 が完了しているはずです。自分のページが講師のものとまったく同じになっているかという質問がよく出ますが、確認手順が通れば同じである必要はありません。</p>
+    <p>現在できあがっているものを順に説明し、受講者の 1 人に Guest として Home ページをプロジェクターに映してもらいます。Clarity のヘッダー、メニュー、ブランドがあり、ワイヤーフレームはまだ空です。コンテンツがどこから来るかを指摘してください。今朝のレベル 6 で Liferay CMS に入れ、レベル 7 でページに取り込みます。受講者に solution-index.yaml を開いてもらいます。R1〜R5 が完了しているはずです。自分のページが講師のものとまったく同じになっているかという質問がよく出ますが、確認手順が通れば同じである必要はありません。</p>
   </aside>
 </section>
 
@@ -46,35 +45,215 @@
   <h2>キャッチアップと今日の予定</h2>
   <div class="split even">
     <ul class="bullets">
-      <li>レベルは連続：レベル 7 にはレベル 6 の完了が必要</li>
+      <li>レベルは連続：レベル 6 にはレベル 5 の完了が必要</li>
       <li>プロンプトは冪等：再実行しても安全</li>
-      <li>遅れている？ <code>catch-up/day-2-start/</code> で約 10 分</li>
-      <li>レベル 7 の準備完了：Liferay CMS に 5 つのスペースと Clarity のストラクチャーが表示される</li>
+      <li>遅れている？ <code>catch-up/level-6-start/</code> で約 10 分</li>
+      <li>レベル 6 の準備完了：Home に Clarity のヘッダー、メニュー、ブランドが表示される</li>
     </ul>
     <ol class="agenda">
       <li><span class="time">8:30</span><span class="what"><b>振り返り</b> <span>· キャッチアップ</span></span><span class="tag talk">講義</span></li>
-      <li><span class="time">8:45</span><span class="what"><b>レベル 7</b> <span>· コンテンツの表示</span></span><span class="tag">ハンズオン</span></li>
+      <li><span class="time">8:45</span><span class="what"><b>レベル 6</b> <span>· Liferay CMS</span></span><span class="tag">ハンズオン</span></li>
       <li class="pause"><span class="time">10:15</span><span class="what">休憩</span><span></span></li>
-      <li><span class="time">10:30</span><span class="what"><b>レベル 8</b> <span>· コマース</span></span><span class="tag">ハンズオン</span></li>
-      <li><span class="time">11:30</span><span class="what"><b>レベル 9</b> <span>· ヘッドレス API</span></span><span class="tag">ハンズオン</span></li>
-      <li class="pause"><span class="time">12:25</span><span class="what">昼食</span><span></span></li>
-      <li><span class="time">13:25</span><span class="what"><b>レベル 10</b> <span>· ワークフローと公開</span></span><span class="tag">ハンズオン</span></li>
-      <li><span class="time">14:15</span><span class="what"><b>レベル 11</b> <span>· 検索</span></span><span class="tag">ハンズオン</span></li>
-      <li class="pause"><span class="time">15:10</span><span class="what">休憩</span><span></span></li>
-      <li><span class="time">15:25</span><span class="what"><b>レベル 12</b> <span>· オブジェクト</span></span><span class="tag">ハンズオン</span></li>
-      <li><span class="time">16:25</span><span class="what"><b>レベル 13</b> <span>· パーソナライゼーション</span></span><span class="tag">ハンズオン</span></li>
-      <li><span class="time">17:00</span><span class="what"><b>パフォーマンス</b> <span>· チューニングと保守</span></span><span class="tag talk">講義</span></li>
-      <li><span class="time">17:15</span><span class="what"><b>締めくくり</b> <span>· 認定、フィードバック</span></span><span class="tag talk">講義</span></li>
+      <li><span class="time">10:30</span><span class="what"><b>レベル 7</b> <span>· コンテンツの表示</span></span><span class="tag">ハンズオン</span></li>
+      <li class="pause"><span class="time">12:15</span><span class="what">昼食</span><span></span></li>
+      <li><span class="time">13:15</span><span class="what"><b>レベル 8</b> <span>· コマース</span></span><span class="tag">ハンズオン</span></li>
+      <li><span class="time">14:30</span><span class="what"><b>レベル 9</b> <span>· ヘッドレス API</span></span><span class="tag">ハンズオン</span></li>
+      <li class="pause"><span class="time">15:40</span><span class="what">休憩</span><span></span></li>
+      <li><span class="time">15:55</span><span class="what"><b>レベル 10</b> <span>· ワークフローと公開</span></span><span class="tag">ハンズオン</span></li>
+      <li><span class="time">17:15</span><span class="what"><b>まとめ</b> <span>· 質問</span></span><span class="tag talk">講義</span></li>
     </ol>
   </div>
   <aside class="notes">
-    <p>右側の予定はスケジュールの 2日目です。レベル 7 の前に、受講者の Liferay CMS ホームのサイドバーに 5 つのスペースが表示され、ストラクチャーごとに Quick Action（クイックアクション）があることを確認します。キャッチアップフォルダーには、レベル 6 終了時点までの解答が入っています。サイトイニシャライザー、テーマプロジェクト、そしてユーザー、スペース、ストラクチャー、コンテンツを作成するスクリプトです。必要な受講者にはその README の手順を渡し、10 分後に様子を確認してください。キャッチアップを使うと何か失うものがあるかと受講者から質問されます。省略するのはそのレベルの構築作業であって概念ではなく、確認手順はその結果に対しても機能します。</p>
+    <p>右側の予定はスケジュールの 2日目です。レベル 6 の前に、受講者の Home ページには Clarity のヘッダー、メニュー、ブランドが表示され、Liferay CMS にはまだ Clarity のスペースがありません。キャッチアップフォルダーには、レベル 5 終了時点までの解答が入っています。サイトイニシャライザー、テーマプロジェクト、そしてユーザーとサイトを作成するスクリプトです。必要な受講者にはその README の手順を渡し、10 分後に様子を確認してください。キャッチアップを使うと何か失うものがあるかと受講者から質問されます。省略するのはそのレベルの構築作業であって概念ではなく、確認手順はその結果に対しても機能します。</p>
   </aside>
 </section>
 
-<!-- ===== Block: Level 7 (slides 4–9) ===== -->
+<!-- ===== Block: Level 6 (slides 4–9) ===== -->
 
 <section id="4" class="slide context clarity">
+  <p class="kicker">レベル 6 · ビジネスケース</p>
+  <h2>コンテンツは一度書けば、どこでも使える</h2>
+  <div class="cols">
+    <div class="col">
+      <div class="banner"><img src="assets/photos/l6-content.jpg" alt="開いた本の上に置かれたべっ甲柄の眼鏡"></div>
+      <h3>Clarity に必要なこと</h3>
+      <ul>
+        <li>記事、FAQ、お知らせ、経営陣のプロフィール、求人情報、イベント</li>
+        <li>各チームが自分のコンテンツを所有：Marketing、HR、Events</li>
+        <li>トピック別に整理され、複数のサイトで再利用できるコンテンツ</li>
+      </ul>
+    </div>
+    <div class="col alt">
+      <h3>Liferay の答え</h3>
+      <ul>
+        <li>Liferay CMS のスペース、チームごとに 1 つ、それぞれにメンバー</li>
+        <li>コンテンツの種類ごとに定義するコンテンツとファイルのストラクチャー</li>
+        <li>ボキャブラリーとカテゴリー、サイトに接続されたスペース</li>
+      </ul>
+    </div>
+  </div>
+  <div class="biz-foot">
+    <span class="req">R6</span>
+    <p><b>対象者：</b>Clara Murphy と Christian Carter（Marketing）、Harper Roberts（HR）</p>
+    <p><b>完了条件：</b>HR が自分のスペースで求人情報を管理し、公開サイトにそれが表示される。</p>
+  </div>
+  <aside class="notes">
+    <p>Clarity のコンテンツは散らばっていました。ページにコピーされ、誰が責任を持つのかもはっきりしませんでした。このレベルでは、各チームに自分のスペースを持たせ、コンテンツの一貫性を保つストラクチャーと、サイトでコンテンツをグループ化するためのカテゴリーを用意します。受講者に、自分の組織では FAQ のコンテンツを誰が管理しているかを尋ねてください。スペースのコンテンツは一度書けば、今日は公開サイトに、明日は販売代理店ポータルに表示できる、という点を指摘してください。</p>
+  </aside>
+</section>
+
+<section id="5" class="slide compare">
+  <p class="kicker">Liferay CMS</p>
+  <h2>2 つのコンテンツ管理システム</h2>
+  <div class="split even">
+    <div class="cols one">
+      <div class="col">
+        <h3>Liferay CMS</h3>
+        <ul>
+          <li>コンテンツはスペースに置かれ、どのサイトにも依存しない</li>
+          <li>1 つのスペースから多くのサイトやチャネルに配信できる</li>
+          <li>技術者でない作成者やマーケティング向け</li>
+        </ul>
+      </div>
+      <div class="col alt">
+        <h3>Classic CMS</h3>
+        <ul>
+          <li>コンテンツは作成元のサイトまたはアセットライブラリに置かれる</li>
+          <li>Web コンテンツのストラクチャーとテンプレート</li>
+          <li>パワーユーザーとサイト管理者向け</li>
+        </ul>
+      </div>
+    </div>
+    <figure class="shot"><div class="frame"><img src="assets/shots/cms-home.png" alt="Liferay CMS のホーム：Welcome, Clarity、各コンテンツストラクチャーのクイックアクション、サイドバーに 5 つのスペース"></div><figcaption>Liferay CMS のホーム：ストラクチャーごとのクイックアクション、サイドバーにスペース</figcaption></figure>
+  </div>
+  <p class="vs-note">どちらも同梱され、並行して動作します。このコースでは一貫して Liferay CMS を使います。スペースがアセットライブラリに、コンテンツストラクチャーが Web コンテンツストラクチャーに代わります。</p>
+  <aside class="notes">
+    <p>これは 2 つの別々のシステムで、1 つを名前だけ変えたものではありません。どちらを土台にするかはデフォルトではなく、判断すべき事柄です。Clarity のコンテンツチームは技術者ではなく、複数のプロパティにまたがって作業し、レビュープロセスに従っているので、Liferay CMS が適しています。Liferay は 2026.Q1 で Web Content、Blogs、Documents and Media、Asset Libraries を Liferay CMS に移行するためにメンテナンスモードに移したので、このコースでは Liferay CMS だけを使って構築します。受講者から Classic CMS はなくなるのかと質問されたら、現在提供されている内容に沿って答えてください。今も並行して動作しますが、メンテナンスモードなので、新しいプロジェクトは Liferay CMS で始めます。</p>
+  </aside>
+</section>
+
+<section id="6" class="slide bullets clarity">
+  <p class="kicker">Liferay CMS</p>
+  <h2>スペース</h2>
+  <div class="split even">
+    <ul class="bullets">
+      <li>スペースは、どのサイトにも属さないコンテンツリポジトリ</li>
+      <li>スペースをサイトに接続すると、そのコンテンツをサイトに表示できる</li>
+      <li>各スペースが独自のメンバー、フォルダー、ストラクチャー、カテゴリーを持つ</li>
+      <li>スペースロールはサイトロールに権限を上乗せする</li>
+      <li>Clarity：Marketing、Branding、HR、Events、Products</li>
+    </ul>
+    <div class="diagram">
+      <svg viewBox="0 0 520 400" role="img" aria-label="Marketing、HR、Events などのスペースはそれぞれ独自のメンバー、フォルダー、ストラクチャーを持ち、Clarity の公開サイトに接続しています。スペースは別のサイトやチャネルにも接続できます。">
+        <defs><marker id="ah35" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0B5FFF"/></marker></defs>
+        <rect class="box cyan" x="10" y="10" width="200" height="74" rx="10"/>
+        <text class="t" x="110" y="40" text-anchor="middle">Marketing</text>
+        <text class="s" x="110" y="62" text-anchor="middle" textLength="186" lengthAdjust="spacingAndGlyphs">メンバー、フォルダー、ストラクチャー</text>
+        <path class="edge" d="M210,47 L298,150" marker-end="url(#ah35)"/>
+        <rect class="box cyan" x="10" y="100" width="200" height="74" rx="10"/>
+        <text class="t" x="110" y="130" text-anchor="middle">HR</text>
+        <text class="s" x="110" y="152" text-anchor="middle" textLength="186" lengthAdjust="spacingAndGlyphs">メンバー、フォルダー、ストラクチャー</text>
+        <path class="edge" d="M210,137 L298,147" marker-end="url(#ah35)"/>
+        <rect class="box cyan" x="10" y="190" width="200" height="74" rx="10"/>
+        <text class="t" x="110" y="220" text-anchor="middle">Events</text>
+        <text class="s" x="110" y="242" text-anchor="middle" textLength="186" lengthAdjust="spacingAndGlyphs">メンバー、フォルダー、ストラクチャー</text>
+        <path class="edge" d="M210,227 L298,150" marker-end="url(#ah35)"/>
+        <rect class="box dashed" x="10" y="280" width="200" height="56" rx="10"/>
+        <text class="t" x="110" y="304" text-anchor="middle">Branding、Products</text>
+        <text class="s" x="110" y="324" text-anchor="middle">同じパターン</text>
+        <rect class="box clarity" x="300" y="100" width="210" height="96" rx="10"/>
+        <text class="t" x="405" y="132" text-anchor="middle">Clarity Public</text>
+        <text class="t" x="405" y="152" text-anchor="middle">Enterprise Website</text>
+        <text class="s" x="405" y="176" text-anchor="middle">スペースのコンテンツを表示</text>
+        <text class="lbl" x="238" y="163" text-anchor="middle">接続</text>
+        <rect class="box dashed" x="300" y="280" width="210" height="56" rx="10"/>
+        <text class="t" x="405" y="304" text-anchor="middle">別のサイト</text>
+        <text class="s" x="405" y="324" text-anchor="middle">またはチャネル（今後）</text>
+        <path class="edge muted" d="M210,240 L298,300" marker-end="url(#ah35)"/>
+        <text class="s" x="10" y="376">スペースとサイトは多対多</text>
+      </svg>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>1 つのスペースを多くのサイトに、1 つのサイトを多くのスペースに接続できるので、コンテンツは作成された場所に縛られません。6.1 では、エージェントがこのリリースで Liferay が提供するスペースロールを一覧にし、管理者とメンバーにどれを選んだかを伝えます。Global Menu、CMS と進み、スペースの設定で Members と Connected Sites を表示するデモをしてください。後でよくある問題は、ページのコンテンツが管理者には表示されるのに Guest には表示されないというものです。原因は、スペースがサイトに接続されていないか、Guest がコンテンツを閲覧できないことです。</p>
+  </aside>
+</section>
+
+<section id="7" class="slide bullets">
+  <p class="kicker">Liferay CMS</p>
+  <h2>コンテンツとファイルのストラクチャー</h2>
+  <div class="split">
+    <ul class="bullets">
+      <li>ストラクチャーは、1 種類のコンテンツのスキーマ</li>
+      <li>コンテンツストラクチャー：フィールド、バリデーション、リレーションシップ</li>
+      <li>ファイルストラクチャーは必須のファイルとそのメタデータを追加</li>
+      <li>各ストラクチャーは、それを使うスペースに限定する</li>
+      <li>公開すると REST と GraphQL の API が生成される</li>
+    </ul>
+    <figure class="shot"><div class="frame"><img src="../../screenshots/6-2-structures.png" alt="Liferay CMS、Content Structures：Marketing に Article、FAQ、Announcement、Leadership Profile、HR に Job Listing、組み込みのストラクチャーと並んで表示"></div><figcaption>6.2 完了後の CMS → Content Structures：それぞれ自分のスペースに限定</figcaption></figure>
+  </div>
+  <aside class="notes">
+    <p>Clarity には 7 つのストラクチャーが必要です。Article、FAQ、Announcement、Leadership Profile、Job Listing、Event Information、そして Event Image ファイルストラクチャーです。すべてのフィールドに外部参照コードを付け、プロンプトで REST パスを尋ねるので、受講者は生成された API をすぐに確認できます。CMS、Structures、Event Information と進み、そのフィールドと、Events だけが使えることを見せるデモをしてください。受講者からはなぜストラクチャーにタイトルフィールドが必要なのかと質問されます。一覧やコレクションでのエントリの表示タイトルになるからです。</p>
+  </aside>
+</section>
+
+<section id="8" class="slide compare">
+  <p class="kicker">Liferay CMS</p>
+  <h2>カテゴリーかタグか</h2>
+  <div class="cols">
+    <div class="col">
+      <h3>カテゴリー</h3>
+      <ul>
+        <li>ボキャブラリーでグループ化、入れ子にできる</li>
+        <li>管理者が定義し、作成者が付ける</li>
+        <li>ナビゲーション、ファセット、動的コレクションを動かす</li>
+      </ul>
+    </div>
+    <div class="col alt">
+      <h3>タグ</h3>
+      <ul>
+        <li>作成者がその場で作成</li>
+        <li>非公式な、皆で付けるラベル</li>
+        <li>検索と発見に役立つ</li>
+      </ul>
+    </div>
+  </div>
+  <div class="chip-groups">
+    <div><h4>FAQ · Marketing</h4><div class="chips"><span class="chip">Pricing and Ordering</span><span class="chip">Products and Services</span><span class="chip">Retail Partners</span><span class="chip">Returns and Exchanges</span></div></div>
+    <div><h4>Articles · Marketing</h4><div class="chips"><span class="chip">Innovation</span><span class="chip">Industry</span><span class="chip">Style</span></div></div>
+    <div><h4>Region · HR</h4><div class="chips"><span class="chip">Asia Pacific</span><span class="chip">Europe</span><span class="chip">Latin America</span><span class="chip">North America</span></div></div>
+    <div><h4>Location · HR</h4><div class="chips"><span class="chip">Brazil, Recife</span><span class="chip">Ireland, Dublin</span><span class="chip">Japan, Tokyo</span><span class="chip">Spain, Madrid</span><span class="chip">Remote</span><span class="chip sub">+ 他 9 件</span></div></div>
+    <div><h4>Job Positions · HR</h4><div class="chips"><span class="chip">Customer Service</span><span class="chip">Optical Engineers</span><span class="chip">Product Designers</span><span class="chip sub">+ 他 8 件</span></div></div>
+  </div>
+  <aside class="notes">
+    <p>閲覧にはカテゴリー、検索にはタグが向いており、ほとんどのサイトには両方が必要です。FAQ のボキャブラリーは 休憩のあとのレベル 7 で 4 つの FAQ コレクションを動かし、HR のボキャブラリーは求人検索のファセットを動かします。HR スペースの Categories で、Location ボキャブラリーの 14 個のカテゴリーを見せるデモをしてください。受講者からはボキャブラリーはサイトにあるのかと質問されます。ここでは、それを使うスペースにあります。</p>
+  </aside>
+</section>
+
+<section id="9" class="slide challenge">
+  <p class="kicker">チャレンジタイム</p>
+  <h2>レベル 6：Liferay CMS のコンテンツ</h2>
+  <p class="source">ワークブック：レベル 6 · 元の BEWL チャレンジ 9、10、11、14 · 要件 R6</p>
+  <div class="split">
+    <ol class="exercises">
+      <li><span class="id">6.1</span><span>スペースとそのメンバーを作成</span></li>
+      <li><span class="id">6.2</span><span>Clarity のコンテンツストラクチャーをモデリング</span></li>
+      <li><span class="id">6.3</span><span>ボキャブラリーを作成</span></li>
+      <li><span class="id">6.4</span><span>再実行可能なスクリプトで Clarity のコンテンツとファイルを読み込む</span></li>
+      <li class="check"><span class="id">🧠</span><span>ナレッジチェック：3 問を各自で解き、その後一緒に答え合わせ</span></li>
+      <li class="bonus"><span class="id">6.5</span><span>ボーナス：イベントとその画像を関連付ける</span></li>
+    </ol>
+    <figure class="shot"><div class="frame"><img src="../../screenshots/6-4-contents.png" alt="Liferay CMS、Contents。Events、Job Listings、Leadership、Announcements、FAQ、Articles のフォルダー"></div><figcaption>6.4 完了後の CMS → Contents：コンテンツの種類ごとに 1 フォルダー</figcaption></figure>
+  </div>
+  <p class="verify"><b>確認の習慣：</b>CMS で各スペースのメンバーと接続サイトを確認し、Christian になりすまして（Marketing と Events のみ）、FAQ、求人情報、ファイルの数をブリーフと照合する。</p>
+  <aside class="notes">
+    <p>6.1 となりすましの確認をデモしてください。Christian には Marketing と Events が見え、HR は見えません。6.4 では、エージェントが何百もの呼び出しを手作業で発行する代わりに scripts/ に小さなスクリプトを書きます。外部参照コードでアップサートするので、再実行できます。レベル 7 以降はすべてこれに依存します。終わらなかった人は、休憩中に catch-up/level-7-start を適用します。受講者からはカテゴリー付けをどう確認するのかと質問されます。FAQ エントリを開いて Categorization サイドパネルを確認し、保存せずに閉じてください。ブロックの最後はナレッジチェックで締めくくります。受講者は最後のプロンプトの実行中に回答し、その後 5 分ほどかけて答え合わせをします。答え、他の選択肢が誤りである理由、フォローアップの質問は <a href="../demos-level-6.html#knowledge-check-answers">レベル 6 のデモページ</a>の末尾にあります。</p>
+  </aside>
+</section>
+
+<!-- ===== Block: Level 7 (slides 10–16) ===== -->
+
+<section id="10" class="slide context clarity">
   <p class="kicker">レベル 7 · ビジネスケース</p>
   <h2>自動で更新されるページ</h2>
   <div class="cols">
@@ -102,11 +281,11 @@
     <p><b>完了条件：</b>新しい FAQ が、ページを編集せずにそのトピックの下に表示される。</p>
   </div>
   <aside class="notes">
-    <p>ゴール 1 と要件 R7 です。ハードコードしたコピーではなく、コレクションのコンテンツを表示するページです。昨日はコンテンツをスペースに入れました。今日はページがそれを取り込みます。ビジネス上のメリットは、誰かがテキストをページにコピーするのではなく、マーケティングがコンテンツを公開すればサイトが自動で更新されることです。会社の住所や返品ポリシーが現在何か所にコピーされているか、会場に問いかけてみてください。</p>
+    <p>ゴール 1 と要件 R7 です。ハードコードしたコピーではなく、コレクションのコンテンツを表示するページです。今朝はコンテンツをスペースに入れました。ここからはページがそれを取り込みます。ビジネス上のメリットは、誰かがテキストをページにコピーするのではなく、マーケティングがコンテンツを公開すればサイトが自動で更新されることです。会社の住所や返品ポリシーが現在何か所にコピーされているか、会場に問いかけてみてください。</p>
   </aside>
 </section>
 
-<section id="5" class="slide bullets">
+<section id="11" class="slide bullets">
   <p class="kicker">コンテンツの表示</p>
   <h2>コンテンツはコピーせずマッピングする</h2>
   <div class="diagram">
@@ -139,7 +318,7 @@
   </aside>
 </section>
 
-<section id="6" class="slide bullets clarity">
+<section id="12" class="slide bullets clarity">
   <p class="kicker">コンテンツの表示</p>
   <h2>表示ページテンプレート</h2>
   <div class="split">
@@ -156,7 +335,7 @@
   </aside>
 </section>
 
-<section id="7" class="slide compare">
+<section id="13" class="slide compare">
   <p class="kicker">コンテンツの表示</p>
   <h2>手動コレクションと動的コレクション</h2>
   <div class="diagram">
@@ -187,11 +366,11 @@
   </div>
   <p class="vs-note">Collection Display は、どのコレクションでもどのフラグメントでも表示できます。複雑なテンプレートには今も Asset Publisher が適しています。</p>
   <aside class="notes">
-    <p>図を左から右へ説明します。ルールまたは手作業の選択でコレクションが埋まり、表示コンポーネントがそれを表示します。このリリースには手動コレクションを書き込む API がないため、このコースのコレクションはすべて動的です。ボーナス 7.6 では、受講者が手動コレクション Editor's Picks を手作業で作成します。コレクションは選択と表示を分離するので、1 つのコレクションをいくつもの方法で表示できます。Helpful Articles は Home と FAQ の両方で Clarity Cards として表示されます。複雑な FreeMarker テンプレートのために Asset Publisher がまだ必要な場合でも、選択にはコレクションを使ってください。コレクションプロバイダーはストラクチャーの公開時にも作成され、2日目の午後には検索ブループリントがその 1 つになります。FAQ になぜ 4 つのコレクションが必要なのかと受講者から質問されます。FAQ の各セクションがそれぞれのカテゴリーでフィルタリングしているからです。</p>
+    <p>図を左から右へ説明します。ルールまたは手作業の選択でコレクションが埋まり、表示コンポーネントがそれを表示します。このリリースには手動コレクションを書き込む API がないため、このコースのコレクションはすべて動的です。ボーナス 7.6 では、受講者が手動コレクション Editor's Picks を手作業で作成します。コレクションは選択と表示を分離するので、1 つのコレクションをいくつもの方法で表示できます。Helpful Articles は Home と FAQ の両方で Clarity Cards として表示されます。複雑な FreeMarker テンプレートのために Asset Publisher がまだ必要な場合でも、選択にはコレクションを使ってください。コレクションプロバイダーはストラクチャーの公開時にも作成され、3日目には検索ブループリントがその 1 つになります。FAQ になぜ 4 つのコレクションが必要なのかと受講者から質問されます。FAQ の各セクションがそれぞれのカテゴリーでフィルタリングしているからです。</p>
   </aside>
 </section>
 
-<section id="8" class="slide bullets photo" data-instructor>
+<section id="14" class="slide bullets photo" data-instructor>
   <p class="kicker">Liferay DXP の AI · 元のチャレンジ 13</p>
   <h2>DXP に組み込まれた生成 AI</h2>
   <ul class="bullets">
@@ -207,7 +386,7 @@
   </aside>
 </section>
 
-<section id="9" class="slide bullets" data-instructor>
+<section id="15" class="slide bullets" data-instructor>
   <p class="kicker">Liferay DXP の AI</p>
   <h2>自動タグ付けと AI Hub</h2>
   <ul class="bullets">
@@ -252,7 +431,7 @@
   </aside>
 </section>
 
-<section id="10" class="slide challenge">
+<section id="16" class="slide challenge">
   <p class="kicker">チャレンジの時間</p>
   <h2>レベル 7：コンテンツの表示</h2>
   <p class="source">ワークブック：レベル 7 · 元の BEWL チャレンジ 12 と 15 · 要件 R3、R7</p>
@@ -273,9 +452,9 @@
   </aside>
 </section>
 
-<!-- ===== Block: Level 8 (slides 10–13) ===== -->
+<!-- ===== Block: Level 8 (slides 17–21) ===== -->
 
-<section id="11" class="slide context clarity">
+<section id="17" class="slide context clarity">
   <p class="kicker">レベル 8 · ビジネスケース</p>
   <h2>カタログを見せ、購入者を営業へつなぐ</h2>
   <div class="cols">
@@ -307,7 +486,7 @@
   </aside>
 </section>
 
-<section id="12" class="slide bullets">
+<section id="18" class="slide bullets">
   <p class="kicker">コマース</p>
   <h2>カタログ、商品、チャネル</h2>
   <div class="diagram">
@@ -343,7 +522,7 @@
   </aside>
 </section>
 
-<section id="13" class="slide compare">
+<section id="19" class="slide compare">
   <p class="kicker">コマース</p>
   <h2>商品ページか、商品の表示ページテンプレートか</h2>
   <div class="cols">
@@ -367,11 +546,11 @@
     <figure class="shot"><div class="frame"><img src="../../screenshots/8-5-product.png" alt="Product Details 表示ページ上の Classic Aviator Sunglasses：名前、SKU、説明、Contact Sales、仕様" style="max-height:12em"></div><figcaption>詳細ページ（PDP）：表示ページテンプレートによる 1 商品</figcaption></figure>
   </div>
   <aside class="notes">
-    <p>2 枚のスクリーンショットは Clarity の一覧ページ（PLP）と詳細ページ（PDP）で、どちらも SEO にとって重要です。Clarity は両方の考え方を使っています。検索ウィジェットとウィジェットテンプレートでカテゴリーを表示する Product List ページと、各商品用の Product Details 表示ページテンプレートです。商品一覧ページは実質的に、あらかじめフィルターを適用した検索ページであり、今日の午後の検索ブロックにつながります。Products ページのカテゴリーカードとそのウィジェットテンプレートをデモしてください。受講者からは「そもそもなぜウィジェットテンプレートを使うのか」と質問されます。Commerce Categories Navigation ウィジェットでベントーレイアウトにするには、ウィジェットテンプレートが必要だからです。</p>
+    <p>2 枚のスクリーンショットは Clarity の一覧ページ（PLP）と詳細ページ（PDP）で、どちらも SEO にとって重要です。Clarity は両方の考え方を使っています。検索ウィジェットとウィジェットテンプレートでカテゴリーを表示する Product List ページと、各商品用の Product Details 表示ページテンプレートです。商品一覧ページは実質的に、あらかじめフィルターを適用した検索ページであり、3日目の検索ブロックにつながります。Products ページのカテゴリーカードとそのウィジェットテンプレートをデモしてください。受講者からは「そもそもなぜウィジェットテンプレートを使うのか」と質問されます。Commerce Categories Navigation ウィジェットでベントーレイアウトにするには、ウィジェットテンプレートが必要だからです。</p>
   </aside>
 </section>
 
-<section id="14" class="slide bullets clarity">
+<section id="20" class="slide bullets clarity">
   <p class="kicker">Clarity のケース</p>
   <h2>注文を受けないストアフロント</h2>
   <div class="split">
@@ -389,7 +568,7 @@
   </aside>
 </section>
 
-<section id="15" class="slide challenge">
+<section id="21" class="slide challenge">
   <p class="kicker">チャレンジタイム</p>
   <h2>レベル 8：コマース</h2>
   <p class="source">ワークブック：レベル 8 · 元の BEWL チャレンジ 16 · 要件 R8</p>
@@ -410,9 +589,9 @@
   </aside>
 </section>
 
-<!-- ===== Block: Level 9 (slides 14–16) ===== -->
+<!-- ===== Block: Level 9 (slides 22–25) ===== -->
 
-<section id="16" class="slide context clarity">
+<section id="22" class="slide context clarity">
   <p class="kicker">レベル 9 · ビジネスケース</p>
   <h2>既存コンテンツを安全に移行する</h2>
   <div class="cols">
@@ -444,7 +623,7 @@
   </aside>
 </section>
 
-<section id="17" class="slide bullets">
+<section id="23" class="slide bullets">
   <p class="kicker">ヘッドレス API</p>
   <h2>エージェントの操作はすべてこれを経由していた</h2>
   <div class="diagram">
@@ -486,7 +665,7 @@
   </aside>
 </section>
 
-<section id="18" class="slide bullets clarity">
+<section id="24" class="slide bullets clarity">
   <p class="kicker">ヘッドレス API</p>
   <h2>レガシーデータのバッチインポート</h2>
   <div class="split">
@@ -503,7 +682,7 @@
   </aside>
 </section>
 
-<section id="19" class="slide challenge">
+<section id="25" class="slide challenge">
   <p class="kicker">チャレンジタイム</p>
   <h2>レベル 9：ヘッドレス API</h2>
   <p class="source">ワークブック：レベル 9 · 元の BEWL チャレンジ 17 · 要件 R9</p>
@@ -522,9 +701,9 @@
   </aside>
 </section>
 
-<!-- ===== Block: Level 10 (slides 17–19) ===== -->
+<!-- ===== Block: Level 10 (slides 26–29) ===== -->
 
-<section id="20" class="slide context clarity">
+<section id="26" class="slide context clarity">
   <p class="kicker">レベル 10 · ビジネスケース</p>
   <h2>承認なしには何も公開しない</h2>
   <div class="cols">
@@ -556,7 +735,7 @@
   </aside>
 </section>
 
-<section id="21" class="slide bullets">
+<section id="27" class="slide bullets">
   <p class="kicker">ワークフローと公開</p>
   <h2>コンテンツはワークフローで公開する</h2>
   <div class="diagram">
@@ -596,7 +775,7 @@
   </aside>
 </section>
 
-<section id="22" class="slide bullets">
+<section id="28" class="slide bullets">
   <p class="kicker">ワークフローと公開</p>
   <h2>サイト全体の変更を公開する</h2>
   <div class="split">
@@ -617,7 +796,7 @@
   </aside>
 </section>
 
-<section id="23" class="slide challenge">
+<section id="29" class="slide challenge">
   <p class="kicker">チャレンジタイム</p>
   <h2>レベル 10：ワークフローと公開</h2>
   <p class="source">ワークブック：レベル 10 · 元の BEWL チャレンジ 18 · 要件 R10</p>
@@ -636,527 +815,32 @@
   </aside>
 </section>
 
-<!-- ===== Block: Level 11 (slides 20–23) ===== -->
+<!-- ===== Block: Wrap-up (slides 30–31) ===== -->
 
-<section id="24" class="slide context clarity">
-  <p class="kicker">レベル 11 · ビジネスケース</p>
-  <h2>候補者が最適な求人を見つけられるように</h2>
-  <div class="cols">
-    <div class="col">
-      <div class="banner"><img src="assets/photos/l11-careers.jpg" alt="タブレットを持って微笑むビジネスパーソン"></div>
-      <h3>Clarity が必要としていること</h3>
-      <ul>
-        <li>求職者がキーワード、勤務地、職種で募集中の求人を検索</li>
-        <li>検索結果で Associate 職を上位に表示</li>
-        <li>今後の採用イベントを掲載し、過去のものは自動で非表示</li>
-      </ul>
-    </div>
-    <div class="col alt">
-      <h3>Liferay の解決策</h3>
-      <ul>
-        <li>求人検索ページに検索ウィジェットとファセット</li>
-        <li>コードなしで結果を絞り込み・ブーストする Search Blueprints</li>
-        <li>Events ページのコレクションとして使うブループリント</li>
-      </ul>
-    </div>
-  </div>
-  <div class="biz-foot">
-    <span class="req">R11</span>
-    <p><b>対象者：</b>Harper Roberts（HR）と、すべての求職者</p>
-    <p><b>完了条件：</b>候補者が Developer で検索し、Remote で絞り込んで、その職を見つけられること。</p>
-  </div>
-  <aside class="notes">
-    <p>ブリーフの目標 3：求職者を含む訪問者をコンバージョンにつなげることです。Clarity は採用中で、適切な候補者が適切な職をすばやく見つけられるようにしたいと考えています。また HR は Associate 職を目立たせたいと考えています。検索は設定で変えられます。同じインデックスがサイト検索、求人検索、イベント一覧を支えています。受講者に、自社サイトで訪問者が検索のどこに不満を感じているかを尋ねてください。</p>
-  </aside>
-</section>
-
-<section id="25" class="slide bullets">
-  <p class="kicker">検索</p>
-  <h2>Liferay の検索</h2>
-  <div class="diagram">
-    <svg viewBox="0 0 900 290" role="img" aria-label="検索ページのウィジェットは 1 つの検索を共有します。クエリは任意の Search Blueprint を通って Elasticsearch か OpenSearch のインデックスに届き、順位付けされた結果とファセットの件数がページに返ります">
-      <defs><marker id="ar-srch" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0B5FFF"/></marker></defs>
-      <rect class="box dashed" x="5" y="10" width="300" height="270" rx="10"/>
-      <text class="t" x="155" y="40" text-anchor="middle">検索ページ</text>
-      <rect class="box soft" x="22" y="60" width="128" height="60" rx="10"/>
-      <text class="t" x="86" y="95" text-anchor="middle">検索バー</text>
-      <rect class="box soft" x="160" y="60" width="128" height="60" rx="10"/>
-      <text class="t" x="224" y="95" text-anchor="middle">ファセット</text>
-      <rect class="box soft" x="22" y="140" width="128" height="60" rx="10"/>
-      <text class="t" x="86" y="175" text-anchor="middle">検索結果</text>
-      <rect class="box soft" x="160" y="140" width="128" height="60" rx="10"/>
-      <text class="t" x="224" y="175" text-anchor="middle">Search Options</text>
-      <text class="s" x="155" y="240" text-anchor="middle">自分で組み合わせるウィジェット、</text>
-      <text class="s" x="155" y="260" text-anchor="middle">すべてが 1 つの検索を共有</text>
-      <rect class="box indigo" x="385" y="50" width="215" height="100" rx="10"/>
-      <text class="t w" x="492" y="92" text-anchor="middle">Search Blueprint</text>
-      <text class="s w" x="492" y="118" text-anchor="middle">任意：絞り込み、ブースト</text>
-      <rect class="box dark" x="680" y="50" width="215" height="100" rx="10"/>
-      <text class="t w" x="787" y="92" text-anchor="middle">検索インデックス</text>
-      <text class="s w" x="787" y="118" text-anchor="middle">Elasticsearch または OpenSearch</text>
-      <line class="edge" x1="305" y1="100" x2="383" y2="100" marker-end="url(#ar-srch)"/>
-      <text class="lbl" x="344" y="90" text-anchor="middle">クエリ</text>
-      <line class="edge" x1="600" y1="100" x2="678" y2="100" marker-end="url(#ar-srch)"/>
-      <path class="edge cyan" d="M787,150 L787,215 Q787,230 772,230 L307,230" marker-end="url(#ar-srch)"/>
-      <text class="lbl" x="545" y="220" text-anchor="middle">ランク付けされた結果とファセット件数</text>
-    </svg>
-  </div>
-  <ul class="bullets">
-    <li>幅広いコンテンツタイプを標準でインデックス</li>
-    <li>同義語と結果ランキングで、少ない手間で結果を調整</li>
-  </ul>
-  <aside class="notes">
-    <p>図を使って説明します。ページ上のすべてのウィジェットは同じ検索を読み取り、ブループリントが適用されていればその検索はブループリントを経由します。Clarity は、マーケティングが検索体験を設計し、顧客がドキュメントを見つけられ、ロールに応じて結果がパーソナライズされることを望んでいます。検索の各機能はコンポーネントなので、ビジネスが必要とするページを組み立てられます。グローバル検索バーとファセットを使って、サイトの Search ページをデモします。受講者から、CMS のコンテンツはサイトから検索できるのかという質問が出ます。答えは「はい」で、そのスペースがサイトに接続されていれば検索できます。だからこそ 11.1 では HR スペースの接続が重要になります。</p>
-  </aside>
-</section>
-
-<section id="26" class="slide bullets clarity">
-  <p class="kicker">検索</p>
-  <h2>ファセットと Open Positions 求人検索</h2>
-  <div class="split">
-    <ul class="bullets">
-      <li>10 種類以上のファセットを同梱、一部はコマース用</li>
-      <li>カスタムファセットはほぼすべてのインデックス済みフィールドで利用可</li>
-      <li>テンプレートでファセットの表示をカスタマイズ</li>
-      <li>Clarity：カテゴリーを Job Positions、Location、Region でグループ化</li>
-    </ul>
-    <figure class="shot"><div class="frame"><img src="../../screenshots/11-1-open-positions.png" alt="Guest として見た Open Positions：Developer で検索し、Job Positions と Location のファセット、6 件の結果"></div><figcaption>Guest として見た Open Positions：「Developer」、グループ化されたファセット</figcaption></figure>
-  </div>
-  <aside class="notes">
-    <p>スクリーンショットは 11.1 の結果で、Developer で検索し、カテゴリーファセットがボキャブラリーごとにグループ化されています。11.1 では、エージェントが Open Positions を構築します。検索バー、ボキャブラリーごとにグループ化したカテゴリーファセット、検索結果、そして空の検索を許可する Search Options を配置します。デフォルトのファセット表示でグループ化できない場合、エージェントはファセットのウィジェットテンプレートを作成します。Guest として Developer を検索し、Remote の勤務地で絞り込むところをデモします。受講者から、なぜ空の検索が重要なのかという質問が出ます。これがないと、訪問者が入力するまでページに何も表示されないからです。</p>
-  </aside>
-</section>
-
-<section id="27" class="slide bullets">
-  <p class="kicker">検索</p>
-  <h2>Search Blueprints</h2>
-  <div class="split">
-    <ul class="bullets">
-      <li>コードなしで結果を絞り込み・スコア付け</li>
-      <li>クエリ要素：フィルター、ブーストなど</li>
-      <li>ページには Blueprints Options で適用</li>
-      <li>またはコレクションプロバイダーとして Collection Display に供給</li>
-    </ul>
-    <figure class="shot"><div class="frame"><img src="assets/shots/blueprints.png" alt="コレクションプロバイダーである Future Events と、Boost Associate Job Listings が並ぶ Blueprints アプリケーション"></div><figcaption>Blueprints：Future Events はコレクションプロバイダーでもある</figcaption></figure>
-  </div>
-  <aside class="notes">
-    <p>スクリーンショットは Clarity の 2 つのブループリントが表示された Blueprints アプリケーションで、コレクションプロバイダーとして有効になっているのは Future Events だけです。結果はユーザー、ページ、オーディエンスによって変えられます。Clarity は 2 つのブループリントを使います。1 つは求人情報だけを残して Associate 職をブーストするもの、もう 1 つは今後の採用イベント（Events スペースの Event Information エントリ）を Events ページのコレクションとして一覧表示するものです。エージェントは保存前に、各ブループリントをプレビューエンドポイントで検証します。Blueprints アプリケーションと、Associate で検索したときの Preview をデモします。受講者から、セマンティック検索との関係について質問が出ます。セマンティック検索はテキスト埋め込みで意味を解釈するもので、ブループリントはどちらの場合でもクエリを形作ります。DXP Free Tier キーを使っている受講者には Blueprints アプリケーションがありません。Search Blueprints は Liferay Enterprise Search の一部で、Free Tier には含まれないためです。11.2 と 11.3 にはワークブックに無料キー向けの手順があることを、この時点で伝えておいてください。</p>
-  </aside>
-</section>
-
-<section id="28" class="slide challenge">
-  <p class="kicker">チャレンジタイム</p>
-  <h2>レベル 11：検索</h2>
-  <p class="source">ワークブック：レベル 11 · 元の BEWL チャレンジ 19 と 20 · 要件 R11 · 無料キー：11.2 と 11.3 の 🔑 無料キー向け手順に従う</p>
-  <div class="split">
-    <ol class="exercises">
-      <li><span class="id">11.1</span><span>Open Positions 求人検索</span></li>
-      <li><span class="id">11.2</span><span>求人情報だけを残し Associate をブーストするブループリント</span></li>
-      <li><span class="id">11.3</span><span>今後の採用イベントを載せた Events ページ</span></li>
-      <li class="check"><span class="id">🧠</span><span>ナレッジチェック：各自で 3 問に答え、その後全員で答え合わせ</span></li>
-      <li class="bonus"><span class="id">11.4</span><span>ボーナス：オブジェクトのフィールドで検索してユーザーを見つける</span></li>
-    </ol>
-    <figure class="shot"><div class="frame"><img src="../../screenshots/11-3-events.png" alt="Guest として見た Events ページ：今後の採用イベント 3 件を一覧表示" style="max-height:14em"></div><figcaption>11.3：Upcoming Events、今後の採用イベントのみ</figcaption></figure>
-  </div>
-  <p class="verify"><b>確認の習慣：</b>Guest として検索し、結果の順序を見ること。ブループリントの Preview を開き、保存せずに閉じること。Events には今後の採用イベントだけが、日付の近い順に並ぶこと。</p>
-  <aside class="notes">
-    <p>スクリーンショットは 11.3 の結果で、Events ページに Future Events ブループリントからの今後の採用イベントが並んでいます。Careers バナーから 11.1 を最初から最後までデモします。11.2 では、プロンプトがブループリント適用前と適用後の結果を求めるので、受講者はブーストが効いていることを確認できます。11.3 では、採用イベントの日付は今日を基準に設定されているため、過去のイベントは Events スペースには存在しますが、Upcoming Hiring Events には表示されません。元のコースでは Calendar ウィジェットを使っていましたが、このリリースではカレンダーイベントに REST API がないため、イベントは CMS に置いています。受講者から、なぜブループリントがインデックス済みフィールドで絞り込むのかという質問が出ます。求人情報は CMS のエントリなので、エージェントは 1 件のエントリのインデックス済みフィールドを読み、そのストラクチャーを識別するフィールドを見つけます。無料キーの場合、11.2 では非表示の Custom Filter ウィジェットを 2 つ使い（求人情報のみ、Associate の職名をブースト）、11.3 では各イベントの有効期限を開始日時に設定し、過去のイベントを期限切れにして、残りを有効期限順に並べた Upcoming Events コレクションに表示します。結果は同じです。一言触れておく価値がある違いは、コレクションは保存されている内容しか知らないため過去のイベントを期限切れにする必要があるのに対し、ブループリントは検索時に日付を比較するという点です。ブロックの最後はナレッジチェックで締めくくります。受講者は最後のプロンプトの実行中に回答し、その後 5 分ほどかけて答え合わせをします。解答、他の選択肢が誤りである理由、フォローアップの質問は <a href="../demos-level-11.html#knowledge-check-answers">レベル 11 デモページ</a>の末尾にあります。</p>
-  </aside>
-</section>
-
-<!-- ===== Block: Level 12 (slides 24–27) ===== -->
-
-<section id="29" class="slide context clarity">
-  <p class="kicker">レベル 12 · ビジネスケース</p>
-  <h2>訪問者を会話につなげる</h2>
-  <div class="cols">
-    <div class="col">
-      <div class="banner"><img src="assets/photos/l12-contact.jpg" alt="眼鏡をかけて微笑む 2 人"></div>
-      <h3>Clarity が必要としていること</h3>
-      <ul>
-        <li>営業、サポート、パートナーシップ、一般的な問い合わせ用の Contact Us フォーム</li>
-        <li>英語とスペイン語に対応</li>
-        <li>すべての問い合わせをフォローアップし、未対応分をダッシュボードで把握</li>
-      </ul>
-    </div>
-    <div class="col alt">
-      <h3>Liferay の解決策</h3>
-      <ul>
-        <li>フィールドと翻訳可能なピックリストを持つオブジェクト</li>
-        <li>送信内容をエントリとして保存する Form Container</li>
-        <li>フォローアップのワークフローと Data Set ダッシュボード</li>
-      </ul>
-    </div>
-  </div>
-  <div class="biz-foot">
-    <span class="req">R12</span>
-    <p><b>対象者：</b>訪問者が送信し、Distributor Representative の Daniel Raymond がフォローアップ</p>
-    <p><b>完了条件：</b>訪問者がフォームを送信し、それが Daniel のダッシュボードで保留中になっていること。</p>
-  </div>
-  <aside class="notes">
-    <p>ブリーフの目標 3：訪問者をコンバージョンにつなげることです。誰もフォローアップしないリードは失われた商談です。Clarity にはフォーム、その背後のプロセス、そして未対応分の可視化が必要で、オブジェクトならカスタムコードなしでこの 3 つすべてを実現できます。次のスライドのローコードの順序を強調してください。まず設定、コードは最後です。会場に、自社のお問い合わせフォームの送信内容が今どこに届いているかを尋ねてください。受信箱、CRM、それともどこにも届いていないのか。</p>
-  </aside>
-</section>
-
-<section id="30" class="slide bullets">
-  <p class="kicker">オブジェクト</p>
-  <h2>正しい順序で拡張する</h2>
-  <ol class="stairs">
-    <li><span class="n">1</span><b>標準機能</b><span class="d">Liferay が今できることを確認</span></li>
-    <li><span class="n">2</span><b>ローコード</b><span class="d">オブジェクトとワークフロー</span></li>
-    <li><span class="n">3</span><b>クライアントエクステンション</b><span class="d">Liferay の外側、アップグレードに安全</span></li>
-    <li><span class="n">4</span><b>OSGi プラグイン</b><span class="d">最後の手段、SaaS では不可</span></li>
-  </ol>
-  <div class="stairs-axis"><span>構築・保守が少ない</span><span>コードが多く、アップグレード負担も大</span></div>
-  <p class="vs-note">問題を解決できる最初の選択肢で止める。</p>
-  <aside class="notes">
-    <p>Liferay は、本体を改変せずに適応できるように作られています。そのため、今日拡張したものは明日もアップグレードできます。Clarity の Contact Us フォームはローコードのケースです。オブジェクト、フォーム、ワークフロー、データセットで構成され、オブジェクト自体にはデプロイが不要です。受講者から、このコースでクライアントエクステンションはどこに当てはまるのかという質問が出ます。サイトイニシャライザーと Theme CSS がクライアントエクステンションで、ステップ 3 にあたります。開発側については Liferay Application Developer ラーニングパスできちんと扱っています。</p>
-  </aside>
-</section>
-
-<section id="31" class="slide bullets">
-  <p class="kicker">オブジェクト</p>
-  <h2>Liferay Objects</h2>
-  <div class="split">
-    <ul class="bullets">
-      <li>データを定義すれば、ストレージ、API、管理画面を Liferay が生成</li>
-      <li>フィールド、バリデーション、リレーションシップ、ピックリスト</li>
-      <li>権限、ワークフロー、検索はほかと同様に適用</li>
-      <li>定義はサイトとともに環境間を移動</li>
-    </ul>
-    <figure class="shot"><div class="frame"><img src="../../screenshots/12-2-contact-us.png" alt="Guest として見た Contact Us フォーム：Full Name、Email Address、Phone、Inquiry Type、State or Province、City、Comment"></div><figcaption>Contact Us オブジェクトの 7 つのフィールドを Guest 向けフォームとして表示</figcaption></figure>
-  </div>
-  <aside class="notes">
-    <p>スクリーンショットは 12.2 の Contact Us フォームです。オブジェクトのフィールドごとに 1 つの入力欄があり、Inquiry Type はピックリストから選びます。オブジェクトはプラットフォームの第一級市民で、権限とロール、ワークフロー、インデックス、監査フレームワークがすべて自動的に適用されます。ピックリストは、英語とスペイン語の Inquiry Types のように、再利用可能で翻訳可能な選択肢を保持します。12.1 の後に、Control Panel、Objects、Contact Us をデモします。公開済み、サイトスコープ、7 つのフィールドです。受講者から、なぜ Guest には追加権限があって閲覧権限がないのかという質問が出ます。訪問者は送信するだけで、他人の送信内容を読むことはないからです。</p>
-  </aside>
-</section>
-
-<section id="32" class="slide process clarity">
-  <p class="kicker">Clarity のケース</p>
-  <h2>フォームからダッシュボードまで</h2>
-  <div class="diagram">
-    <svg viewBox="0 0 900 280" role="img" aria-label="Guest が Contact Us フォームを送信すると、Inquiry Types ピックリストを使う Contact Us エントリができます。Follow Up ワークフローが Distributor Representatives にタスクを渡し、Data Set が保留中のリクエストを一覧にします">
-      <defs><marker id="ar-form" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0B5FFF"/></marker></defs>
-      <rect class="box soft" x="240" y="5" width="195" height="70" rx="10"/>
-      <text class="t" x="337" y="36" text-anchor="middle">Inquiry Types</text>
-      <text class="s" x="337" y="58" text-anchor="middle">ピックリスト、翻訳済み</text>
-      <rect class="box clarity" x="5" y="125" width="195" height="110" rx="10"/>
-      <text class="t" x="102" y="165" text-anchor="middle">Contact Us フォーム</text>
-      <text class="s" x="102" y="190" text-anchor="middle">Form Container、</text>
-      <text class="s" x="102" y="210" text-anchor="middle">Guest が送信</text>
-      <rect class="box dark" x="240" y="125" width="195" height="110" rx="10"/>
-      <text class="t w" x="337" y="165" text-anchor="middle">Contact Us エントリ</text>
-      <text class="s w" x="337" y="190" text-anchor="middle">オブジェクト、サイトスコープ</text>
-      <rect class="box indigo" x="475" y="125" width="195" height="110" rx="10"/>
-      <text class="t w" x="572" y="165" text-anchor="middle">Follow Up ワークフロー</text>
-      <text class="s w" x="572" y="190" text-anchor="middle">Distributor Representatives</text>
-      <text class="s w" x="572" y="210" text-anchor="middle">へのタスク</text>
-      <rect class="box" x="710" y="125" width="185" height="110" rx="10"/>
-      <text class="t" x="802" y="165" text-anchor="middle">Data Set</text>
-      <text class="s" x="802" y="190" text-anchor="middle">保留中の問い合わせ</text>
-      <text class="s" x="802" y="210" text-anchor="middle">非表示ページ上</text>
-      <line class="edge" x1="337" y1="75" x2="337" y2="123" marker-end="url(#ar-form)"/>
-      <line class="edge" x1="200" y1="180" x2="238" y2="180" marker-end="url(#ar-form)"/>
-      <line class="edge" x1="435" y1="180" x2="473" y2="180" marker-end="url(#ar-form)"/>
-      <line class="edge" x1="670" y1="180" x2="708" y2="180" marker-end="url(#ar-form)"/>
-      <text class="lbl" x="690" y="262" text-anchor="middle">タスクを承認すると一覧から消える</text>
-    </svg>
-  </div>
-  <ul class="bullets">
-    <li>Form Container はページのセクションを、エントリを作成するフォームに変える</li>
-    <li>Data Set はエントリを絞り込み・並べ替え可能な一覧で表示</li>
-  </ul>
-  <aside class="notes">
-    <p>チェーンを左から右へたどってください。各ステップが 1 つの演習です。Guest の追加権限がないと、フォームは訪問者に何も表示しません。だからこそプロンプト内のアクセスに関する行が重要です。Contact Us Responses ページを閲覧できるのは Distributor Representative ロールとサイトメンバーだけで、Guest は閲覧できません。受講者から、Daniel はどうやって新しい問い合わせを見つけるのかという質問が出ます。ワークフローが Distributor Representative ロールに通知し、タスクを承認するとそのエントリは保留中の一覧から消えます。</p>
-  </aside>
-</section>
-
-<section id="33" class="slide challenge">
-  <p class="kicker">チャレンジタイム</p>
-  <h2>レベル 12：オブジェクト</h2>
-  <p class="source">ワークブック：レベル 12 · 元の BEWL チャレンジ 21 · 要件 R12</p>
-  <div class="split">
-    <ol class="exercises">
-      <li><span class="id">12.1</span><span>Inquiry Types ピックリストと Contact Us オブジェクト</span></li>
-      <li><span class="id">12.2</span><span>Contact Us フォーム</span></li>
-      <li><span class="id">12.3</span><span>新しい問い合わせのフォローアップワークフロー</span></li>
-      <li><span class="id">12.4</span><span>Contact Us Responses ダッシュボード</span></li>
-      <li class="check"><span class="id">🧠</span><span>ナレッジチェック：各自で 3 問に答え、その後全員で答え合わせ</span></li>
-      <li class="bonus"><span class="id">12.5</span><span>ボーナス：2 ステップのフォーム</span></li>
-    </ol>
-    <figure class="shot"><div class="frame"><img src="../../screenshots/12-4-responses.png" alt="Contact Us Responses ページ：Filter、Order、Search を備えた Data Set に、Priya Sharma からの保留中の問い合わせ 1 件" style="max-height:14em"></div><figcaption>12.4：Daniel としてサインインした Contact Us Responses</figcaption></figure>
-  </div>
-  <p class="verify"><b>確認の習慣：</b>Guest としてエントリを送信。次に Daniel として通知を読み、ダッシュボードを開き、並べ替えと絞り込みをして、タスクを 1 つ承認。この承認は確認ではなく操作です。</p>
-  <aside class="notes">
-    <p>プライベートウィンドウで自分でフォームを送信して 12.2 をデモし、その後管理者としてエントリを見せます。12.4 の承認は、受講者が意図的に操作を行う 2 か所のうちの 1 つです。実際のプロジェクトでワークフローを受け入れるときの方法だからです。Picklists の言語をスペイン語に切り替えて、翻訳を見せてください。受講者から、なぜ View アクションが外部参照コードを使うのかという質問が出ます。ハードコードした URL は別の環境では壊れるからです。ブロックの最後はナレッジチェックで締めくくります。受講者は最後のプロンプトの実行中に回答し、その後 5 分ほどかけて答え合わせをします。解答、他の選択肢が誤りである理由、フォローアップの質問は <a href="../demos-level-12.html#knowledge-check-answers">レベル 12 デモページ</a>の末尾にあります。</p>
-  </aside>
-</section>
-<!-- ===== Block: Level 13 (slides 28–29) ===== -->
-
-<section id="34" class="slide context clarity">
-  <p class="kicker">レベル 13 · ビジネスケース</p>
-  <h2>販売代理店には自分向けの内容を表示</h2>
-  <div class="cols">
-    <div class="col">
-      <div class="banner"><img src="assets/photos/l13-retail.jpg" alt="サングラスの店頭ディスプレイ"></div>
-      <h3>Clarity が必要としていること</h3>
-      <ul>
-        <li>サインインした販売代理店には売り込みではなく「おかえりなさい」を</li>
-        <li>「販売代理店になろう」のプロモーションは代理店でない人にだけ</li>
-        <li>その他の人にはデフォルトの Home ページ</li>
-      </ul>
-    </div>
-    <div class="col alt">
-      <h3>Liferay の答え</h3>
-      <ul>
-        <li>ユーザーグループに応じてコンテンツを表示するオーディエンスコンテナのフラグメント</li>
-        <li>保守する 2 つのページではなく、2 つのバリアントを持つ 1 つの Home ページ</li>
-        <li>接続時は、匿名の訪問者に Liferay Data Platform のセグメント</li>
-      </ul>
-    </div>
-  </div>
-  <div class="biz-foot">
-    <span class="req">R13</span>
-    <p><b>対象者：</b>販売代理店の Terrence Wheatley と、すべての訪問者</p>
-    <p><b>完了条件：</b>Terrence がサインインすると、Home に「Welcome Back!」と表示される。</p>
-  </div>
-  <aside class="notes">
-    <p>既知のオーディエンスに向けた、再びゴール 3 です。販売代理店は Clarity の主要な販売チャネルです。彼らに「販売代理店になろう」のプロモーションを見せるのは機会損失であり、配慮が足りないように見えます。ユーザーグループによるパーソナライゼーションはサインインしたユーザーに有効です。匿名ユーザーのパーソナライゼーションは Liferay Data Platform の領域です。受講者に、自分のサイトではどのオーディエンスを別扱いしているか尋ねてください。</p>
-  </aside>
-</section>
-
-<section id="35" class="slide compare" data-instructor>
-  <p class="kicker">パーソナライゼーション</p>
-  <h2>セグメントとエクスペリエンス</h2>
-  <div class="cols">
-    <div class="col">
-      <h3>サポートされる方法：Data Platform</h3>
-      <ul>
-        <li>セグメントは属性だけでなく行動も使える</li>
-        <li>インスタンスごとに LDP ワークスペースが必要</li>
-      </ul>
-    </div>
-    <div class="col alt">
-      <h3>このコースでは</h3>
-      <ul>
-        <li>DXP のセグメントは 2026.Q1 で非推奨</li>
-        <li>オーディエンスコンテナがユーザーグループを確認</li>
-      </ul>
-    </div>
-  </div>
-  <div class="diagram">
-    <svg viewBox="0 0 900 200" role="img" aria-label="Home へのリクエストごとに、Clarity Audience Container がサーバー側で、ユーザーが Distributors のサインイン済みメンバーかを確認します。そうなら Welcome Back バナー、そうでなければデフォルトのバナーと販売代理店プロモーションを表示します">
-      <defs><marker id="ar-aud" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0B5FFF"/></marker></defs>
-      <rect class="box soft" x="5" y="60" width="160" height="80" rx="10"/>
-      <text class="t" x="85" y="97" text-anchor="middle">Home へのリクエスト</text>
-      <text class="s" x="85" y="119" text-anchor="middle">任意の訪問者</text>
-      <rect class="box dark" x="230" y="45" width="270" height="110" rx="10"/>
-      <text class="t w" x="365" y="85" text-anchor="middle">Clarity Audience Container</text>
-      <text class="s w" x="365" y="110" text-anchor="middle">Distributors のサインイン済みメンバー？</text>
-      <text class="s w" x="365" y="132" text-anchor="middle">サーバー側で確認</text>
-      <rect class="box clarity" x="590" y="5" width="305" height="75" rx="10"/>
-      <text class="t" x="742" y="38" text-anchor="middle">Distributors</text>
-      <text class="s" x="742" y="61" text-anchor="middle">「Welcome Back!」バナー</text>
-      <rect class="box" x="590" y="120" width="305" height="75" rx="10"/>
-      <text class="t" x="742" y="153" text-anchor="middle">その他の人</text>
-      <text class="s" x="742" y="176" text-anchor="middle">デフォルトのバナー、販売代理店プロモーション</text>
-      <line class="edge" x1="165" y1="100" x2="228" y2="100" marker-end="url(#ar-aud)"/>
-      <path class="edge" d="M500,85 C545,85 545,42 588,42" marker-end="url(#ar-aud)"/>
-      <path class="edge" d="M500,115 C545,115 545,157 588,157" marker-end="url(#ar-aud)"/>
-      <text class="lbl" x="540" y="52" text-anchor="middle">はい</text>
-      <text class="lbl" x="540" y="155" text-anchor="middle">いいえ</text>
-    </svg>
-  </div>
-  <aside class="notes">
-    <p>この図はレベル 13 で構築するものです。コンテナはサーバー側で判定するため、非表示のコンテンツがブラウザに届くことはありません。Data Platform では、エクスペリエンスとはセグメントに表示するページのバージョンです。ユーザーグループの確認はサインインしたユーザーしか対象にできず、匿名や行動ベースのパーソナライゼーションには Data Platform のセグメントが必要です。1日目の Data Platform のスライドと結び付けてください。実際のプロジェクトでは、Data Platform で Distributors セグメントを作成し、Home のエクスペリエンスでそれをターゲットにします。DXP 自体のセグメントとエクスペリエンスは、2026.Q1 で Data Platform のセグメンテーションに置き換えられる形で非推奨になっています。Data Platform には各インスタンスに接続したワークスペースが必要なため、このクラスにはその演習はありません。代わりに受講者は、選んだユーザーグループに対してだけ、またはそれ以外の全員に対してだけドロップゾーンを描画するフラグメントを構築します。受講者からはどちらをいつ使うのかという質問が出ます。ユーザーグループでサインインしたユーザーを対象にするならコンテナ、匿名の訪問者、行動、位置情報、キャンペーンを対象にするなら Data Platform のセグメントです。</p>
-  </aside>
-</section>
-
-<section id="36" class="slide challenge">
-  <p class="kicker">チャレンジタイム</p>
-  <h2>レベル 13：オーディエンス別のパーソナライゼーション</h2>
-  <p class="source">ワークブック：レベル 13 · 元の BEWL チャレンジ 22 · 要件 R13</p>
-  <ol class="exercises">
-    <li><span class="id">13.1</span><span>Clarity Audience Container フラグメント</span></li>
-    <li><span class="id">13.2</span><span>Home の販売代理店向けバリアント</span></li>
-    <li class="check"><span class="id">🧠</span><span>ナレッジチェック：各自で 3 問、その後に答え合わせ</span></li>
-  </ol>
-  <div class="shots" style="margin-top:.6em">
-    <figure class="shot"><div class="frame"><img src="../../screenshots/13-2-guest-home.png" alt="Guest として見た Home：Elevate Your Brand with Premium Eyewear" style="max-height:9.5em"></div><figcaption>Guest：デフォルトのバナー</figcaption></figure>
-    <figure class="shot"><div class="frame"><img src="../../screenshots/13-2-terrence-home.png" alt="Terrence としてサインインした Home：Welcome Back! Elevate Your Inventory with Premium Eyewear" style="max-height:9.5em"></div><figcaption>販売代理店の Terrence：「Welcome Back!」</figcaption></figure>
-  </div>
-  <p class="verify"><b>確認の習慣：</b>Fragments に userGroup と mode を持つ Clarity Audience Container が表示される。Terrence としてサインインすると「Welcome Back!」が表示され、販売代理店プロモーションは出ない。サインアウトするとプロモーションが戻る。</p>
-  <aside class="notes">
-    <p>スクリーンショットは 13.2 の前後です。同じ Home を Guest として見た場合と Terrence として見た場合です。13.1 では、エージェントがフラグメントの判定処理を FreeMarker で書くため、サーバー側で実行され、非表示のコンテンツはブラウザに届きません。13.2 では、Home に 2 つのバナーと、ラップされた Distributor Promo が追加されます。編集モードでは両方のバナーが表示され、それぞれにオーディエンスのラベルが付きます。プライベートウィンドウで Terrence としてサインインし、その後サインアウトするデモを行ってください。受講者からは、Home が変わらないのはなぜかという質問が出ます。最もよくある原因は、Distributors のメンバーではない admin で確認していることです。このブロックはナレッジチェックで締めくくります。受講者は最後のプロンプトの実行中に回答し、その後 5 分ほどで答え合わせをします。答え、他の選択肢が誤りである理由、フォローアップの質問は、<a href="../demos-level-13.html#knowledge-check-answers">レベル 13 のデモページ</a>の末尾にあります。</p>
-  </aside>
-</section>
-
-<!-- ===== Block: Performance (slides 30–31) ===== -->
-
-<section id="37" class="slide bullets" data-instructor>
-  <p class="kicker">パフォーマンスチューニングとメンテナンス</p>
-  <h2>デフォルトではなくデータに基づいてチューニング</h2>
-  <ul class="tiles five">
-    <li><b>本番環境の設定</b>本番向けに見直し、必要なサーブレットフィルターだけを有効化</li>
-    <li><b>キャッシュレベル</b>Liferay のキャッシュレベルを意図的に使い分ける</li>
-    <li><b>Adaptive Media</b>デバイスごとに画像をリサイズ</li>
-    <li><b>JVM とスレッドプール</b>モニタリングの数値からヒープとスレッドプールを調整</li>
-    <li><b>デプロイメントチェックリスト</b>本番公開前に使う</li>
-  </ul>
-  <aside class="notes">
-    <p>元のコースと同じく、講義のみです。コピーした設定は、自分のサイトの挙動についての推測にすぎません。チューニングは 1 つの大きな改善ではなく、多くの小さな改善の積み重ねです。Adaptive Media はコストのかからないパフォーマンス改善です。遅いネットワークでは小さな画像が配信され、検索順位も向上します。よくある質問は SaaS で何をチューニングするかです。SaaS ではインフラは Liferay が運用するため、コンテンツ、画像、ページデザインに注力します。</p>
-  </aside>
-</section>
-
-<section id="38" class="slide bullets" data-instructor>
-  <p class="kicker">パフォーマンスチューニングとメンテナンス</p>
-  <h2>テスト、監査、モニタリング、アップグレード</h2>
-  <ul class="tiles five">
-    <li><b>パフォーマンステスト</b>目標、本番に近い環境、エッジケース、分析、繰り返し</li>
-    <li><b>ページ監査</b>パフォーマンス、SEO、アクセシビリティの問題を発見</li>
-    <li><b>モニタリング</b>Glowroot や APM ツールで時間のかかる箇所を、監査記録で誰が何をしたかを把握</li>
-    <li><b>アップグレード</b>アップグレードはプロジェクトとして扱う：計画、下位環境でのテスト、昇格</li>
-    <li><b>サポートとの連携</b>積極的に、明確に、タイムリーに</li>
-  </ul>
-  <aside class="notes">
-    <p>パフォーマンステストは継続的な取り組みです。開発ライフサイクルに組み込み、コードやインフラの変更後に再テストします。設定済みであれば Clarity の Home ページで Page Audit のデモを行い、Glowroot、Elastic APM、PaaS 上の Dynatrace、AppDynamics、Datadog、New Relic などの APM の選択肢に触れてください。実装の途中でのアップグレードは避けてください。SaaS では Liferay がアップグレードを適用し、お客様側でテストします。受講者からは、コードで管理したサイトがアップグレードにどう役立つかという質問が出ます。下位環境で再構築してテストできるという点です。</p>
-  </aside>
-</section>
-
-<!-- ===== Block: Conclusion (slides 32–33) ===== -->
-
-<section id="39" class="slide takeaways">
-  <p class="kicker">結論</p>
+<section id="30" class="slide takeaways">
+  <p class="kicker">2日目のまとめ</p>
   <h2>重要なポイント</h2>
-  <ul class="tiles">
+  <ul class="tiles five">
+    <li><b>コンテンツはスペースに</b>ストラクチャーはスキーマで、公開すると API が生成される</li>
     <li><b>コピーせずマッピング</b>コレクションと表示ページでコンテンツを 1 か所に保つ</li>
     <li><b>商品はコンテンツ</b>カタログが保持し、チャネルが販売する</li>
     <li><b>API が正面玄関</b>エージェントが行ったことはすべて /o/api で見つかる</li>
     <li><b>ワークフローが公開を管理</b>承認前に訪問者に届くものはない</li>
-    <li><b>検索は設定可能</b>ウィジェット、ファセット、ブループリントでコード不要</li>
-    <li><b>ローコードが先</b>コードより先にオブジェクト、ページの複製より先にオーディエンスコンテナ</li>
   </ul>
   <aside class="notes">
-    <p>受講者に solution-index.yaml を開いてもらいます。R1 から R13 がすべて完了しており、Clarity のサイト全体がリポジトリに揃っているはずです。2 日間を通じた習慣を振り返ってください。エージェントが構築し、自分はそれが Liferay のどこにあるかを確認する、という習慣です。リポジトリを残しておくよう勧めてください。ワークブックのスタートページにある「After the course: keep your work」で、自分のプライベートリポジトリに push する方法を説明しています。リセットして（Option A：docker compose down -v、Option B：講師ガイドの説明どおり lportal データベースを削除して作成し直し、bundles を削除）、プロンプトを再実行することもできます。受講者からは、これを仕事でどう使うかという質問が出ます。同じスキルと、プロンプトしてから確認するループは、どの Liferay ワークスペースにも当てはまります。</p>
+    <p>2、3 人の受講者に、今日確認したことを 1 つと、どこで確認したかを挙げてもらってください。各ポイントを一文で振り返り、明日につなげてください。今日のコンテンツと商品を、3日目には検索し、フォームで集め、パーソナライズし、AI Hub で質問に答えます。明日の最初にキャッチアップの計画を立てられるよう、レベル 10 を終えていない人を確認してください。よくある質問は Liferay を一晩起動したままにするかどうかです。停止して、明日自分で再起動してかまいません。</p>
   </aside>
 </section>
 
-<section id="40" class="slide bullets">
-  <p class="kicker">次のステップ</p>
-  <h2>認定を取得：Building Enterprise Websites with Liferay</h2>
-  <div class="cols">
-    <div class="col">
-      <h3>認定試験を受ける</h3>
-      <p>試験の範囲は、この 2 日間で構築した内容です。ユーザーとサイト、ページとフラグメント、デザイン、コンテンツ、コレクション、コマース、API、ワークフロー、検索、オブジェクト、パーソナライゼーション。</p>
-      <p><a href="https://learn.liferay.com/certification/building-enterprise-websites-with-liferay-certification">learn.liferay.com/certification/building-enterprise-websites-with-liferay-certification</a></p>
-    </div>
-    <div class="col">
-      <h3>Liferay Learn のコースで学習</h3>
-      <p>ほとんどの答えは Building Enterprise Websites with Liferay コースにあります。各章はこのワークブックと同じトピックに沿っています。</p>
-      <p><a href="https://learn.liferay.com/course/introduction-19">learn.liferay.com/course/introduction-19</a></p>
-    </div>
-  </div>
-  <div class="flow three">
-    <div class="step"><span class="n">1</span><b>学ぶ</b>Liferay Learn のコースを章ごとに</div>
-    <div class="step"><span class="n">2</span><b>実践する</b>自分の Clarity をレベルごとに構築</div>
-    <div class="step"><span class="n">3</span><b>認定を取る</b>構築した内容についての持ち込み可の試験</div>
-  </div>
-  <p class="callout info" style="margin-top: 0; font-size: .92em;"><b>ヒント：資料持ち込み可の試験です。</b>Liferay Learn のコース、ワークブック、自分の Clarity サイトを開いておき、回答を送信する前に戻って確認しましょう。</p>
+<section id="31" class="slide divider">
+  <p class="kicker">2日目の終わり</p>
+  <h1>質問はありますか？</h1>
+  <p>明日：検索、オブジェクト、パーソナライゼーション、Liferay AI Hub、パフォーマンス、認定。</p>
   <aside class="notes">
-    <p>認定試験の案内で締めくくります。自然な次のステップであり、受講者が構築したことの証明になります。両方のリンクをプロジェクターで開いてください。試験は元の BEWL コースに沿っているため、introduction-19 の Liferay Learn コースにほとんどの答えがあり、ワークブックの確認ステップでも同じ画面を見てきています。資料持ち込み可であることを強調してください。回答中にコース、ワークブック、自分の Clarity サイトを見返せるので、設定の場所を問う問題は、動いているインスタンスで確認できます。受講者からは、試験に AI エージェントが含まれるかという質問が出ます。含まれません。試験は Liferay そのものを問うもので、それはすべての確認ステップで学んできた内容です。</p>
+    <p>最後の数分は質問を受け付けてください。レベルはつながっていて、レベル 11 にはレベル 10 の完了が必要であることを受講者に念押ししてください。遅れている人は明日 catch-up/level-11-start から始められ、15 分ほどかかります。Liferay を再起動すると MCP 接続が切れるので、明日はエージェントのセッションを再起動するよう伝えてください。明日レベル 14 を試すには、Node.js 20 とエージェントの CLI が必要です。</p>
   </aside>
 </section>
 
-<section id="41" class="slide divider">
-  <p class="kicker">ありがとうございました</p>
-  <h1>質問とフィードバック</h1>
-  <ul class="bullets">
-    <li>Liferay Learn：ドキュメント、コース、ハウツー</li>
-    <li>Liferay Discuss、四半期ごとのリリースウェビナー、Liferay のイベント</li>
-    <li>次へ：Liferay Application Developer ラーニングパス</li>
-    <li>コースのフィードバック：講師が共有するリンクから。どのレベルが一番難しく、エージェントはどこで行き詰まりましたか？</li>
-  </ul>
-  <aside class="notes">
-    <p>受講者に、退室前にコースのフィードバックを記入するよう依頼してください。フォームのリンクをクラスのチャットか QR コードで共有します。質問内容は講師ガイドの Course feedback セクションにあります。最初の 2 問で、次回に向けて何を直すべきかがわかります。学びはここから始まりますが、ここで終わるべきではありません。Liferay Learn、discuss.liferay.com の Liferay Discuss、四半期ごとのリリースウェビナー、DEVCON などのイベントを案内してください。さらに深く学びたい開発者には、Liferay Application Developer ラーニングパスを勧めてください。全員にお礼を述べ、最後の質問を受け付けます。</p>
-  </aside>
-</section>
-
-<section id="42" class="slide divider" data-bonus>
-  <p class="kicker">ボーナス · 任意</p>
-  <h1>レベル 14：Liferay AI Hub</h1>
-  <ul class="bullets">
-    <li>AI Hub で Web サイト用の AI チャットボットを構築：エージェント、チャットボット、そして Click to Chat</li>
-    <li>Agent Builder、Liferay の既製エージェント、ガードレール、マネージドモデル</li>
-    <li>Liferay のコンテンツに基づき、その権限の範囲内で回答</li>
-    <li>ノート PC 上のコース用 AI Hub モックで試す：約 45 分</li>
-  </ul>
-  <aside class="notes">
-    <p>この 3 枚のスライドは付録であり、コースにおける Liferay AI Hub のショーケースです。2日目の終わりに時間があればクラス全体に、またはレベル 14 を始める受講者に見せてください。製品の魅力を伝えてください。AI Hub はエージェントとチャットボットのための Liferay のクラウドサービスで、Agent Builder、執筆・翻訳・カテゴリ分類・SEO・画像向けの Liferay 既製エージェント、ガードレールとリスク分類、Liferay のクラウドで実行されるモデル、Liferay CMS の AI Assistant を備えています。最後に、関心のある方は Liferay のアカウントチームに相談するよう呼びかけてください。スケジュールにこのためのブロックはありません。モックはコースリポジトリの bonus/ai-hub にあります。必要なのは Node.js 20 だけで、AI Hub へのアクセスや API キーは不要です。受講者自身のエージェント CLI（Claude Code でテスト済み）が回答を書くためです。画面は AI Hub を模しており、グレーアウトした部分はモックが省いている AI Hub の機能です。デモは<a href="../demos-level-14.html">レベル 14 のデモページ</a>の D2.14 です。</p>
-  </aside>
-</section>
-
-<section id="43" class="slide process" data-bonus>
-  <p class="kicker">ボーナス · AI Hub</p>
-  <h2>チャットボットが回答する仕組み</h2>
-  <div class="diagram">
-    <svg viewBox="0 0 900 250" role="img" aria-label="訪問者は Click to Chat が全ページに置くチャットの吹き出しで質問します。Clarity Assistant チャットボットは Liferay Search エージェントを動かし、ヘッドレス検索 API で Guest として Liferay を検索します。次に LLM エージェントが検索結果だけから短い回答を書きます。回答は出典とともに返ります。">
-      <defs><marker id="ar-bot" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0B5FFF"/></marker></defs>
-      <rect class="box clarity" x="5" y="70" width="190" height="100" rx="10"/>
-      <text class="t" x="100" y="108" text-anchor="middle">チャットバブル</text>
-      <text class="s" x="100" y="132" text-anchor="middle">Click to Chat、</text>
-      <text class="s" x="100" y="152" text-anchor="middle">全ページ</text>
-      <rect class="box dark" x="235" y="70" width="190" height="100" rx="10"/>
-      <text class="t w" x="330" y="108" text-anchor="middle">チャットボット</text>
-      <text class="s w" x="330" y="132" text-anchor="middle">Clarity Assistant、</text>
-      <text class="s w" x="330" y="152" text-anchor="middle">割り当てられたエージェント</text>
-      <rect class="box indigo" x="465" y="5" width="200" height="100" rx="10"/>
-      <text class="t w" x="565" y="43" text-anchor="middle">Liferay Search エージェント</text>
-      <text class="s w" x="565" y="67" text-anchor="middle">Guest として Liferay を検索</text>
-      <text class="s w" x="565" y="87" text-anchor="middle">（Service Access Policy）</text>
-      <rect class="box" x="465" y="140" width="200" height="100" rx="10"/>
-      <text class="t" x="565" y="178" text-anchor="middle">LLM エージェント</text>
-      <text class="s" x="565" y="202" text-anchor="middle">集めた情報だけから</text>
-      <text class="s" x="565" y="222" text-anchor="middle">回答</text>
-      <rect class="box soft" x="705" y="70" width="190" height="100" rx="10"/>
-      <text class="t" x="800" y="108" text-anchor="middle">回答</text>
-      <text class="s" x="800" y="132" text-anchor="middle">ソース付きで</text>
-      <text class="s" x="800" y="152" text-anchor="middle">バブルに戻る</text>
-      <line class="edge" x1="195" y1="120" x2="233" y2="120" marker-end="url(#ar-bot)"/>
-      <line class="edge" x1="425" y1="105" x2="463" y2="65" marker-end="url(#ar-bot)"/>
-      <line class="edge" x1="565" y1="105" x2="565" y2="138" marker-end="url(#ar-bot)"/>
-      <line class="edge" x1="665" y1="190" x2="703" y2="150" marker-end="url(#ar-bot)"/>
-    </svg>
-  </div>
-  <ul class="bullets">
-    <li>チャットボットが何を知るかは検索が決め、どう話すかはプロンプトが決める（RAG）</li>
-    <li>検索は Guest として実行：公開チャットボットの公開範囲はコンテンツの公開範囲と同じ</li>
-  </ul>
-  <aside class="notes">
-    <p>左から右へ順に説明してください。検索からコンテンツを守るゲートは 2 つあります。まず Service Access Policy が、Guest がヘッドレス検索 API を呼び出せるかどうかを決めます（14.2 で追加するまでは 403 を返します）。次に権限が、どの結果を返すかを決めます。実際の AI Hub では、監督役のモデルが各エージェントの説明を読んで呼び出すエージェントを決め、モデルは Liferay のクラウドで実行されます。モックでは常に検索エージェント、次に LLM エージェントの順で、受講者自身のエージェント CLI を使って実行します。Click to Chat は Liferay 自体の設定です。AI Hub プロバイダーを使う場合、その Service URL は AI Hub を、ここではモックを指します。受講者からはモックが安全かという質問が出ます。モックは受講者自身のコンピューター上でのみ待ち受け、Claude Code の場合、エージェントはすべてのツールをオフにした状態で実行されます。</p>
-  </aside>
-</section>
-
-<section id="44" class="slide challenge" data-bonus>
-  <p class="kicker">ボーナス · 任意</p>
-  <h2>レベル 14：Liferay AI Hub</h2>
-  <p class="source">ワークブック：レベル 14（ボーナス）· レベル 7 までの構築、Node.js 20、エージェントの CLI が必要</p>
-  <div class="split">
-    <ol class="exercises">
-      <li><span class="id">14.1</span><span>AI Hub モックを起動する</span></li>
-      <li><span class="id">14.2</span><span>接続し、匿名の訪問者に検索を許可する</span></li>
-      <li><span class="id">14.3</span><span>2 つのエージェントを構築する</span></li>
-      <li><span class="id">14.4</span><span>チャットボットを作成して試す</span></li>
-      <li><span class="id">14.5</span><span>Click to Chat で全ページに配置する</span></li>
-      <li class="check"><span class="id">🧠</span><span>ナレッジチェック：各自で 3 問</span></li>
-      <li class="bonus"><span class="id">14.6</span><span>ボーナス：ブループリントを使った検索（無料キーでは不可）</span></li>
-    </ol>
-    <figure class="shot"><div class="frame"><img src="../../screenshots/14-5-chat-on-site.png" alt="Guest として見た Clarity の Home ページ。Clarity Assistant のチャットが開き、返品送料についての回答とそのソースが表示されている" style="max-height:14em"></div><figcaption>14.5：Guest として見た Home 上の Clarity Assistant</figcaption></figure>
-  </div>
-  <p class="verify"><b>確認の習慣：</b>各ステップをモックの画面で確認する。サイトが扱っていないことをチャットボットに尋ね、そう答えることを確認する。Guest としてサイトを開く。</p>
-  <aside class="notes">
-    <p>スクリーンショットは 14.5 の結果です。コースの他の部分と同様、セットアップは受講者のプロンプトからエージェントが行います。手作業で行うステップが 2 つあります。モックの起動（サーバーは受講者自身が起動します）と、14.2 の Service Access Policy です。後者には API がないため、エージェントは UI の手順を示します。14.5 では Click to Chat をコードで設定します。2 つの OSGi 設定ファイルと、サイトイニシャライザーの site-settings.json です。AI Hub のフィーチャーフラグは不要です。回答には 5 〜 30 秒かかり、受講者のエージェントのサブスクリプションを使用します。ナレッジチェックの答えは<a href="../demos-level-14.html#knowledge-check-answers">レベル 14 のデモページ</a>にあり、コース後に取り組む受講者向けには bonus/ai-hub/README.md の末尾にもあります。</p>
-  </aside>
-</section>
 
 
 </main>

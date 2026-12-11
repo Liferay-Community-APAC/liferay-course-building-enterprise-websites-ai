@@ -1,6 +1,6 @@
 # Level 3 — Pages, master pages and navigation
 
-⏱ **70-minute block** · **Slides:** [Day 1, 25–30](slides/day-1.html#25) · **Learners:** [Level 3](../workbook/level-3.html)
+⏱ **90-minute block** · **Slides:** [Day 1, 25–30](slides/day-1.html#25) · **Learners:** [Level 3](../workbook/level-3.html)
 
 **In this block:** Learners build the site initializer: the page hierarchy, the master pages and the menus.
 

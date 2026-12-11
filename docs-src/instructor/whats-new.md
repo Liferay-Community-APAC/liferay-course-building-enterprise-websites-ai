@@ -2,13 +2,13 @@
 
 *Building Enterprise Websites with Liferay and AI* is the BEWL course rebuilt for Liferay DXP 2026.Q3. Learners still learn how Liferay builds enterprise websites, but an AI coding agent does the building and the learner checks every result in Liferay. Share this page with anyone who knows the original course.
 
-**The course in numbers:** 2 days (was three, the third a half day) · 13 levels plus Setup · 48 exercises with acceptance criteria · 39 knowledge check questions · 26 instructor demos · 87 slides over two decks.
+**The course in numbers:** 3 full days (the original's third day was a half day) · 13 levels plus Setup, and the bonus Level 14 · 48 exercises with acceptance criteria · 39 knowledge check questions · 27 instructor demos · 95 slides over three decks.
 
 ## Side by side
 
 | Topic | Original BEWL | BEWL with AI |
 | --- | --- | --- |
-| Length | 3 days, the third a half day | 2 full days, 8:30 to 17:30 |
+| Length | 3 days, the third a half day | 3 full days, 8:30 to 17:30 |
 | How learners work | GUI steps, one click at a time | One prompt per exercise to their own AI agent, then a read-only check in Liferay's UI |
 | Platform | DXP 2026.Q1 LTS | DXP 2026.Q3.10 |
 | Starting point | Seeded Hypersonic database with a half-built site | PostgreSQL and Liferay in Docker, or without Docker as a Tomcat bundle and a local PostgreSQL; an empty instance: the agent builds everything from a business brief |
@@ -26,7 +26,7 @@
 - 22 Liferay skills and 8 reference cards ship in the repository, so the agent knows Liferay's traps.
 - The agent calls Liferay through its MCP server and the headless APIs.
 
-Learners cover the whole product in two days, and learn where each capability lives rather than which buttons to press.
+Learners cover the whole product in three days, with time on each level to read the verify steps, and learn where each capability lives rather than which buttons to press.
 
 ### The site is code
 
@@ -53,7 +53,7 @@ That's how a real project ships a Liferay site today: version-controlled and rep
 
 - [Level 14](../workbook/level-14.html) has learners build an AI chatbot with Liferay AI Hub's setup: a search agent, an answer agent, a chatbot, and Liferay's Click to Chat to put it on the site. Its intro sells AI Hub, and it ends with the step to the real product.
 - So everyone can try it before they have an AI Hub account, a course mock of AI Hub runs on the laptop: AI Hub's screens and setup, the site searched as Guest, and the learner's own agent writing the answers.
-- It's optional, with no block in the schedule; three appendix slides at the end of the Day 2 deck and a demo ([D2.14](demos.html#d214-an-ai-hub-chatbot-on-the-clarity-site)) present it.
+- It has a block on Day 3, after lunch: three slides in the Day 3 deck and a demo ([D3.4](demos.html#d34-an-ai-hub-chatbot-on-the-clarity-site)) present it. It stays a bonus level, tested with Claude Code: learners who can't run it use the block for bonuses or catching up.
 
 ### Free tools, checked in advance
 
@@ -64,9 +64,9 @@ That's how a real project ships a Liferay site today: version-controlled and rep
 
 ### A complete teaching kit
 
-- Two HTML slide decks with speaker notes, a business-case slide per level, a certification slide, and three optional slides for the bonus Level 14.
-- The [demo workbook](demos.html): 27 demos (one of them optional, for the bonus Level 14), page by page in schedule order, with prep and cleanup checklists and the knowledge check answers.
-- The [schedule](schedule.html), the [instructor guide](index.html), and a catch-up kit for anyone behind at the start of Day 2.
+- Three HTML slide decks, one per day, with speaker notes, a business-case slide per level, a certification slide, and three slides for the bonus Level 14.
+- The [demo workbook](demos.html): 27 demos, page by page in schedule order, with prep and cleanup checklists and the knowledge check answers.
+- The [schedule](schedule.html), the [instructor guide](index.html), and catch-up kits for anyone behind at the start of Day 2 or Day 3, or in the middle of a day.
 
 ## What stays the same
 
@@ -78,5 +78,5 @@ That's how a real project ships a Liferay site today: version-controlled and rep
 
 - **Learners bring their own AI agent** with an agent mode. The course doesn't provide a subscription.
 - **Laptops need 16 GB of memory** (8 GB of it for Docker with Option A), and permission to install software. Laptops that can't run Docker use Option B: PostgreSQL and the Tomcat bundle, no container.
-- **The days are long, and Day 2 is tight.** The [schedule](schedule.html) lists what to drop first if the class falls behind.
+- **The days are full.** Each level's block has room to read the verify steps and try the bonuses, and Day 3 ends with workbook time. The [schedule](schedule.html) lists what to drop first if the class falls behind.
 - **Not yet tested in class:** Rancher Desktop and Docker Desktop on Windows, Docker Desktop on macOS, and the Playwright suite against a full build. A timed run-through before the first delivery will confirm them.

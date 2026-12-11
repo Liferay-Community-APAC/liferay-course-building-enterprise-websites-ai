@@ -1,0 +1,603 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Day 3 slides</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="slides.css">
+</head>
+<body>
+<div class="viewport">
+<main class="deck" data-title="Building Enterprise Websites with Liferay and AI · Day 3">
+
+<!-- ===== Block: Recap and catch-up (slides 1–3) ===== -->
+
+<section id="1" class="slide title">
+  <p class="kicker">Liferay enablement · Instructor slides</p>
+  <h1>Building Enterprise Websites with Liferay and AI</h1>
+  <p class="subtitle">Day 3: search, objects, personalization and AI</p>
+  <p class="meta"><span>Liferay DXP 2026.Q3.10</span><span>Levels 11 to 14</span></p>
+  <aside class="notes">
+    <p>Welcome everyone back for the last day. Before anything else, ask learners to start Liferay themselves and open a fresh agent session, so the MCP server connects to the running instance. Ask who finished Level 10 yesterday; anyone who didn't goes to the catch-up starting point on the next slides. Today ends with time in the workbook: bonuses, Playwright suites and catching up, then performance and the certification.</p>
+  </aside>
+</section>
+
+<section id="2" class="slide takeaways">
+  <p class="kicker">Recap</p>
+  <h2>Where Clarity stands after day 2</h2>
+  <ul class="tiles">
+    <li><b>People and sites</b>Seven personas, roles, the public site and the distributor portal</li>
+    <li><b>Site in code</b>Pages, masters, menus, fragments and the Clarity brand</li>
+    <li><b>Content</b>Five Spaces, structures, vocabularies, real content</li>
+    <li><b>Displays</b>Display pages and collections on Home, FAQ and Products</li>
+    <li><b>Commerce and legacy data</b>A catalog, three products, imported posts and locations</li>
+    <li><b>Governance</b>Articles and announcements published through approval</li>
+  </ul>
+  <aside class="notes">
+    <p>Walk through what exists now and ask one learner to show the Products page and an article's display page as Guest on the projector. Point out what's still missing: job search and events, the Contact Us form, the distributors' Home page, and an assistant that answers visitors' questions, which today builds. Ask learners to open solution-index.yaml: R1 to R10 should be done.</p>
+  </aside>
+</section>
+
+<section id="3" class="slide bullets">
+  <p class="kicker">Recap</p>
+  <h2>Catching up, and today's plan</h2>
+  <div class="split even">
+    <ul class="bullets">
+      <li>Levels are chained: Level 11 needs Level 10 done</li>
+      <li>Prompts are idempotent: rerunning one is safe</li>
+      <li>Behind? <code>catch-up/level-11-start/</code> takes about fifteen minutes</li>
+      <li>Level 14 needs Node.js 20 and your agent's CLI</li>
+    </ul>
+    <ol class="agenda">
+      <li><span class="time">8:30</span><span class="what"><b>Recap</b> <span>· catching up</span></span><span class="tag talk">Talk</span></li>
+      <li><span class="time">8:45</span><span class="what"><b>Level 11</b> <span>· search</span></span><span class="tag">Hands-on</span></li>
+      <li class="pause"><span class="time">10:00</span><span class="what">Break</span><span></span></li>
+      <li><span class="time">10:15</span><span class="what"><b>Level 12</b> <span>· objects</span></span><span class="tag">Hands-on</span></li>
+      <li><span class="time">11:40</span><span class="what"><b>Level 13</b> <span>· personalization</span></span><span class="tag">Hands-on</span></li>
+      <li class="pause"><span class="time">12:30</span><span class="what">Lunch</span><span></span></li>
+      <li><span class="time">13:30</span><span class="what"><b>Level 14</b> <span>· Liferay AI Hub</span></span><span class="tag">Hands-on</span></li>
+      <li class="pause"><span class="time">15:00</span><span class="what">Break</span><span></span></li>
+      <li><span class="time">15:15</span><span class="what"><b>Workbook time</b> <span>· bonuses, tests, catching up</span></span><span class="tag">Hands-on</span></li>
+      <li><span class="time">16:45</span><span class="what"><b>Performance</b> <span>· tuning and maintenance</span></span><span class="tag talk">Talk</span></li>
+      <li><span class="time">17:00</span><span class="what"><b>Conclusion</b> <span>· certification, feedback</span></span><span class="tag talk">Talk</span></li>
+    </ol>
+  </div>
+  <aside class="notes">
+    <p>The plan on the right is the schedule's Day 3. Before Level 11, a learner's approved article and Spring Campaign announcement are live, and Careers lists the job openings from Level 9. The catch-up folder holds the solution up to the end of Level 10: the site initializer, the theme project, and scripts that create everything else. Give learners who need it the steps in its README and check on them in fifteen minutes. The afternoon's workbook time is for the bonus exercises, each level's Playwright suite, and anyone catching up.</p>
+  </aside>
+</section>
+
+<!-- ===== Block: Level 11 (slides 4–8) ===== -->
+
+<section id="4" class="slide context clarity">
+  <p class="kicker">Level 11 · The business case</p>
+  <h2>Help candidates find the right job</h2>
+  <div class="cols">
+    <div class="col">
+      <div class="banner"><img src="assets/photos/l11-careers.jpg" alt="A smiling professional holding a tablet"></div>
+      <h3>What Clarity needs</h3>
+      <ul>
+        <li>Job seekers search open positions by keyword, location and position</li>
+        <li>Associate roles promoted in the results</li>
+        <li>Upcoming hiring events listed, past ones hidden automatically</li>
+      </ul>
+    </div>
+    <div class="col alt">
+      <h3>How Liferay answers</h3>
+      <ul>
+        <li>Search widgets and facets on a job search page</li>
+        <li>Search Blueprints that filter and boost results without code</li>
+        <li>A blueprint used as a collection for the Events page</li>
+      </ul>
+    </div>
+  </div>
+  <div class="biz-foot">
+    <span class="req">R11</span>
+    <p><b>Who it's for:</b> Harper Roberts (HR), and every job seeker</p>
+    <p><b>Done when:</b> A candidate searches Developer, filters by Remote and finds the role.</p>
+  </div>
+  <aside class="notes">
+    <p>Goal 3 of the brief: convert visitors, including job applicants. Clarity is hiring and wants the right candidates to find the right roles fast, and HR wants to promote its Associate positions. Search is configurable: the same index serves the site search, the job search and the events list. Ask learners where search frustrates visitors on their own site.</p>
+  </aside>
+</section>
+
+<section id="5" class="slide bullets">
+  <p class="kicker">Search</p>
+  <h2>Search in Liferay</h2>
+  <div class="diagram">
+    <svg viewBox="0 0 900 290" role="img" aria-label="The search page widgets share one search; the query passes through an optional Search Blueprint to the Elasticsearch or OpenSearch index, and ranked results and facet counts come back to the page">
+      <defs><marker id="ar-srch" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0B5FFF"/></marker></defs>
+      <rect class="box dashed" x="5" y="10" width="300" height="270" rx="10"/>
+      <text class="t" x="155" y="40" text-anchor="middle">Search page</text>
+      <rect class="box soft" x="22" y="60" width="128" height="60" rx="10"/>
+      <text class="t" x="86" y="95" text-anchor="middle">Search bar</text>
+      <rect class="box soft" x="160" y="60" width="128" height="60" rx="10"/>
+      <text class="t" x="224" y="95" text-anchor="middle">Facets</text>
+      <rect class="box soft" x="22" y="140" width="128" height="60" rx="10"/>
+      <text class="t" x="86" y="175" text-anchor="middle">Results</text>
+      <rect class="box soft" x="160" y="140" width="128" height="60" rx="10"/>
+      <text class="t" x="224" y="175" text-anchor="middle">Search Options</text>
+      <text class="s" x="155" y="240" text-anchor="middle">widgets you assemble,</text>
+      <text class="s" x="155" y="260" text-anchor="middle">all sharing one search</text>
+      <rect class="box indigo" x="385" y="50" width="215" height="100" rx="10"/>
+      <text class="t w" x="492" y="92" text-anchor="middle">Search Blueprint</text>
+      <text class="s w" x="492" y="118" text-anchor="middle">optional: filter, boost</text>
+      <rect class="box dark" x="680" y="50" width="215" height="100" rx="10"/>
+      <text class="t w" x="787" y="92" text-anchor="middle">Search index</text>
+      <text class="s w" x="787" y="118" text-anchor="middle">Elasticsearch or OpenSearch</text>
+      <line class="edge" x1="305" y1="100" x2="383" y2="100" marker-end="url(#ar-srch)"/>
+      <text class="lbl" x="344" y="90" text-anchor="middle">query</text>
+      <line class="edge" x1="600" y1="100" x2="678" y2="100" marker-end="url(#ar-srch)"/>
+      <path class="edge cyan" d="M787,150 L787,215 Q787,230 772,230 L307,230" marker-end="url(#ar-srch)"/>
+      <text class="lbl" x="545" y="220" text-anchor="middle">ranked results and facet counts</text>
+    </svg>
+  </div>
+  <ul class="bullets">
+    <li>A wide range of content types indexed out of the box</li>
+    <li>Synonyms and result rankings tune results for little effort</li>
+  </ul>
+  <aside class="notes">
+    <p>Use the diagram: every widget on the page reads the same search, which goes through a blueprint if one is applied. Clarity wants marketing to design the search experience, customers to find documentation, and results personalized by role. Each search capability is a component, so you build the page the business needs. Demo the site's Search page with the global search bar and a facet. Learners ask whether CMS content is searchable from the site; yes, once its Space is connected to the site, which is why the HR Space connection matters in 11.1.</p>
+  </aside>
+</section>
+
+<section id="6" class="slide bullets clarity">
+  <p class="kicker">Search</p>
+  <h2>Facets and the Open Positions job search</h2>
+  <div class="split">
+    <ul class="bullets">
+      <li>More than ten facets ship, some for commerce</li>
+      <li>Custom facets work with almost any indexed field</li>
+      <li>Templates give a facet a custom view</li>
+      <li>Clarity: categories grouped by Job Positions, Location and Region</li>
+    </ul>
+    <figure class="shot"><div class="frame"><img src="../../screenshots/11-1-open-positions.png" alt="Open Positions as Guest: a search for Developer with Job Positions and Location facets and six results"></div><figcaption>Open Positions as Guest: "Developer", with grouped facets</figcaption></figure>
+  </div>
+  <aside class="notes">
+    <p>The screenshot is the 11.1 result: a search for Developer with the category facet grouped by vocabulary. In 11.1 the agent builds Open Positions with a search bar, a category facet grouped by vocabulary, results, and Search Options allowing empty searches. If the default facet display can't group, the agent writes a facet widget template. Demo searching Developer as Guest and narrowing by the Remote location. Learners ask why empty searches matter; without them the page shows nothing until a visitor types.</p>
+  </aside>
+</section>
+
+<section id="7" class="slide bullets">
+  <p class="kicker">Search</p>
+  <h2>Search Blueprints</h2>
+  <div class="split">
+    <ul class="bullets">
+      <li>Filter and score results, with no code</li>
+      <li>Query elements: filters, boosts and more</li>
+      <li>A page applies it with Blueprints Options</li>
+      <li>Or it feeds a Collection Display as a collection provider</li>
+    </ul>
+    <figure class="shot"><div class="frame"><img src="assets/shots/blueprints.png" alt="The Blueprints application listing Future Events, a collection provider, and Boost Associate Job Listings"></div><figcaption>Blueprints: Future Events is also a collection provider</figcaption></figure>
+  </div>
+  <aside class="notes">
+    <p>The screenshot is the Blueprints application with Clarity's two blueprints; only Future Events is enabled as a collection provider. Results can differ by user, page or audience. Clarity uses two blueprints: one that keeps only job listings and boosts Associate positions, and one that lists future hiring events (Event Information entries in the Events Space) as a collection on the Events page. The agent validates each blueprint with its preview endpoint before saving. Demo the Blueprints application and its Preview with the search Associate. Learners ask how this relates to semantic search; semantic search interprets meaning through text embeddings, and blueprints shape the query either way. Learners on the DXP Free Tier key have no Blueprints application: Search Blueprints are part of Liferay Enterprise Search, which the Free Tier doesn't include. Tell them now that 11.2 and 11.3 have free-key paths in the workbook.</p>
+  </aside>
+</section>
+
+<section id="8" class="slide challenge">
+  <p class="kicker">Challenge time</p>
+  <h2>Level 11: search</h2>
+  <p class="source">Workbook: Level 11 · Original BEWL challenges 19 and 20 · Requirement R11 · Free key: follow the 🔑 free-key paths of 11.2 and 11.3</p>
+  <div class="split">
+    <ol class="exercises">
+      <li><span class="id">11.1</span><span>The Open Positions job search</span></li>
+      <li><span class="id">11.2</span><span>A blueprint that keeps only job listings and boosts associates</span></li>
+      <li><span class="id">11.3</span><span>The Events page of upcoming hiring events</span></li>
+      <li class="check"><span class="id">🧠</span><span>Knowledge check: three questions on your own, then we go over the answers</span></li>
+      <li class="bonus"><span class="id">11.4</span><span>Bonus: find a user by an Object field through search</span></li>
+    </ol>
+    <figure class="shot"><div class="frame"><img src="../../screenshots/11-3-events.png" alt="The Events page as Guest listing three upcoming hiring events" style="max-height:14em"></div><figcaption>11.3: Upcoming Events, future hiring events only</figcaption></figure>
+  </div>
+  <p class="verify"><b>Verify habit:</b> search as Guest and watch the order of results; open the blueprint's Preview and close it without saving; Events lists only future hiring events, soonest first.</p>
+  <aside class="notes">
+    <p>The screenshot is the 11.3 result: the Events page lists the upcoming hiring events from the Future Events blueprint. Demo 11.1 end to end from the Careers banner. In 11.2 the prompt asks for results before and after the blueprint, so learners see the boost work. In 11.3 the hiring events are dated relative to today, so the past one exists in the Events Space but doesn't appear in Upcoming Hiring Events. The original course used the Calendar widget; calendar events have no REST API on this release, so events live in the CMS. Learners ask why the blueprint filters on an indexed field; job listings are CMS entries, and the agent reads one entry's indexed fields to find the one that identifies its structure. On the free key, 11.2 uses two hidden Custom Filter widgets (job listings only, Associate titles boosted) and 11.3 sets each event's expiration date to its start, expires past events and lists the rest in an Upcoming Events collection sorted by expiration date. The results are the same; the difference worth a sentence is that a collection only knows what's stored, so past events must be expired, while a blueprint compares dates at search time. Close the block with the knowledge check: learners answer while their last prompt runs, then take about five minutes on the answers. The answers, why each other option is wrong and a follow-up question are at the end of the <a href="../demos-level-11.html#knowledge-check-answers">Level 11 demo page</a>.</p>
+  </aside>
+</section>
+
+<!-- ===== Block: Level 12 (slides 9–13) ===== -->
+
+<section id="9" class="slide context clarity">
+  <p class="kicker">Level 12 · The business case</p>
+  <h2>Turn visitors into conversations</h2>
+  <div class="cols">
+    <div class="col">
+      <div class="banner"><img src="assets/photos/l12-contact.jpg" alt="Two smiling people in glasses"></div>
+      <h3>What Clarity needs</h3>
+      <ul>
+        <li>A Contact Us form for sales, support, partnership and general requests</li>
+        <li>In English and Spanish</li>
+        <li>Every request followed up, and a dashboard of what's still open</li>
+      </ul>
+    </div>
+    <div class="col alt">
+      <h3>How Liferay answers</h3>
+      <ul>
+        <li>An Object with its fields and a translatable picklist</li>
+        <li>A Form Container that saves submissions as entries</li>
+        <li>A follow-up workflow and a Data Set dashboard</li>
+      </ul>
+    </div>
+  </div>
+  <div class="biz-foot">
+    <span class="req">R12</span>
+    <p><b>Who it's for:</b> Visitors submit; Daniel Raymond, Distributor Representative, follows up</p>
+    <p><b>Done when:</b> A visitor submits the form, and it's pending in Daniel's dashboard.</p>
+  </div>
+  <aside class="notes">
+    <p>Goal 3 of the brief: convert visitors. A lead that nobody follows up is a lost sale. Clarity needs the form, the process behind it and a view of what's still open, and Objects give all three without custom code. Point out the low-code order on the slide that follows: configure first, code last. Ask the room where their contact form submissions go today: an inbox, a CRM, or nowhere.</p>
+  </aside>
+</section>
+
+<section id="10" class="slide bullets">
+  <p class="kicker">Objects</p>
+  <h2>Extend in the right order</h2>
+  <ol class="stairs">
+    <li><span class="n">1</span><b>Out of the box</b><span class="d">Check what Liferay does today</span></li>
+    <li><span class="n">2</span><b>Low-code</b><span class="d">Objects and workflow</span></li>
+    <li><span class="n">3</span><b>Client extensions</b><span class="d">Outside Liferay, upgrade-safe</span></li>
+    <li><span class="n">4</span><b>OSGi plugins</b><span class="d">Last resort, not on SaaS</span></li>
+  </ol>
+  <div class="stairs-axis"><span>Less to build and maintain</span><span>More code, more to upgrade</span></div>
+  <p class="vs-note">Stop at the first option that solves the problem.</p>
+  <aside class="notes">
+    <p>Liferay is built to be adapted without being altered, so what you extend today still upgrades tomorrow. Clarity's Contact Us form is a low-code case: an object, a form, a workflow and a data set, with no deployment for the object itself. Learners ask where client extensions fit in this course; the site initializer and Theme CSS are client extensions, step three. The Liferay Application Developer learning path covers the development side properly.</p>
+  </aside>
+</section>
+
+<section id="11" class="slide bullets">
+  <p class="kicker">Objects</p>
+  <h2>Liferay Objects</h2>
+  <div class="split">
+    <ul class="bullets">
+      <li>Define the data; Liferay generates storage, APIs and admin screens</li>
+      <li>Fields, validations, relationships and picklists</li>
+      <li>Permissions, workflow and search apply as everywhere else</li>
+      <li>Definitions move between environments with the site</li>
+    </ul>
+    <figure class="shot"><div class="frame"><img src="../../screenshots/12-2-contact-us.png" alt="The Contact Us form as Guest: Full Name, Email Address, Phone, Inquiry Type, State or Province, City and Comment"></div><figcaption>The Contact Us object's seven fields, as a form for Guest</figcaption></figure>
+  </div>
+  <aside class="notes">
+    <p>The screenshot is the Contact Us form from 12.2: one input per object field, with Inquiry Type from the picklist. An object is a first-class citizen of the platform: permissions and roles, workflow, indexing, and the audit framework all apply automatically. A picklist holds reusable, translatable options, like the Inquiry Types in English and Spanish. Demo Control Panel, Objects, Contact Us after 12.1: published, site scope, seven fields. Learners ask why Guest gets add but not view; visitors submit, they never read other people's submissions.</p>
+  </aside>
+</section>
+
+<section id="12" class="slide process clarity">
+  <p class="kicker">The Clarity case</p>
+  <h2>From a form to a dashboard</h2>
+  <div class="diagram">
+    <svg viewBox="0 0 900 280" role="img" aria-label="A Guest submits the Contact Us form, which creates a Contact Us entry using the Inquiry Types picklist; the Follow Up workflow gives Distributor Representatives a task; the Data Set lists pending requests">
+      <defs><marker id="ar-form" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0B5FFF"/></marker></defs>
+      <rect class="box soft" x="240" y="5" width="195" height="70" rx="10"/>
+      <text class="t" x="337" y="36" text-anchor="middle">Inquiry Types</text>
+      <text class="s" x="337" y="58" text-anchor="middle">picklist, translated</text>
+      <rect class="box clarity" x="5" y="125" width="195" height="110" rx="10"/>
+      <text class="t" x="102" y="165" text-anchor="middle">Contact Us form</text>
+      <text class="s" x="102" y="190" text-anchor="middle">a Form Container,</text>
+      <text class="s" x="102" y="210" text-anchor="middle">submitted by Guest</text>
+      <rect class="box dark" x="240" y="125" width="195" height="110" rx="10"/>
+      <text class="t w" x="337" y="165" text-anchor="middle">Contact Us entry</text>
+      <text class="s w" x="337" y="190" text-anchor="middle">object, site-scoped</text>
+      <rect class="box indigo" x="475" y="125" width="195" height="110" rx="10"/>
+      <text class="t w" x="572" y="165" text-anchor="middle">Follow Up workflow</text>
+      <text class="s w" x="572" y="190" text-anchor="middle">a task for Distributor</text>
+      <text class="s w" x="572" y="210" text-anchor="middle">Representatives</text>
+      <rect class="box" x="710" y="125" width="185" height="110" rx="10"/>
+      <text class="t" x="802" y="165" text-anchor="middle">Data Set</text>
+      <text class="s" x="802" y="190" text-anchor="middle">pending requests</text>
+      <text class="s" x="802" y="210" text-anchor="middle">on a hidden page</text>
+      <line class="edge" x1="337" y1="75" x2="337" y2="123" marker-end="url(#ar-form)"/>
+      <line class="edge" x1="200" y1="180" x2="238" y2="180" marker-end="url(#ar-form)"/>
+      <line class="edge" x1="435" y1="180" x2="473" y2="180" marker-end="url(#ar-form)"/>
+      <line class="edge" x1="670" y1="180" x2="708" y2="180" marker-end="url(#ar-form)"/>
+      <text class="lbl" x="690" y="262" text-anchor="middle">approving the task removes it from the list</text>
+    </svg>
+  </div>
+  <ul class="bullets">
+    <li>A Form Container turns a page section into a form that creates an entry</li>
+    <li>A Data Set shows entries as a filterable, sortable list</li>
+  </ul>
+  <aside class="notes">
+    <p>Walk the chain left to right; each step is one exercise. Without the Guest add permission, the form renders nothing for visitors, which is why the access lines in the prompts matter. The Contact Us Responses page is viewable by the Distributor Representative role and site members only, not Guest. Learners ask how Daniel finds new requests; the workflow notifies the Distributor Representative role, and approving the task removes the entry from the pending list.</p>
+  </aside>
+</section>
+
+<section id="13" class="slide challenge">
+  <p class="kicker">Challenge time</p>
+  <h2>Level 12: objects</h2>
+  <p class="source">Workbook: Level 12 · Original BEWL challenge 21 · Requirement R12</p>
+  <div class="split">
+    <ol class="exercises">
+      <li><span class="id">12.1</span><span>The Inquiry Types picklist and the Contact Us object</span></li>
+      <li><span class="id">12.2</span><span>The Contact Us form</span></li>
+      <li><span class="id">12.3</span><span>A follow-up workflow for new requests</span></li>
+      <li><span class="id">12.4</span><span>The Contact Us Responses dashboard</span></li>
+      <li class="check"><span class="id">🧠</span><span>Knowledge check: three questions on your own, then we go over the answers</span></li>
+      <li class="bonus"><span class="id">12.5</span><span>Bonus: a two-step form</span></li>
+    </ol>
+    <figure class="shot"><div class="frame"><img src="../../screenshots/12-4-responses.png" alt="Contact Us Responses page: a Data Set with Filter, Order and Search, listing one pending request from Priya Sharma" style="max-height:14em"></div><figcaption>12.4: Contact Us Responses, signed in as Daniel</figcaption></figure>
+  </div>
+  <p class="verify"><b>Verify habit:</b> submit entries as Guest; then as Daniel, read the notification, open the dashboard, sort and filter, and approve one task. That approval is an action, not a check.</p>
+  <aside class="notes">
+    <p>Demo 12.2 by submitting the form yourself in a private window, then show the entries as the admin. The approval in 12.4 is one of the two places learners act on purpose, because it's how you'd accept the workflow in a real project. Switch the Picklists language to Spanish to show the translations. Learners ask why the View action uses an external reference code; a hard-coded URL breaks on another environment. Close the block with the knowledge check: learners answer while their last prompt runs, then take about five minutes on the answers. The answers, why each other option is wrong and a follow-up question are at the end of the <a href="../demos-level-12.html#knowledge-check-answers">Level 12 demo page</a>.</p>
+  </aside>
+</section>
+
+<!-- ===== Block: Level 13 (slides 14–16) ===== -->
+
+<section id="14" class="slide context clarity">
+  <p class="kicker">Level 13 · The business case</p>
+  <h2>Distributors see what's meant for them</h2>
+  <div class="cols">
+    <div class="col">
+      <div class="banner"><img src="assets/photos/l13-retail.jpg" alt="A retail display of sunglasses"></div>
+      <h3>What Clarity needs</h3>
+      <ul>
+        <li>Signed-in distributors get a welcome back, not a sales pitch</li>
+        <li>The "become a distributor" promotion only for those who aren't</li>
+        <li>Everyone else sees the default Home page</li>
+      </ul>
+    </div>
+    <div class="col alt">
+      <h3>How Liferay answers</h3>
+      <ul>
+        <li>An audience container fragment that shows content by user group</li>
+        <li>One Home page with two variants, not two pages to maintain</li>
+        <li>Liferay Data Platform segments for anonymous visitors, when connected</li>
+      </ul>
+    </div>
+  </div>
+  <div class="biz-foot">
+    <span class="req">R13</span>
+    <p><b>Who it's for:</b> Terrence Wheatley, a distributor, and every visitor</p>
+    <p><b>Done when:</b> Terrence signs in and Home says "Welcome Back!".</p>
+  </div>
+  <aside class="notes">
+    <p>Goal 3 again, for a known audience: distributors are Clarity's main sales channel. Showing them the 'become a distributor' promotion is a missed opportunity and looks careless. Personalizing by user group works for signed-in users; anonymous personalization belongs to Liferay Data Platform. Ask learners which audiences their own site treats differently.</p>
+  </aside>
+</section>
+
+<section id="15" class="slide compare" data-instructor>
+  <p class="kicker">Personalization</p>
+  <h2>Segments and experiences</h2>
+  <div class="cols">
+    <div class="col">
+      <h3>Supported path: Data Platform</h3>
+      <ul>
+        <li>Segments can use behavior, not only attributes</li>
+        <li>Needs an LDP workspace for each instance</li>
+      </ul>
+    </div>
+    <div class="col alt">
+      <h3>In this course</h3>
+      <ul>
+        <li>DXP segments are deprecated on 2026.Q1</li>
+        <li>An audience container checks user groups</li>
+      </ul>
+    </div>
+  </div>
+  <div class="diagram">
+    <svg viewBox="0 0 900 200" role="img" aria-label="On each Home request the Clarity Audience Container checks on the server whether the user is a signed-in member of Distributors: yes shows the Welcome Back banner, otherwise the default banner and the distributor promotion">
+      <defs><marker id="ar-aud" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0B5FFF"/></marker></defs>
+      <rect class="box soft" x="5" y="60" width="160" height="80" rx="10"/>
+      <text class="t" x="85" y="97" text-anchor="middle">Home request</text>
+      <text class="s" x="85" y="119" text-anchor="middle">any visitor</text>
+      <rect class="box dark" x="230" y="45" width="270" height="110" rx="10"/>
+      <text class="t w" x="365" y="85" text-anchor="middle">Clarity Audience Container</text>
+      <text class="s w" x="365" y="110" text-anchor="middle">signed-in member of Distributors?</text>
+      <text class="s w" x="365" y="132" text-anchor="middle">checked on the server</text>
+      <rect class="box clarity" x="590" y="5" width="305" height="75" rx="10"/>
+      <text class="t" x="742" y="38" text-anchor="middle">Distributors</text>
+      <text class="s" x="742" y="61" text-anchor="middle">"Welcome Back!" banner</text>
+      <rect class="box" x="590" y="120" width="305" height="75" rx="10"/>
+      <text class="t" x="742" y="153" text-anchor="middle">Everyone else</text>
+      <text class="s" x="742" y="176" text-anchor="middle">default banner, distributor promotion</text>
+      <line class="edge" x1="165" y1="100" x2="228" y2="100" marker-end="url(#ar-aud)"/>
+      <path class="edge" d="M500,85 C545,85 545,42 588,42" marker-end="url(#ar-aud)"/>
+      <path class="edge" d="M500,115 C545,115 545,157 588,157" marker-end="url(#ar-aud)"/>
+      <text class="lbl" x="540" y="52" text-anchor="middle">yes</text>
+      <text class="lbl" x="540" y="155" text-anchor="middle">no</text>
+    </svg>
+  </div>
+  <aside class="notes">
+    <p>The diagram is what Level 13 builds: the container decides on the server, so hidden content never reaches the browser. With Data Platform, an experience is a version of a page shown to a segment; a user-group check covers signed-in users only, and anonymous or behavioral personalization needs Data Platform segments. Tie this back to the Data Platform slide on day 1: in a real project you'd build the Distributors segment in Data Platform and target it with an experience of Home. DXP's own segments and experiences are deprecated on 2026.Q1 in favor of Data Platform segmentation, which needs a workspace connected to each instance, so the class has no exercise on it. Instead learners build a fragment that renders its drop zone only for a chosen user group, or only for everyone else. Learners ask when to use which; the container for signed-in users by user group, Data Platform segments for anonymous visitors, behavior, location or campaigns.</p>
+  </aside>
+</section>
+
+<section id="16" class="slide challenge">
+  <p class="kicker">Challenge time</p>
+  <h2>Level 13: personalization by audience</h2>
+  <p class="source">Workbook: Level 13 · Original BEWL challenge 22 · Requirement R13</p>
+  <ol class="exercises">
+    <li><span class="id">13.1</span><span>The Clarity Audience Container fragment</span></li>
+    <li><span class="id">13.2</span><span>A distributor variant of Home</span></li>
+    <li class="check"><span class="id">🧠</span><span>Knowledge check: three questions on your own, then we go over the answers</span></li>
+  </ol>
+  <div class="shots" style="margin-top:.6em">
+    <figure class="shot"><div class="frame"><img src="../../screenshots/13-2-guest-home.png" alt="Home as Guest: Elevate Your Brand with Premium Eyewear" style="max-height:9.5em"></div><figcaption>Guest: the default banner</figcaption></figure>
+    <figure class="shot"><div class="frame"><img src="../../screenshots/13-2-terrence-home.png" alt="Home signed in as Terrence: Welcome Back! Elevate Your Inventory with Premium Eyewear" style="max-height:9.5em"></div><figcaption>Terrence, a distributor: "Welcome Back!"</figcaption></figure>
+  </div>
+  <p class="verify"><b>Verify habit:</b> Fragments lists Clarity Audience Container with userGroup and mode; sign in as Terrence and see "Welcome Back!" with no distributor promotion; sign out and the promotion is back.</p>
+  <aside class="notes">
+    <p>The screenshots are the before and after of 13.2: the same Home as Guest and as Terrence. In 13.1 the agent writes the fragment's check in FreeMarker, so it runs on the server and hidden content never reaches the browser. In 13.2 Home gets two banners and a wrapped Distributor Promo; in edit mode both banners show, each labeled with its audience. Demo signing in as Terrence in a private window, then signing out. Learners ask why their Home doesn't change; the most common cause is checking as the admin, who isn't a member of Distributors. Close the block with the knowledge check: learners answer while their last prompt runs, then take about five minutes on the answers. The answers, why each other option is wrong and a follow-up question are at the end of the <a href="../demos-level-13.html#knowledge-check-answers">Level 13 demo page</a>.</p>
+  </aside>
+</section>
+
+<!-- ===== Block: Level 14: Liferay AI Hub (slides 17–19) ===== -->
+
+<section id="17" class="slide divider">
+  <p class="kicker">Level 14 · bonus</p>
+  <h1>Level 14: Liferay AI Hub</h1>
+  <ul class="bullets">
+    <li>Build an AI chatbot for your website with AI Hub: agents, a chatbot, then Click to Chat</li>
+    <li>Agent Builder, Liferay's ready-made agents, guardrails, managed models</li>
+    <li>Answers grounded in your Liferay content, within its permissions</li>
+    <li>Try it on a course mock of AI Hub, on your laptop: this afternoon's hands-on block</li>
+  </ul>
+  <aside class="notes">
+    <p>These three slides open the Level 14 block after lunch on Day 3, the course's showcase for Liferay AI Hub. Sell the product: AI Hub is Liferay's cloud service for agents and chatbots, with Agent Builder, ready-made Liferay agents for writing, translation, categorization, SEO and images, guardrails and risk classification, models run in Liferay's cloud, and the AI Assistant in Liferay CMS. Close by inviting anyone interested to talk to their Liferay account team. Level 14 is still a bonus level: it was tested with Claude Code, so tell learners on other agents it may need help, and let anyone who can't run it use the block for bonuses or catching up. The mock is in the course repository, in bonus/ai-hub; it needs Node.js 20 and nothing else, and no AI Hub access or API key, because the learner's own agent CLI (Claude Code was tested) writes the answers. Its screens copy AI Hub's; the greyed-out parts are AI Hub features it leaves out. The demo is D3.4 on the <a href="../demos-level-14.html">Level 14 demo page</a>.</p>
+  </aside>
+</section>
+
+<section id="18" class="slide process">
+  <p class="kicker">Bonus · AI Hub</p>
+  <h2>How the chatbot answers</h2>
+  <div class="diagram">
+    <svg viewBox="0 0 900 250" role="img" aria-label="A visitor asks in the chat bubble that Click to Chat puts on every page. The Clarity Assistant chatbot runs its Liferay Search agent, which searches Liferay as Guest through the headless search API, then its LLM agent, which writes a short answer from the results alone. The answer goes back with its sources.">
+      <defs><marker id="ar-bot" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0B5FFF"/></marker></defs>
+      <rect class="box clarity" x="5" y="70" width="190" height="100" rx="10"/>
+      <text class="t" x="100" y="108" text-anchor="middle">Chat bubble</text>
+      <text class="s" x="100" y="132" text-anchor="middle">Click to Chat,</text>
+      <text class="s" x="100" y="152" text-anchor="middle">every page</text>
+      <rect class="box dark" x="235" y="70" width="190" height="100" rx="10"/>
+      <text class="t w" x="330" y="108" text-anchor="middle">Chatbot</text>
+      <text class="s w" x="330" y="132" text-anchor="middle">Clarity Assistant,</text>
+      <text class="s w" x="330" y="152" text-anchor="middle">its assigned agents</text>
+      <rect class="box indigo" x="465" y="5" width="200" height="100" rx="10"/>
+      <text class="t w" x="565" y="43" text-anchor="middle">Liferay Search agent</text>
+      <text class="s w" x="565" y="67" text-anchor="middle">searches Liferay as Guest</text>
+      <text class="s w" x="565" y="87" text-anchor="middle">(Service Access Policy)</text>
+      <rect class="box" x="465" y="140" width="200" height="100" rx="10"/>
+      <text class="t" x="565" y="178" text-anchor="middle">LLM agent</text>
+      <text class="s" x="565" y="202" text-anchor="middle">answers from the</text>
+      <text class="s" x="565" y="222" text-anchor="middle">gathered information alone</text>
+      <rect class="box soft" x="705" y="70" width="190" height="100" rx="10"/>
+      <text class="t" x="800" y="108" text-anchor="middle">Answer</text>
+      <text class="s" x="800" y="132" text-anchor="middle">with its sources,</text>
+      <text class="s" x="800" y="152" text-anchor="middle">back in the bubble</text>
+      <line class="edge" x1="195" y1="120" x2="233" y2="120" marker-end="url(#ar-bot)"/>
+      <line class="edge" x1="425" y1="105" x2="463" y2="65" marker-end="url(#ar-bot)"/>
+      <line class="edge" x1="565" y1="105" x2="565" y2="138" marker-end="url(#ar-bot)"/>
+      <line class="edge" x1="665" y1="190" x2="703" y2="150" marker-end="url(#ar-bot)"/>
+    </svg>
+  </div>
+  <ul class="bullets">
+    <li>Retrieval decides what the chatbot knows; the prompt decides how it speaks (RAG)</li>
+    <li>The search runs as Guest: a public chatbot is only as public as its content</li>
+  </ul>
+  <aside class="notes">
+    <p>Walk the chain left to right. Two gates protect content from the search: the Service Access Policy decides whether Guest may call the headless search API at all (it answers 403 until 14.2 adds one), then permissions decide which results come back. In the real AI Hub, a supervising model reads each agent's description to decide which agents to call, and the models run in Liferay's cloud; the mock always runs the search agents, then the LLM agent, with the learner's own agent CLI. Click to Chat is Liferay's own setting: with the AI Hub provider, its Service URL points at AI Hub, or here at the mock. Learners ask whether the mock is safe; it listens on their own computer only, and with Claude Code the agent runs with every tool switched off.</p>
+  </aside>
+</section>
+
+<section id="19" class="slide challenge">
+  <p class="kicker">Challenge time</p>
+  <h2>Level 14: Liferay AI Hub</h2>
+  <p class="source">Workbook: Level 14 (bonus) · Needs a build up to Level 7, Node.js 20 and your agent's CLI</p>
+  <div class="split">
+    <ol class="exercises">
+      <li><span class="id">14.1</span><span>Start the AI Hub mock</span></li>
+      <li><span class="id">14.2</span><span>Connect it, and let anonymous visitors search</span></li>
+      <li><span class="id">14.3</span><span>Build the two agents</span></li>
+      <li><span class="id">14.4</span><span>Create the chatbot and try it</span></li>
+      <li><span class="id">14.5</span><span>Put it on every page, with Click to Chat</span></li>
+      <li class="check"><span class="id">🧠</span><span>Knowledge check: three questions on your own</span></li>
+      <li class="bonus"><span class="id">14.6</span><span>Bonus: search through a blueprint (not on the free key)</span></li>
+    </ol>
+    <figure class="shot"><div class="frame"><img src="../../screenshots/14-5-chat-on-site.png" alt="Clarity's Home page as Guest, with the Clarity Assistant chat open: an answer about return shipping, and its sources" style="max-height:14em"></div><figcaption>14.5: the Clarity Assistant on Home, as Guest</figcaption></figure>
+  </div>
+  <p class="verify"><b>Verify habit:</b> check each step in the mock's screens; ask the chatbot something the site doesn't cover and expect it to say so; open the site as Guest.</p>
+  <aside class="notes">
+    <p>The screenshot is the 14.5 result. Like the rest of the course, the agent does the setup from the learner's prompts. Two steps stay by hand: starting the mock (learners start servers themselves), and the Service Access Policy in 14.2, which has no API, so the agent gives the UI steps. 14.5 puts Click to Chat in code: two OSGi configuration files and the site initializer's site-settings.json; the AI Hub feature flag isn't needed. Answers take 5 to 30 seconds and use the learner's agent subscription. The knowledge check answers are on the <a href="../demos-level-14.html#knowledge-check-answers">Level 14 demo page</a>, and at the end of bonus/ai-hub/README.md for learners working after the course.</p>
+  </aside>
+</section>
+
+<!-- ===== Block: Performance tuning and maintenance (slides 20–21) ===== -->
+
+<section id="20" class="slide bullets" data-instructor>
+  <p class="kicker">Performance tuning and maintenance</p>
+  <h2>Tune from data, not defaults</h2>
+  <ul class="tiles five">
+    <li><b>Production settings</b>Review them for production: enable only the servlet filters you need</li>
+    <li><b>Cache levels</b>Use Liferay's cache levels deliberately</li>
+    <li><b>Adaptive Media</b>Resizes images for each device</li>
+    <li><b>JVM and thread pools</b>Tune heap and thread pools from monitoring numbers</li>
+    <li><b>Deployment checklist</b>Use it before go-live</li>
+  </ul>
+  <aside class="notes">
+    <p>Talk only, as in the original course. A copied setting is only a guess about how your site behaves; tuning brings many small gains, not one big one. Adaptive Media is free performance: smaller images on slow networks and better search ranking. A common question is what to tune on SaaS; Liferay runs the infrastructure there, so focus on content, images and page design.</p>
+  </aside>
+</section>
+
+<section id="21" class="slide bullets" data-instructor>
+  <p class="kicker">Performance tuning and maintenance</p>
+  <h2>Test, audit, monitor, upgrade</h2>
+  <ul class="tiles five">
+    <li><b>Performance testing</b>Goals, a production-like environment, edge cases, analysis, repeat</li>
+    <li><b>Page audits</b>Find performance, SEO and accessibility issues</li>
+    <li><b>Monitoring</b>Glowroot and APM tools show where time goes; audit records show who did what</li>
+    <li><b>Upgrades</b>Treat an upgrade as a project: plan, test in lower environments, promote</li>
+    <li><b>Working with Support</b>Be proactive, explicit and timely</li>
+  </ul>
+  <aside class="notes">
+    <p>Performance testing is ongoing: build it into the development lifecycle and retest after code or infrastructure changes. Demo Page Audit on Clarity's Home page if it's configured, and mention APM options such as Glowroot, Elastic APM, Dynatrace on PaaS, AppDynamics, Datadog and New Relic. Avoid upgrading in the middle of an implementation; on SaaS, Liferay applies the upgrade and you test it. Learners ask how the site in code helps upgrades; it can be rebuilt and tested on a lower environment.</p>
+  </aside>
+</section>
+
+<!-- ===== Block: Conclusion (slides 22–24) ===== -->
+
+<section id="22" class="slide takeaways">
+  <p class="kicker">Conclusion</p>
+  <h2>Key takeaways</h2>
+  <ul class="tiles">
+    <li><b>Map, don't copy</b>Collections and display pages keep content in one place</li>
+    <li><b>Products are content</b>The catalog holds them, the channel sells them</li>
+    <li><b>APIs are the front door</b>Everything the agent did, you can find in /o/api</li>
+    <li><b>Workflow governs publishing</b>Nothing reaches visitors before approval</li>
+    <li><b>Search is configurable</b>Widgets, facets and blueprints, no code</li>
+    <li><b>Low-code first</b>Objects before code; audience containers before duplicate pages</li>
+  </ul>
+  <aside class="notes">
+    <p>Ask learners to open solution-index.yaml: R1 to R13 should all be done, and the whole Clarity site exists in their repository. Recap the habit that carried all three days: the agent builds, you verify where it lives in Liferay. Encourage them to keep the repository: the workbook's start page, After the course: keep your work, shows how to push it to a private repository of their own; they can reset (Option A: docker compose down -v; Option B: drop and create the lportal database and delete bundles, as the instructor guide describes) and rerun the prompts. Learners ask how to use this at work; the same skills and prompt-then-verify loop apply to any Liferay workspace.</p>
+  </aside>
+</section>
+
+<section id="23" class="slide bullets">
+  <p class="kicker">Next step</p>
+  <h2>Get certified: Building Enterprise Websites with Liferay</h2>
+  <div class="cols">
+    <div class="col">
+      <h3>Take the certification</h3>
+      <p>The exam covers what you built in these three days: users and sites, pages and fragments, design, content, collections, commerce, APIs, workflow, search, objects and personalization.</p>
+      <p><a href="https://learn.liferay.com/certification/building-enterprise-websites-with-liferay-certification">learn.liferay.com/certification/building-enterprise-websites-with-liferay-certification</a></p>
+    </div>
+    <div class="col">
+      <h3>Study with the course on Liferay Learn</h3>
+      <p>Most answers are in the Building Enterprise Websites with Liferay course. Its chapters follow the same topics as this workbook.</p>
+      <p><a href="https://learn.liferay.com/course/introduction-19">learn.liferay.com/course/introduction-19</a></p>
+    </div>
+  </div>
+  <div class="flow three">
+    <div class="step"><span class="n">1</span><b>Learn</b>The Liferay Learn course, chapter by chapter</div>
+    <div class="step"><span class="n">2</span><b>Practice</b>Your own Clarity build, level by level</div>
+    <div class="step"><span class="n">3</span><b>Certify</b>The open-book exam, on what you built</div>
+  </div>
+  <p class="callout info" style="margin-top: 0; font-size: .92em;"><b>Tip: it's an open-book exam.</b> Keep the Liferay Learn course, your workbook and your own Clarity site open, and go back to check an answer before you submit it.</p>
+  <aside class="notes">
+    <p>Close with the certification: it's the natural next step and proves what learners built. Open both links on the projector. The exam follows the original BEWL course, so the Liferay Learn course at introduction-19 has most of the answers, and the workbook's verify steps sent them to the same screens. Stress that it's open book: they can look back at the course, the workbook and their own Clarity site while answering, so a question about where a setting lives is one they can check in their running instance. Learners ask whether the exam covers the AI agent; no, it tests Liferay itself, which is what every verify step taught.</p>
+  </aside>
+</section>
+
+<section id="24" class="slide divider">
+  <p class="kicker">Thank you</p>
+  <h1>Questions and feedback</h1>
+  <ul class="bullets">
+    <li>Liferay Learn: documentation, courses and how-tos</li>
+    <li>Liferay Discuss, quarterly release webinars and Liferay events</li>
+    <li>Next: the Liferay Application Developer learning path</li>
+    <li>Course feedback: the link your instructor shares. Which level was hardest, and where did your agent get stuck?</li>
+  </ul>
+  <aside class="notes">
+    <p>Ask learners to fill in the course feedback before they leave: share your form's link in the class chat or as a QR code. The questions are in the instructor guide's Course feedback section; the first two tell you what to fix for the next run. The learning starts here but shouldn't end here: point them to Liferay Learn, Liferay Discuss at discuss.liferay.com, the quarterly release webinars and events such as DEVCON. Developers who want to go deeper should take the Liferay Application Developer learning path. Thank everyone and take final questions.</p>
+  </aside>
+</section>
+
+
+</main>
+</div>
+<script src="slides.js"></script>
+</body>
+</html>

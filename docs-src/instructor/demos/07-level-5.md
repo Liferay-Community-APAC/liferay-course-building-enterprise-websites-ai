@@ -1,6 +1,6 @@
 # Level 5 — Design: style book, Theme CSS, favicon and logo
 
-⏱ **45-minute block** · **Slides:** [Day 1, 35–38](slides/day-1.html#35) · **Learners:** [Level 5](../workbook/level-5.html)
+⏱ **50-minute block** · **Slides:** [Day 1, 35–38](slides/day-1.html#35) · **Learners:** [Level 5](../workbook/level-5.html)
 
 **In this block:** Learners apply Clarity's brand with a style book, a Theme CSS client extension, a favicon and the logo.
 
@@ -43,7 +43,7 @@
 - **C:** Speed isn't the reason; the build refuses the mix.
 - **D:** The favicon is frontend too, so it shares the theme's project.
 
-**Ask next:** How many projects will Clarity end up with by Day 2? (At least the site initializer and the theme, plus any microservice.)
+**Ask next:** How many projects will Clarity end up with by Day 3? (At least the site initializer and the theme, plus any microservice.)
 
 **Question 3.** On a fresh environment, `clarity-site` is deployed before `clarity-theme`. Every page shows Classic's default look. What's the cause, and the fix?
 

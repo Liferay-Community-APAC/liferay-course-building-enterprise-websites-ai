@@ -1,14 +1,14 @@
 # Level 10 — Workflow and publishing
 
-⏱ **50-minute block** · **Slides:** [Day 2, 20–23](slides/day-2.html#20) · **Learners:** [Level 10](../workbook/level-10.html)
+⏱ **80-minute block** · **Slides:** [Day 2, 26–29](slides/day-2.html#26) · **Learners:** [Level 10](../workbook/level-10.html)
 
 **In this block:** Learners add an approval workflow for articles and publish a site-wide announcement through it.
 
-**Demos:** D2.9 (6 min)
+**Demos:** D2.10 (6 min)
 
-### D2.9 — A pending workflow task
+### D2.10 — A pending workflow task
 
-🕒 **6 minutes** · Day 2, slide 23 · at the Level 10 challenge, before learners start Level 10
+🕒 **6 minutes** · Day 2, slide 29 · at the Level 10 challenge, before learners start Level 10
 
 🎯 **Show:** content waiting for approval, as the approver sees it.
 

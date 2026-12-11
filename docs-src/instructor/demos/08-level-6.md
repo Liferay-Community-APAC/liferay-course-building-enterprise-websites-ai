@@ -1,14 +1,14 @@
 # Level 6 — Content in Liferay CMS
 
-⏱ **70-minute block** · **Slides:** [Day 1, 39–44](slides/day-1.html#39) · **Learners:** [Level 6](../workbook/level-6.html)
+⏱ **90-minute block** · **Slides:** [Day 2, 4–9](slides/day-2.html#4) · **Learners:** [Level 6](../workbook/level-6.html)
 
 **In this block:** Learners create the Spaces, structures and vocabularies, and load Clarity's content.
 
-**Demos:** D1.13 (6 min)
+**Demos:** D2.1 (6 min)
 
-### D1.13 — A Space, its members and its connected site
+### D2.1 — A Space, its members and its connected site
 
-🕒 **6 minutes** · Day 1, slides 41 to 43 · with *Spaces*, *Content and file structures*, *Categories or tags*
+🕒 **6 minutes** · Day 2, slides 6 to 8 · with *Spaces*, *Content and file structures*, *Categories or tags*
 
 🎯 **Show:** the CMS Spaces, who belongs to them, and the site each one connects to.
 

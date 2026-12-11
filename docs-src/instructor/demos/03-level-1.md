@@ -1,6 +1,6 @@
 # Level 1 — Users and permissions
 
-⏱ **35-minute block** · **Slides:** [Day 1, 16–20](slides/day-1.html#16) · **Learners:** [Level 1](../workbook/level-1.html)
+⏱ **50-minute block** · **Slides:** [Day 1, 16–20](slides/day-1.html#16) · **Learners:** [Level 1](../workbook/level-1.html)
 
 **In this block:** Learners create Clarity's user groups, roles and personas.
 

@@ -1,14 +1,14 @@
 # Level 12 — Objects: the Contact Us form and its follow-up
 
-⏱ **60-minute block** · **Slides:** [Day 2, 29–33](slides/day-2.html#29) · **Learners:** [Level 12](../workbook/level-12.html)
+⏱ **85-minute block** · **Slides:** [Day 3, 9–13](slides/day-3.html#9) · **Learners:** [Level 12](../workbook/level-12.html)
 
 **In this block:** Learners build the Contact Us object, its form, a follow-up workflow and the responses dashboard.
 
-**Demos:** D2.11 (8 min)
+**Demos:** D3.2 (8 min)
 
-### D2.11 — An object, its picklist and its form
+### D3.2 — An object, its picklist and its form
 
-🕒 **8 minutes** · Day 2, slides 31 and 33 · with *Liferay Objects*, then at the Level 12 challenge
+🕒 **8 minutes** · Day 3, slides 11 and 13 · with *Liferay Objects*, then at the Level 12 challenge
 
 🎯 **Show:** the Contact Us object, its translated picklist, and a submission from form to Data Set.
 
