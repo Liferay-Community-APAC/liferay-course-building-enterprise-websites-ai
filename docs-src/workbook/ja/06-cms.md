@@ -1,4 +1,4 @@
-<!-- source-sha: 2bb529acbd6d -->
+<!-- source-sha: 6a7904d41eee -->
 # レベル 6 — Liferay CMS のコンテンツ
 
 ⏱ **約 70 分**（講義とナレッジチェックを含む）· **前提:** レベル 2 と 5
@@ -117,7 +117,8 @@ not through regular roles.
 Publish them, then read each one back and show its fields and its REST
 path. Prove the access as Christian Carter (training password "learn") by
 creating and deleting a throwaway FAQ in the Marketing Space: the create
-must succeed and the delete must be refused.
+must succeed and the delete must be refused. Christian is a member through
+the Marketing user group: don't add him to the Space yourself.
 ```
 
 ✅ **確認**（見るだけで、何も変更しません）:
